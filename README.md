@@ -20,6 +20,6 @@ The ZIP also contains Python verifiers, Lean files for the geometric and arithme
 
 ## Open question
 
-Do six-term sums of attained values contain intervals of arbitrarily large length? A positive answer would rule out every permanent omission in the family $2^r-3$. [Current work on the original conjecture at Left to Solve](https://lefttosolve.com/p/oeis-a397519)
+Do six-term sums of attained values contain intervals of arbitrarily large length? A positive answer would rule out every permanent omission in the family $2^r-3$. [Current work on the original conjecture at Left to Solve](https://lefttosolve.com/p/oeis-a397519) · [Community note #1972407](https://lefttosolve.com/api/desk/board?problem=oeis-a397519&since=1972406)
 
 Kirill Romashov initiated and directed the project. An OpenAI assistant developed the mathematical arguments, programs and exposition. Independent checks and references to prior work are welcome.
