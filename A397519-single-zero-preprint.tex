@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=29mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{inklink}{RGB}{0,77,91}
+\hypersetup{colorlinks=true,linkcolor=inklink,citecolor=inklink,urlcolor=inklink,
+  pdftitle={Every number of the form 2 to the r minus 3 occurs in Shannon's binary knight sequence},
+  pdfauthor={Kirill Romashov},pdfsubject={Preprint on OEIS A397519},
+  pdfkeywords={greedy sequence, binary expansion, knight's move, OEIS A397519}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\oct}[1]{(#1)_8}
+\newcommand{\End}{\mathcal E}
+\newcommand{\Mark}{\mathcal M}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Every number of the form \(2^r-3\) occurs in\\[3pt]
+Shannon's binary knight sequence\par}
+\vspace{9pt}
+{\large Kirill Romashov}\par
+\vspace{3pt}
+11 December 2026
+\end{center}
+\begin{abstract}
+Scott R. Shannon's sequence A397519 takes the least unused nonnegative integer whose binary zeros avoid knight's moves to all earlier zeros. We prove that it contains \(2^r-3\) for every integer \(r\ge2\). A permanent omission would force each sufficiently late row ending in \(677\), \(776\), or \(777\) in base eight to be followed by one ending in \(666\). We show that the excess of the former endings over the latter tends to infinity. The counting step uses a shorter binary prefix for which eight smaller, admissible numbers must already have appeared.
+\end{abstract}
+
+\section{The sequence and the single-zero question}
+The first term is \(a_0=0\). Each succeeding term is the least unused nonnegative integer whose shortest binary expansion can be placed in the next row without two zero bits a knight's move apart. Rows are aligned at the units bit, which is column~0. The number 0 occupies one cell. A zero in column \(j\) forbids zeros in columns \(j\pm2\) in the next row and \(j\pm1\) two rows later. Only existing cells count. The first ten terms are \(0,1,2,3,6,4,7,15,5,8\) \cite{oeis}.
+
+Shannon asked whether every nonnegative integer occurs. Every all-ones word occurs because it is always admissible. A two-turn argument covers \(2^r-2\), whose only zero is in column~0 for \(r\ge2\). A periodic example shows why that argument alone does not extend to column~1 \cite{edge}. We prove the following statement for the greedy sequence.
+
+\begin{theorem}\label{thm:main}
+For every integer \(r\ge2\), some term of A397519 equals \(2^r-3\).
+\end{theorem}
+
+We first count four endings without any hypothesis about the sequence's range. We then derive an incompatible count from a hypothetical omission, using only the lowest nine binary columns. The general surjectivity conjecture remains open \cite{open}.
+
+\section{Eight smaller numbers at a single step}
+Write \(x=512h+s\) with \(0\le s<512\). Treat a three-digit octal word as the integer it represents, and set
+\[
+ \End=\{6,7\}^3,\qquad
+ \Mark=\{\oct{677},\oct{776},\oct{777}\}.
+\]
+Among \(a_0,\ldots,a_{N-1}\), let \(P(N)\) count rows with \(s\in\Mark\) and let \(Z(N)\) count rows with \(s=\oct{666}\). Call a high prefix \(h\) \emph{full} at time \(N\) if all eight values \(512h+s\), \(s\in\End\), have occurred among these rows. Write \(F(N)\) for the number of full prefixes.
+
+\begin{lemma}\label{lem:parent}
+Suppose \(h\ge2\) has binary expansion \(1b\sigma\), where \(b\) is one bit. Let \(p\) have expansion \(1\sigma\). Before \(512h+\oct{666}\) can be selected, all eight values \(512p+s\), \(s\in\End\), must already have occurred.
+\end{lemma}
+
+\begin{proof}
+Deleting \(b\) shortens the prefix, so \(p<h\) and each of the eight values is smaller than the selected value. In their high parts the bits of \(\sigma\) retain their positions counted from the right. The old position of \(b\) becomes a leading 1 and the old leading 1 disappears. This creates no zero. In the nine low bits, \(\oct{666}\) has zeros precisely in columns \(0,3,6\). Replacing a digit 6 by 7 removes its zero. Hence the zero set of each smaller value is contained in the zero set of the selected value. All eight were admissible on that same turn. By the least-unused rule, each had occurred earlier.
+\end{proof}
+
+\begin{proposition}\label{prop:count}
+For every \(N\ge0\),
+\[
+  3F(N)\le P(N),\qquad Z(N)\le 2F(N)+2.
+\]
+In particular, for \(N\ge512\),
+\[
+  P(N)-Z(N)\ \ge\ \frac{\lfloor\log_2 N\rfloor-14}{3}.
+\]
+\end{proposition}
+
+\begin{proof}
+Each full prefix contributes its three different marked endings. Every positive \(p= (1\sigma)_2\) has exactly two children, \((10\sigma)_2\) and \((11\sigma)_2\). A child contributes at most one row ending in \(666\), and Lemma~\ref{lem:parent} requires its parent to be full. The exceptional prefixes 0 and 1 contribute at most one such row each. Thus \(P-Z\ge P/3-2\).
+
+For each \(w\ge1\), the always admissible word \(2^w-1\) occurs within the first \(2^w\) rows, because until then the greedy rule can select only distinct smaller integers. For \(9\le w\le\lfloor\log_2N\rfloor\) each such word contributes the ending \(777\). There are \(\lfloor\log_2N\rfloor-8\) of them. Substitution gives the stated bound.
+\end{proof}
+
+In particular, there are arbitrarily late marked rows whose successors do not end in \(666\). Indeed, among the first \(N-1\) rows, at least \(P(N)-1\) are marked. At most \(Z(N)\) of them can have a successor ending in \(666\), since distinct rows have distinct successor positions.
+
+\section{What a permanently blocked column would force}
+Call a column \emph{free} at a given step if a zero there is compatible with the two preceding rows. Call it \emph{dead} if it is never free after some step. A dead column eventually has no actual zero. If a column is free arbitrarily late, every word whose only zero is in that column occurs. For as long as a fixed such word remains unused, each free step must select it or one of finitely many smaller words. By varying the word length, singleton-zero rows in that column can therefore be chosen arbitrarily late.
+
+\begin{lemma}\label{lem:geometry}
+If column~1 is dead, then columns \(1,2,4,5,7,8\) are dead. Consequently all sufficiently late rows end in an element of \(\End\).
+\end{lemma}
+
+\begin{proof}
+We give the finite part of the propagation argument of \cite{rigidity}. Use coordinates relative to an origin \(d\). Assume relative column \(-1\) is eventually empty or outside the board and relative column 1 is dead. Write \(U,A,V\) for consecutive late rows at times \(t-1,t,t+1\). In what follows, \(U(j)\) means that \(U\) has a zero in relative column \(j\). To test whether a column can be free arbitrarily late, choose \(A\) with its only zero in that column.
+
+\emph{Column 5.} A singleton at 5 excludes \(V(3)\). The guard excludes \(V(-1)\), and \(A(0),A(2)\) are absent. These exhaust the potential blockers of column 1 at \(t+2\). Thus 5 is dead.
+
+\emph{Column 2.} With a singleton at 2, blocking column 1 at \(t+1\) requires \(U(2)\), because \(U(0)\) would attack \(A(2)\). Blocking column 5 at \(t+1\) requires \(U(6)\), because \(U(4)\) would also attack \(A(2)\). Across two rows these zeros exclude \(V(3),V(7)\). Since \(A(4),A(6)\) are absent, column 5 would be free at \(t+2\). Thus 2 is dead.
+
+\emph{Column 4.} With a singleton at 4, blocking column 5 at \(t+1\) requires \(U(4)\), because \(U(6)\) would attack \(A(4)\). This excludes \(V(3)\). The guard excludes \(V(-1)\), and \(A(0),A(2)\) are absent. Column 1 would be free at \(t+2\). Thus 4 is dead.
+
+Apply these implications with \(d=0\), and again with \(d=3\). For the second application physical column 2 supplies the empty guard and physical column 4 is dead. This gives all six stated columns. By distinctness, the finitely many words shorter than nine bits are eventually exhausted or never occur. In every later row each of the three low octal digits consequently has the binary form \(11b\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The case \(r=2\) is \(a_1=1\). For \(r\ge3\), the only zero of \(2^r-3\) is in column~1. If this number were omitted, that column would be dead. Apply Lemma~\ref{lem:geometry}. For a late row \(A\) let \(b_i(A)\) be its bit in physical column \(3i\), \(0\le i\le2\). Let \(A,C\) be consecutive late rows. A dead column \(j\) in the following row must be blocked by a zero at \(j\pm1\) in \(A\) or at \(j\pm2\) in \(C\). Discarding positions that are dead or outside the board gives
+\begin{center}
+\begin{tabular}{@{}c@{\qquad}l@{}}
+\toprule
+Column \(j\) & At least one bit in this pair is zero \\
+\midrule
+1 & \(b_0(A),\ b_1(C)\) \\
+2 & \(b_1(A),\ b_0(C)\) \\
+4 & \(b_1(A),\ b_2(C)\) \\
+5 & \(b_2(A),\ b_1(C)\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+This is the three-digit case of the adjacency restriction in \cite{adjacent}. If \(A\) is marked, then \(b_1(A)=1\) and at least one of \(b_0(A),b_2(A)\) is 1. The four pairs force \(b_0(C)=b_1(C)=b_2(C)=0\). Thus every sufficiently late marked row would be followed by a row ending in \(666\). This contradicts Proposition~\ref{prop:count} and its successor count.
+\end{proof}
+
+\paragraph{Verification and contributions.}
+The \href{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/main/A397519-family-verification.zip}{accompanying archive} includes Lean~3 checks of column propagation, the prefix and adjacency lemmas, and the counting inequalities on a finite tree. The application to Shannon's greedy sequence is proved in the text. A Python verifier and a log for the first 50 million terms are also included. Kirill Romashov initiated and directed this project. An OpenAI assistant developed the arguments, code and exposition. The earlier contributions used here are identified in \cite{edge,rigidity,adjacent}.
+
+\begin{thebibliography}{9}\small
+\bibitem{oeis} S.~R. Shannon, \href{https://oeis.org/A397519}{A397519}, \emph{The On-Line Encyclopedia of Integer Sequences}, 29 June 2026.
+\bibitem{edge} @PythonProgrammer77, \href{https://lefttosolve.com/api/desk/board?problem=oeis-a397519&since=1189372}{notes 1189373 and 1190477 on the single-zero edge case}, Left to Solve, 4 December 2026.
+\bibitem{rigidity} K.~Romashov, \href{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/07421b5ffe8de3c8760729efdbbd6ba8763ce7cd/A397519-octal-rigidity.pdf}{\emph{Octal rigidity in Shannon's binary knight}}, research note, 8 December 2026.
+\bibitem{adjacent} @brennanmceachran, \href{https://lefttosolve.com/api/desk/board?problem=oeis-a397519&since=2293481}{note 2293482 on adjacent octal digits}, Left to Solve, 10 December 2026.
+\bibitem{open} Left to Solve, \href{https://lefttosolve.com/p/oeis-a397519}{A397519, problem statement and reductions}, accessed 11 December 2026.
+\end{thebibliography}
+\end{document}
