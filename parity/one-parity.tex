@@ -1,0 +1,194 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{RGB}{0,93,95}
+\definecolor{ink}{RGB}{28,53,75}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Zero positions of one parity and additive bases in A397519},pdfauthor={Kirill Romashov research project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} A397519\quad /\quad Binary knight sequence}
+\fancyhead[R]{\small\sffamily\color{ink} Preprint v1\quad 12 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink} Kirill Romashov research project}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathcal R}\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathcal T}\newcommand{\window}[1]{[0,#1)}
+\newcommand{\hdr}[1]{\par\medskip\noindent{\bfseries\color{sea}#1}\enspace}
+\newcommand{\shead}[1]{\section*{\color{ink}#1}}
+\begin{document}
+\raggedbottom
+\begin{center}
+{\LARGE\bfseries\color{ink}Zero positions of one parity and\\[4pt] additive bases in A397519}\par\medskip
+{\large Kirill Romashov research project}\par
+{\small Preprint for independent review. AI assistance is described on the last page.}
+\end{center}
+\noindent
+Scott R. Shannon's sequence A397519 greedily lists distinct nonnegative integers with no two zero bits a knight's move apart in the right-aligned binary plot \cite{oeis}. We prove occurrence for every integer with zeros confined to one parity of positions. This gives exact thresholds for sums of two and six distinct terms. The question of whether every integer occurs remains open in this work.
+
+\shead{1. Results and notation}
+Columns are numbered from the units bit, starting at 0. Use the usual binary expansion without leading zeros, with a single cell for 0. Write $X_t$ for the set of zero positions in row $t$, and $N_d(S)=\{i\ge0: |i-j|=d\text{ for some }j\in S\}$. The free columns at time $t$ are
+\[
+ F_t=\N\setminus\bigl(N_1(X_{t-2})\cup N_2(X_{t-1})\bigr),
+ \qquad X_{-2}=X_{-1}=\varnothing.
+\]
+Here $\N$ includes zero. Pick the least unused integer whose zero set is contained in $F_t$. All-ones words guarantee existence. Let $\R$ be the range. A finite set $S$ is \emph{recurrent} if $S\subseteq F_t$ for infinitely many $t$. Then every integer whose zeros lie in $S$ occurs, since otherwise each such turn would have to use a distinct smaller integer. In particular every finite subset of $S$ is realized as an \emph{exact} zero set at arbitrarily late times, by padding on the left with ones.
+
+\begin{thm}[One parity]\label{pure}
+For every finite $S\subseteq\N$ consisting entirely of even or entirely of odd positions, we have
+\[
+  \liminf_{N\to\infty}\frac{1}{N}\#\{0\le t<N:S\subseteq F_t\}>0 .
+\] In particular $\R$ contains every integer whose zero positions have a single parity.
+\end{thm}
+\begin{cor}\label{sums}
+Writing $\R^{\wedge k}$ for sums of $k$ pairwise distinct elements of $\R$, we have
+\[
+  \R^{\wedge 2}=\{1,2,3,\ldots\},\qquad
+  \R^{\wedge 6}=\{15,16,17,\ldots\}.
+\]
+\end{cor}
+For example, $47=(31-5)+(31-10)=26+21$. The zeros of $26=(11010)_2$ are at positions $0,2$ and those of $21=(10101)_2$ are at $1,3$. Section 4 gives the general construction.
+
+\hdr{Scope.} Theorem~\ref{pure} extends the earlier $2^r-3$ result \cite{earlier}. The appendix gives a fixed alternative across both parities. The condition H1 from \cite{h1} asks that $[0,k)$ be recurrent for every $k$. We do not settle it even for $k=2$.
+\newpage
+\shead{2. Shortening a word and forcing a pair}
+Write $f_N(S)$ for the number of times $t<N$ with $S\subseteq F_t$. For $S\subseteq\window w$, let $a_N(S,w)$ count rows $t<N$ with $X_t\cap\window w=S$.
+\begin{lem}\label{short}
+For every such $S,w$ we have $f_N(S)\le 2^{w+1}(a_N(S,w)+1)$.
+\end{lem}
+\begin{proof}
+On a counted turn with word length at least $w+2$, delete the bit immediately after the leading one, keeping the right edge fixed. Replace the low $w$ bits by the pattern with zeros exactly at $S$. No new zero occurs higher up and all new low zeros are legal. The result is smaller and must have been used earlier. There are at most two choices for the deleted bit and $2^w$ for the former low bits. The distinct short exceptions number at most $2^{w+1}$.
+\end{proof}
+This is a frequency version of the prefix argument in \cite{earlier}. We first prove positive lower frequency for $\{0,2\}$. Suppose otherwise, and fix a subsequence $N\to\infty$ on which $f_N(\{0,2\})=o(N)$. Call $S$ rare if $f_N(S)=o(N)$ on this same subsequence. By Lemma~\ref{short} it suffices to prove rarity of the exact pattern in any fixed sufficiently wide window. Conversely, all rows containing a rare set count only $o(N)$. Finite unions of exceptional events and fixed time shifts cost $o(N)$. In this section use $w=256$. Exact descriptions such as $X=\{5\}$ refer only to this window. All tested sites and their sources are inside it.
+
+\hdr{Translating the pair.} Write $U,X,Y$ for consecutive rows, identified with their zero sets. If $\{j,j+2\}$ is rare, consider $X=\{j+1,j+3\}$. This excludes $j-1,j+1,j+3$ in $U$ (ignore negative sites). Thus $j,j+2$ are both free at $Y$. The exact pattern at $X$ is therefore rare, so Lemma~\ref{short} makes $\{j+1,j+3\}$ rare as a free set. By induction $\{j,j+2\}$ is rare for $0\le j\le230$.
+
+\hdr{A progression of rare columns.} Take $X=\{5\}$. Unless one of the pairs $\{0,2\}$ and $\{4,6\}$ is free at $Y$, row $U$ must contain 1 and 5, since 3 and 7 are excluded. Hence $Y$ has no zeros at $0,2,4$, and $\{0,2\}$ is free one turn later. Thus $\{5\}$ is rare.
+
+If $\{d\}$ is rare, take $X=\{d+3\}$. To block $d$ and at least one of $d+2,d+4$ at $Y$, row $U$ needs $d-1,d+3$ since $d+1,d+5$ are excluded. Then $Y$ has no zeros at $d-2,d+2$, leaving $d$ free after $Y$. This proves rarity of
+\[
+ \{d_i\},\qquad d_i=5+3i,\qquad 0\le i\le73.
+\]
+\hdr{Coding triples.} Outside $o(N)$ exceptions each triple $d_i-1,d_i,d_i+1$ has no central zero and at most one other zero, by pair rarity. Code a zero at $d_i-1$ by $L$, one at $d_i+1$ by $R$, and an empty triple by a dot. The subscript $i$ below denotes the index of the triple. The extreme triples 0 and 73 provide the neighbors needed for the calculation.
+\newpage
+\shead{3. Counting sparse and nearly full rows}
+For successive rows $X,Y$ and $1\le i\le72$, outside $o(N)$ exceptions,
+\begin{align}
+ X_i=\cdot &\ \Longrightarrow\ Y_{i-1}=R\ \text{or}\ Y_{i+1}=L,\label{first}\\
+ Y_i=\cdot &\ \Longrightarrow\ X_{i-1}=R\ \text{or}\ X_{i+1}=L.\label{second}
+\end{align}
+Indeed, on the next turn the center $d_i$ and at least one of its two neighbors must be blocked. For the center the sources are $d_i\pm1$ in $X$ and $d_i\pm2$ in $Y$. For the pair the sources are $d_i,d_i\pm2$ in $X$ and $d_i\pm1,d_i\pm3$ in $Y$. The three centers are empty. Opposite symbols at the same index on consecutive rows are incompatible. In rows two turns apart an $R$ at $i$ and an $L$ at $i+1$ are incompatible in either time order.
+
+\hdr{Order restriction.} An $L$ at $i$ and an $R$ at $j$, with $1\le i<j\le72$ and $j-i\ge2$, form a rare pair. By shortening it suffices to test $X$ with only those zeros.
+For gap 2 use \eqref{first} at $i+1$. Both choices clash with $X$.
+For gap 3 use \eqref{first} at $i+2$, giving $Y_{i+1}=R$. Use \eqref{second} for $U,X$ at $i+1$, giving $U_{i+2}=L$. These clash because $U$ and $Y$ are two turns apart.
+For gap at least 4, \eqref{first} at $i+1$ gives $Y_{i+2}=L$, and \eqref{second} at $j$ forces $Y_j$ occupied, hence $R$. The resulting $L,R$ pair in $Y$ has gap $j-i-2$, so induction applies. Additional zeros in $Y$ do not affect rarity.
+
+\hdr{Two counts.} Let $P$ count the rows whose triples 1 through 72 have empty centers, at most one zero each, and occupied indices separated by at least 3. Every row with no zeros in $[0,256)$ is counted, so by Lemma~\ref{short} with $S=\varnothing$, $P\ge N/2^{257}-1$. Suppose $X$ is counted and $Y_i$ is empty for $3\le i\le70$. If $X_{i-1}=R$ in \eqref{second}, sparsity forces $X_{i-2},X_i,X_{i+1}$ empty. Then $Y_{i-1}=R$ by \eqref{second} and compatibility, and $Y_{i+2}=L$ by \eqref{first}. In the reflected case the same argument gives $Y_{i-2}=R$ and $Y_{i+1}=L$.
+
+Let $h$ be the last $R$ in $Y$ in the block, or 0 if absent. Each interior hole $i$ has an $R$ at $i-1$ or $i-2$ and an $L$ at $i+1$ or $i+2$, forcing $i-2\le h\le i+3$ by the order restriction. Thus every hole lies in $\{1,2,71,72\}\cup[h-3,h+2]$. Let $Z$ count rows with this property, the order restriction, empty centers and at most one zero per triple. Thus $P\le Z+o(N)$. At most $73\cdot2^{10}\cdot2<2^{18}$ block patterns occur. Specify $h$, the holes, and the possible exception at $h-1$. Indeed all occupied positions left of $h-1$ must be $R$ by the order restriction, and those right of $h$ must be $L$ by definition.
+
+Each $Z$ row has at least 62 occupied triples. Fix the first 21 in the first residue class of indices modulo 3 with at least 21. For words of length at least 258 shorten as before and retain any subset of these 21 zeros, erasing other zeros inside the block only. All $2^{21}$ distinct results are smaller legal words already counted by $P$. Recovering the source requires only the deleted bit and the original block. Hence $2^{21}(Z-O(1))\le 2^{19}P$. Combining this with $P\le Z+o(N)$ gives $P=o(N)$, contradicting the lower bound for $P$. This proves the assertion for $\{0,2\}$.
+\newpage
+\shead{4. Completing the proof and constructing sums}
+Let $B_i=\{i-1,i-3,\ldots\}\cap\N$ for $i\ge3$. At a row with exactly $B_i$ in the low $i+3$ positions, the preceding row has no zero at $N_2(B_i)$, which contains $N_1(B_{i+1})$. The row itself has no zero at $N_2(B_{i+1})$. Thus $B_{i+1}$ is free next. Lemma~\ref{short} gives
+\[
+ f_N(B_{i+1})\ge 2^{-i-4} f_N(B_i)-2.
+\]
+The case $B_3=\{0,2\}$ was just proved. Each finite set of a single parity lies in some $B_i$. Induction and taking subsets prove Theorem~\ref{pure}. Iterating the bound gives $f_N(B_i)\ge cN2^{-(i-3)(i+10)/2}-3$ for all sufficiently large $N$, with an absolute $c>0$ and starting threshold independent of $i$. Every single-parity word of length at most $r$ therefore occurs by time $2^{O(r^2)}$. Indeed $B_r,B_{r+1}$ suffice for $r\ge3$, and $2^r$ free turns exhaust every eligible smaller candidate.
+
+\hdr{Two distinct summands (Corollary~\ref{sums}).} For $n\ge1$ choose $r\ge1$ so $M=2^r-1\le n\le2M$. The intervals $[2^r-1,2^{r+1}-2]$ partition the positive integers. For $n<2M$, split the set bits of $2M-n$ by parity to give $u,v$. Then
+\[
+ n=(M-u)+(M-v).
+\]
+There are no borrows. Trimming leading zeros introduces no new zero positions in a positive result, and $0$ already occurs. Both summands are in $\R$ by Theorem~\ref{pure}, and distinct since $u,v$ are disjoint and not both zero. For $n=2M$ take $3q-1,q-1$ with $q=2^{r-1}$. These have at most one zero each. Both summands are positive for $n\ge3$. For $n<2M$ and $r\ge2$ each retains at least one of the top two bits of $M$.
+
+\hdr{Six distinct summands.} For $n\ge21$ apply the construction to $n-6$ and add $0,1,2,3$. Both high summands are at least 4 because $r\ge4$ and at least one of the top two bits survives in each. For $15\le n\le20$ omit $21-n$ from $\{0,\ldots,6\}$, all of which occur among the first nine rows. No smaller target is possible, since $0+1+\cdots+5=15$. This proves Corollary~\ref{sums}.
+
+\hdr{Differences.} Every fixed $g>0$ is also a difference of infinitely many pairs. Write $g=u-v$ with ones of $u$ on even and of $v$ on odd sites by expansion in base $-2$. Successively take $b=g\bmod2$ and replace $g$ by $(g-b)/(-2)$, which decreases absolute value for $|g|\ge2$ and sends $-1$ to 1 then 0. For every sufficiently large $r$ use $g=(M-v)-(M-u)$ with $M=2^r-1$. Both terms increase with $r$.
+
+
+\hdr{Example beyond the finite certificate.} The \href{https://github.com/rkvrkvrkv/a397519-binary-knight/tree/d4715b52ba8d2232e6c5079275fe638df659d6fc}{earlier numerical certificate} extended through $4\,032\,034\,699\,648$. The next integer is
+\[
+4\,032\,034\,699\,649=0+1+2+3+1\,833\,682\,533\,374+2\,198\,352\,166\,269.
+\]
+Only the two large summands need Theorem~\ref{pure}. This construction gives the values themselves. It does not locate their first occurrence efficiently.
+\newpage
+\shead{A. A fixed pair of opposite parities}
+\begin{thm}[A fixed pair]\label{pair}
+At least one member of $\T=\{\{0,1\},\{1,2\},\{1,4\}\}$ is recurrent.
+\end{thm}
+\hdr{Two phases.} Suppose none of the three pairs in $\T$ is recurrent. The triple $\{0,2,3\}$ is also nonrecurrent. An actual row containing it rules out $0,1,2$ on the next row and $2,3$ on the row after that, freeing $0,1$ three turns later. Recurrence would give arbitrarily late such actual rows. On a sufficiently late tail all four events are absent.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule Phase & Necessarily free & Necessarily blocked\\\midrule
+$E$ & $0,2$ & $1,3$\\
+$O$ & $1$ & $0,2,4$\\\bottomrule
+\end{tabular}
+\end{center}
+Choose a late row with zeros exactly at 1 and 3, using Theorem~\ref{pure}. Its predecessor has neither. The next turn has 0 and 2 free, forcing phase $E$ by the exclusions. Then 1 is free, forcing $O$. After an $E,O$ pair we again have $E$. Indeed $E$ has no zeros at 1 and 3, while $O$ has none at 0, 2 and 4. Conversely $O,E$ frees 1. Thus the phases alternate forever.
+
+\hdr{Seven special words.} List in increasing order the words with zeros only at even positions, and likewise for odd positions. All-ones words belong to both lists. At fixed length $r$ write $E(i)$ and $O(i)$ for the words with index $i$ starting at zero. Bit $k$ of $i$ occupies column $2k$ or $2k+1$, respectively, below the leading bit. Take $L\ge6$ exceeding all lengths before alternation. Wait until both lists through length $L$ have occurred. At least two length-$L$ words occur after alternation starts, so each special word below has both predecessors in the alternating tail. Choose $r\ge14$ larger than every length used by then.
+\begin{center}
+\begin{tabular}{ll}
+\toprule Words & Variable positions containing ones, respectively\\\midrule
+$E(9),E(10),E(11)$ & $\{0,6\},\ \{2,6\},\ \{0,2,6\}$\\
+$O(3),O(4),O(5),O(6)$ & $\{1,3\},\ \{5\},\ \{1,5\},\ \{3,5\}$\\\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\shead{B. The two possible orders}
+An even-list word with a zero at 0, 2 or 4 occurs in phase $E$. An odd-list word with a zero at 1 or 3 occurs in phase $O$. A zero at 5 in an odd-list word also ensures phase $O$, since it excludes 3 on the next row, leaving 1 free two turns later.
+
+At each special word $X$ all columns of its type through $r-2$ are free. Write $U,V$ for the rows one and two steps earlier. All positions of the given type already occupied by zeros in $X$ are automatically free. For the even list only 6 needs checking beyond the phase rule. Sources 4 and 8 in $U$ are excluded by its phase and $X$'s zero at 10. Sources 5 and 7 in $V$ are excluded by zeros at 4 and 8. For the odd list, sources for 3 are $1,5$ in $U$ and $2,4$ in $V$, excluded by phases and the zero at 7. For 5 the sources are $3,7$ in $U$ and $4,6$ in $V$, excluded by phases and zeros at 9 and 7. Thus each special word is chosen only after every smaller word of its list.
+
+For $P$ the positions of the word's type through $r-2$ and $Q$ the opposite ones, direct inspection gives the following omissions, in the same order as above.
+\begin{center}
+\begin{tabular}{lll}
+\toprule List & $P\setminus N_2(X)$ & $Q\setminus N_1(X)$\\\midrule
+$E$ & $\varnothing,\{0,4\},\{0,4\}$ & $\varnothing,\varnothing,\{1\}$\\
+$O$ & $\{1\},\varnothing,\{3\},\{1\}$ & $\{0,2\},\varnothing,\{0\},\{4\}$\\\bottomrule
+\end{tabular}
+\end{center}
+All omissions are blocked by the applicable phase. Here $N_2(X)$ constrains the following turn and $N_1(X)$ the turn after that. Start with the earlier of $E(9),O(3)$. For the next turn all $Q$ are free since $U$ avoids $N_2(X)$, and the only possible omission in $N_1(Q)$ is 1 for $O(3)$, excluded by phase. The possible source $r-1$ is covered via $r-3$ whenever needed. The next choice is the least unused member of the other list. Indeed this minimum has length at most $r$ and the table rules out all zeros of the wrong parity through $r-2$.
+
+Now the last two words belong to alternate lists. This frees all positions of the next type, and the table for the special word two steps back excludes all others through $r-2$. Hence the next special word follows. Iterating gives the orders below. The other list started with at least three unspent special words, enough for at most three intervening minima. No special word belongs to both lists. The successive specials in the initiating list are still unused by their within-list order. Each intervening minimum has length in $[L+1,r]$. The increments below stay in the same length since there is no carry past the low three counter bits.
+
+\hdr{First order.} $E(9),A,E(10),B,E(11)$. Let $x,y$ be the low three counter bits, read as integers, of $A,B$ in the odd list. At $B$, columns 0 and 4 are blocked, yet bits 2 and 6 of $E(10)$ are ones. Thus $A$ has a zero at 1 and at least one at 3 or 5, so $x\in\{0,2,4\}$. Likewise 0 is blocked after $E(11)$, so $y$ is even. But the immediate successor of $A$ has counter $x+1$ and a zero at 3 or 5. It could not precede $A$, since its phase would let us change bit 1 to zero and choose $A$ instead. Its length exceeds $L$. It is therefore still unused at $B$, the next minimum of that list. Hence $y=x+1$, a contradiction.
+\newpage
+\hdr{Second order.} $O(3),A,O(4),B,O(5),C,O(6)$. Write $a,b,c$ for the corresponding low counter values in the even list. Column 0 is blocked at $O(4),O(6)$, and $O(3),O(5)$ have ones at 1, so $A,C$ have zeros at 2. Thus $a,c\in\{0,1,4,5\}$. At $O(4)$ column 2 is blocked and $O(3)$ has no zero at 1 or 3. Therefore $A$ has a zero at 0 or 4, excluding $a=5$. The next two words after $A$ in its list each have a zero at 0, 2 or 4. Both can only be chosen in phase $E$, when bits 0 and 2 are free. These are the only bits changed in the two increments from $a\in\{0,1,4\}$. Neither successor could precede its predecessor, as all have length greater than $L$. The two intervening minima must be precisely these successors. Thus $c=a+2\in\{2,3,6\}$, impossible. This proves Theorem~\ref{pair}.\hfill$\square$
+
+\shead{C. Four possible infinite families}
+\begin{thm}\label{low}
+If $\{0,1\}$ is nonrecurrent, then at least one of the sets
+\[
+ \boxed{\{1,2,3,5\},\qquad\{1,3,5,6\},\qquad\{0,2,4,7\}}
+\]
+is recurrent.
+\end{thm}
+
+\hdr{Infinite families.}
+Consequently there is a single $d\in\{4,47,107,150\}$ such that
+\[
+ 2^r-d\text{ occurs in A397519 for every }r\ge9.
+\]
+For a recurrent set $T$ from the alternatives, take $d=1+\sum_{i\in T}2^i$, including the choice $T=\{0,1\}$. All subsets of the same $T$ can be used as well. If the pair fails, a fixed four-position choice therefore gives sixteen distinct words at every such length. The quantifiers matter here. A single deficit works for all $r\ge9$, but the argument does not identify which one.
+\newpage
+\begin{proof}[Proof of Theorem~\ref{low}]
+All assertions about free and actual sites below are on a sufficiently late tail. By assumption $0,1$ are never free together there. Neither are $4,5$. Otherwise an arbitrarily late exact row $\{4,5\}$ would exclude $2,3$ on the next row and free $0,1$ two turns later.
+
+Take successive rows $X,Y,Z,W$ with $2,3\in X$. The sites $0,1$ are absent from $Y$ and $2,3$ are absent from $Z$. Thus $0$ is free at $W$. Blocking $1$ there forces $2\in Y$, ruling out both $0,4$ in $X$. Consequently $\{0,2,3\}$ and $\{2,3,4\}$ are nonrecurrent, by exact realization.
+
+Start arbitrarily late with the exact even block $0,2,\ldots,12$, using Theorem~\ref{pure}. Prescribe alternating phases beginning with even. On the first two following turns no wrong site in $[0,7]$ is free, by the attacks of the starting row. The first subsequent free site of the wrong parity in this window must exist, by Theorem~\ref{pair}. On that turn every prescribed site through 5 is free, since all its sources are in the window and both preceding rows have obeyed their phases. In an odd phase $1,3,5$ are free and the wrong site must be $2$ or $6$, since $0,1$ and $4,5$ are excluded. In an even phase $0,2,4$ are free, excluding $1,3,5$ by the two pairs and the triple $0,2,3$. This leaves $7$. Arbitrarily late starts prove the assertion.
+\end{proof}
+
+\hdr{Checks.} See \texttt{one\_parity.py} in the \href{https://github.com/rkvrkvrkv/a397519-binary-knight/tree/main/parity}{public repository} for finite checks of the local rules, the counts, the special words and the formulas. The arguments above do not require a computer.
+\hdr{Attribution and status.} Kirill Romashov initiated and directed this research. OpenAI's ChatGPT developed the arguments, wrote the code and drafted the exposition. This preprint invites independent review. The proofs have not been formally verified or externally refereed.
+\begin{thebibliography}{3}
+\small
+\bibitem{oeis} Scott R. Shannon, \href{https://oeis.org/A397519}{A397519}, The On-Line Encyclopedia of Integer Sequences.
+\bibitem{h1} Left to Solve, \href{https://lefttosolve.com/p/oeis-a397519}{A397519}, reduction R1 by @survexman, \href{https://lefttosolve.com/p/oeis-a397519.R1.H1}{hypothesis H1}.
+\bibitem{earlier} Kirill Romashov, \href{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/d4715b52ba8d2232e6c5079275fe638df659d6fc/A397519-single-zero-preprint.pdf}{Every number of the form $2^r-3$ occurs in Shannon's binary knight sequence A397519}, preprint, 11 December 2026. See also the prior contributions credited there.
+\end{thebibliography}
+\end{document}

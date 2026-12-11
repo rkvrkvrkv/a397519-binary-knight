@@ -1,0 +1,10 @@
+Propagation and the two triple rules passed.
+Order, sparse successor and counting constants passed.
+Prefix shortening, multiplicities and parity extension passed.
+All formulas passed through 100,000, plus dyadic boundaries and large examples.
+Three fixed pairs: phases, seven special words and both orders passed.
+Fixed low-column alternatives and four deficits passed.
+Intercept table and all four doublings verified over endpoints and interiors.
+Reindexing and all four attacks checked on every assignment through 10 pairs.
+All 11 implications passed. 434 allowed and 590 excluded residues.
+Finite bound: 146 times the count of jointly free 0,1 plus 1110.

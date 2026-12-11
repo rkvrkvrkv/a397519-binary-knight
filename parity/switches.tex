@@ -1,0 +1,246 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{RGB}{0,93,95}
+\definecolor{ink}{RGB}{28,53,75}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Parity changes in the binary knight sequence A397519},pdfauthor={Kirill Romashov research project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} A397519\quad /\quad Binary knight sequence}
+\fancyhead[R]{\small\sffamily\color{ink} Preprint v1\quad 12 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink} Kirill Romashov research project}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathcal R}\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathcal T}\newcommand{\window}[1]{[0,#1)}
+\newcommand{\hdr}[1]{\par\medskip\noindent{\bfseries\color{sea}#1}\enspace}
+\newcommand{\shead}[1]{\section*{\color{ink}#1}}
+\begin{document}
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\begin{center}
+{\LARGE\bfseries\color{ink} Parity changes in the binary knight\\[4pt]sequence A397519}\par\medskip
+{\large Kirill Romashov research project}\par
+{\small Preprint for independent review. Attribution and scope appear on the last page.}
+\end{center}
+\noindent
+Consider the greedy sequence of distinct nonnegative integers in which zero bits cannot attack one another by a knight's move in the right-aligned binary plot \cite{oeis}. We prove a lower bound on how often the zero positions switch parity \emph{within a single row}. The proof combines the greedy ordering with a size bound for increasing matchings of binary strings. No other result on A397519 is needed.
+
+\shead{1. Main result}
+Number the rows and columns from zero. The units column is 0. Write $a_t$ for the number on turn $t$, and $X_t$ for the set of its zero positions, without leading zeros. Use one zero cell for $a_0=0$. Let $N_d(S)$ consist of nonnegative sites at distance $d$ from some site of $S$. With the first two missing rows empty, put
+\[
+ F_t=\N\setminus\big(N_1(X_{t-2})\cup N_2(X_{t-1})\big).
+\]
+Here $\N$ includes zero. The greedy rule takes the least unused number whose zero set is contained in $F_t$. All-ones numbers ensure existence.
+
+Write $L=\lfloor\log_2 N\rfloor$ and $I=[0,2L)\cap\Z$. List the sites of $X_t\cap I$ in increasing order. Let $s_N(t)$ count the consecutive gaps in this list that are odd. An empty list or a singleton scores zero. For instance, $0,2,5,7,8$ scores two.
+\begin{thm}\label{main}
+There are absolute constants $c,\eta>0$ such that
+\[
+ \#\{0\le t<N-1:\max(s_N(t),s_N(t+1))<cL\}=O(N^{1-\eta}).
+\]
+In particular at least $N/2-O(N^{1-\eta})$ of the first $N$ rows have at least $cL$ parity changes.
+\end{thm}
+The result holds for actual zeros, hence also supplies large simultaneously free subsets. The positions can move with the row. This does not prove that the two particular sites 0 and 1 are simultaneously free infinitely often.
+
+\hdr{Method.} A row with few changes admits a short description of which parity is used in each region. We propagate these descriptions backwards. The greedy rule then produces an increasing matching of almost full exponential size. The knight rule forbids this matching by a dimension bound proved below.
+
+\newpage
+\shead{2. Increasing matchings and forbidden digits}
+A matching consists of pairs of integers $0\le x,y<2^n$ which can be ordered so that both coordinates strictly increase. Use exactly $n$ digits here, padding these coordinates on the left with zeros. Write $x_j,y_j$ for bit $j$, counting from the right. Consider the constraint
+\begin{equation}\label{mask}
+ \text{there is no }0\le j\le n-3
+ \text{ with }x_j=x_{j+2}=y_j=y_{j+1}=1.
+\end{equation}
+\begin{lem}\label{matching}
+There exists $\delta>0$ such that every matching satisfying \eqref{mask} has size at most $2^{(1-\delta)n}$ for all sufficiently large $n$.
+\end{lem}
+The constraint is asymmetric. Only one four-bit test is needed. We first prove the geometric part of the lemma.
+
+\hdr{Open squares.} In the plane let $\mathcal B$ be the union of open unit squares with lower left corners $(a,b)\in\Z^2$ such that
+\[
+ a\bmod 8\in\{5,7\},\qquad b\bmod 4=3 .
+\]
+These are exactly the interiors corresponding to the four required one bits at the units scale. The exclusion of boundaries is intentional.
+
+\begin{lem}\label{line}
+No line segment of positive finite slope and positive length avoids $2^{-d}\mathcal B$ for all integers $d\ge3$.
+\end{lem}
+\begin{proof}
+Suppose such a segment exists. Choose an interior point $p$ of the segment $S$. For integers $h\ge3$ let $S_h=2^h S-v_h$, where $v_h\in 8\Z\times4\Z$ places $2^h p-v_h$ in $[0,8)\times[0,4)$. Each $2^q S_h$ misses $\mathcal B$ for integers $q\ge0$, since $2^qv_h$ is a period. On a subsequence the points $2^h p-v_h$ converge in the closed rectangle. The limiting full line and all its further doublings miss $\mathcal B$. Indeed an intersection with an open square at any fixed further scale would persist on the long magnified segments. The translations preserve the grid at every such scale.
+
+An irrational slope is impossible. At horizontal coordinates $5.5+8k$, $k\in\Z$, the vertical coordinates would be dense modulo four by the irrational rotation theorem. For rational slope write the line as
+\[
+ ny-mx=b_0,\qquad m,n\ge1,\quad\gcd(m,n)=1.
+\]
+Here $n$ denotes the denominator only. With $g=\gcd(8m,4n)\in\{4,8\}$, the forbidden intercepts, reduced modulo $g$, are the two open intervals
+\[
+ (3n-m(a+1),\ 4n-ma),\qquad a=5,7 .
+\]
+This follows by projecting an open square by $(x,y)\mapsto ny-mx$. Its lattice translates shift the interval by all multiples of $g$.
+
+\newpage
+If $m+n>g$ even one interval covers the entire circle. For $m+n\le g$, removing the two intervals gives the following complete table of nonempty remainders.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule $(m,n)$ & $g$ & allowed $b_0\bmod g$\\\midrule
+$(1,1)$&4&$\{1,3\}$\\
+$(2,1)$&4&$[2,3]$\\
+$(1,2)$&8&$[3,6]$\\
+$(3,2),(1,4)$&8&$[3,4]$\\\bottomrule
+\end{tabular}
+\end{center}
+For clarity, the remaining candidates are $(3,1),(5,2),(1,3),(3,4),(1,6)$, all with empty remainders. Endpoints are tested separately. The intercept of the doubled line is twice the original intercept. In the first and last rows no intercept survives a doubling. In $[2,3]$ only 3 survives one doubling, and its image 2 fails the next. In $[3,6]$ the first survivors are $\{3\}\cup[11/2,6]$. Requiring two doublings leaves $\{3,11/2\}$, and $11/2\mapsto3\mapsto6\mapsto4\mapsto0$ leaves the interval. This proves the lemma.
+\end{proof}
+\shead{3. From near-full entropy to a line segment}
+\begin{proof}[Proof of Lemma~\ref{matching}]
+Suppose to the contrary that $n\to\infty$ and matchings of size $M=2^{n-o(n)}$ exist. Represent a uniform pair by a uniform rank $t\in[0,1)$, dividing this interval into $M$ equal half-open intervals in matching order. For each coordinate, a given prefix of $k$ most significant bits occupies an interval of ranks, by monotonicity. Write $I_x,I_y$ for the two such intervals containing $t$, of lengths $a,b$.
+
+Take $k$ independently uniform in $0,\ldots,\lfloor n/2\rfloor$. For any fixed depth $d$, the next $d$ bits of each coordinate, conditioned on its own prefix, become uniformly distributed in probability over the choice of $k,t$. Indeed, let $h_i$ be the conditional entropy of the $i$-th most significant bit given all preceding bits, in bits. Each coordinate has $M$ distinct equally likely values, so the chain rule gives
+\[
+ \sum_{i=1}^{n}(1-h_i)=n-\log_2 M=o(n).
+\]
+The expected entropy deficit for the next $d$ bits is at most $d(n-\log_2 M)/(1+\lfloor n/2\rfloor)=o(1)$. On the finite probability simplex the uniform law uniquely maximizes entropy. Thus the conditional probabilities approach the uniform ones, as claimed. This uses no independence between coordinates.
+
+\newpage
+\hdr{Comparable interval lengths.} Take $d=30$ and $R=1000\cdot2^d$. If $a\ge Rb$, then except on a set of probability at most $2^{d+1}/R$, the interval $I_y$ is contained in the depth-$d$ descendant of $I_x$ containing $t$. Indeed the exceptional set is within $a/R$ of one of the endpoints of these at most $2^d$ subintervals, and we sum over the $x$ prefixes at fixed $k$.
+
+With probability tending to one, every $d$-bit word actually occurs in $I_y$. Thus on the intersection with the containment event the fixed $x$ word cannot have first and third bits both one in any of its ten disjoint triples. Otherwise a matching $y$ word in that interval would violate \eqref{mask}. The probability of this restriction on $x$ is at most $(3/4)^{10}+o(1)$. The reverse ratio is treated identically with the two relevant bits of each $y$ triple. We conclude that
+\[
+ \Pr\{a/b\notin[1/R,R]\}\le 2\big(2^{d+1}/R+(3/4)^{10}\big)+o(1).
+\]
+The relative rank in each prefix interval is marginally uniform. The two central-rank conditions together cost at most $0.4$ in probability, and the displayed bound is below $0.12$ for all large $n$. Hence with probability bounded away from zero the ratio is comparable and both relative ranks lie in $[1/10,9/10]$.
+
+\hdr{Passing to a segment.} Select such ranks and prefixes along a subsequence with the conditional uniformity above at every fixed depth. This is possible by applying the convergence for finitely many depths at a time and then taking a diagonal subsequence. Pass again to limits $\alpha,\beta$ of the relative ranks and $\rho$ of $a/b$.
+
+At rank $t+as$, for $|s|<1/(20R)$, both prefixes are unchanged. Normalize the remaining $n-k$ bits to fractions in $[0,1)$. The two fractions converge to
+\[
+ x'=\alpha+s,\qquad y'=\beta+\rho s .
+\]
+Indeed the cumulative endpoints at any fixed depth $d$ in each normalized rank interval differ by $o(1)$ from the multiples of $2^{-d}$. By monotonicity the fraction is within $2^{-d}+o(1)$ of its relative rank. Now let $d$ increase.
+
+For every fixed $d\ge3$, the segment avoids $2^{-d}\mathcal B$, since a point in an open square would give a violation at $j=n-k-d$ in the actual matching for all sufficiently large $n$. This contradicts Lemma~\ref{line}.
+\end{proof}
+\hdr{Robustness.} Even $o(n)$ bad scales per pair cannot give size $2^{n-o(n)}$. Fix their set at a cost of $2^{o(n)}$ choices and set the corresponding $x_j$ to zero. These bits were all one, so the same integer is subtracted from every retained $x$. The order remains strict and no new forbidden pattern is created.
+
+\newpage
+\shead{4. Counting rows by deleting zeros}
+We next connect the matching lemma with the actual greedy sequence. Write $L=\lfloor\log_2 N\rfloor$ throughout. All tracked time offsets lie in $[0,N)$. A family of starts of size $2^{L-o(L)}$ will be called large in the proof. Fixing data with $2^{o(L)}$ possible values preserves largeness by retaining a largest class. In particular any subset of $O(L)$ sites of size $o(L)$ can be fixed in this way, by the binomial bound $\binom{m}{k}\le(em/k)^k$. All uses below are along a sequence $N\to\infty$.
+
+The maximum length among the first $N$ rows is at most $5\log_2 N+6$. For a chosen word of length $r\ge2$, if $f$ sites below $r-2$ are free, the $2^f$ words of length $r-1$ with any subset of those zeros have already appeared. Thus $f\le\log_2 N$. Any row has at most $\log_2 N+1$ zeros and the preceding two rows block at most $4(\log_2 N+1)$ sites, proving the bound. Hence one can fix the length of any fixed number of rows at negligible cost.
+
+\begin{lem}[Disjoint pairs]\label{delete}
+Suppose all rows in a subfamily of the first $N$ have a fixed length $r$. Fix $k$ disjoint pairs of sites below $r-2$. If every row has at least one zero on each pair, the family has size at most $2(3/4)^kN$.
+\end{lem}
+\begin{proof}
+For $k=0$ the bound is immediate. Otherwise delete the bit immediately below the leading one, keeping all lower positions fixed. Erase any subset of the remaining zeros by turning them into ones. Every output is smaller and legal at the original turn, so it was already used. The family of all resulting masks is closed under subsets and has size at most $N$. The direct deletion before any erasures is at most two-to-one.
+
+Under the uniform law on this downward closed family, condition on the coordinates outside a given pair. The empty zero pattern is always possible in a nonempty fiber and there are at most three nonempty patterns. The conditional probability of hitting the pair is at most $3/4$. Conditioning on hits of other disjoint pairs preserves this bound since they are specified outside the pair. Multiplication proves the assertion.
+\end{proof}
+\hdr{How the limit notation is used.} If a nonnegative count must be $o(L)$ on a large subfamily, it suffices to rule out any fixed positive multiple of $L$ on any large subfamily. In our applications, for each fixed $\epsilon>0$ the exceptional count is at most $2^{(1-\gamma_\epsilon)L+o(L)}$ with $\gamma_\epsilon>0$. Discard these exceptions for thresholds tending to zero sufficiently slowly. Only finitely many successive restrictions are needed.
+
+\newpage
+\shead{5. Propagation two turns backwards}
+Group the low sites into $L$ pairs $\{2j,2j+1\}$, $0\le j<L$. A string $a\in\{0,1\}^L$ designates $2j+a_j$ as the selected site and $2j+1-a_j$ as the other site in pair $j$. Denote the latter set by $Q(a)$. We use strings having $o(L)$ changes, counting transitions $a_j\ne a_{j+1}$. A row follows $a$ if $|X_t\cap Q(a)|=o(L)$, uniformly on the retained family.
+
+\begin{lem}\label{back}
+If a row at a fixed offset from a large family of starts follows a fixed $a$ with $o(L)$ changes, then, after restriction to a large subfamily,
+\begin{enumerate}
+\item its length is at least $2L-o(L)$ and $|F_t\cap Q(a)|=o(L)$,
+\item the row two turns earlier follows the same $a$, provided it exists.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Fix the length $r$ and the exceptional zero pattern on $Q(a)$. Rows at a fixed offset are distinct. If $r<2L$ there are at most $2^{\lceil r/2\rceil}$ choices, so $r\ge2L-o(L)$.
+
+Fix a row with at least $\epsilon L$ free sites in $Q(a)$. Except for $o(L)$ sites these are below the leading bit. Change any subset of the free ones there to zeros. Nontrivial changes give smaller legal words already used. Including the original row, these words all occur among the first $N$. Different rows give disjoint collections of outputs, since the original bits in $Q(a)$ have been fixed and no other bits were changed. Thus at most $N2^{-\epsilon L+o(L)}$ such rows occur. This proves part 1.
+
+Let $V=X_{t-2}$ and $U=X_{t-1}$. A site in $V$ having neither immediate neighbor in $V$ is free at $t$, since $U$ is disjoint from $N_2(V)$. Suppose $V$ has at least $\epsilon L$ zeros on $Q(a)$ on a large subfamily. Fix its length and its two highest bits. Ignore a bounded number of edge sites and all sites within two columns of changes of $a$. After discarding the top three sites at least $\epsilon L-o(L)$ eligible centers remain. Choosing them from left to right with spacing at least four leaves at least $\epsilon L/6$ centers on $Q(a)$, with both neighbors selected and below the second highest bit.
+
+For precision, fix the entire zero pattern of $V$ on $Q(a)$ temporarily, \emph{without} paying for its number of possibilities. Within each such class the centers can be chosen deterministically. All but $o(L)$ of their disjoint neighbor pairs are hit by $V$, by part 1. The exceptional pairs have $2^{o(L)}$ possible index sets.
+\newpage
+Apply the deletion proof of Lemma~\ref{delete} within each class, permitting erasure of zeros only outside $Q(a)$. Conditioning on the remaining coordinates works equally well with this restriction. For fixed length and top two bits the shortened classes are disjoint, since they retain the specified lower $Q(a)$ pattern. Thus their sizes sum to at most $N$, for any fixed choice of exceptional pair indices. This gives the bound
+\[
+ 2^{o(L)}\cdot 2(3/4)^{\epsilon L/6-o(L)}N,
+\]
+contradicting largeness. In this application the centers can be chosen in the interior of $I$, and any sites lost above a shorter word contain no actual zeros. This proves part 2.
+\end{proof}
+
+\shead{6. Two consecutive rows with few changes}
+Suppose the first estimate in Theorem~\ref{main} fails. For each integer $h$ take $c=\eta=1/h$ and choose $N$ arbitrarily large with more than $N^{1-1/h}$ exceptional starts. Passing to an increasing sequence with $h\to\infty$ gives a large family on which two consecutive rows have $o(L)$ parity changes each. Remove starts before row 3.
+
+For either row color each successive zero by its parity and continue the last color between zeros, using the first color before the first zero. Use a constant color for an empty row. Sampling this coloring at sites $2j$ produces a string with $o(L)$ changes. Its other sites can contain zeros only in pairs where the coloring changes internally, hence the row follows the string. Fix the two strings at cost $2^{o(L)}$.
+
+Call the five successive rows ending with this pair $A,B,C,D,E$. Apply Lemma~\ref{back} in the order $E,D,C,B,A$, using just part 1 for $B,A$. Their strings can be taken to be $a,b,a,b,a$ respectively, with lengths at least $2L-o(L)$ and $o(L)$ free other sites in each row. Here and below a row letter also denotes its zero set.
+
+\hdr{Why the strings must be opposite.}
+Suppose $a_j=b_j$ on at least $\epsilon L$ indices. Ignore the $o(L)$ indices near changes, near the ends of the window, or near the top edge of the shortest word. At all but $o(L)$ remaining such indices, the other site at $E$ is blocked and neither source two columns away in $D$ is a zero, since both are other sites for $b$. Thus at least one of its two neighbors in $C$ must be a zero. Select a linear number of disjoint neighbor pairs, discarding the exceptional indices first. Their set can be fixed by fixing just the $o(L)$ exceptions and using a deterministic selection rule on the remaining indices. Lemma~\ref{delete} contradicts largeness.
+\newpage
+Hence we may replace $b$ by $1-a$ everywhere, changing only $o(L)$ positions. The assigned sites at $C,D$ are now free with $o(L)$ exceptions. Indeed the distance-one sources two turns earlier and the distance-two sources one turn earlier all lie on other sites away from the changes of $a$ and the two ends of $I$. Each exceptional zero affects at most two sites at a given distance.
+
+\hdr{Controlling the high digits.}
+For each of $C,D$ fix its length $r$. If $r=2L+1$ its only higher digit is the leading one. If $r\ge 2L+2$, shorten by deleting the digit below the leading one. For each shortened upper part, a representative turn permits at least $2^{L-o(L)}$ earlier words, by allowing arbitrary subsets of the free selected sites in $I$ as low zeros and setting all other low bits to one. Distinct shortened upper parts give disjoint collections. Each shortened upper part has at most two original versions. Hence there are only $2^{o(L)}$ possibilities for the upper part, which we can fix. Shorter rows need no upper part fixed.
+
+\hdr{Strictly increasing ranks.}
+Fix for each of $C,D$ the actual other zeros, the blocked selected sites and the bits of the latter. These specifications again cost $2^{o(L)}$. For each row form an $L$-bit integer by putting the actual bit at the selected site of pair $j$ in digit $j$. Pad absent sites by ones. Write $u$ for the counter of $C$ and $v$ for that of $D$.
+
+In chronological order each counter strictly increases on the retained family. The leading bit, length, upper digits and other sites are fixed. Every candidate in this family for $C$ was legal at every retained $C$ turn, since its selected zeros avoid the common blocked set. A later word was still unused at an earlier turn, so the greedy rule puts the earlier one first in numeric order. Numerical order agrees with counter order since the selected positions increase with $j$. The argument for $D$ is identical. This reasoning does not require the retained turns to be consecutive.
+
+\shead{7. The forbidden pattern reappears}
+Set $x_j=v_j$. For $j,j+1$ in a single constant run of $a$, set
+\[
+ y_j=u_{j+1-a_j}.
+\]
+At the last index of each run set $y_j=0$. Within a run this copies all but one bit in increasing index order. Fix the omitted bits of $u$ at cost $2^{o(L)}$. The two new counters thus still form a strictly increasing matching.
+
+\newpage
+Take $j,j+1,j+2$ in a single run, away from the absent top sites. If $x_j=x_{j+2}=y_j=y_{j+1}=1$, then a site of $Q(a)$ at $E$ is free. The exact four sources are listed here.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule $a_j$ & target in $E$ & sites in $C$ & sites in $D$\\\midrule
+1 & $2j+2$ & $2j+1,2j+3$ & $2j,2j+4$\\
+0 & $2j+3$ & $2j+2,2j+4$ & $2j+1,2j+5$\\\bottomrule
+\end{tabular}
+\end{center}
+The two relevant bits in each earlier row are ones, so none of the sources attacks the target. For a fixed string the targets are distinct. There are only $o(L)$ such free other sites. Boundary and top exceptions add just $o(L)$ further indices. Thus a matching of size $2^{L-o(L)}$ has only $o(L)$ violations per pair, contradicting Lemma~\ref{matching} and its robustness statement. This proves the first assertion of Theorem~\ref{main}. Counting the disjoint pairs $(0,1),(2,3),\ldots$ proves its second assertion.\hfill$\square$
+
+\shead{8. Consequences and limitations}
+\hdr{Many nearby pairs at the same time.}
+In a row with at least $cL$ changes, the sum of all the odd gaps is at most $2L$. At least half the changes therefore have gap at most $4/c$. Selecting alternate such changes gives at least $cL/4-O(1)$ disjoint pairs of opposite parities, all at bounded odd distances, all present on the same row. The total guarantee also applies to the free set that allowed this row.
+
+\hdr{A single distance.}
+There are at most $\lceil 4/c\rceil$ possible distances in the preceding statement. A fixed odd distance $d$ and a constant $b>0$ therefore exist such that for infinitely many $N$ at least $bN$ of the first $N$ rows have $b\log_2 N$ disjoint pairs at distance $d$. First select a most frequent distance within each qualifying row and then one distance across rows. Pass to an infinite subsequence to fix $d$.
+
+\hdr{What remains open.}
+Neither endpoint of these pairs has been fixed. Even within $I$, a positive fraction of the columns can move away from the units digit. The hypothesis H1 in \cite{h1} asks for simultaneous freedom of every fixed initial interval infinitely often. The theorem does not prove H1 or that every integer occurs. The constants in the entropy argument are existential. The bound is of logarithmic order, the largest possible order in a window of $2L$ columns.
+
+\newpage
+\shead{9. Numerical checks and scope}
+\hdr{The first million rows.}
+For $N=10^6$ the window in Theorem~\ref{main} consists of columns 0 through 37. The table counts a pair when at least one of its two rows reaches the indicated number of parity changes.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule Changes required & Rows & Consecutive pairs & Missed pairs\\\midrule
+1 & 925,930 & 973,800 & 26,199\\
+2 & 674,980 & 836,503 & 163,496\\
+3 & 334,506 & 513,368 & 486,631\\
+4 & 107,198 & 191,117 & 808,882\\
+5 & 21,999 & 42,114 & 957,885\\\bottomrule
+\end{tabular}
+\end{center}
+The two fixed sites $0,1$ were simultaneously free on 91,255 turns. This is a separate statistic. None of the observed percentages is used as an asymptotic constant.
+
+\hdr{Reproduction.} In the \href{https://github.com/rkvrkvrkv/a397519-binary-knight/tree/main/parity}{public repository}, \texttt{switches.py} checks the intercept table, the doublings and the reindexing at changes of parity. Run \texttt{python3 experiment.py 1000000} to reproduce the table. The program compares the first 2,000 terms against direct greedy search. Both scripts use only the Python standard library.
+
+\hdr{Dependencies.} Theorem~\ref{main} uses the rule defining A397519, elementary entropy identities and the density of an irrational rotation. It is independent of the fixed-column results of the companion paper \cite{comp} and of all numerical checks.
+\hdr{Attribution and status.} Kirill Romashov initiated and directed this research. OpenAI's ChatGPT developed the arguments, wrote the code and drafted the exposition. This preprint invites independent review. The proofs have not been formally verified or externally refereed.
+\begin{thebibliography}{3}
+\small
+\bibitem{oeis} Scott R. Shannon, \href{https://oeis.org/A397519}{A397519}, The On-Line Encyclopedia of Integer Sequences.
+\bibitem{h1} Left to Solve, \href{https://lefttosolve.com/p/oeis-a397519}{A397519}, reduction R1 by @survexman, \href{https://lefttosolve.com/p/oeis-a397519.R1.H1}{hypothesis H1}.
+\bibitem{comp} Kirill Romashov research project, \href{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/main/parity/one-parity.pdf}{Zero positions of one parity and additive bases in A397519}, preprint, 12 December 2026.
+\end{thebibliography}
+\end{document}

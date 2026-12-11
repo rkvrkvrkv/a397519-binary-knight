@@ -1,0 +1,7 @@
+N 1000000 L 19 rows with at least one change 925930 free 01 91255
+threshold 1 qualifying rows 925930 qualifying consecutive pairs 973800 exceptions 26199
+threshold 2 qualifying rows 674980 qualifying consecutive pairs 836503 exceptions 163496
+threshold 3 qualifying rows 334506 qualifying consecutive pairs 513368 exceptions 486631
+threshold 4 qualifying rows 107198 qualifying consecutive pairs 191117 exceptions 808882
+threshold 5 qualifying rows 21999 qualifying consecutive pairs 42114 exceptions 957885
+histogram [(0, 74070), (1, 250950), (2, 340474), (3, 227308), (4, 85199), (5, 18312), (6, 3016), (7, 530), (8, 111), (9, 25), (10, 4), (11, 1)]

@@ -1,10 +1,40 @@
 # Shannon’s binary knight (OEIS A397519)
 
-Kirill Romashov · Updated 11 December 2026 · Research notes for independent review
+Kirill Romashov · Updated 12 December 2026 · Research notes for independent review
 
 Scott R. Shannon’s binary knight takes the smallest unused nonnegative integer whose right-aligned binary expansion places no two zero cells a chess knight’s move apart. Whether every nonnegative integer appears remains open. [OEIS A397519](https://oeis.org/A397519)
 
-## Every number of the form $2^r-3$ occurs
+## Zero positions of one parity and additive bases
+
+Every nonnegative integer whose binary zeros all lie in even positions or all lie in odd positions occurs in A397519. Column 0 is the units bit. In fact, any fixed finite set of positions of one parity is simultaneously free with positive lower frequency. The proof occupies pages 1–4.
+
+Writing $R$ for the range and $R^{\wedge k}$ for sums of $k$ pairwise distinct members of $R$, the construction gives
+
+$$
+R^{\wedge 2}=\{1,2,3,\ldots\},\qquad R^{\wedge 6}=\{15,16,17,\ldots\}.
+$$
+
+For instance, $47=26+21$ uses $11010_2$ and $10101_2$, with zeros at positions $\{0,2\}$ and $\{1,3\}$. The appendix gives a separate fixed-column result. There exists a **single** $d\in\{4,47,107,150\}$ for which $2^r-d$ occurs for every $r\ge9$.
+
+[Preprint (8 pages)](parity/one-parity.pdf) · [LaTeX](parity/one-parity.tex) · [Checks and summand calculator](parity/one_parity.py)
+
+## Parity changes within a row
+
+Let $L=\lfloor\log_2 N\rfloor$. List the actual zero positions of a row in columns $0,\ldots,2L-1$ in increasing order and count the odd gaps between consecutive positions. For some absolute $c,\eta>0$, all but $O(N^{1-\eta})$ adjacent pairs among the first $N$ rows have a row with at least $cL$ such gaps. The proof uses an entropy bound for increasing matchings of binary strings. It is independent of the preceding paper.
+
+[Preprint (10 pages)](parity/switches.pdf) · [LaTeX](parity/switches.tex) · [Finite checks](parity/switches.py) · [First million rows, aggregate statistics](parity/observed.txt)
+
+## The two lowest columns
+
+The positions in the parity-change theorem can vary with the row. These preprints leave [H1](https://lefttosolve.com/p/oeis-a397519.R1.H1) unresolved even at width two. If the two lowest positions are jointly free only finitely often, all sufficiently late values must lie in just 434 residue classes modulo 1024. The short note proves this by hand and gives a finite bound on the exceptions.
+
+[Proof of the residue test](parity/residues.md) · [Residues](parity/residues.csv) · [Reproduction instructions](parity/README.md)
+
+These are research preprints for independent review. Corrections, especially to the sparse-row count and the increasing-matching argument, are welcome in [Issues](https://github.com/rkvrkvrkv/a397519-binary-knight/issues). The finite checks do not certify the proofs.
+
+## Earlier work on the single-zero case
+
+### Every number of the form $2^r-3$ occurs
 
 For every integer $r\ge2$, some term of A397519 equals $2^r-3$. A permanent omission would force each sufficiently late row ending in 677, 776 or 777 in base eight to be followed by one ending in 666. Counting the two possible children of a shorter binary prefix gives a growing excess of the three marked endings and rules out that possibility.
 
@@ -12,18 +42,20 @@ For every integer $r\ge2$, some term of A397519 equals $2^r-3$. A permanent omis
 
 Independent checks of the prefix count and the forced successor are welcome. The paper credits the edge case found by @PythonProgrammer77, the earlier octal-rigidity argument and @brennanmceachran's restriction on adjacent digits. The supplement includes the individual Lean checks and the numerical verification scripts. [Research discussion on Left to Solve](https://lefttosolve.com/api/desk/board?problem=oeis-a397519)
 
-## Arbitrarily long intervals from eight distinct terms of A397519
+## Earlier certificates and interval constructions
+
+### Arbitrarily long intervals from eight distinct terms of A397519
 
 For every power of two $L=2^k$ with $k\ge 1$, **every integer from $506L-5$ through $508L-6$ is a sum of eight pairwise distinct terms**. These intervals contain $2L$ consecutive integers. Seven distinct terms already give every odd integer from $506L-5$ through $508L-7$. Both conclusions follow from the greedy rule without any assumption about missing values. [Read the proof in English](eight-distinct-terms.md) · [Russian research note (PDF)](A397519-six-sums-attempt.pdf)
 
-### What six distinct terms cover
+### Finite certificates for six distinct terms
 
 | Summands available for the certificate | Every integer covered, inclusive |
 | --- | --- |
 | Values with recorded indices in the first 200,000,000 terms | 15 to 2,932,385,358,958 |
 | The same values together with $2^{40}-1$ and $2^{41}-1$, both guaranteed to occur | **15 to 4,032,034,699,648** |
 
-There is also a result on every dyadic scale. The length-$L$ interval $[125L-5,126L-6]$ contains at least $\tfrac12 L^{\log_{16}13}$ integers representable by six distinct terms. The exponent is about 0.92511. **Whether six-term sums contain whole intervals of unbounded length remains open.**
+There is also a result on every dyadic scale. The length-$L$ interval $[125L-5,126L-6]$ contains at least $\tfrac12 L^{\log_{16}13}$ integers representable by six distinct terms. The exponent is about 0.92511. The [one-parity theorem](parity/one-parity.pdf) now gives the entire half-line starting at 15. The earlier finite certificates remain useful for locating the summands in the sequence.
 
 Download the Python verifier and the original ZIP into the same directory. With Python 3.10 or later, the following command checks the interval certificate and prints six summands for its right endpoint. Replace the final argument with any integer in the certified range to get its representation. The output gives a recorded index or the all-ones formula for each summand. [Python verifier](A397519-six-sums-check.py) · [Certificate data (ZIP)](A397519-verification.zip)
 
@@ -35,7 +67,7 @@ python3 A397519-six-sums-check.py A397519-verification.zip 4032034699648
 
 Let $R$ be the set of numbers attained by the sequence. If some $2^r-3$ with $r\geq2$ never appears, then for every fixed $k\geq1$ the length-$k$ octal endings occurring arbitrarily late are exactly the words over $\{6,7\}$ of that length. For example, the only eventual two-digit endings are 66, 67, 76 and 77 in base eight, and each occurs arbitrarily late.
 
-Under the same assumption, sums of six members of $R$, even with repetitions allowed, have upper Banach density zero. Every integer from 21 onward is a sum of seven **pairwise distinct** members of $R$. The 8 December note proposed proving arbitrarily long six-sum intervals to settle the single-zero family. The 11 December preprint settles that family by counting octal endings directly. [Earlier proof (PDF)](A397519-octal-rigidity.pdf)
+Under the same assumption, sums of six members of $R$, even with repetitions allowed, have upper Banach density zero. Every integer from 21 onward is a sum of seven **pairwise distinct** members of $R$. The 8 December note proposed proving arbitrarily long six-sum intervals to settle the single-zero family. The 11 December preprint settles that family by counting octal endings directly. The 12 December one-parity preprint also settles the six-sum question independently. [Earlier proof (PDF)](A397519-octal-rigidity.pdf)
 
 The original certificate covers every integer from 15 through 2,135,281,085,414 with six distinct observed terms. The offline calculator in the ZIP supports this original range. Unpack the archive and open `A397519-calculator.html` to see the six values and their zero-based indices.
 
