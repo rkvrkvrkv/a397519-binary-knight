@@ -4,6 +4,18 @@ Kirill Romashov · Updated 12 December 2026 · Research notes for independent re
 
 Scott R. Shannon’s binary knight takes the smallest unused nonnegative integer whose right-aligned binary expansion places no two zero cells a chess knight’s move apart. Whether every nonnegative integer appears remains open. [OEIS A397519](https://oeis.org/A397519)
 
+## Uniform first-occurrence bounds and mixed zero pairs
+
+[12-page preprint](uniform-bounds/A397519-uniform-bounds.pdf) · [LaTeX](uniform-bounds/A397519-uniform-bounds.tex) · [Reproducible package](uniform-bounds/A397519-uniform-bounds.zip) · [Independent checks to try](uniform-bounds/README.md)
+
+Let $\tau(m)$ be the zero-based index of $m$. The preprint gives $\tau(m)=O(m)$ for **every** integer with just one zero in binary, with the same constant in all columns. It proves a uniform lower frequency bound for free pairs at distance two. The proof uses the order of gaps $2,8,5,11,14,\ldots$ and a counting argument modulo three.
+
+For $k$-bit words whose zeros all have one parity of position, a branching construction improves the upper bound from $2^{O(k^2)}$ to $2^{3k\log_2 k+O(k)}$. The bound is polynomial in the integer for a bounded number of such zeros. The explicit multiplicative constants are very large.
+
+For eight specified pairs of positions of opposite parities within columns 0 through 7, the number of rows containing at least one of the pairs grows faster than every fixed power of $\log N$ in the first $N$ rows. The result concerns the union. **Whether columns 0 and 1 are jointly free infinitely often remains open.**
+
+The mathematical arguments are for independent review. Two finite enumerations enter the proof. To reproduce them, run `python3 verify.py --proof-only` inside the [preprint directory](uniform-bounds). Full verification in Lean is outstanding.
+
 ## Zero positions of one parity and additive bases
 
 Every nonnegative integer whose binary zeros all lie in even positions or all lie in odd positions occurs in A397519. Column 0 is the units bit. In fact, any fixed finite set of positions of one parity is simultaneously free with positive lower frequency. The proof occupies pages 1–4.

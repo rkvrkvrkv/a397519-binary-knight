@@ -1,0 +1,31 @@
+
+--- gaps ---
+Gap 8  -> candidates, U, Y, valid pairs (440, 55, 230, 0)
+Gap 5  -> candidates, U, Y, valid pairs (529, 64, 49, 0)
+Gap 11  -> candidates, U, Y, valid pairs (556, 16, 16, 0)
+Gap 14  -> candidates, U, Y, valid pairs (556, 32, 36, 0)
+Gap 17  -> candidates, U, Y, valid pairs (556, 32, 36, 0)
+Gap 20  -> candidates, U, Y, valid pairs (556, 32, 36, 0)
+Gap 101  -> candidates, U, Y, valid pairs (556, 32, 36, 0)
+Exact binomial union bound below 0.330. Decimal: 0.3290481648325225
+Rounding checks passed.
+
+--- mixed ---
+64 masks, 446 active states, 4050 directed edges.
+Cycle states: [(17, 17), (34, 34), (68, 68), (132, 132)]
+Only even counters 2 (bit 6 one) and 5 (bit 6 zero) can be skipped.
+All decorations for 14 <= r <= 38 passed the coverage checks.
+
+--- tree ---
+Splitting construction: 8190 cases passed.
+
+--- prefix ---
+Both generators match all 10,001 OEIS rows via SHA-256: 13e9308fe528b6e3662d49a902bad28d8c853cfbccd30046396bc096c239be70
+N = 1000000 M_N = 334792 D_N = 390864 free 01 = 91255
+Actual counts (overlap allowed): 01=81517  03=94163  05=94830  07=106481  12=29113  14=65545  16=75824  25=50919
+All single-zero words through length 27 observed.
+First length with an unobserved single-zero word = 28
+Selected mixed family 2^r - 4 (r>=3). Observed value:index [(4, 5), (12, 32), (28, 33), (60, 102), (124, 122), (252, 186), (508, 194), (1020, 478), (2044, 855), (4092, 1570), (8188, 2356), (16380, 3991), (32764, 5280), (65532, 10242), (131068, 15918), (262140, 26304), (524284, 28287), (1048572, 54909), (2097148, 86655), (4194300, 177311), (8388604, 274917), (16777212, 426508), (33554428, 715932)]
+Finite data only. No inference of positive density for a mixed pair.
+
+All requested computations passed. The analytic proofs require separate review.
