@@ -1,0 +1,79 @@
+
+== fibonacci ==
+1.914605 < q < 1.914606 < 2^(9371/10000)
+Certified zG(z)^2 upper bound at z=1/1.914606: 0.9999985539026705
+
+== gaps ==
+Gap 8  -> candidates, U, Y, valid pairs (440, 55, 230, 0)
+Gap 5  -> candidates, U, Y, valid pairs (529, 64, 49, 0)
+Gap 11  -> candidates, U, Y, valid pairs (556, 16, 16, 0)
+Gap 14  -> candidates, U, Y, valid pairs (556, 32, 36, 0)
+Gap 17  -> candidates, U, Y, valid pairs (556, 32, 36, 0)
+Gap 20  -> candidates, U, Y, valid pairs (556, 32, 36, 0)
+Gap 101  -> candidates, U, Y, valid pairs (556, 32, 36, 0)
+Exact binomial union bound below 0.165. Decimal: 0.16452408241626126
+
+== tree ==
+Splitting construction: 8190 cases passed.
+
+== moving ==
+Section 16 moving-block checks passed, including all leaf types through span 64.
+
+== extras ==
+Two-lag counterexample: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18]
+Section 18, ten blocks each, memory lengths 1 through 12.
+Ternary phases checked on 118098 choices of two preceding rows and phase.
+One-lag bounds, 16 relations and lags 1 to 4, 62464 checks.
+Additive splitting verified for every base 2 to 9, every digit, targets 0 to 1199.
+Signed differences through radius 10000 and reflected sums through 15 bits.
+
+== matching ==
+All labelled graphs at eight sizes, including 4 x 4: 74386
+Path class-size multisets agree through 28 vertices in both orientations.
+Two-sided offsets 1 to 5 agree through width 15.
+q (illustrative decimal) 1.9146055908144275 log2 q 0.9370472272518506
+k, maximum for +/-1, maximum for +/-2, first normalized by sqrt(k)/q^k
+1 2 2 1.044602
+2 4 4 1.543179
+3 6 8 1.480723
+4 11 16 1.637214
+5 20 24 1.738275
+6 35 40 1.740475
+8 120 143 1.879713
+10 406 472 1.939692
+12 1414 1579 2.018776
+16 17290 19312 2.121221
+20 215355 236882 2.198282
+24 2717978 2988670 2.261767
+28 34596129 37921511 2.314118
+32 443139155 485132170 2.358179
+36 5703636440 6231673449 2.395783
+40 73693295936 80433111855 2.428203
+
+== sequence_test ==
+A394166 initial records checked 62 mex 191 max 1048832
+SHA-256 of lines 'index value' with LF, indices 0 to 10000: 93ef5ec61921db46c743609ef1dcab84ee516199ddb481dcd932124d286d1ead
+A396188 inverse powers checked within prefix: 21
+digit 1 complete through width 18 first missing at next width in this prefix 282944
+Example: A394166(194) + A394166(142) = 1344 + 682 = 2026
+A396426 initial records checked 67 mex 401 max 177148
+SHA-256 of lines 'index value' with LF, indices 0 to 10000: 50b0145e2be903d786aab2930f2f1db9560868c3698112f7d5aad0a5a7a4e92e
+A396426 example [1, 569, 2, 353] [1, 1478, 2, 546] sum 2027
+A396426 example [291, 177, 51, 51] [811, 729, 243, 243] sum 2026
+digit 1 complete through width 10 first missing at next width in this prefix 59868
+digit 2 complete through width 9 first missing at next width in this prefix 43794
+A397519 initial records checked 64 mex 147 max 522069
+SHA-256 of lines 'index value' with LF, indices 0 to 10000: 13e9308fe528b6e3662d49a902bad28d8c853cfbccd30046396bc096c239be70
+Example: A397519(220) + A397519(229) = 1003 + 1023 = 2026
+Four explicit pairs at distance 37 verified.
+A109812 initial records checked 71 mex 3071 max 25728
+SHA-256 of lines 'index value' with LF, indices 0 to 10000: 391ecaa2e7cfc0268b1cd63863ee018c092304a45f8cf498679957437f0c77fd
+Finite prefix tests passed, including naive minimization on 350 rows each.
+
+== independent ==
+A394166 direct digit jumps and lower-block sieve agree on all 10001 rows.
+A396426 direct digit jumps and lower-block sieve agree on all 10001 rows.
+A397519 direct digit jumps and lower-block sieve agree on all 10001 rows.
+A109812 direct digit jumps and lower-block sieve agree on all 10001 rows.
+
+All finite checks passed.

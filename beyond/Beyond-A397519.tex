@@ -1,0 +1,555 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype,tikz}
+\definecolor{sea}{RGB}{0,101,99}
+\definecolor{ink}{RGB}{22,43,69}
+\definecolor{ice}{RGB}{234,246,244}
+\definecolor{muted}{RGB}{65,85,101}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Matching binary strings under local restrictions and greedy digit sequences},pdfauthor={Kirill Romashov research project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea} Discrete mathematics\enspace / \enspace Strings and graphs}
+\fancyhead[R]{\small\sffamily\color{muted} Working paper\enspace\textbar\enspace 13 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted} Kirill Romashov research project\quad$\cdot$\quad Draft for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3.7pt}\setlength{\parindent}{0em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\pdfstringdefDisableCommands{\def\quad{ }}
+\newcounter{partmark}
+\newcommand{\sect}[1]{\stepcounter{partmark}\pdfbookmark[1]{#1}{topic\arabic{partmark}}\section*{\sffamily\color{ink}#1}}
+\newcommand{\hdr}[1]{\par{\sffamily\color{sea}\bfseries #1}\enspace}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\bb}[1]{\bigl\{#1\bigr\}}
+\newcommand{\casehead}[1]{\par{\bfseries\color{ink}#1}\enspace}
+\newcommand{\boxeq}[1]{\begin{center}\colorbox{ice}{\parbox{0.94\linewidth}{\centering\vspace{5pt}\color{ink}$\displaystyle #1$\vspace{5pt}}}\end{center}}
+\linespread{1.090}\newcommand{\rate}{\mathcal R}
+\newcommand{\mask}{\mathcal T}
+\newcommand{\PP}{P_p}
+\newcommand{\Q}{P_q}
+\newcommand{\gap}{\mathcal{D}}
+\begin{document}
+{\sffamily\bfseries\fontsize{23}{28}\selectfont\color{ink}
+Matching binary strings under local\\[3pt] restrictions and greedy digit sequences\par}
+\vspace{7pt}
+{\large\sffamily\color{sea}Research project of Kirill Romashov\enspace / \enspace 13 December 2026}
+\vspace{10pt}
+
+Which binary strings can be paired under local prohibitions if neither side allows repetitions? Distinct values in a greedy sequence give exactly this setup.
+
+\sect{Main results}
+\hdr{An exact formula.}
+For an arbitrary bipartite graph of forbidden site pairs, Theorem 1 groups masks with identical neighborhoods. A sum of local minima gives the global maximum. 
+
+\hdr{Two distinct displacements.}
+For fixed integers $a\ne b$, forbid an occupied site $i$ on the left together with an occupied site $i+a$ or $i+b$ on the right, within the row. The largest matching of masks satisfies
+\boxeq{M_k(a,b)=\Theta_{a,b}\!\left(\frac{q^k}{\sqrt{k}}\right),
+\qquad 1.914605<q<1.914606.}
+The same order holds when the occupied sites are the displayed zeros of integers below $2^k$. One displacement alone allows all $2^k$ binary masks to be matched.
+
+\hdr{Two further OEIS sequences.}
+For A394166 every integer whose binary ones have a common parity of position occurs. For fixed span $D$ between the extreme ones of $m$ the first index is $O_D(m^{0.9371})$. For A396426 at least one fixed nonzero ternary digit works on every finite set of positions of a common parity. 
+
+\hdr{Additive consequence.}
+Every nonnegative integer is a sum of two terms of A394166, and a sum of at most five terms of A396426, with repetitions allowed. Section 19 links these results back to A397519.
+
+\hdr{The role of memory.}
+A single fixed time lag always gives a permutation under locally finite pairwise digit restrictions with neutral zero. With two lags a finite rule can already exclude a quarter of the integers. 
+
+\hdr{What remains open here.}
+The sharp matching bound need not be attained along the greedy trajectory. The three knight permutation questions remain unresolved here.
+
+\vfill
+{\small\color{muted}Working paper for independent review. Kirill Romashov initiated and directed this research. OpenAI's ChatGPT developed the arguments, code and exposition. No priority claim or formal verification is made.}
+
+\newpage
+\sect{1\quad An exact formula for any conflict graph}
+Let $H$ have finite vertex classes $L,R$. Identify a binary mask with its occupied set. Let $M(H)$ be the largest size of a family of pairs $(S,T)$ with $S\subseteq L$, $T\subseteq R$, no edge between $S$ and $T$, and both projections injective. This is a matching in the compatibility graph on the two power sets. It is distinct from a matching in $H$ itself.
+
+Write $S^\perp=R\setminus N_H(S)$, with the analogous operation from right to left. Call $C$ closed if $C=C^{\perp\perp}$. The maps reverse inclusion, $S\subseteq S^{\perp\perp}$, and $S^{\perp\perp\perp}=S^\perp$. This is the usual Galois connection for the nonconflict relation. For each closed left set $C$ put
+\[
+ u_C=\#\{S:S^{\perp\perp}=C\},\qquad
+ v_C=\#\{T:T^{\perp\perp}=C^\perp\}.
+\]
+Equivalently, $(C,C^\perp)$ runs through the maximal independent sets of $H$, recorded by side. These include cases with an empty side.
+
+\hdr{Theorem 1.}
+\boxeq{M(H)=\sum_{C\ {\rm closed}}\min(u_C,v_C).}
+
+\hdr{Proof.}
+A left word in class $C$ and a right word in class $D$ are compatible exactly when $C\subseteq D$. Indeed, compatibility is $S\subseteq T^\perp=D$, equivalent to $S^{\perp\perp}\subseteq D$. The diagonal blocks are therefore complete. Matching as many words as possible within each diagonal block proves the lower bound.
+
+For $C\subseteq D$, the map $S\mapsto S\cup(D\setminus C)$ injects the left class of $C$ into that of $D$. One recovers $S$ by intersection with $C$. Its image has neighborhood $N_H(C)\cup N_H(D\setminus C)=N_H(D)$. Thus $u_C\le u_D$. On the right, the same argument gives $v_C\ge v_D$.
+
+Take the whole left class if $u_C\le v_C$ and the whole right class otherwise. This covers every edge. If its left class $C$ was omitted then $u_D\ge u_C>v_C\ge v_D$ at any compatible right class $D$, which was therefore taken. Every matching uses at least one distinct cover vertex per edge. This proves equality.\hfill$\square$
+
+\hdr{Computation.}
+The formula can still have exponentially many terms. It avoids constructing every edge between the two power sets. The script \texttt{matching.py} compares it with an independent augmenting-path algorithm.
+
+\newpage
+\sect{2\quad When is the exponential loss unavoidable?}
+Suppose both sides have $k$ vertices. Let $p=p(H)$ be the maximum size of a vertex-disjoint collection of two-edge stars, allowing centers on either side. The two leaves of a star are distinct. Additional edges between the stars are allowed.
+
+\hdr{Theorem 2.}
+With $\eta=(1+\sqrt3)/(2\sqrt2)<1$,
+\boxeq{2^{k-2p}\le M(H)\le 2^k\eta^p.}
+Thus for a family of graphs the estimate $M(H)\le(2-\epsilon)^k$ for some fixed $\epsilon>0$ and all large $k$ is equivalent to $p(H)=\Omega(k)$.
+
+\hdr{Lower bound.}
+Remove the vertices in a maximal packing of maximum size, setting their bits to zero. On each side at least $k-2p$ vertices remain and the remaining graph has maximum degree one. Complement bits across each remaining edge. Match up as many isolated positions across sides as possible and copy their bits, setting any excess to zero. The number of independent choices is the smaller remaining side size.
+
+\hdr{Upper bound.}
+For each star, let $A$ be the indicator that both leaves are blank, and $B$ the indicator that the center is occupied. Every compatible pair has $A\ge B$. Give the leaves' row a factor $z^A$ and the center's row a factor $z^{-B}$, with $z=\sqrt3$. Take products to form weights $U(S),V(T)$. Each compatible pair has $U(S)V(T)\ge1$. Cauchy--Schwarz and the two injective projections give
+\[
+ M(H)\le\sum_{\rm matched}\sqrt{U(S)V(T)}
+ \le\sqrt{\sum_S U(S)\sum_T V(T)} .
+\]
+Under uniform independent bits, the expected leaf and center factors are $(3+z)/4$ and $(1+1/z)/2$. The disjoint stars contribute independently within each side. The square root of the product of those two expectations is $\eta$.\hfill$\square$
+
+\hdr{Boundary case.}
+A single displacement, including displacement zero, is a partial matching of coordinates. It allows $M(H)=2^k$. This supplies a counterexample to any proposed strict exponential saving based merely on having a nonempty local prohibition. In the disjoint-bit sequence A109812 this is precisely the static constraint.
+
+\newpage
+\sect{3\quad From two displacements to paths}
+For rows of length $k$, join left $i$ to right $i+a$ and $i+b$ whenever these indices are in $[0,k)$. Here $a,b$ are fixed distinct integers and all logarithms below are binary except in ordinary exponential functions. Denote the resulting graph by $H_k$.
+
+\hdr{Theorem 3.}
+Let $F_1=F_2=1$ and $F_{n+2}=F_{n+1}+F_n$. Define $r$ by
+\[
+ W(r)=1,\qquad W(z)=\sum_{a\ge1}\sqrt{F_a}\,z^{2a+1},\qquad q=r^{-2}.
+\]
+Then $M(H_k)=\Theta_{a,b}(q^k/\sqrt{k})$. More generally a disjoint union of a bounded number of paths on $m$ vertices in total has matching number $\Theta(r^{-m}/\sqrt{m+1})$ in the power-set problem. Constants can depend on the bound for the number of paths.
+
+\hdr{Why paths.}
+Degree is at most two. A nonbacktracking walk advances on the left side in steps of $a-b$ or in steps of $b-a$, always with the same sign. Hence there are no cycles. The number of components for $k>\max(|a|,|b|)$ is $2k-|E(H_k)|=|a|+|b|$. Isolated vertices count as paths of length one in our convention of counting vertices.
+
+\hdr{The local data multiply.}
+If $H$ is a disjoint union of components, a maximal independent set is a choice of one maximal independent set on each component. The two numbers $u,v$ in Theorem 1 are products over the components. Put
+\[
+ Z(H)=\sum_C\sqrt{u_Cv_C},\quad
+ \Pr(C)=\sqrt{u_Cv_C}/Z(H),\quad D(C)=\log(u_C/v_C).
+\]
+Under this probability the component choices are independent, their $D$ values add and $Z$ multiplies. The exact formula becomes
+\boxeq{M(H)=Z(H)\,\mathbb E\big[2^{-|D|/2}\big].}
+We will find $Z$ by enumerating the runs of a maximal independent set. The size of the second factor comes from how often the two products are comparable.
+
+\hdr{Warning.}
+Multiplying the separate matching numbers of components can lose a polynomial factor. The minimum in Theorem 1 must be taken after multiplying their two class sizes.
+
+\newpage
+\sect{4\quad The Fibonacci factors on a path}
+On a path of $n\ge1$ vertices mark a maximal independent set. Between successive marks the distance is two or three. The first and last unmarked margins $\delta,\epsilon$ have lengths zero or one. These conditions are also sufficient, since each unmarked vertex is then adjacent to a mark.
+
+Group marks linked by successive steps of two into runs of sizes $a_1,\ldots,a_h$. Steps of three separate runs and change sides. With $\ell(a)=2a+1$,
+\boxeq{n=\sum_{i=1}^{h}\ell(a_i)-2+\delta+\epsilon .}
+
+\begin{center}
+\begin{tikzpicture}[x=0.76cm,y=0.76cm]
+\draw[muted!55,line width=0.8pt] (0,0)--(12,0);
+\foreach \x in {0,...,12}{
+ \filldraw[fill=white,draw=muted!80] (\x,0) circle (0.105);
+ \node[font=\scriptsize\sffamily,color=muted] at (\x,-0.5){\x};}
+\foreach \x in {0,2,4,10,12}{\fill[sea] (\x,0) circle (0.14);}
+\foreach \x in {7}{\fill[ink] (\x,0) circle (0.14);}
+\foreach \x/\v in {2/3,7/1,11/2}{\node[above,font=\small\sffamily\bfseries,color=ink] at (\x,0.28){$a=\v$};}
+\end{tikzpicture}
+\parbox{0.94\linewidth}{\small\color{muted}The marks at $0,2,4$ form a run on the left side. The next mark at $7$ belongs to the right side. The run at $10,12$ is on the left again. Here $u=F_4F_3=6$ and $v=F_1=1$.}
+\end{center}
+
+\hdr{Counting generators.}
+For a run of $a$ marks, write down a bit for every mark retained by a generator of its side's closed set. An internal unmarked vertex between two marks requires at least one of them retained. Across a step of three the unmarked vertex next to a run can be covered only from its endpoint. The same holds next to a margin of length one. Thus the bits have no consecutive zeros and both endpoints are forced to one, except at ends coinciding with the end of the path.
+
+If $e$ ends are exempt the count is $F_{a+e}$. For $a\ge2$ count strings with no consecutive zeros in the $a-2+e$ unconstrained positions. For $a=1$ the count is one unless both ends are exempt, in which case it is two. Constraints of distinct runs on a given side are independent. Multiply the factors on the left to get $u$, those on the right to get $v$.
+
+\hdr{Interior weights.}
+A run away from both ends contributes $\sqrt{F_a}$ to $\sqrt{uv}$. Each end changes this by at most a fixed factor. For a path starting on the other side the roles of $u$ and $v$ interchange.
+
+\newpage
+\sect{5\quad The exponential factor and a moment bound}
+Write $Z_n=Z(P_n)$ for a path on $n$ vertices. We prove
+\boxeq{Z_n\asymp r^{-n},\qquad \mathbb E D^2=O(n+1).}
+The second estimate is for a single path under the law in Section 3.
+
+\hdr{Counting lists of runs.}
+The series $W$ converges in a disk of radius greater than $r$ since $F_a\le 2^a$ and $W(4/5)>1$ already from its first three terms. There is a unique positive root $W(r)=1$ in this interval. Write $w_a=\sqrt{F_a}\,r^{\ell(a)}$. These sum to one. The total product weight of all lists of cost $m$ is
+\[
+ R_m=[z^m]\frac{1}{1-W(rz)} .
+\]
+These numbers are bounded and tend to $1/(rW'(r))>0$. Indeed on the closed unit disk $1-W(rz)$ vanishes only at $1$, by the triangle inequality and the positive terms of coprime degrees three and five. Subtract the simple pole $1/(rW'(r)(1-z))$. The remainder is analytic on a slightly larger disk, so its coefficients tend to zero. The four choices of margins change the cost by at most two and the weights by bounded factors. For a lower bound take both margins equal to one. This proves the estimate for $Z_n$, with small $n$ absorbed in the constants.
+
+\hdr{A second moment without a limit theorem.}
+Given the margins and the number of runs, set the first and last runs aside. Pair the intervening runs in order, leaving at most one unpaired. For one or two runs set everything aside. Given the sizes of the reserved runs and the unordered pair of sizes in every other block, the two possible orders of each unequal pair are independent and equally likely. They have the same weight. Since neighboring runs have opposite sides, the pair's contribution to $D$ has mean zero and absolute value at most the sum of its sizes. The reserved contribution has square at most a constant times the sum of squared sizes plus a constant. Thus
+\[
+ \mathbb E D^2\ll 1+\mathbb E\sum_i a_i^2 .
+\]
+To bound the last expectation, mark one run. At fixed list cost $m$ the sum of the weights with this factor, using interior weights, is
+\[
+ \sum_a a^2w_a\sum_{i+j=m-\ell(a)}R_iR_j=O(m+1).
+\]
+This follows from bounded $R_i$ and exponential decay of $w_a$. Restoring endpoint factors and dividing by the bounded-below normalized mass proves the claim.
+
+\newpage
+\sect{6\quad Why the square-root factor is sharp}
+\hdr{Upper bound.}
+Uniformly in real $x$, a path on $n$ vertices satisfies
+\[
+ \Pr\{D\in[x,x+1)\}\ll(n+1)^{-1/2}.
+\]
+In the pairing of Section 5 call a pair special if its run sizes are $1,3$ in either order. The total weight of paths with fewer than $\gamma n$ special pairs is exponentially small relative to $Z_n$, for some $\gamma>0$. To see this, multiply each special weight by $1/2$. The series for an ordered pair of interior runs becomes
+\[
+ B(z)=W(z)^2-\sqrt2\,z^{10}.
+\]
+It has nonnegative coefficients and $B(r)<1$. Choose $R>r$ in the convergence disk with $B(R)<1$. Sum the modified weights times $R^n$. Up to bounded margin factors, the sum is bounded by the two endpoint series, at most one extra interior series and the geometric sum $1/(1-B(R))$. Paths of one run also give a convergent series. Thus the relative mass in question is $O((2^\gamma r/R)^n)$, exponentially small for small enough $\gamma$.
+
+Fix everything except the orders of the special pairs. Each contributes an independent fair sign times $\log(F_3/F_1)=1$ to $D$. The largest point mass of a sum of $h$ such signs is $O(1/\sqrt{h+1})$ by the central binomial coefficient bound. This proves the interval estimate. For a bounded number of paths, condition on all but the longest, then sum the interval estimate with the geometric weights of $2^{-|D|/2}$. Theorem 1 gives the upper bound.
+
+\hdr{Lower bound.}
+In each path of size $n$ keep two subpaths of size $l=2\lfloor(n-1)/4\rfloor$ with one omitted vertex between them, starting at its first end. Keep all omitted sites blank. At most four vertices per path are lost, and the two subpaths begin on opposite sides. Empty subpaths contribute one choice. The retained graph consists of a graph $J$ and its side reversal. Its matchings extend to the original graph.
+
+For $m$ total original vertices, Section 5 gives $\mathbb E D_J^2=O(m+1)$, since the component count is bounded. An interval of length $O(\sqrt{m+1})$ carries at least half the probability. Partition it into intervals of length at most one. By Cauchy--Schwarz, two independent copies land in the same interval with probability $\gg1/\sqrt{m+1}$. On this event their difference has absolute value at most one. This difference is the retained graph's $D$. Its $Z$ is $\asymp r^{-m}$, giving the lower bound.\hfill$\square$
+\newpage
+\sect{7\quad Displayed zeros and numerical checks}
+\hdr{Displayed zeros.}
+Represent $0$ by one zero, and positive integers without leading zeros. On this alphabet require both integer projections to be injective. For a fixed pair of lengths $h\le h+d\le k$, the shorter and longer zero masks determine the integers at those lengths. Ignore any edge involving a column $\ge h$. This only enlarges the allowable family.
+
+The relaxed graph consists of $H_h$ and $d$ isolated vertices on one side. Each such vertex multiplies $Z$ by $\sqrt2$ and shifts $D$ by a deterministic sign of magnitude one. The interval upper bound of Section 6 is uniform in the center. Thus at these lengths there are at most
+\[
+ O_{a,b}\!\left(2^{d/2}\frac{q^h}{\sqrt{h+1}}\right)
+\]
+pairs. Sum over both orientations of the lengths and over $d\le k-h$. Since $\sqrt2/q<1$, the sum is $O(q^k/\sqrt{k})$. For example, split at $h=k/2$ and use exponential decay on the shorter half. Restricting to length exactly $k$ realizes every zero mask on the lowest $k-1$ bits, giving the reverse bound. The same proof allows either row to use displayed ones instead.
+
+\hdr{Certificate for the constant.}
+Put $G(x)=\sum_{n\ge1}\sqrt{F_n}x^n$, so $\rho=r^2=1/q$ solves $\rho G(\rho)^2=1$. At $x$ equal to $1/1.914605$ or $1/1.914606$, let $L$ be the sum through $n=120$ with each square root rounded down to a multiple of $10^{-12}$. Then
+\[
+ L\le G(x)\le U=L+\frac{x}{10^{12}(1-x)}+\frac{(3x/2)^{121}}{1-3x/2}.
+\]
+Integer square roots and rational arithmetic give $xL^2>1$ at the first point and $xU^2<1$ at the second. Also $1.914606^{10000}<2^{9371}$. These tests are in \texttt{fibonacci.py}.
+
+\hdr{Selected exact maxima for full masks.}
+The last column uses a decimal approximation to $q$. The maxima are integer calculations using Theorem 1.
+\begin{center}\small
+\begin{tabular}{rrrr}\toprule
+$k$&$M_k(-1,1)$&$M_k(-2,2)$&$\sqrt{k}M_k(-1,1)/q^k$\\\midrule
+4&11&16&1.6372\\
+8&120&143&1.8797\\
+12&1414&1579&2.0188\\
+20&215355&236882&2.1983\\
+40&73693295936&80433111855&2.4282\\\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\sect{8\quad A consequence for repeated graphs}
+Here is another way the finite formula can be used. For $n$ disjoint copies of a fixed $H$, the compatibility graph on masks is the direct product of $n$ copies of the original compatibility graph. Matching capacity for products of bipartite graphs was studied by Ahlswede and Cai [1]. For this specific family the formula also gives a polynomial factor.
+
+\hdr{Proposition.}
+With $u_C,v_C$ as in Section 1 put
+\[
+ h(t)=\sum_C u_C^t v_C^{1-t},\qquad \lambda=\min_{0\le t\le1}h(t).
+\]
+If $h$ has a strict interior minimum, $M(nH)=\Theta_H(\lambda^n/\sqrt n)$. Otherwise $M(nH)=\Theta_H(\lambda^n)$, where $nH$ denotes the disjoint union.
+
+\hdr{Proof.}
+For a minimizer $t$ choose classes independently with law $u_C^t v_C^{1-t}/\lambda$. Let $S$ be the sum of their $n$ log ratios. By Theorem 1,
+\[
+ M(nH)/\lambda^n=\mathbb E\min(2^{(1-t)S},2^{-tS}).
+\]
+At $t=0$ the mean log ratio is nonnegative, so $S\ge0$ has probability bounded below by the law of large numbers or the central limit theorem. A zero-variance constant is immediate. The case $t=1$ is symmetric.
+
+For an interior strict minimum the log ratio has mean zero and positive variance. Choose two of its distinct values $d_1<d_2$. Reveal which draws lie in this pair and all other outcomes. Given this information, $S$ is a translate of $(d_2-d_1)$ times a binomial variable with fixed success parameter in $(0,1)$ and $m$ trials. Except with exponentially small probability, $m$ is at least a fixed positive fraction of $n$. Thus the mass of any unit interval is $O(n^{-1/2})$. Summing with the exponential weights proves the upper bound.
+
+For the lower bound the conditional mean of $S$ has variance at most $\operatorname{Var}(S)=O(n)$. On a set of revelations of probability bounded below it has magnitude $O(\sqrt n)$ and $m\gg n$. The nearest lattice point to zero in this conditional distribution is within a fixed distance of zero, with its binomial index at distance $O(\sqrt m)$ from the mean. For large $n$ it is in range. Stirling's formula bounds its probability below by $c/\sqrt m$ uniformly in this range. Its contribution proves the lower bound.\hfill$\square$
+
+\hdr{Example.}
+Take one star with two left leaves and one right center, and one isolated right vertex. The two class-size pairs are $(1,2),(3,2)$. The minimum of $2^{1-t}(1+3^t)$ is strictly interior. This family illustrates the exponential penalty of repeated branching.
+
+\newpage
+\sect{9\quad One preceding row is enough for a general bound}
+In base $b\ge2$ let digit zero be neutral. At time $t$ use the least unused nonnegative integer for which no nonzero digit conflicts with a nonzero digit of the row $h$ turns earlier, with a fixed lag $h\ge1$. Earlier rows at negative times are empty. Conflicts may depend on both positions and both digits. Assume the relation is time independent and locally finite in both directions. A single high digit is always available, and every prefix is closed under erasing any digits.
+
+Let $B(m)$ be the set of old column positions whose digits could forbid some nonzero digit of $m$. Let $\tau(m)$ be its zero-based index, possibly infinite.
+
+\hdr{Theorem 4.}
+Every nonnegative integer occurs, and for $m\ge1$,
+\boxeq{\tau(m)\le b^{|B(m)|}m .}
+For a binary rule with two distinct displacements from the old row to the new one and a $k$-bit target, one also has
+\boxeq{\tau(m)\le h+O_{a,b'}(4^{|B(m)|}q^k/\sqrt k),}
+where $a,b'$ here denote the two displacements.
+
+\hdr{Proof.}
+Write $d=b^{|B(m)|}$. Among the first $L$ turns at least $L/d$ allow $m$. The initial $h$ turns all do. For $L>h$, erase the digits on $B(m)$ from each row of index below $L-h$. The erased value has occurred no later than its input, with at most $d$ inputs per result. At the erased value's index plus $h$, the target is legal. This gives at least $h+(L-h)/d\ge L/d$ legal turns. If $N\le\tau(m)$ every such turn before $N$ uses a distinct smaller integer. Hence $N/d\le m$ for every such $N$.
+
+For the second estimate take $h<N\le\tau(m)$ and count the $m$-legal turns $t<N-h$. Each has value below $m$. Erase those same positions in that value to obtain a row at $u\le t$. Its value is below $m$ and the term at $u+h$ is below $m$ too. These pairs have injective projections in $u$ and obey the two-shift constraint. There are $O(q^k/\sqrt k)$ of them by Theorem 3. Thus there are at most $O(dq^k/\sqrt k)$ legal turns before $N-h$. But there are at least $(N-h)/d$ of them by the first count with $L=N-h$. This proves the second bound.\hfill$\square$
+
+\hdr{A check against a known sequence.}
+For A109812 adjoin $0$ before its first term. Its one-lag prohibition is intersection of the supports. The known permutation result follows, with the direct bound $\tau(m)\le m\,2^{\operatorname{popcount}(m)}$. For A398043 the same proof gives $\tau(m)\le m\,10^s$ with $s$ nonzero decimal digits. The first estimate even allows time-dependent conflicts contained in a common locally finite relation, using its $B(m)$.
+
+\newpage
+\sect{10\quad Two lags and an involution on digits}
+Take base $b\ge2$ with digit zero neutral and fix an involution $\sigma$ of the other digits. At each step choose the least unused integer subject to this rule. A digit $c\ne0$ at $i$ forbids $\sigma(c)$ at positions $i\pm2$ on the next row and $i\pm1$ two rows later. Ignore negative positions. Use the same rule for all times. Write
+\[
+ N_d(S)=\{i\ge0:\exists j\in S,\ |i-j|=d\}.
+\]
+A digit is free at a position if the preceding two rows permit it there. Simultaneous freedom will always refer to prescriptions with at most one digit per site.
+
+\hdr{Theorem 5.}
+For each orbit of $\sigma$ there is at least one \emph{fixed} digit $c$ of that orbit such that for every finite $S\subseteq\N$ confined to one parity, the value
+\boxeq{c\sum_{i\in S} b^i}
+occurs. The digit works for both choices of parity. For each fixed $S$ the lower bound on the number of occurrences of the prescribed digits, allowing extras, is a positive fraction along one common subsequence of prefix lengths. For fixed orbits of size one this holds for every sufficiently long prefix.
+
+\hdr{Examples.}
+A394166 has $b=2,\sigma(1)=1$. In particular its range $R$ satisfies $R+R=\N$, allowing repetition. Split the set of ones of the desired number between even and odd columns. For a positive target the two summands are distinct. A396426 has $b=3,\sigma(1)=2,\sigma(2)=1$. At least one of the two digits works on every finite single-parity set. The proof does not identify this digit.
+
+\hdr{Corollary.}
+Every nonnegative integer is a sum of at most $2b-1$ terms of the sequence, with repetition allowed. Use any digit $c$ supplied by Theorem 5. Write $n=cm+r$, $0\le r<c$. The first $b$ terms are $0,\ldots,b-1$ since equal columns do not attack, so $r$ occurs. For each parity and each level $1\le h\le b-1$, take the positions of that parity where the base-$b$ digit of $m$ is at least $h$. Theorem 5 supplies the number with digit $c$ on exactly those positions. Their sum is $cm$. This yields at most five terms for A396426, or four if $c=1$. In base two the remainder is zero and two terms suffice.
+
+\hdr{What changes from A397519.}
+Here erasing a nonzero digit makes the number smaller. At every horizon the actual words form a down-set under erasure, since every erased word was legal at the original turn. Thus a particular finite prescribed set of nonzero digits occurring inside a word guarantees the exact integer with all other digits cleared.
+
+At every position the chance of any specified nonzero digit in a uniform random row of the first $N$, conditional on any fixed previously revealed digits at other sites, is at most $1/2$. Erasing this digit injects the rows in question into rows with a zero there. This comparison also holds when one conditions on previously revealed digit indicators. In particular any increasing event of specified digit indicators is bounded above by its independent fair-bit probability.
+\newpage
+\sect{11\quad The cost of imposing digits}
+Use the two-lag rule of Section 10, and fix a prefix of $N\ge2$ terms. Give zero length zero in this rule. Let $L_N=1+\log_2 N$.
+
+\hdr{Height.}
+A word with $s$ nonzero digits gives $2^s$ distinct subwords by erasure, so $s\le\log_2 N$. For any fixed nonzero digit, at most $4\log_2 N$ sites are blocked at any turn. If the leading position is $h$, then on the lower $h$ sites every subset of sites free for that digit gives a legal smaller number. All those numbers occur earlier. Consequently $h\le5\log_2 N$.
+
+\hdr{Edits of a moving window.}
+Fix a finite set $W$ and a prescription on it. Zeros impose no condition on legality. Suppose all prescribed nonzero digits are free and have indices at most $a$. From any such turn whose word has length at least $a+2$, erase its highest digit and impose the prescription, leaving the rest unchanged. This gives a legal smaller integer, hence an earlier row. This works even if a prescribed zero is above the leading digit. The number of input rows per output is at most
+\boxeq{(1+5\log_2 N)(b-1)b^{|W|}.}
+The leading position and digit and all original digits on $W$ suffice to reconstruct the input. This factor accounts for the lost position of a leading digit.
+
+\hdr{Fixed sites have bounded cost in density estimates.}
+For a prescription on a fixed $W$, write $F$ for the number of turns allowing it, $E$ for the number exhibiting it exactly on $W$. Then
+\[
+ F\le C_{W,b} E+O_{W,b}(\sqrt N).
+\]
+Indeed all but $O_{W,b}(\sqrt N)$ rows have at least $\delta\log_2 N$ nonzero positions above $\max W$ for a sufficiently small fixed $\delta>0$. With $J=1+\lfloor5\log_2 N\rfloor$, the exceptional rows number at most
+\[
+ b^{1+\max W}\sum_{s<\delta\log_2 N}\binom Js(b-1)^s.
+\]
+Use $\binom Js\le(eJ/s)^s$ for $s>0$ and choose $\delta$ small, since $\delta\log_2(6e(b-1)/\delta)\to0$. This gives the stated bound after absorbing a logarithmic factor.
+
+For each remaining input perform the edit separately with \emph{each} occupied position above $\max W$ in place of its highest position. Each edit decreases the number. The same reconstruction bound counts all input-position pairs per output. Division by $\delta\log_2 N$ proves the assertion.
+
+\newpage
+\sect{12\quad Finding a free pair in a window}
+Fix an orbit and write its digits as $c_0,c_1=\sigma(c_0)$, allowing equality. A marker at $l$ prescribes one and the same digit of this orbit at $l,l+2$. For $H=16000$ put $I=[i,i+H)$, $i\ge0$. Write $A_i$ for the total number of free markers inside $I$ over the first $N$ turns, summed over starts and distinct digits in the orbit. Let $M_i$ count terms of length at most $i+H$.
+
+\hdr{Seed lemma.}
+Uniformly in $i$ we have, for a constant $C_b$,
+\boxeq{N\le C_b L_N^{1200}(1+A_i+M_i).}
+For each fixed $i$, $A_i\gg_{i,b} N$ for all sufficiently large $N$.
+
+\hdr{Reduction to two binary patterns.}
+In four consecutive rows $U,X,Y,Z$, record in $X,Z$ just the sites $s$ bearing $c_{(s+e)\bmod 2}$ for a fixed phase $e=0$ or $1$. In $U,Y$ use phase $1-e$. A knight step changes the parity of the sum of row and column. Hence for these indicators the forbidden and free sets are exactly those of the binary rule. In particular,
+\[
+ F_Y=\N\setminus(N_1(U)\cup N_2(X)),\quad
+ F_Z=\N\setminus(N_1(X)\cup N_2(Y)).
+\]
+An empty predecessor is allowed. Take both phases at every possible starting index. An edit that moves $X$ to a different index keeps its prescribed physical digits. Choose the phase at the new $X$ accordingly, independently of its new time.
+
+\hdr{Local implication.}
+For each row of the table prescribe just $0,d$ as occupied in $X$ on the window $W$, in relative coordinates, with other digits there zero. Let $T$ consist of sites whose entire radius-two neighborhood, including the site itself, is in $W$. At least one of $U\cap W,Y\cap W,F_Y\cap T,F_Z\cap T$ has two sites at a distance in $G$.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{cllrrrr}
+\toprule
+$d$ & $W$ inclusive & $G$ & candidates & $U$ & $Y$ & pairs\\\midrule
+8 & $[-3,11]$ & $2$ &440 &55 &230 &0\\
+5 & $[-5,10]$ & $2,8$ &529 &64 &49 &0\\
+11 & $[-3,14]$ & $2,5,8$ &556 &16 &16 &0\\
+$14,17,\ldots$ & $[-3,5]\cup[d-5,d+3]$ & $2,5,\ldots,d-3$ &556 &32 &36 &0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a reproducible finite proof, enumerate subsets of $W$ avoiding distances in $G$ and sites in $N_2(\{0,d\})$, using integer relative coordinates. Filter $U,Y$ by their respective free sets avoiding $G$ on $T$, then pair them requiring $Y\cap N_1(U)=\varnothing$. The counts above result. In the last row the two pieces are at distance at least four. The forbidden cross distances are exactly $d-3,d-6,d-9$, so $d=14$ suffices for the tail. See \texttt{gaps.py}.
+
+\newpage
+\sect{13\quad Proof of the seed lemma}
+\hdr{Iterating the tests.}
+Use the distances $2,8,5,11,14,17,\ldots,3599$ in this order. The first is a marker. Count all free pairs of the chosen phases in $I$ of distances treated so far, shrinking each end by five sites at each new distance. For a new pair the translated $W$ lies in the preceding interval. Except for at most $M_i$ short inputs per prescription we can impose exactly that pattern by Section 11. Section 12 then gives a previous distance at a nearby turn. Actual pairs are free. The earlier index of the edit is recovered up to a bounded choice from the output event, since the four rows are consecutive. Pairs beyond the horizon cost at most two end rows. There are boundedly many starts and phases, independent of $i,N$.
+
+Thus if $B$ denotes the preceding count the next count is at most $C_b' L_N(1+B+M_i)$. For fixed $i$ it is at most $C_{i,b}'(1+B+\sqrt N)$ by the fixed-site edit. There are 1199 steps. The remaining interval contains $3600$ consecutive sites.
+
+\hdr{A frequent gap.}
+Use these $3600$ sites. Look at triples $X,Y,Z$ in the prefix with the phases $0,1,0$. Suppose all three sets $X,Y,F_Z$ avoid distances $2\bmod 3$. In the ordered list of each set the residue can change at most once, since each change is $+1$ and two changes give a forbidden distance. Among four blocks of length 900 there is one on which all three sets lie in single classes $\alpha,\beta,\gamma$, respectively. Empty sets may use any class. For each class choose 96 sites $j$ starting at its first site at least six places inside the block and spaced by nine.
+
+If $\alpha\ne\gamma$, the 96 sites of class $\alpha$ are blocked. No $X$ source is possible and at most one $Y$ source per site is possible. This forces 96 distinct $Y$ digits or is impossible. If $\beta\ne\gamma$, interchange the roles of the two sources and use class $\beta$. For each of 24 unequal assignments use one applicable test.
+
+For equal classes $j\pm2$ are both blocked. If $j\notin Y$, both $j\pm3$ must lie in $X$. Hence at least 60 of the $j$ are in $Y$ or at least 36 of the disjoint pairs $j\pm3$ are in $X$. Each test involves a single row in a fixed phase. Section 10 bounds the number of exceptional triples by $N$ times
+\[
+ 4\left(24\cdot2^{-96}+3\left[
+ 2^{-96}\sum_{s=60}^{96}\binom{96}{s}
+ +4^{-96}\sum_{s=36}^{96}\binom{96}{s}3^{96-s}
+ \right]\right)<0.165.
+\]
+The shifted rows are subsets of the prefix. This bound uses no independence between rows. At least $N/2$ triples for large $N$ consequently supply a gap. Each counted pair accounts for at most three triples. The two recurrences above give both claims.\hfill$\square$
+\newpage
+\sect{14\quad Propagating many markers at once}
+\hdr{One step.}
+A free marker of digit $c$ at $p$ can be imposed on an earlier row $X$ by Section 11. Clear all other positions in $[p-3,p+5]\cap\N$. Then both markers of digit $c$ at $p-1,p+1$ are free one step after $X$, omitting a negative start. Indeed for either child pair $T$, $N_1(T)\subseteq N_2(\{p,p+2\})$, so the predecessor of $X$ has no digit $\sigma(c)$ in $N_1(T)$. Also $X$ is blank on $N_2(T)$, which has parity opposite to the parent sites. Multiple parents of the same start parity and digit can be imposed simultaneously. Keep all their required digits when clearing the union of the windows. The same proof works since those digits avoid all the required clearings.
+
+\hdr{A common digit.}
+Use the fixed-site seed estimate with $i=0$. Some digit and start attain at least a constant times $N$ free turns along an unbounded subsequence of horizons. Move this marker left to zero in finitely many steps, then right to any fixed root. Each step preserves a positive proportion along the same subsequence by Section 11. One may discard the last two rows. With a one-digit orbit the only choice varying with $N$ is among finitely many initial starts. Their minimum transfer constant works at all sufficiently large $N$.
+
+\hdr{Branching.}
+For a nonempty finite list $S$ of desired starts of one parity let $l,r$ be its extremes. Put a marker at center $(l+r)/2$ with $(r-l)/2$ steps remaining. Split the list into two consecutive halves as equal in size as possible. Each half shares one extreme with the parent, so the distance to its center is exactly the difference of the remaining times. Travel by unit steps to those centers and recurse. Every leaf therefore arrives simultaneously, and all starts at each stage have the same parity. The one-step construction now supplies all markers on $S$ together with positive frequency along the chosen subsequence.
+
+Impose the digit at the starts themselves, using Section 11 one last time. Erase any other digits by the prefix down-set property. This proves Theorem 5, including its quantifier on a single choice of digit for all $S$.\hfill$\square$
+
+\hdr{Scaled moves.}
+Replace the two distances $2,1$ by $2s,s$, for any fixed positive integer $s$. In each residue class modulo $s$, use its own consecutive coordinates starting from zero. The same arguments apply within that class, as other classes cannot attack its sites. The height bound and edits still apply to the full word. This gives Theorem 5 for sets in one class modulo $2s$, with a choice of digit per class modulo $s$.
+
+\newpage
+\sect{15\quad Time of appearance in A394166}
+\hdr{Theorem 6.}
+Let $m>0$ have $k$ binary digits, and let $S$ be the set of sites carrying ones. Assume its sites have a common parity. Put $j=\min S$ and $D=\max S-j$. For A394166 its first index satisfies
+\[
+ \log_2(2+\tau(m))=O(k\log_2(k+2)).
+\]
+For $D\le k/2-2$ the stronger bound is
+\boxeq{\tau(m)\ \le\ \frac{q^k}{\sqrt k}\,
+ 2^{D^2+O(D\log_2(k+2)+\log_2^2(k+2))}.}
+In particular $\tau(m)=O_D(m^{0.9371})$ for bounded $D$, and the upper exponent is at most $\log_2 q$ along families with $D=o(\sqrt{k})$.
+
+\hdr{First estimate.}
+For each large horizon $N$, Section 14 gives a free marker at zero on at least $cN$ turns with an absolute $c>0$. Move to the root and use its splitting construction. There are $O(k)$ successive steps. At any depth of the splitting tree the list intervals are disjoint, hence the sum of their radii is $O(k)$. Each node sends at most two paths of length at most its radius. There are $O(\log(k+2))$ depths. The total number of parent visits is $O(k\log(k+2))$.
+
+Use moving edits for these steps and for imposing the final set $S$. At a stage with $p$ parents there are at most $9p$ prescribed sites and at most $O(2^{k+8})$ short inputs. The largest prescribed index is at most $k+5$. Every successful edit gives an allowed next stage no later than its input, with multiplicity at most $O(L_N)2^{9p}$. At the last stage imposing the target costs at most $O(L_N)2^k$. If $m$ is absent, the last output count is zero. Applying the estimates backwards, absorbing the number of stages, gives
+\[
+ cN\le 2^{O(k\log_2(k+2)+k\log_2 L_N)}.
+\]
+Take $N=2^{\lceil A k\log_2(k+2)\rceil}$ with a sufficiently large absolute $A$ to rule this out. This proves the first estimate.
+
+\hdr{Setup for the stronger estimate.}
+Take $N=\tau(m)-3$, assuming $N\ge2$ since smaller values are harmless. We have $\log_2 L_N=O(\log_2(k+2))$. Put $Q_k=q^k/\sqrt k$. Two rows at lag one or two of lengths at most $k+c$ occur as an ordered pair at most $O(q^c Q_k)$ times for $c\ge0$, by Theorem 3 and distinctness. Here and below this counts indices of all such pairs together.
+
+\newpage
+\sect{16\quad Moving and expanding a block}
+Write $[a,z]_2=\{a,a+2,\ldots,z\}$ for endpoints of the same parity. Let $G(L)$ count turns before $N$ on which a block $L=[a,z]_2$ of at least two sites is free and the word has length at least $z+2$. Write $G_l=G(\{l,l+2\})$.
+
+\hdr{Two moves.}
+For translation take $L'=L+1$, $L''=L+2$. For expansion, with $a\ge1$, take $L'=[a-1,z+1]_2$ and $L''=[a,z+2]_2$. In either case edit a counted input to an earlier $X$ at $u$ with ones on $L$ and zeros on $N_2(L')$. The two prescriptions are disjoint. The cost is at most $C L_N 2^{2|L|+3}$. Now $L'$ is free at $u+1$ since $N_1(L')\subseteq N_2(L)$. If the word $Y$ there is too short to count, it has length at most $z+2$. It has no one at $z+4$, and avoids $N_2(L)$ by $X$. Since
+\[
+ N_2(L'')\subseteq N_2(L)\cup\{z+4\},\qquad N_1(L'')\subseteq N_2(L'),
+\]
+$L''$ is free at $u+2$. If this too is short the last two words have lengths at most $z+3$. A possible endpoint $u+2=N$ costs one extra index. Thus whenever $z+3\le k+c$, $c\ge0$,
+\[
+ G(L)\le C L_N 2^{2|L|+3}\big(G(L')+G(L'')+O(q^c Q_k)\big).
+\]
+
+\hdr{Stopping at the target.}
+Start at $j-1$ or $j$ and expand $D$ times. Before every expansion $a\ge1$ by $D\le k/2-2$. Throughout, $z+3\le k+O(D+1)$. At a leaf $a\le j$ and $z\ge j+D+1$. If its parity agrees with $S$, imposing the block would imply $m$ has appeared, so $G(L)=0$. Otherwise impose $L$ and clear $N_2(S)$. The block extends on both sides of $S$. Therefore $N_1(S)\subseteq N_2(L)$ and $N_2(S)\subseteq N_1(L)$. At $u+1$ the target is free by the edit and the predecessor of $X$. At $u+3$ it is free since the words at $u+1,u+2$ avoid $N_2(L),N_1(L)$ respectively. Both terms are before $\tau(m)$ and thus below $m$. The lag-two count gives $G(L)\le L_N2^{O(D+1)}Q_k$. This includes $D=0$.
+
+At depth $h<D$, $|L|=2+h$. The sum of $2|L|$ over one branch is $D^2+3D$. Absorb $2^D$ branches and all other costs. Translating from any of $R$ sites to the left until reaching $j-1$ or $j$ costs at most $(C'L_N)^{R+1}$. Hence, for $0\le R\le j$,
+\[
+ \max_{j-R\le l\le j}G_l\le Q_k\,2^{D^2+O((D+R+1)\log_2(k+2))}.
+\]
+\newpage
+\sect{17\quad Closing the time estimate}
+It remains to reach one of the sites controlled by Section 16. Use Section 12 with
+\[
+ P=\max(1,C_2)L_N^{1200},\quad
+ K=\left\lceil16\log_2(8P(H+1))\right\rceil,\quad R=H+8K+20.
+\]
+We have $R=O(\log_2(k+2))$, so $i=j-R\ge0$ for large $k$ since $j\ge k/2$. Small values of $k$ are covered by the first time estimate. All markers in $I=[i,i+H)$ either count towards some $G_l$ or lie in a short row. Thus
+\[
+ N\le P\left(1+(H+1)M_i+\sum_{l=i}^{i+H-3}G_l\right).
+\]
+
+\hdr{Short rows.}
+Consider successive triples $X,Y,Z$ in the prefix starting with a term of length at most $i+H$. There are at least $M_i-2$ such triples. If $Z$ has length below $j+5$, the pair $X,Z$ at lag two costs $O(Q_k)$ indices, since $j+4\le k+3$.
+
+Use the $K$ starts $l=i+H+10+8t$, $0\le t<K$. Then $l\le j$ and $X$ has no one on $N_1(\{l,l+2\})$. Each remaining $Z$ therefore contributes to some $G_l$ unless $Y$ hits every one of the disjoint four-site sets
+\[
+ N_2(\{l,l+2\})=\{l-2,l,l+2,l+4\}.
+\]
+This is an increasing event for the bits of $Y$. By Section 10 its count is at most $N(15/16)^K\le N/(8P(H+1))$. Hence
+\[
+ M_i\le 2+O(Q_k)+\sum_{t=0}^{K-1}G_{i+H+10+8t}+\frac{N}{8P(H+1)}.
+\]
+Substitute, absorb $N/8$ on the left and apply Section 16. The factor $P(H+1)(K+1)$ has logarithm $O(\log_2(k+2))$. This gives the second estimate of Theorem 6.\hfill$\square$
+
+\hdr{Scale of the result.}
+There is no effective numerical prediction for the first index at practical widths here. The proof uses very large fixed windows. Asymptotically, if $D\le0.2\sqrt k$, the upper exponent relative to $m$ is at most $\log_2 q+0.04<0.978$. For $m=2^j$ the result bounds the sequence of indices A396188. The qualitative powers statement was already submitted separately [5].
+
+\newpage
+\sect{18\quad Where the transfer fails}
+\hdr{The number of earlier rows matters.}
+Consider the least unused nonnegative integer in base two. A one in one of the lowest $s$ positions is prohibited if the same position was occupied in any of the preceding $s$ rows. No other restrictions are imposed. Start with zero.
+
+\hdr{Proposition.}
+For each $s\ge1$ the sequence is exactly the concatenation of the blocks
+\boxeq{2^s n + (0,1,2,4,\ldots,2^{s-1}),\qquad n=0,1,2,\ldots,}
+where the entries added are zero and the $s$ powers of two in increasing order. Its range has natural density $(s+1)/2^s$. Already for $s=2$ all and only numbers congruent to three modulo four are omitted.
+
+\hdr{Proof.}
+In the first block a used low position is unavailable throughout the rest of the block. The smallest available positive option is the next unused single bit, as every sum using two or more available bits is larger. Before the next block all $s$ positions are blocked, forcing the next unused multiple of $2^s$. Thereafter, at each step exactly the next single low position is available, since the preceding $s$ rows occupy all the others. All smaller values with residue zero or that single bit have already been taken. This proves the pattern by induction. Count its residues to get the density.\hfill$\square$
+
+The rule has a finite symmetric set of conflicts at each lag. Erasing all relevant digits in one row no longer makes a target legal. Erasing them separately in several rows gives earlier witnesses whose indices need not be consecutive. The geometric implication in Section 14 is the extra ingredient in the knight case.
+
+\hdr{Implication for the original zero rule.}
+The displayed-zero estimate of Section 7 improves the two-row input in Appendix C of [4] by $\sqrt{k}$. In the bounded-span proof there, every call uses length at most $k+O_D(1)$ and the number and cost of moves are bounded in terms of $D$. One can apply the upper estimate at that common length in each call. Thus, conditional on the other steps in [4], the bounded-span bound there improves to $O_D(m^{\log_2 q}/\sqrt{\log_2 m})$ for $m\ge2$. The new proof for A394166 separately incurs logarithmic edit costs and does not assert this factor for its first indices.
+
+\hdr{Two distinct open steps.}
+A maximal matching need not occur along a single greedy trajectory. Also, markers of one parity do not ensure simultaneous freedom across both parities. The equality $R+R=\N$ alone allows $R$ to have density zero, as witnessed by the union of the two single-parity families themselves.
+
+\newpage
+\sect{19\quad Sums and differences across two rules}
+Write $R_0,R_1$ for the sets of values of A397519 and A394166, respectively. Section 6 of [4] gives membership in $R_0$ when all displayed zeros have one parity of position. Section 14 here gives membership in $R_1$ when all ones have one parity. Both include zero. The following consequences of these two facts use only arithmetic.
+
+\hdr{An exact family of decompositions.}
+Write $M_k=2^k-1$ and let $E_k,O_k$ consist of all sums of distinct $2^i$ with $0\le i<k$ even and odd, respectively. Then
+\[
+ E_k\oplus O_k=[0,M_k]\cap\mathbb Z,\qquad
+ (M_k-E_k)\oplus (M_k-O_k)=[M_k,2M_k]\cap\mathbb Z.
+\]
+Here $\oplus$ denotes uniqueness for ordered pairs from the indicated sets. The first claim splits bits by parity. The second follows by reflection. Trimming leading zero digits can only remove zeros, so both reflected sets lie in $R_0$. The intervals in the second identity cover all nonnegative integers as $k$ varies. Consequently
+\boxeq{R_0+R_0=R_1+R_1=\N .}
+For example, $2026=1344+682$ in $R_1$ and $2026=1003+1023$ in $R_0$. These representations need not be unique in the full sets.
+
+\hdr{All differences.}
+Every integer $d$ has a finite expansion with digits zero or one in base $-2$. Choose the current remainder $e\in\{0,1\}$ modulo two and replace $d$ by $(d-e)/(-2)$. The absolute value decreases for $|d|>1$, and $-1$ goes to $1$, then zero. Separate the positions by parity to obtain $d=A-B$ with $A\in E_k$, $B\in O_k$ for all large $k$. Thus $d\in R_1-R_1$ and
+\[
+ d=(M_k-B)-(M_k-A)\in R_0-R_0.
+\]
+As $k$ increases, this gives infinitely many distinct pairs for every fixed difference inside $R_0$. Under Section 18's improvement of [4], their two indices are $O_d(q^k/\sqrt k)$, since the two zero masks are fixed. No adjacency of indices is implied. For example $37=69-32$ with $69=2^6+2^2+1$ and $32=2^5$. Thus $223-186$, $479-442$ and $991-954$ give the same distance at three consecutive widths.
+
+\hdr{A mixed identity.}
+For each $0\le n\le M_k$, split $M_k-n=A+B$ with $A\in E_k,B\in O_k$. Then $n=(M_k-A)-B\in R_0-R_1$. For even $k$ the leading bit survives in the first term. Both entries grow without bound as even $k$ increases with $n$ fixed. These identities use only the two thin subfamilies. Neither permutation problem follows.
+
+\newpage
+\sect{20\quad Sources and reproducibility}
+\hdr{Context.}
+The Galois lattice of maximal bicliques and matching capacity of graph products are established subjects. The exact power-set formula and path analysis are provided here with proofs. This draft does not claim bibliographic priority.
+
+\begin{enumerate}
+\item[{[1]}] R. Ahlswede and N. Cai,
+\href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/133.pdf}{\emph{Information and Control: Matching Channels}} (1998). Background for Section 8.
+\item[{[2]}] N. Apollonio, M. Caramia and P. G. Franciosa,
+\href{https://www.sciencedirect.com/science/article/pii/S0166218X15001638}{\emph{On the Galois lattice of bipartite distance hereditary graphs}}, Discrete Applied Mathematics 190--191 (2015), 13--23. For Section 1 take the bipartite complement as the nonconflict relation and allow the two extreme concepts.
+\item[{[3]}] The OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}.
+Definitions and initial data for
+\href{https://oeis.org/A394166}{A394166},
+\href{https://oeis.org/A396188}{A396188},
+\href{https://oeis.org/A396426}{A396426},
+\href{https://oeis.org/A397519}{A397519} and
+\href{https://oeis.org/A109812}{A109812}.
+The decimal variant \href{https://oeis.org/A398043}{A398043} is another instance of Section 9. Both one-lag permutation statements were already known.
+\item[{[4]}] Kirill Romashov research project,
+\href{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/ec85f724f8a11be83375781209768ea57ebfbc6c/power-bounds/A397519-results.pdf}{\emph{A397519, power-bounds preprint}}, Sections 1--6 and Appendix C. Source of the marker argument and the earlier upper bound. The present finite tests and splitting construction adapt that work. See also \href{https://lefttosolve.com/p/oeis-a397519}{Left to Solve, A397519}, including gap arguments by @brennanmceachran, notes 2392241 and 2392326.
+\item[{[5]}] @brennanmceachran,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/260262}{\emph{Every power of two occurs in A394166}}, submission for
+\href{https://lefttosolve.com/p/oeis-a396188}{A396188}, crediting @survexman for prefix closure. No assumption on the status of the submission is needed here.
+\end{enumerate}
+
+\hdr{Reproduction.}
+Run \texttt{python3 verify.py} in the accompanying archive. The rational inequalities and the small enumeration in Sections 12--13 are part of the proof. Other checks compare algorithms, local geometry and sample sequences. They include 74386 labelled graphs at eight sizes and 10001 rows each for four sequences. They are regression tests and cannot certify infinite claims.
+
+\hdr{Suggested checks for reviewers.}
+The monotonicity of class sizes in Section 1, the marginal law after marking run pairs in Sections 5--6, the physical phase after a time-changing edit in Section 12 and the short successor in Section 16 are particularly relevant. This is a working manuscript for review. No external referee or proof assistant has verified the full arguments.
+
+\end{document}

@@ -4,6 +4,18 @@ Kirill Romashov · Updated 13 December 2026 · Research notes for independent re
 
 Scott R. Shannon’s binary knight takes the smallest unused nonnegative integer whose right-aligned binary expansion places no two zero cells a chess knight’s move apart. Whether every nonnegative integer appears remains open. [OEIS A397519](https://oeis.org/A397519)
 
+## Beyond A397519 · 13 December 2026
+
+**Matching binary strings under local restrictions and greedy digit sequences**
+
+[English preprint, 21 pages](beyond/Beyond-A397519.pdf) · [Обзор по-русски, 4 страницы](beyond/Beyond-A397519-RU.pdf) · [LaTeX source](beyond/Beyond-A397519.tex) · [Reproduction guide](beyond/README.md) · [Download all materials](beyond/Beyond-A397519-checks.zip?raw=true)
+
+**Matching binary strings.** Given a bipartite graph of forbidden pairs of positions, how many compatible pairs of binary strings can be chosen without repeating a string on either side? Sections 1–8 give an exact formula. For any two distinct fixed displacements $a,b$ and strings of length $k$, the maximum has order $\Theta_{a,b}(q^k/\sqrt{k})$, with $1.914605 < q < 1.914606$. A single displacement allows all $2^k$ pairs. The bound concerns arbitrary matchings, and the maximum need not be realized along a greedy sequence.
+
+**Other knight sequences.** Sections 9–18 extend the argument to [A394166](https://oeis.org/A394166) and [A396426](https://oeis.org/A396426). In the binary case every number whose ones occupy positions of one parity occurs. In the ternary case at least one fixed nonzero digit works on every finite set of positions of one parity. Section 19 also gives infinitely many pairs of values of A397519 at each fixed positive distance. This does not require adjacent indices.
+
+**Status and checks.** This is a working paper for independent review. The three permutation questions remain unresolved here. The [finite checks](beyond/CHECKS.txt) include 74,386 labelled conflict graphs and two generators agreeing on 10,001 rows for each of four sequences. Reviews of the proof and references to prior results are welcome in [Issues](https://github.com/rkvrkvrkv/a397519-binary-knight/issues).
+
 ## Power bounds and mixed zeros · 13 December 2026
 
 [34-page preprint](power-bounds/A397519-results.pdf) · [Source](power-bounds/A397519-results.tex) · [Proof guide and checks](power-bounds/README.md) · [Итоги по-русски](power-bounds/RESULTS-RU.md)
