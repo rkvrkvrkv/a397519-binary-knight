@@ -1,8 +1,24 @@
 # Shannon’s binary knight (OEIS A397519)
 
-Kirill Romashov · Updated 12 December 2026 · Research notes for independent review
+Kirill Romashov · Updated 13 December 2026 · Research notes for independent review
 
 Scott R. Shannon’s binary knight takes the smallest unused nonnegative integer whose right-aligned binary expansion places no two zero cells a chess knight’s move apart. Whether every nonnegative integer appears remains open. [OEIS A397519](https://oeis.org/A397519)
+
+## Power bounds and mixed zeros · 13 December 2026
+
+[34-page preprint](power-bounds/A397519-results.pdf) · [Source](power-bounds/A397519-results.tex) · [Proof guide and checks](power-bounds/README.md) · [Итоги по-русски](power-bounds/RESULTS-RU.md)
+
+For some fixed $\beta>0$, at least $N^\beta$ of the first $N$ terms have zeros at both sites of **one or more of four fixed pairs** for all sufficiently large $N$.
+
+$
+\{0,1\},\quad\{0,3\},\quad\{1,2\},\quad\{1,4\}.
+$
+
+Removing the second pair still gives $\Omega(\log\log N)$ rows. Thus at least one of the three lists $2^r-4$ for $r\ge3$, $2^r-7$ for $r\ge4$, or $2^r-19$ for $r\ge6$ occurs in its entirety. We do not know which choice is guaranteed.
+
+For every number $m$ with one zero in binary, the first index satisfies $\tau(m)=O(m^\alpha)$ for an absolute $\alpha<0.9371$, uniformly over the position of the zero. Appendix C treats arbitrary bounded spans of zeros in one parity. Appendix B proves two positive lower proportions when the pair may move. Section 13 improves the time bound in a [first-change argument by @brennanmceachran](https://lefttosolve.com/api/desk/board?problem=oeis-a397519&since=2469153).
+
+**Open even at width two.** No result here forces the specific pair $\{0,1\}$ to be jointly free infinitely often. Independent review of the counting arguments in §§8–12 and Appendix A is especially welcome.
 
 ## Uniform first-occurrence bounds and mixed zero pairs
 

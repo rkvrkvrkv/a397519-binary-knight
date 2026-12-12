@@ -1,0 +1,825 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype,tikz}
+\definecolor{sea}{RGB}{0,101,99}
+\definecolor{ink}{RGB}{22,43,69}
+\definecolor{ice}{RGB}{234,246,244}
+\definecolor{muted}{RGB}{65,85,101}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Power bounds and mixed zeros in the binary knight sequence},pdfauthor={Kirill Romashov research project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea} A397519\enspace / \enspace Binary knight sequence}
+\fancyhead[R]{\small\sffamily\color{muted} Research preprint\enspace\textbar\enspace 13 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted} Kirill Romashov research project\quad$\cdot$\quad Draft for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3.7pt}\setlength{\parindent}{0em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\pdfstringdefDisableCommands{\def\quad{ }}
+\newcounter{partmark}
+\newcommand{\sect}[1]{\stepcounter{partmark}\pdfbookmark[1]{#1}{topic\arabic{partmark}}\section*{\sffamily\color{ink}#1}}
+\newcommand{\hdr}[1]{\par{\sffamily\color{sea}\bfseries #1}\enspace}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\bb}[1]{\bigl\{#1\bigr\}}
+\newcommand{\casehead}[1]{\par{\bfseries\color{ink}#1}\enspace}
+\newcommand{\boxeq}[1]{\begin{center}\colorbox{ice}{\parbox{0.94\linewidth}{\centering\vspace{5pt}\color{ink}$\displaystyle #1$\vspace{5pt}}}\end{center}}
+\linespread{1.055}\newcommand{\rate}{\mathcal R}
+\newcommand{\mask}{\mathcal T}
+\newcommand{\PP}{P_p}
+\newcommand{\Q}{P_q}
+\newcommand{\gap}{\mathcal{D}}
+\begin{document}
+{\sffamily\bfseries\fontsize{23}{28}\selectfont\color{ink}
+Power bounds and mixed zeros\\[3pt] in the binary knight sequence\par}
+\vspace{7pt}
+{\large\sffamily\color{sea}OEIS A397519\enspace / \enspace Kirill Romashov research project}
+\vspace{8pt}
+
+Write integers in shortest binary, with zero represented by a single zero. Begin with $a_0=0$ and append the least unused nonnegative integer for which no two displayed zeros are a knight's move apart. Column zero is the units bit. The question is whether every nonnegative integer appears.
+
+\sect{Four fixed pairs}
+Let $M_N$ count rows $0\le t<N$ whose actual zeros include both sites of at least one pair in
+\[
+  \Pset=\{\{0,1\},\{0,3\},\{1,2\},\{1,4\}\}.
+\]
+\textbf{Theorem I.} For some absolute $\beta>0$ and all sufficiently large $N$,
+\boxeq{ M_N\ \ge\ N^\beta .}
+The preceding bound for eight pairs was growth faster than every fixed power of $\log N$. The bound is for the union. One fixed pair attains a power bound on a subsequence, but this proof does not identify it. Sections 1--12 and Appendix A give the proof. Section 12A reduces the alternatives to three entire families of values. Section 13 applies Theorem I to a first-change argument of @brennanmceachran. Sections 14--16 study exact alternation.
+
+\sect{Two further estimates}
+\hdr{Theorem II.}
+Among the first $N$ rows, the lower limiting proportion with zeros in both parities is at least $1/46$. For a pair of zeros at distance one or three it is at least $1/240000$. These positions can vary from row to row. See Appendix B.
+
+\hdr{Theorem III.}
+Write $\tau(m)$ for the index of $m$. If the zeros of $m\ge1$ lie in one parity and have span at most $D$, then for a common $\alpha<0.9371$,
+\boxeq{\tau(m)=O_D(m^\alpha).}
+For one zero the constant is independent of its position. Appendix C derives the exponent from weighted Fibonacci counts for two rows.
+
+\vfill
+{\small\color{muted}\textbf{Status.} Partial results for independent review. Surjectivity remains open here. Kirill Romashov initiated and directed this research. OpenAI's ChatGPT developed the arguments, code and exposition. The accompanying finite checks are not a formal verification.}\par
+\newpage
+\sect{1\quad Masks, order and local edits}
+Write $\N=\{0,1,\ldots\}$. Let $X_t$ be the set of displayed zero positions of $a_t$, empty at negative times. Define
+\[
+ N_d(S)=\{j\in\N:\exists i\in S,\ |i-j|=d\},\qquad
+ F_t=\N\setminus(N_1(X_{t-2})\cup N_2(X_{t-1})).
+\]
+Every zero of a candidate must be in $F_t$. We call its sites free. Write $01$ for $\{0,1\}$ and similarly for other sets of small columns. The count $f_N(S)$ is the number of $0\le t<N$ for which $S\subseteq F_t$. All logarithms are binary, and $\exp$ has base $e$.
+
+\hdr{Occurrence principle.}
+If the zero set of $m$ is contained in $S$ and $f_N(S)>m$, the value $m$ occurs before $N$. Otherwise all these turns would use distinct smaller numbers. This argument works because the sequence always takes the least legal unused word.
+
+\hdr{Shortening.}
+A word of length at least $b+3$ may be shortened by deleting the digit just below the leading one. All positions through $b$ are unchanged. Any simultaneous edit there putting zeros only on free sites is legal and gives a smaller word. Thus the result occurred strictly earlier. For a fixed set of $w$ edited digits, there are at most $2^{1+w}$ possible input words per output. There are at most $2^{b+2}$ shorter inputs.
+
+\hdr{Marker.}
+A marker at $j$ is the pair $j,j+2$. Call an actual marker clean if none of $j-3,j-1,j+1,j+3,j+5$ are zeros, ignoring negative indices. Such a marker makes both $j-1$ and $j+1$ starts of free markers on the next turn whenever nonnegative. Indeed the distance-one sources of each child lie at distance two from the old pair, excluding them in the predecessor. All distance-two sources of the child were cleared in the current row.
+
+\hdr{What the proof must control.}
+For a single edit the new row occurs somewhere earlier. Its surrounding rows can be completely different. We therefore count distinct possible outputs, recording the information needed to reconstruct an input. Sections 2--6 first find many usable markers. Sections 7--10 then control the loss over a succession of edits. The last step in Sections 11--12 uses the exact order imposed by greed.
+
+Write $\ell_t$ for the number of digits of $a_t$. We use $p$ both for a parity $0,1$ and for the corresponding set of nonnegative sites. A pure word has zeros confined to one parity. All-ones words belong to both pure lists.
+\newpage
+\sect{2\quad Free and actual patterns in the same row}
+Let $I$ be a union of disjoint finite intervals of columns, of total length $v$ and largest site $b$. Only windows lying entirely inside an individual interval are counted. Fix a width $w$ and mask $S\subseteq[0,w)$. Let $B_t$ count starts $j$ with $j+S\subseteq F_t$, and $A_t$ those with
+\[
+ X_t\cap[j,j+w)=j+S.
+\]
+The latter count requires the other sites to be ones on sufficiently long rows.
+
+\hdr{Pattern estimate.}
+There is a constant $K_w$ such that for every fixed $0<\delta\le1$, outside $O_{w,\delta}(2^b+N\exp(-c_{w,\delta}v))$ turns $t<N$,
+\boxeq{B_t\ge\delta v\quad\Longrightarrow\quad A_t>\delta v/K_w .}
+Here and below each exponential decay constant is positive. No upper bound on the number of component intervals is needed.
+
+\hdr{Proof.}
+Ignore words shorter than $b+3$. Put $a=\delta/w$, $\epsilon=\delta/K_w$ and $l=\lfloor\epsilon v\rfloor$. For a violating turn, choose deterministically a class of starts modulo $w$ with at least $av$ free occurrences. Its windows are disjoint. At least $av-\epsilon v$ of these starts lack the exact actual pattern. Choose any $l$ of these starts, shorten once and impose $S$ exactly in the chosen windows. All outputs have occurred before $N$.
+
+For a fixed residue class, the output contains at most $2l$ exact occurrences in this class, since originally there were at most $l$ and other windows of the class did not change. The $l$ chosen starts are among them. Hence, if $T$ turns violate the estimate among the long inputs, counting edits gives
+\[
+ T\binom{\lfloor av/2\rfloor}{l}
+ \le Nw\binom{2l}{l}2^{1+wl}.
+\]
+For instance, take $K_w=w2^{w+7}$. For $v$ sufficiently large the left binomial is at least $(av/(3l))^l$, whereas the right binomial is at most $4^l$. The ratio after including the bit cost is exponentially small in $v$. Bounded $v$ is harmless. This proves the estimate.\hfill$\square$
+
+\hdr{Use in limits.}
+The proportional threshold matters. As $\delta$ runs over $1,1/2,1/3,\ldots$, any strictly positive limiting free frequency gives a strictly positive limiting exact actual frequency. The test compares frequencies within a row. It does not assert that a particular free window was filled on that turn.
+
+\newpage
+\sect{3\quad Erasure and horizontal limits}
+For any fixed $w$, $S\subseteq[0,w)$ and $i\in S$, write $p_t(S)=A_t/v$. For every fixed $\epsilon>0$, outside $O(2^b+N\exp(-cv))$ rows,
+\[
+ p_t(S)\le p_t(S\setminus\{i\})+\epsilon.
+\]
+The same exceptional count works for a union of disjoint intervals.
+
+\hdr{Proof.}
+Partition the valid starts modulo $w$. An excess greater than $\epsilon v$ in the counts gives an excess greater than $\epsilon v/w$ in one class. For inputs of length at least $b+3$, shorten directly. For each shortened word also include all words obtained by clearing any subset of zeros on the tested $i$-th bits of this class. All outputs occurred before $N$. The direct shortening has multiplicity at most two.
+
+Fix the outside bits and length. Within this fiber the resulting set of masks on the tested bits is downward closed. The $m$ windows agreeing off the tested digit are fixed. In the uniform law on this fiber, the number $Y$ of zeros on these $m$ bits is stochastically dominated by $\operatorname{Bin}(m,1/2)$. In fact after conditioning on any revealed digits, deletion injects the remaining words having a zero on the next digit into those having a one. The excess is $2Y-m$, whose upper tail above $\epsilon v/w$ is at most $\exp(-\epsilon^2v/(2w^2))$ since $m\le v$. Sum over the fibers and residue classes.\hfill$\square$
+
+\hdr{Limit convention.}
+Take unions with shortest component length tending to infinity. Sample a uniformly random site of each union and translate it to the origin, shifting all rows by the same amount. At any fixed distance the fraction near an endpoint tends to zero. A diagonal subsequence gives a horizontally shift-invariant law of the actual and free masks on $\mathbb Z$ for all fixed time offsets under consideration. The knight rule and the identity for $F$ pass to this law. Marginal window probabilities are limits of the frequencies just defined.
+
+When the preceding estimates hold for each fixed test with tolerances tending to zero, every individual actual row has mask probabilities nonincreasing under addition of zeros. Thus its marginal on each finite interval is dominated by independent fair bits, by the same conditional argument. Also every finite set free with positive probability can be prescribed as the exact actual zero mask on any fixed window containing it, with positive probability. No independence between different rows is assumed.
+
+\newpage
+\sect{4\quad Markers in every typical row}
+\hdr{Theorem.}
+For each fixed $m\ge2$ there are $d,c>0$ and $L<\infty$ such that for every union $I$ as in Section 2 with component lengths at least $L$, outside
+\boxeq{O_m(2^b+N\exp(-cv))\quad\text{turns } t<N}
+there are at least $dv$ starts inside the components of actual runs
+$j,j+2,\ldots,j+2m-2$ with all other sites in $[j-3,j+2m+1]$ clear of zeros. The entire window must be inside one component. For $m=2$ these are clean markers with a slightly stronger clearing condition.
+
+\hdr{Reduction to a limiting contradiction.}
+It suffices to rule out a horizontal limit as in Section 3 with no such run in row zero and with the two frequency properties in every row of offset $i\le0$. Indeed at stage $n$ require minimum component length $n$, at least $n$ preceding rows, widths at most $n$, tolerances $1/n$ for erasure and $1/j$ for the pattern estimate for $1\le j\le n$, at offsets $-n,\ldots,0$. If for every $n$ a passing row has run frequency below $1/n$, these rows produce just such a limit. Otherwise a single finite stage suffices. Apply the estimates at that stage and absorb the first $n$ indices and all finite constants in the stated bound. In fact $2^b$ in the error may be replaced by $1+\#\{t<N:\ell_t<b+3\}$. Only the short input rows were discarded in Sections 2--3, and each occurs at boundedly many tested offsets.
+
+\hdr{Propagation.}
+In the limiting law a positive probability of an actual marker in row $i<0$ implies positive probability of an actual run of three one step later. Indeed prescribe exactly the two zeros on the larger window, then use both free children and Section 2. A run of length $l\ge2$ similarly forces a free run of length $l+1$ on the next row by clearing a margin of three. Prescribe this new run exactly using the same argument. We may also keep just two consecutive members of any such run. All uses of positive probability here refer to marginal events, without conditioning one edit on the outcome of another.
+
+Consequently, if the required run of length $m$ has probability zero in row zero, then no actual or free marker has positive probability at any offset $i\le-(m-2)$. Otherwise repeat the two-site propagation as needed and grow the final run. Shift invariance and countability make each of those earlier rows marker-free almost surely.
+
+\newpage
+\sect{5\quad Why a marker-free past is impossible}
+We give the finite obstruction used to finish Section 4. A gap $d$ means any two occupied sites at distance $d$, whether consecutive or not. Use the order
+\[
+ 2,8,5,11,14,17,\ldots,3599.
+\]
+For each successive gap $d$ on this list, sufficiently early actual and free rows almost surely avoid it. We just proved the base case.
+
+\hdr{Inductive test.}
+If the gap has positive probability in a free or actual row $X$ at a sufficiently early offset, prescribe exactly $0,d$ on the translated window $W$ below, taking the convex hull if disconnected. Let $U,X,Y,Z$ be consecutive rows. The following test forces a previously excluded gap in $U,Y,F_Y$ or $F_Z$. It therefore costs at most two offsets per induction step.
+\begin{center}\small
+\begin{tabular}{clrrr}
+\toprule
+$d$&$W$&possible $U$&possible $Y$&compatible pairs\\\midrule
+$8$&$[-3,11]$&55&230&0\\
+$5$&$[-5,10]$&64&49&0\\
+$11$&$[-3,14]$&16&16&0\\
+$14,17,\ldots$&$[-3,5]\cup[d-5,d+3]$&32&36&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, enumerate masks on $W$ avoiding earlier gaps and $N_2(\{0,d\})$. Test $F_Y$ and $F_Z$ respectively using only sites whose entire radius-two neighborhood lies in $W$. Pair the survivors subject to $Y\cap N_1(U)=\varnothing$. In the last line the forbidden cross distances are $d-3,d-6,d-9$, so the computation at $14$ suffices. The file \texttt{gaps.py} uses integer arithmetic.
+
+\hdr{The contradiction.}
+Choose $X,Y,F_Z$ sufficiently early to avoid the whole list on 3600 sites. Each mask changes residue modulo three at most once in increasing order, since two changes of $+1$ give a forbidden gap. Among four consecutive blocks of 900 sites there is a block on which each mask lies in one residue class. Empty sets may be assigned any class.
+
+Use 96 test sites per class, spaced nine apart. If one of the first two classes differs from the third, its test sites are blocked and can only be attacked from the other actual row, with at most one possible source each. This forces 96 distinct zeros there or is impossible.
+
+\newpage
+\sect{6\quad Completing the obstruction and reaching a parity}
+When the classes coincide, take the 96 sites $j$ in that class. Both $j\pm2$ are blocked. Their only possible source in $Y$ is $j$. Thus if $j\notin Y$, both $j\pm3$ belong to $X$. At least 60 of the $j$ belong to $Y$ or at least 36 pairs $j\pm3$ belong to $X$. The pairs are disjoint. By the marginal domination of Section 3 the probability of some such block and assignment is at most
+\[
+ 4\left(24\cdot2^{-96}+3\left[
+ 2^{-96}\sum_{i=60}^{96}\binom{96}{i}
+ +4^{-96}\sum_{i=36}^{96}\binom{96}{i}3^{96-i}
+ \right]\right)<0.165.
+\]
+The test sites start at the first site of the class at least six places inside the block. The computed upper bound contradicts certainty. This proves the theorem of Section 4.\hfill$\square$
+
+\hdr{Every fixed marker.}
+There is a constant $c_j>0$ for each fixed $j$ such that
+\[
+ f_N(\{j,j+2\})\ge c_jN-O_j(1).
+\]
+Indeed use Section 4 with $m=2$ on one fixed interval $[0,K)$, choosing $K$ so large that the exponential term costs at most $N/2$. Some start in it is free at least $N/(2K)-O_K(1)$ times. Move that marker one step per turn toward $j$. For each move shorten as in Section 1 to make the parent clean at $u<t$. The child is free at $u+1\le t$. At each step there are at most $2^8$ preimages per output turn and boundedly many short exceptions. The initial start can vary with $N$, since the set of starts is finite.
+
+\hdr{A bound for all pure words.}
+All pure words through length $k\ge2$ occur by $2^{O(k\log k)}$. Here are details of a balanced construction. Take the list of all starts of the desired parity in $[0,k)$. Recursively divide a nonsingleton list into two nearly equal consecutive halves. A node with endpoints $l,r$ has center $(l+r)/2$ and height $(r-l)/2$. Assign it a marker at its center at the time given by the root height minus its own height. Connect each parent to its two children by unit steps. The required distance equals the difference of heights, so the leaves arrive simultaneously.
+
+Start with the free marker at zero and move it to the root. On each subsequent step clean all current markers by a single shortening. Their starts have the same parity, so these edits agree. Each depth of the tree uses $O(k)$ unit moves in total, since the intervals at that depth are disjoint. Thus the product of reverse multiplicities is at most $2^{O(k\log k)}$. Each step loses at most $2^{O(k)}$ short words. Indeed for $v$ cleaned parents the multiplicity is at most $2^{1+7v}$, and there are $O(k)$ successive times. Reading the counts backwards gives $N\le 2^{O(k\log k)}(1+f_N(p\cap[0,k)))$. Apply the occurrence principle with $f_N>2^k$.\hfill$\square$
+\newpage
+\sect{7\quad Synchronizing many markers at exponential cost}
+Let $W=[0,k)$ denote the interval of possible starts and let $P_N(k)$ count turns $t<N$ having two free markers starting in $W$ at odd distance at least seven. A marker starting at $b$ consists of $b,b+2$. We use the cleanliness convention of Section 1.
+
+\hdr{Proposition.}
+There is an absolute $C$ such that, for either parity $p$ and all sufficiently large $k$,
+\boxeq{ f_N(p\cap W)+P_N(k)+1\ \ge\ 2^{-Ck}N .}
+For example, if $N=2^{Dk}$ with $D>C+2$ and $P_N(k)+1\le N2^{-Ck}/2$, each single-parity word of length at most $k$ occurs before $N$. The bound is uniform over the two parities.
+
+\hdr{Input from concentration.}
+We need the following form of the marker estimate. For a union of disjoint intervals of starts inside $W$, each sufficiently long, write $v$ for their total length. The number of rows before $N$ with fewer than $dv$ clean markers on this union is
+\[
+ O(Ne^{-cv}+2^{C_0 k}),
+\]
+for fixed $c,d,C_0>0$. It suffices that the markers counted use only sites inside their own intervals. This follows directly from Section 4 with $m=2$, taking the whole cleared window in one component. We use the estimate for specified unions, without conditioning on the way an output word was produced.
+
+\hdr{Why a new count is needed.}
+For a single free marker, a balanced tree of moves to reach all sites of one parity can involve order $k\log k$ marker visits. Paying a constant bit cost per visit then gives a loss of order $2^{O(k\log k)}$. Here the aim is $2^{O(k)}$. We will let actual markers already present in the input word do most of the work. On the rare blocks where that fails, the positions of edits depend on the input. Their possible locations must be charged in the reverse map as well.
+
+\newpage
+\sect{8\quad A radius reduced by one at each step}
+Write $n_r(p)$ for the number of turns before $N$ on which free starts of parity $p$ in $W$ cover $W$ at radius $r$. This means that each integer of $W$ lies within $r$ of at least one such start. Take $R=\lceil A\log k\rceil$ with $A$ sufficiently large. We may assume $k$ large enough that $R<k/4$.
+
+\hdr{The starting radius.}
+By Section 6, a positive absolute fraction of turns, up to bounded errors, have the marker at start $0$ for even $p$, or $1$ for odd $p$, free. Partition $W$ into intervals of lengths between $R/3$ and $R$. By concentration and the union bound all have actual markers except on $o(N)+O(2^{C_1 k})$ turns, with the $o(N)$ here meaning a fraction tending to zero with $k$. When the specified marker is free and the turn is not in $P_N(k)$, all actual markers sufficiently far from it have parity $p$. In the first interval the specified marker itself suffices. Thus for both parities
+\[
+ n_R(p)+P_N(k)+O(2^{C_1k})\gg N .
+\]
+
+\hdr{The edit.}
+Take any turn counted by $n_r(p)$, $2\le r\le R$. Discard turns counted by $P_N(k)$ and words shorter than $k+9$.
+All free starts in $W$ have parity $p$, since the starts covering the two ends are more than twelve apart. Partition $W$ deterministically into consecutive blocks of lengths between $r/16$ and $r/4$ when $r$ is sufficiently large, and singleton blocks otherwise. In particular every block has diameter at most $r$.
+
+A block with a clean actual marker needs no edit. For each block without one, select at most two free $p$-starts covering its sites at radius $r$. A start inside the block suffices, and otherwise only the nearest start on either side is needed. Shorten once below the leading bit, put zeros at all selected pairs and clear their unwanted sites. All new zeros have parity $p$ and all clearings have the other parity, so this preserves every previously clean marker of parity $p$. The shortened legal word occurred earlier at an index $u$. Its clean markers cover $W$ at radius $r$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.64cm,y=-1.05cm]
+\foreach \x in {0,...,16}{
+ \draw[black!14] (\x,0)--(\x,2);
+ \node[above,font=\scriptsize\sffamily] at (\x,-0.12){\x};
+ \foreach \y in {0,1,2}{\fill[black!18] (\x,\y) circle (1.3pt);}
+}
+\foreach \x in {2,8,14}{
+ \foreach \s in {-1,1}{\draw[sea,thick] (\x,0)--(\x+\s,1);}
+ \fill[ink] (\x,0) circle (3.3pt);}
+\foreach \x in {1,3,7,9,13,15}{
+ \foreach \s in {-1,1}{\draw[sea,thick] (\x,1)--(\x+\s,2);}
+ \fill[sea] (\x,1) circle (3.3pt);}
+\foreach \x in {0,2,...,16}{\fill[ink] (\x,2) circle (3.3pt);}
+\foreach \y/\z in {0/3,1/2,2/1}{\node[left,color=ink] at (-0.4,\y){$r=\z$};}
+\end{tikzpicture}
+\parbox{0.94\linewidth}{\small\color{muted}Example on 17 possible starts. Dots represent starts of markers, each of which requires two sites. The first three starts cover at radius three. If we clean all indicated parents at each step, the children cover first at radius two and then at radius one. The final row contains every even start. The general construction can leave a block untouched when it already contains a clean marker.}
+\end{center}
+
+\newpage
+\sect{9\quad Detecting edited blocks in the output}
+A clean actual marker at $b$ forces both child starts $b-1,b+1$ free on the next turn whenever these starts belong to $W$. Their distance-one sources are excluded in the predecessor by the parent marker, and their distance-two sources were cleared. Each site of $W$ at distance between one and $r$ from $b$ is within $r-1$ of the child toward it. The site $b$ itself is within $r-1$ of any available child, including at the endpoints $0,k-1$. Thus $u+1$ is counted by $n_{r-1}(1-p)$. At radius one every site of the specified parity in $W$ must itself be a free start, by parity.
+
+\hdr{Bounding the multiplicity.}
+Any single block initially without a clean marker has at most a fixed number $B$ of clean markers after the edit. Only selected starts within a fixed margin of the block can change the cleanliness of a start there. They are selected by blocks within distance $r+10$, so there are at most a constant number, by the lower bound on block length. Each such start changes at most seven bits and each changed bit affects at most nine possible starts.
+
+Let $b_r(u)$ be the number of blocks having at most $B$ clean starts in the output at $u$. Decode the input by specifying which of these blocks lacked a clean marker, the at most two selected locations per such block within radius $r$, the erased or overwritten bits and the deleted bit below the leader. Therefore the multiplicity at this output is at most
+\[
+ 2(C_2r)^{C_2 b_r(u)}.
+\]
+In particular there is no need to specify locations of bad blocks among \emph{all} the blocks. For bounded $r$ the cruder bound $2^{O(k)}$ suffices.
+
+\hdr{An exponential moment.}
+For all sufficiently large $r$ and a fixed collection of $j\ge1$ blocks, concentration bounds the number of outputs with all $j$ counted in $b_r$ by
+\[
+ C_3 N 2^{-c_3rj} + C_3 2^{C_0 k}.
+\]
+Indeed their total length is at least $jr/16$ and the threshold $Bj$ is less than $djr/16$. Expand $2^{a r b_r}$ as a product of one factor $1+(2^{ar}-1)\mathbf1_{\rm bad}$ per block, with $0<a<c_3/2$. Since there are $O(k/r)$ blocks, summation yields
+\[
+ \sum_{u<N}2^{ar b_r(u)}
+ \le C_4 N \exp(C_4 k\,2^{-ar})+2^{C_4 k}.
+\]
+
+\newpage
+\sect{10\quad Accumulating the cost}
+Put $E=P_N(k)+2^{C_5 k}$ for a sufficiently large absolute $C_5$. If $E\ge N$, the desired estimate follows by enlarging its constant. Otherwise set
+\[
+ y_r(p)=\frac{n_r(p)+E}{3N},\qquad s_r(p)=-\log y_r(p).
+\]
+In particular $y_r(p)\le1$ and $s_R(p)=O(1)$. Choose $r_0$ large enough that
+\[
+ \theta_r=\frac{C_2\log(C_2r)}{ar}\le 1/2
+ \qquad(r> r_0).
+\]
+The output indices $u$ belong to a set of size at most $n_{r-1}(1-p)$, since $u+1$ is a counted turn. Apply H\"older to the multiplicity estimate using the preceding exponential moment, obtaining
+\[
+ n_r(p)\le E+
+ 2 n_{r-1}(1-p)^{1-\theta_r}
+ \big[C_6 N \exp(C_6 k\,2^{-ar})\big]^{\theta_r}.
+\]
+After adding $E$ and dividing by $3N$, the discarded fraction is absorbed since $y^{1-\theta}\ge y$ for $0<y\le1$. Hence
+\[
+ s_{r-1}(1-p)\le
+ \frac{s_r(p)+O(1+k\,2^{-ar})}{1-\theta_r}.
+\]
+All implied constants are absolute. For $r\le r_0$ the crude multiplicity gives $s_{r-1}(1-p)\le s_r(p)+O(k)$, at only boundedly many steps.
+
+The amplification of the error at radius $r$ down to radius $r_0$ is at most
+\[
+ \prod_{j=r_0+1}^{r}(1-\theta_j)^{-1}
+ \le \exp\big(C_7(\log r)^2\big).
+\]
+The series of these bounds multiplied by $2^{-ar}$ converges. The total amplified constant errors, including the initial cost, are at most
+$(R+1)\exp(C_7(\log R)^2)=o(k)$ because $R=O(\log k)$. Starting with either parity gives $s_1(p)=O(k)$ for both parities. Thus
+\[
+ f_N(p\cap W)+P_N(k)+2^{C_5 k}\ \ge\ N2^{-C_8 k}.
+\]
+Finally if $N2^{-C_8 k}\le 2^{C_5k+1}$, the summand $1$ in the statement suffices with a larger exponent. Otherwise absorb the last term into half the right side. This proves the proposition.\hfill$\square$
+\newpage
+\sect{11\quad A power law for mixed pairs}
+Let $D_N$ count free occurrences of the union of the four pairs on page one. There is a constant $C$ such that
+\boxeq{P_N(k)\le 2^{Ck}\big(1+f_N(0279)\big)\le 2^{O(k)}(1+M_N).}
+
+\hdr{Moving two markers.}
+For starts $a,b$ with $b-a\ge7$ odd, move both left until $a$ reaches zero. Then move the right start left to seven and oscillate the other between zero and one. The second stage has even length, and the separation remains at least seven. At each step impose the four old sites as zeros and set to ones the distance-two sources of the new sites, using shortening. These prescriptions agree because starts of opposite parities are separated by at least seven before a move. The row preceding the shortened word already avoids the distance-one sources of the new pairs. Hence the row immediately after the shortened word has both new markers free, and its index is at most the starting index.
+
+Each move has multiplicity at most $2^{13}$ since there are at most twelve prescribed sites. Short exceptions per step number $O(2^{k+6})$. Iterate at most $k$ moves and sum over at most $k^2$ choices of starts, giving the first inequality. For the second, $f_N(0279)\le f_N(079)\ll1+D_N$ by the three short edits of Appendix A1, and $D_N\le32M_N+64$ by prescribing each pair.
+
+\hdr{Two lists.}
+Appendix A proves the following second implication. Put $\lambda>1$ for the root of $\lambda^3=\lambda^2+1$. If all words through length $k$ with zeros confined to one parity have occurred before $N-12$, then for all large $k$,
+\[
+ 1+M_N\gg\lambda^{k/2}.
+\]
+For the conversion from free to actual pairs, discard inputs of length below seven once, then shorten and impose the two zeros of one pair. This costs a factor of at most eight for each of four choices.
+
+The two-list proof tests consecutive triples on each ordered list. There are $\asymp\lambda^{k/2}$ tests. Each must charge a discarded turn, with multiplicity at most seven. The length $k$ is still a free parameter.
+\newpage
+\sect{12\quad Choosing the length}
+Use Section 7 at horizon $N-12$ and Section 11. For an absolute $C\ge1$, increasing it to absorb fixed factors, both parities satisfy
+\[
+ f_{N-12}(p\cap[0,k))\ \ge\ (N-12)2^{-Ck}-2^{Ck}(1+M_N).
+\]
+Take $k=\lfloor\kappa\log N\rfloor$ with $0<\kappa<1/(8C)$. If $M_N\ge N^{1/2}$ there is nothing to prove. Otherwise the right side exceeds $2^k$ for large $N$. The occurrence principle gives every single-parity word through length $k$ before $N-12$. The two-list implication therefore gives
+\[
+ 1+M_N\gg\lambda^{k/2}\gg N^{\kappa(\log\lambda)/2}.
+\]
+Taking any $0<\beta<\min(1/2,\kappa(\log\lambda)/2)$ proves the assertion on page one. In particular a fixed member of the four pairs has at least $N^\beta/4$ actual occurrences for infinitely many $N$. This proof does not identify which member.\hfill$\square$
+
+
+\hdr{One of three entire families.}
+A second consequence is easier to state in terms of values. At least one of the following three infinite lists occurs in its entirety.
+\[
+\begin{array}{cll}
+\toprule
+\text{Zero sites}&\text{Values}&\text{First examples}\\
+\midrule
+01& 2^r-4,\quad r\ge3&4,\ 12,\ 28,\ 60,\ \ldots\\
+12& 2^r-7,\quad r\ge4&9,\ 25,\ 57,\ 121,\ \ldots\\
+14& 2^r-19,\quad r\ge6&45,\ 109,\ 237,\ 493,\ \ldots\\
+\bottomrule
+\end{array}
+\]
+The same choice works for every exponent in its indicated range. Section 12A removes $03$ at the price of weakening the quantitative bound. If $R_N$ counts rows containing at least one of $01,12,14$, then
+\boxeq{R_N\gg\log\log N.}
+Some fixed pair on this shorter list is therefore free infinitely often. The occurrence principle gives every word on its line of the table.
+
+\hdr{Finite example.}
+Among the first million rows, $196\,872$ have an actual pair from the four-pair union and $219\,516$ allow at least one such pair. The pair $01$ occurs $81\,517$ times and is free $91\,255$ times. These counts can be reproduced with \texttt{prefix.py}. They do not enter either lower bound.
+
+\newpage
+\sect{12A\quad Removing one of the four pairs}
+\hdr{A barrier.}
+On an interval avoiding free $01,14,023$, let $02$ be free at $s$, with at least two earlier turns in the interval. We claim $03$ cannot be free at or after $s$ in this interval. At $s$ this follows from $023$. Take the first later counterexample $t$. Write $A=X_{t-3}, B=X_{t-2}, C=X_{t-1}$. Then $1,2\notin B$, and $1,2$ are both blocked at $t$.
+
+If $3\in C$, minimality blocks $0$ at $t-1$. Thus $1\in A$ since $2\notin B$. Now $0\notin A$ by exclusion of $01$, $2\notin A$ by $3\in C$, and $3\notin B$ by $1\in A$. So $1$ is free at $t-1$, excluding $0,4$ in $C$. This frees $2$ at $t$, a contradiction.
+
+If $3\notin C$, blockage of $1$ at $t$ forces $0\in B$. As $0\notin X_{s-1}$, we have $t\ge s+2$. Then $3\notin B$ by minimality. Blockage of $2$ at $t$ requires $0$ or $4$ in $C$, blocking $1$ at $t-1$ by the exclusions. Thus $A$ contains $0$ or $2$, and the latter is impossible by $0\in B$. We have two consecutive actual zeros in column zero. If $t=s+2$ this already contradicts $0\notin X_{s-1}$. For any such pair at $i,i+1$ with $s\le i\le t-3$, minimality excludes $3$ in $X_i$, while $2\notin X_{i-1}$ by the zero in $X_i$. Blockage of $1$ at $i+1$ therefore forces $0\in X_{i-1}$. Repeating gives $0\in X_{s-1}$, impossible. The script \texttt{reduction.py} also checks this barrier on a finite graph.
+
+\hdr{Charging the forbidden turns.}
+Call a turn exceptional if any of $01,12,14,023$ is free. The first three together cost $O(1+R_N)$ turns by shortening. An actual $023$ forces free $01$ three turns later. Its two successor rows avoid $N_2(023)$ and $N_1(023)$ respectively, and $N_i(01)\subseteq N_{3-i}(023)$ for $i=1,2$. Hence shortening on $023$ and shifting three turns, allowing the last three indices as exceptions, gives $f_N(023)\ll1+f_N(01)$. So the total exceptional count is $O(1+R_N)$.
+
+Let $h<N$ be the last exceptional turn, using $h=0$ if none exists. By Section 6, $02$ is free at some $s$ with $h+3\le s\le K(h+1)$ for an absolute $K$. Indeed choose $K$ so the prefix ending there contains more than $h+3$ such turns. If $s<N$, the barrier excludes $03$ from $s$ to the end of the prefix. All other pairs are excluded there by definition. Thus $M_N\le K(h+1)$, also true when $s\ge N$.
+
+By Section 12 we have $h\gg N^\beta$ for large $N$. Replacing $N$ by $h$ reaches a strictly earlier exceptional turn on the next step. Each step decreases $\log\log N$ by at most a fixed constant above a fixed threshold. Reaching that threshold requires $\gg\log\log N$ distinct exceptions, proving the claim.\hfill$\square$
+
+\newpage
+\sect{13\quad A faster first change of parity}
+For $w\ge8$ and $0\le i<w$ write
+\[
+ S(w,i)=\{i\}\cup\{0\le j<w-2:j\not\equiv i\pmod2\}.
+\]
+For an absolute $C$ and every sufficiently large $w$, there exist $i<w$ and an index $t$ satisfying
+\boxeq{2^w<t\le 2^{Cw\log w},\qquad S(w,i)\subseteq F_t.}
+This concerns simultaneous freedom. The exceptional site $i$ may depend on $w$. The upper endpoint improves on $2^{Cw(\log w)^2}$ in Left to Solve note 2469156 by @brennanmceachran of 12 December 2026, 15:58 UTC. The local first-change argument and the idea of using many seeds are due to that contributor. Here we use Theorem I for the later mixed turn.
+
+\hdr{Proof.}
+Use pure words with zeros at all even columns through $w+1$, vary $w+2$ further even bits independently and put a leading one above them. Set every remaining digit to one. The $2^{w+2}$ words have length $O(w)$. By Section 6 they all occur before $T=\lceil 2^{Aw\log w}\rceil$ for some absolute $A$. Choose one at $s>2^w$. For $C$ sufficiently large, $N=\lfloor2^{Cw\log w}\rfloor$ satisfies $M_N\ge N^\beta>T+3$. Thus a row with zeros of both parities in columns zero through four follows $s$ within this prefix.
+
+Assign even parity to $s$ and alternate thereafter. Let $t>s$ be the first turn with a free column $i<w$ of the wrong parity. It exists by the mixed row. At $s+1$ every even $i<w$ is blocked from $i+2$, and at $s+2$ every odd $i<w$ is blocked from $i+1$. Thus $t\ge s+3$. In the preceding two rows every actual zero below $w$ respects its assignment. For any correctly assigned $j<w-2$ both distance-two sources one turn back and both distance-one sources two turns back would violate those assignments, ignoring negative columns. Hence all these $j$ are free together with $i$.\hfill$\square$
+
+\hdr{Width in terms of time.}
+Along an unbounded sequence of turns, this gives a mixed free set of the stated form on a window of width $\Omega(\log t/\log\log t)$. Indeed $w<\log t\le Cw\log w$. This alone says nothing about a particular fixed $i$.
+\newpage
+\sect{14\quad A reset at columns 2 and 4}
+Use strings such as $24$ for sets of columns. Call a turn exceptional if $F_t$ contains an adjacent pair inside $[0,7]$ or one of the masks $1368,2479$. In a consecutive interval of ordinary turns, once $24$ is free, the restrictions of the free masks to $[0,4]$ are exactly
+\boxeq{024,\quad13,\quad024,\quad13,\quad\ldots}
+up to the end of the interval. The two free sites suffice to start the alternation.
+
+\hdr{Launch.}
+Let $s$ be a turn with $24$ free. In fact $0$ is free too, since $2$ excludes source $1$ two steps earlier and $4$ excludes source $2$ one step earlier. The preceding row misses $0,2,4,6$. On turn $s$ the sites $1,3,5$ are blocked by absence of free adjacency. Give this turn the even assignment and alternate thereafter. The preceding row therefore already respects the odd assignment on $[0,6]$.
+
+\hdr{First departure.}
+Suppose $t>s$ is the first actual wrong-parity zero in $[0,6]$. Put $W=X_{t-2}$ and $U=X_{t-1}$. All correctly assigned sites through 4 at $t$ are free by the two preceding assignments. The same holds at $t-1$, by the launch if $t=s+1$. Every wrong site below 6 has a correctly assigned neighbor through 4. Thus the wrong site must be 6, the assignment odd. Site 5 is blocked. Its only possible source is $7\in U$, since $W$ misses $4,6$ and $U$ misses $3$. Site 7 is blocked too, so $9\in U$ or $8\in W$.
+
+The former gives $2479$ free at $t-1$. In the latter case $8$ is free at $t$. Indeed $7\notin W$ by the actual 6, $9\notin W$ by $7\in U$, and $6,10\notin U$ by $8\in W$. Thus $1368$ is free at $t$. Both alternatives contradict ordinariness. The assignments continue, all correctly assigned sites through 4 are free and the remaining ones there are excluded by adjacency.\hfill$\square$
+
+\newpage
+\sect{15\quad Two time scales at one fixed marker}
+Let $J_N$ count actual rows containing some adjacent pair within $[0,7]$. Fix $T=0279$. Write $H_N=1+J_N+f_N(T)$. Let $G_N$ be the longest consecutive interval before $N$ on which $24$ is never simultaneously free. Let $L_N$ be the longest interval of exact alternation of $024,13$ on $[0,4]$ in the free masks, starting with $024$. Empty maxima mean zero. With $\beta$ as in Section 12,
+\boxeq{ H_N(1+G_N)\gg_T N^\beta,\qquad
+ H_N(1+L_N)\gg_T N.}
+One may replace $f_N(T)$ by its actual count. The statement only involves the first ten columns.
+
+\hdr{Proof.}
+The number of exceptions of Section 14 is $O_T(H_N)$. For adjacent pairs use a fixed edit. For $1368$ and $2479$ the marker starts have distance five. Move both starts outward by one using a fixed edit and the next turn. Each required new site is at least four from the old sites across the gap, and the distance-one sources are excluded in the predecessor by the parent markers. This gives starts $(0,7)$ or $(1,8)$. The second choice moves to the first in one further step as in Section 11. The argument never calls for a negative start.
+
+Split at the exceptions. Every ordinary interval consists of a portion of length at most $G_N$ followed by an alternating portion of length at most $L_N$. On the latter none of $01,03,12,14$ occurs. The number of actual occurrences of their union is at least $N^\beta$ by Section 12. It is at most the number of exceptions plus $(1+G_N)$ times the number of ordinary intervals. This proves the first inequality.
+
+By Section 6, $24$ is free at least $cN-O(1)$ times for an absolute $c>0$. Every such occurrence outside the exceptions belongs to an alternating portion. This gives the second inequality. Shortening with a prescribed $T$ converts its free count into an actual count at fixed cost.\hfill$\square$
+
+\hdr{Reading the inequalities.}
+If $H_N\le N^{\beta/2}$ at a large horizon, then at that same horizon there is a gap of length $\gg_T N^{\beta/2}$ and an alternating interval of length $\gg_T N^{1-\beta/2}$. The locations need not be close. One can decrease $\beta$ to be less than one.
+
+\newpage
+\sect{16\quad Exact alternation in a logarithmic window}
+For every $0<\epsilon<1$ there exist $c,\delta>0$ with the following property. For all sufficiently large $N$ put $b=2\lfloor c\log N/2\rfloor$. Among the first $N$ turns at least one of the following holds.
+\begin{enumerate}
+\item Some adjacent pair within $[0,b+1]$ or the fixed set $0279$ occurs in at least $N^\delta$ actual rows.
+\item Both of the following intervals exist. On one of length at least $N^{1-\epsilon}$ the free masks restricted to $[0,b-2]$ are \emph{exactly} the two parity classes in alternation. On another of length at least $N^\delta$, the even sites through $b-2$ are never all free together.
+\end{enumerate}
+
+\hdr{The moving endpoint.}
+In Section 14 replace 6 by $b$ and 4 by $b-2$. Launch with all even sites through $b-2$ free. The preceding row misses all even sites through $b$. Exclude free adjacency through $b+1$, and the two free sets of marker starts $(b-5,b)$ and $(b-4,b+1)$. Again the first wrong zero can only be at $b$. Blocking $b-1$ requires $b+1\in U$. Blocking $b+1$ requires $b+3\in U$ or $b+2\in W$. The former gives the second pair of starts at the preceding turn. In the latter case $b+2$ is free since $W$ misses $b+1,b+3$ and $U$ misses $b,b+4$. This gives the first pair. Thus the alternation persists, exactly as before.
+
+\hdr{Uniform costs.}
+Write $S$ for the largest individual actual count in item 1. The number of exceptions is at most $2^{C b}(1+S)$ by moving the boundary markers outward once and then to $0279$ in $O(b)$ shifts with constant cost per shift and $2^{O(b)}$ short words. The factor for the number of adjacent pairs is absorbed. By Sections 7 and 11 applied to the even sites, the launch count is at least $N2^{-C b}-2^{C b}(1+S)$, increasing the absolute $C$ if needed.
+
+If $S<N^\delta$, the argument of Section 15 gives a longest waiting time plus one at least a constant times $N^{\beta-Cc-\delta}$, and a longest alternating time plus one at least a constant times $N^{1-2Cc-\delta}$. Take $Cc,\delta<\min(\epsilon,\beta)/8$ with $\beta<1$. Both bounds then have slack, proving the result.\hfill$\square$
+
+\newpage
+\sect{A1\quad Counting mixed pairs in five columns}
+We prove the two implications in Section 11 by refining the earlier two-list argument. Write sets of columns as digit strings and put
+\[
+ \Pset=\{01,03,12,14\},\qquad
+ D_N=\#\{0\le t<N:\exists P\in\Pset,\ P\subseteq F_t\}.
+\]
+\hdr{Three auxiliary exclusions.}
+We claim $f_N(S)=O(1+D_N)$ for $S=057,168,079$, in this order. Use shortening from Section 1 on columns $0,\ldots,10$ to get an earlier row $X$ with exactly the indicated zeros there. Let $U,V$ be the preceding and following zero sets. Here are sets forced free one or two steps after $X$.
+\begin{center}\small
+\begin{tabular}{cccc}
+\toprule
+$S$ & $i$ & $i\notin U$: step $+1$ & $i\in U$: step $+2$\\\midrule
+$057$ & $0$ & $14$ & $03$\\
+$168$ & $1$ & $057$ & $14$\\
+$079$ & $0$ & $168$ & $03$\\\bottomrule
+\end{tabular}
+\end{center}
+For the third column $T$, $N_2(T)$ misses $X$ and $N_1(T)\subseteq N_2(S)\cup\{i\}$ misses $U$. For the fourth column $R$, $N_1(R)$ misses $X$ and $N_2(R)\subseteq N_2(S)\cup N_1(\{i\})$ misses $V$. Thus bounded multiplicity, allowing two endpoint exceptions, proves the claim by induction. Call turns counted by $D_N$ or with $079$ free defects. There are $O(1+D_N)$ of them.
+
+\hdr{Alternation.}
+In any remaining interval, once $02$ is free, the following phases alternate until the end. In $E$, $02$ is free and sites $1,3$ blocked. In $O$, $1$ is free and sites $0,2,4$ blocked. Indeed $02$ free excludes $0,2$ in the preceding row. Together with $3$ blocked now this frees $1$ next. Conversely an $E,O$ pair frees $02$. All blockages follow from $\Pset$.
+
+\hdr{Before alternation.}
+Use the 112 actual zero masks on $0,\ldots,7$ avoiding $\Pset$. Put an edge $(a,b)\to(b,c)$ if the three masks have no knight attack and
+\[
+ c\ \cup\ \big(\{0,\ldots,5\}\setminus(N_1(a)\cup N_2(b))\big)
+\]
+contains neither a pair in $\Pset$ nor $02$. This is a subset of the free set for the last row, so each part before alternation gives a walk. There are 804 states with outgoing edges and 6576 edges. The 43 states on cycles have second masks in
+\[
+ \mathcal C=\{04,047,05,15,16,2,25,26,27,256,257,267,2567\}.
+\]
+Among these states, a second mask $04$ or $047$ can only lead to another such mask. The finite check in \texttt{mixed.py} uses return by a nonempty walk to test cycle membership.
+
+\newpage
+\sect{A2\quad Many test words of the same length}
+\hdr{Discarded turns.}
+A state outside the cycles occurs at most once per walk. Discard its turns, the initial and terminal turns of each walk, all defects, the onset of each alternation, both ends of the prefix and twelve turns on either side of every discard just specified. This costs $O(1+D_N)$ turns. Every retained turn, its two predecessors and its next ten turns are either all in established alternation or all on cyclic states before alternation.
+
+\hdr{Test blocks.}
+At length $r$ list in increasing order all positive words with zeros restricted to even columns, and separately to odd columns. Write $E(i)$ and $O(i)$ for the words with index $i$ starting at zero. In either list the variable positions below the leading bit display the binary digits of $i$, starting at the right. All other bits are ones. The global list of a given parity concatenates these lists over increasing lengths. Ignore $0$, already used.
+
+Choose a subset of $7\le j\le\lfloor(r-8)/2\rfloor$ with gaps at least three. Write $h$ for the sum of its $2^j$. Test the two blocks
+\[
+ E(h+9),E(h+10),E(h+11),\qquad O(h+5),O(h+6),O(h+7).
+\]
+Below omit $h$. Take $r\ge16$ large enough that every test word occurs after both lists through length 14 have been exhausted. Such a cutoff exists by Section 6, since any finite initial segment has bounded word length.
+
+\hdr{The phases of the test words.}
+Suppose all six avoid discarded turns. Only $E(10)$ has a mask in $\mathcal C$. If it occurs before alternation, its mask $04$ forces $04$ or $047$ on the next three turns. Its zeros $8,10,12$ exclude $8,10$ one turn later and $7,9,11$ two turns later. The masks exclude $6$ one turn later and $5$ two turns later. This frees $7,9$ three turns later together with $0$, a defect. Thus all six are in alternation. The even words have a zero at $4$, forcing $E$. The odd words have zeros at $7,9$, forcing $O$ since $E$ would free $079$.
+
+\hdr{Within-list order.}
+At each test word all sites of its own parity below the leading bit are free. Only sites occupied by ones need checking. Write $U,V$ for the rows one and two steps earlier. Columns $0,2$ in $E$ and $1$ in $O$ are free by phase. For $6$ in $E$, sources $4,8$ in $U$ are excluded by phase and the zero at $10$, and $5,7$ in $V$ by the zeros at $4,8$. For $3$ in $O$, sources $1,5$ in $U$ are excluded by phase and the zero at $7$, and $2,4$ in $V$ by phase. For $5$ in $O$, sources $3,7$ in $U$ are excluded by phase and the zero at $9$, and $4,6$ in $V$ by phase and the zero at $7$. Each high hole $p$ has zeros at $p\pm2,p\pm4$ by spacing and the top margin, excluding both sources at each distance. Greed implies all smaller words on that global list have already occurred. In particular each block appears in order.
+
+\newpage
+\sect{A3\quad The order forced by greed}
+For a test word let $P$ be the columns of its parity through $r-2$ and $Q$ the opposite ones through $r-2$. For the actual zero set $X$ the omissions are
+\begin{center}\small
+\begin{tabular}{lcc@{\hspace{12mm}}lcc}
+\toprule
+Word & $P\setminus N_2(X)$ & $Q\setminus N_1(X)$ & Word & $P\setminus N_2(X)$ & $Q\setminus N_1(X)$\\\midrule
+$E(9)$ & $\varnothing$ & $\varnothing$ & $O(5)$ & $3$ & $0$\\
+$E(10)$ & $04$ & $\varnothing$ & $O(6)$ & $1$ & $4$\\
+$E(11)$ & $04$ & $1$ & $O(7)$ & $13$ & $024$\\\bottomrule
+\end{tabular}
+\end{center}
+These entries follow by testing the low bits. No two high holes are two or four columns apart. There are at least two unmodified positions of that parity above the highest hole, so no additional target loses both sources.
+
+Start with whichever of $E(9),O(5)$ occurs earlier. The next turn has all $Q$ free. Indeed the predecessor of the starting word avoids $N_2(X)$, covering $N_1(Q)$ except possibly $3$ for $O(5)$, already excluded by the predecessor's $E$ phase. A required site $r-1$ is covered via $r-3$. The starting word itself has no zeros at distance two from $Q$. By the table and the phase blockages, no wrong site through $r-2$ is free. Hence the next choice is the minimum unused word of the opposite list, provided this minimum has length at most $r$.
+
+Thereafter two successive words of opposite types automatically free the entire next type. A test word one or two steps back excludes all wrong sites through $r-2$ by the table and phases. Thus the starting block continues every other turn, with minima of the other global list in between and immediately after. Indeed the next test word in the starting list is still unused by within-list order and consecutive indexing leaves no intermediate candidate there. All three opposite test words are initially unused, so the first three intervening minima have length at most $r$.
+
+Write $A$ for the first intervening minimum. Require also that the next three successors of $A$ in its global list avoid discarded turns whenever they occur before the starting word. We count this cost below. All counter increments used in the case analysis stay inside a block of eight, so the length and higher bits do not change.
+
+\hdr{If the even block starts.}
+The order begins $E(9),A,E(10),B,E(11)$. Let $x,y$ be the low three counter bits of $A,B$ in the odd list, as integers. At $B$, columns $0,4$ are blocked even though $2,6$ in $E(10)$ are ones. Thus $A$ has a zero at $1$ and at least one at $3$ or $5$, so $x\in\{0,2,4\}$. Likewise $0$ is blocked immediately after $E(11)$, forcing $y$ even.
+
+The successor $x+1$ has a one at $1$ and a zero at $3$ or $5$. Its mask is outside $\mathcal C$. If used earlier, it was in alternation. A zero at $3$ forces phase $O$. A zero at $5$ in this odd-list word also forces $O$, since it excludes $3$ on the next row and the word itself has no even zeros, freeing $1$ two turns later. Thus its bit $1$ could be changed to zero, choosing $A$ instead. Hence it is unspent at $B$, giving $y=x+1$, impossible.
+
+\newpage
+\sect{A4\quad Finishing the count}
+\hdr{If the odd block starts.}
+The order is $O(5),A,O(6),B,O(7),C$. Write $a,b,c$ for the low three counter bits of $A,B,C$ in the even list. Column $0$ is blocked at $O(6)$ and immediately after $C$. Both $O(5)$ and $O(7)$ have ones at $1$, forcing zeros at $2$ in $A,C$. Thus
+\[
+ a,c\in\{0,1,4,5\}.
+\]
+Moreover $b$ cannot be $3$ or $6$. These would free $1$ or $3$, respectively, at $C$ because $B$ has ones at $0,2$ or at $2,4$ and $O(7)$ has ones at $1,3,5$.
+
+Consider successors of $A$ only within the same group $0,\ldots,3$ or $4,\ldots,6$ as $a$. They are at most three steps ahead and change only columns $0,2$. Every one has a zero at $0,2$ or $4$, so any earlier use in alternation would have been in phase $E$, when $A$ was a smaller legal choice. Thus any prior use requires a mask in $\mathcal C$. Of the possible successor values $1,2,3,5,6$, only $2$ and $5$ admit such a mask, as one sees by checking either value of physical bit $6$.
+
+If $a=0$, then $b=1$ and $c=2$ or $3$. If $a=1$, then $b=2$ since $b=3$ is forbidden, and $c=3$. If $a=4$, then $b=5$ since $b=6$ is forbidden, and $c=6$. Finally $a=5$ forces $b=6$. All cases are impossible.
+
+\hdr{Charging discarded turns.}
+Use a length $r$ such that all test words have appeared by time $N-12$. Every choice of $h$ must have a discarded test word or a discarded earlier successor. Test blocks at distinct $h$ are disjoint, including across types since each test word has at least one zero. For blocks avoiding a discarded test word, the minima $A$ are distinct since the starting turns are distinct. A discarded word has at most three possible predecessors at offsets $1$ through $3$ in each global list. Thus each discarded turn can be charged at most seven times.
+
+There are $s=r/2-O(1)$ available high counter positions. The number of subsets with successive gaps at least three satisfies $u_s=u_{s-1}+u_{s-3}$ for $s\ge3$, by separating off the last index. Hence $u_s\asymp\lambda^s$ by induction using $\lambda^3=\lambda^2+1$. We have shown $1+D_N\gg\lambda^{r/2}$. Shortening applied to each pair gives $D_N\le32M_N+64$ by discarding words of length below seven once.
+
+The test uses $r=k$ and the threshold $N-12$ of Section 11. The bounded endpoint cost absorbs the first and last twelve turns. This completes the proof of Theorem I.\hfill$\square$
+
+\hdr{What remains undetermined.}
+The counting charge treats all four pairs together. Even an unbounded total does not single out $01$. Assigning every charge to that pair would require a further argument.
+\newpage
+\sect{B1\quad Masks, order and deletion}
+Throughout Appendix B we use the masks of Section 1. The letters $J_N,D_N,B$ are local to this appendix. We count rows with a mixed pair anywhere in the word, allowing its location to vary.
+\hdr{Editing a row.}
+A free site strictly below the leader can be set to zero. The result is legal and weakly smaller, so it has occurred by this turn. To make arbitrary edits through column $b$ with zeros only at free sites, when $\ell_t\ge b+3$ delete the digit immediately below the leading one, keeping all lower digits in place. The edited word is now strictly smaller, so it occurred earlier.
+
+\hdr{Lengths.}
+For a positive word we can shorten and erase any subset of zeros below the deleted digit. Thus $|X_t|\le 1+\log(t+1)$, also valid at $t=0$. Each of the two previous rows rules out at most $2(1+\log(t+1))$ positions. Since after shortening we may use an arbitrary subset of the free sites below the deleted digit, there are at most $\log(t+1)$ such free sites. Hence
+\[
+ \ell_t\le 6+5\log(t+1).
+\]
+
+\hdr{A test using disjoint pairs.}
+For $n$ fixed disjoint pairs of sites in $[0,l)$, at most
+\[
+ 2N(3/4)^n+O(2^l)
+\]
+rows hit every pair with a zero. Discard words shorter than $l+3$. For the others take all shortened words with arbitrary erasures on the tested sites. The union is contained in the prefix and each direct shortening has multiplicity at most two. In the uniform law on this union, conditional on any previously exposed tested digits, the chance of a zero on the next is at most half, by deletion. Each next pair thus has probability at least $1/4$ of two ones. Multiplying the conditional bounds proves the test.
+
+A pure row has zeros in just one parity, allowing the all-ones word in either list. A mixed row has zeros in both.
+\newpage
+\sect{B2\quad A positive proportion of globally mixed words}
+Let $J_N$ count the first $N$ actual words having at least one displayed zero of each parity, with no restriction on the positions. Then
+\[
+ \liminf_{N\to\infty}J_N/N\ge 1/46.
+\]
+The proof uses the greedy list order. It does not localize the mixed pair to a fixed number of low columns.
+
+\hdr{Good turns.}
+Write $l=\lfloor(\log N)/2\rfloor$. Ignore words shorter than $l+3$ and words with at most one displayed zero, at a total cost $o(N)$. Indeed lengths are $O(\log N)$ by Section B1, so there are only $O((\log N)^2)$ words of the second kind. Allow bounded shifts of these exceptions. Call a remaining turn good if its two preceding actual words are pure of opposite parities, its own word is pure and no site opposite to its own parity is free below the leader. Write $B$ for the number of other turns, including the exceptions. We claim
+\[
+ B\le4J_N+o(N).
+\]
+A mixed word at the turn itself or either preceding turn costs at most $3J_N$. If a pure word with at least two zeros has an opposite free site below the leader, insert a zero at the least such site. The resulting smaller legal word occurred earlier. This map is injective, since the inserted zero is the unique zero of the minority parity. Thus these turns cost at most $J_N$.
+
+It remains to consider pure predecessors of a common parity $p$. Unless a case already charged applies, the free sites in $[0,l)$ are confined to one parity. Thus either the distance-one attacks from the earlier predecessor cover all opposite sites or the distance-two attacks from the later predecessor cover all $p$ sites. Test $n=\lfloor(l-4)/8\rfloor$ targets of the required parity eight apart at least two sites inside the interval. Each of the disjoint source pairs must contain a zero. By Section B1 each test of this form costs at most $2N(3/4)^n+O(2^l)=o(N)$. There are only four choices of the attacking row and parity. This proves the claim.
+
+\hdr{Increasing subsequences.}
+At each good turn, the entire parity of the earlier predecessor is free. Hence the chosen word has that parity, and is the smallest still unused word on its global pure list. In particular all good even choices are strictly increasing even across gaps, and likewise for odd choices. In consecutive good turns the types alternate. Write $G_E$ for the number of good even choices. Let $R$ be the number of maximal runs of bad turns. Each mixed word creates just one bad interval consisting of that word and the next two turns within the prefix. Each single-site insertion exception contributes at most one more run and the remaining exceptions cost $o(N)$. Hence $R\le 2J_N+o(N)$. Since there are at most $R+1$ runs of good turns,
+\[
+ G_E\ge (N-B-R-1)/2\ge N/2-3J_N-o(N).
+\]
+\newpage
+\sect{B3\quad Missing entries in the two ordered lists}
+In each global list of positive pure words, group words of each length at least five by their digits above column three. Each group consists of four consecutive entries. The indicators of a zero at column two in an even group, and at column one in an odd group, read respectively
+\[
+ 1,1,0,0\qquad\text{and}\qquad 1,0,1,0.
+\]
+Every entry earlier in its list than the last good choice has already occurred. Let $b_E,b_O$ count the entries up to the respective last good choices that did not occur on good turns, using the empty initial segment for an absent type. Only all-ones words belong to both lists, so
+\[
+ b_E+b_O\le B-J_N+O(\log N).
+\]
+
+\hdr{Counting obstructions.}
+There are at least $G_E/4-3b_E/4-O(1)$ complete even groups all of whose entries occurred on good turns. Indeed at most three good entries are lost per group touched by a missing good entry, apart from the terminal partial group and short lengths. For each such complete group let $s,t$ be the times of its last two entries. There is no good even choice between them, by increasing order. The intervals $[s-1,t+1]$ for distinct groups are disjoint, since the next group contributes its first two good even choices before its third. Ignore intervals extending beyond the prefix at cost $O(1)$.
+
+At most $R$ intervals meet a bad turn. Indeed a contiguous run of bad turns meeting two such intervals would have to contain the intervening good even choices. In every remaining one the types are $O,E,O,E,O$ and $t=s+2$. Both displayed even words lack a zero at column two. Blocking zero at the middle and last odd turns therefore forces a zero at column one on each of the first two odd turns. These are consecutive choices in the increasing good odd subsequence. In the full odd list, the indicator at column one alternates from length three onwards. There must be a skipped odd-list entry between these choices. Different intervals charge distinct skipped entries, all among the $b_O$ entries counted above.
+
+Consequently
+\[
+ \frac{G_E}{4}\le R+b_O+\frac34 b_E+O(1)
+ \le R+B-J_N+O(\log N)\le 5J_N+o(N).
+\]
+Combining the two bounds for $G_E$ gives $N/2\le23J_N+o(N)$, proving the assertion.\hfill$\square$
+\newpage
+\sect{B4\quad Forcing short odd gaps}
+Let $D_N$ count actual rows containing a pair of zeros at distance one or three. Call a turn defective if its length $\ell_t$ is below $100$ or if
+\[
+ H_t=F_t\cap [0,\ell_t-1)
+\]
+contains such a pair. This interval ends just before the leading digit. Write $B$ for the number of defective turns in the prefix. Then
+\boxeq{B\le 4D_N+O(1).}
+Indeed, select the first offending pair of $H_t$ in lexicographic order and put zeros at its two sites. The result is legal and has already occurred by this turn, by greed. Every zero of the result belongs to $H_t$, so the selected pair is the first offending pair of the result too. At most four inputs give any one result. Short rows cost a fixed constant.
+
+Work within a run of nondefective turns. For a turn $t$ with two predecessors in the run write $U=X_{t-2}$, $V=X_{t-1}$. Then
+\[
+ U\subseteq F_t.
+\]
+Indeed $U$ has no adjacent zeros, and $V$ avoids $N_2(U)$. In particular no point of $U$ can lie strictly between consecutive members of $H_t$.
+
+\hdr{Backward rule.}
+Suppose $a,b$ are consecutive sites of $H_t$ at odd distance. Then
+\boxeq{b=a+5,\qquad \{a,b\}\subseteq U\cap V.}
+The gap is at least five. To block $a+2$ and $a+3$, the set $V$ must hit both $\{a,a+4\}$ and $\{a+1,a+5\}$, since the possible sources in $U$ are interior. The only choice avoiding gaps one and three in $V$ is $a,a+5$. If the gap were at least seven, $a+4$ could not be blocked. Its sources in $U$ are interior, $a+2$ is forbidden in $V$ by the freedom of $a$, and $a+6$ is adjacent to $a+5$ in $V$. For gap five, blocking $a+1$ now forces $a\in U$. Indeed $a-1$ is absent from $V$ by adjacency or the boundary, and $a+3$ is absent by freedom of $b$. Reflection gives $b\in U$.
+
+In particular any two sites of $H_t$ five apart obey the rule, since each intervening site would have a forbidden gap to one endpoint.
+\newpage
+\sect{B5\quad The leftmost gap of five}
+Set $G_t=\{a:\{a,a+5\}\subseteq X_t\}$. By the backward rule, within each run after the first two turns,
+\[
+ G_t\subseteq G_{t-1}\cap G_{t-2}.
+\]
+Every mixed actual row at such a turn gives an odd gap between consecutive members of $H_t$ and therefore $G_{t-1}\ne\varnothing$. In particular,
+\[
+ J_N\le \#\{t<N:G_t\ne\varnothing\}+3B+2.
+\]
+
+\hdr{An edit with bounded multiplicity.}
+Among nondefective turns with $G_t\ne\varnothing$ put $a=\min G_t$ and $b=a+5$. Count by $C$ those with $b\le\ell_t-3$. Shorten each such word by deleting the penultimate digit. If $a\ge5$, also erase the zero at $a-4$ if present. The site $a-5$ already has no zero by minimality of $a$. If $a<5$, instead erase any zeros at $b+4,b+5$ (these sites are well below the deleted digit). The result occurs at a strictly earlier turn $u$. Its leftmost gap of five still starts at $a$, so it has at most eight preimages, accounting for the deleted bit and at most two erased bits.
+
+\hdr{Where can this result occur?}
+Suppose $u-2,\ldots,u+2$ lie in a single nondefective run and $G_{u+2}\ne\varnothing$. Write $U,V,X,Y,Z$ for their zero sets in order. Both $U,V$ contain $a,b$. Also $G_{u+2}\subseteq G_{u+1}\subseteq G_u$, so the leaders at $u+1,u+2$ lie above $b$.
+
+For $a\ge5$, $a$ belongs to $H_{u+1}$ and $H_{u+2}$ by the two-step inclusion of the preceding page. If $a-5\in Y$, the backward rule at $u+1$ forces $a-5\in X$, impossible. But now $a-3\in H_{u+2}$, a contradiction. Indeed $a-4\notin X$ by the edit, $a-2\notin X$ and $a-1\notin Y$ by $a\in V$, and $a-5\notin Y$ as just proved. For $a<5$ use the same argument to the right of $b$, replacing $a-i$ by $b+i$ throughout. All these sites are below both leaders.
+
+Thus outputs are within two of a defective turn or a prefix boundary, or among the last two nonempty $G$'s of their run after the initial two turns. This costs at most $5B+4+2(B+1)$ indices. Hence $C\le56B+48$.
+\newpage
+\sect{B6\quad When the gap reaches the top}
+Remove the $B$ defective and $C$ editable turns. Set $B'=B+C\le57B+48$. In each remaining contiguous stretch every nonempty $G_t$ consists of a single start $a$ with $a+5=\ell_t-2$. After the first two turns the nonempty sets form an initial segment (possibly empty), all with the same $a$, by nesting. Call this segment $I$.
+
+\hdr{Propagation downwards.}
+Take $s=9$. For any $i$ with $i,\ldots,i+2s$ in $I$, the row at $i$ has zeros at
+\boxeq{a,\ a-4,\ a-8,\ \ldots,\ a-4s.}
+Indeed suppose $j=a-4h$ is present on every row of $[i,i+2s-2h]$, as holds for $h=0$. For $h<s$ take any three consecutive such rows with zero sets $U,V,X$. Since $j\in X$, the site $j-3$ must be blocked on the third turn. Here $j\ge5$ by the length cutoff. Of the four possible sources,
+\[
+ j-2\notin U,\qquad j-1\notin V,\qquad j-5\notin V.
+\]
+The first exclusion follows from $j\in V$, the second from nonadjacency in $V$, and the third from uniqueness of the gap of five in $V$, whose start $a$ exceeds $j-5$. Thus $j-4\in U$, proving the induction.
+
+Shorten each such initial row by deleting its penultimate digit, which is zero, and independently erase any subset of the $s+1$ displayed zeros above. All $2^{s+1}$ resulting words occurred earlier. Their length recovers $a$ and the deleted bit is known, so the families belonging to different initial rows are disjoint. There are at most $2^{-(s+1)}N$ such initial rows.
+
+All remaining rows with $G_t\ne\varnothing$ cost at most $B'+(2s+2)(B'+1)$. Combining the estimates gives
+\[
+ J_N\le 2^{-10}N+4800 D_N+O(1).
+\]
+Using Section B3, we conclude
+\boxeq{\liminf_{N\to\infty}\frac{D_N}{N}\ \ge\ \frac{1/46-1/1024}{4800}>\frac1{240000}.}
+This gives a linear bound with unrestricted location. The edit near the top is essential to the argument because a shorter word cannot retain its penultimate digit at its old column.
+
+\newpage
+\sect{C1\quad A weighted bound for two rows}
+\hdr{Two-row lemma.}
+Let $\mathcal B$ be a collection of ordered pairs of integers in $[0,2^k)$ whose two projections are injective. For a fixed $s\in\{1,2\}$ suppose no displayed zero of the first word is at distance $s$ from a displayed zero of the second. Let $F_n$ in this section denote the Fibonacci numbers $F_1=F_2=1$, and put
+\[
+ G(x)=\sum_{n\ge1}\sqrt{F_n}\,x^n,\qquad
+ \rho G(\rho)^2=1,\qquad q=1/\rho,\qquad \alpha=\log q.
+\]
+There is a unique such positive root in the convergence interval, by monotonicity and the bounds in Section C2. Then
+\boxeq{|\mathcal B|\le K_s q^k,\qquad K_s=\frac{2q^{15s}}{1-\sqrt{2}/q},\qquad 1.914605<q<1.914606.}
+The case $s=1$ applies to rows two turns apart, and $s=2$ to consecutive rows.
+
+\hdr{Chains.}
+Encode the zeros of a word in a mask of length $k$. A one in the mask marks a displayed zero. Absent positions are blank, as are the positions of displayed ones. Split each mask into $2s$ chains by residues modulo $2s$. Match a first-mask chain to the second-mask chain shifted by $s$ modulo $2s$. Along any matched pair, rescale positions by $2s$, so the two chains lie at integers and half-integers. An occupied point forbids occupancy at the two nearest points of the opposite chain.
+
+Extend each chain by four blank sites at either end along its own residue class. For an empty residue start the extension at the first nonnegative site of that residue, taking four sites on either side of the cut. Each original site now lies between two padded or original sites of the opposite chain.
+
+\hdr{Clusters and gaps.}
+Group successive occupied points of a single chain whenever their separation is one or two steps. The span $a$ of a cluster includes both endpoints. There are exactly $F_a$ possible interiors, by compositions of $a-1$ into ones and twos. Gaps are the intervening and two end runs of blank sites, each of length $b\ge2$. A completely blank chain has a single gap. Define
+\[
+ W(x)=\frac{\prod_{\rm gaps}\sqrt{F_{b-1}}}{\prod_{\rm clusters}\sqrt{F_a}}.
+\]
+
+For matched compatible chains $x,y$ we have $W(x)W(y)\ge1$. Every occupied point of $y$ lies on an interior bond of a gap of $x$. A whole cluster of $y$ lies in one such gap, since a single occupied point of $x$ excludes two successive sites of $y$. A gap of length $b$ supplies $b-1$ bonds. The clusters it hosts have total span at most $b-1$, so the product of their Fibonacci factors is at most $F_{b-1}$ by $F_{i+j}\ge F_iF_j$ for $i,j\ge1$. Reverse the roles and multiply. The same product inequality holds for the weights of entire masks, defined by multiplying their chain weights.
+
+\newpage
+\sect{C2\quad Summing the weights}
+The generating function of the sum of weights over all chains with end gaps of length at least two is
+\[
+ A(x)=\frac{xG(x)}{1-xG(x)^2}.
+\]
+Indeed, each gap contributes $xG(x)$. The $F_a$ cluster choices have weight $1/\sqrt{F_a}$ each, so a cluster contributes $G(x)$. A chain consists of an initial gap followed by zero or more cluster-gap pairs.
+
+Write $B(x)=xG(x)^2$. The coefficients of $B(\rho x)$ are nonnegative, have zero constant term and sum to one. The coefficients $v_n$ of $1/(1-B(\rho x))$ satisfy $v_0=1$ and
+\[
+ v_n=\sum_{i=1}^n [x^i]B(\rho x)\,v_{n-i}\le1
+\]
+by induction. Multiplying by the numerator gives
+$[x^n]A(x)\le \rho G(\rho)q^n=\sqrt{\rho}\,q^n$.
+The $2s$ padded lengths sum to $k+16s$. At fixed mask length $k$, the sum of weights is thus bounded by $q^{k+15s}$, since four fixed blank sites at each end only restrict the set of chains.
+
+\hdr{Variable lengths.}
+A word of length $\ell\le k$ is determined by its $\ell$-site mask at that length, including the convention for the number zero. Padding up to $k$ extends the final gaps by a total of $k-\ell$ sites. This multiplies the weight by at most $2^{(k-\ell)/2}$ since $F_{n+1}\le2F_n$ for $n\ge1$. The sum of the padded weights over all integers in $[0,2^k)$ is at most
+\[
+ \sum_{\ell=1}^k 2^{(k-\ell)/2}q^{\ell+15s}
+ \ \le\ \frac{q^{k+15s}}{1-\sqrt2/q}.
+\]
+At least one member of each pair has weight at least one. Summing the two weights and using injectivity in each coordinate proves the lemma.\hfill$\square$
+
+\hdr{A rational certificate.}
+For a positive rational argument $x$ at either endpoint $1/1.914605$ or $1/1.914606$, put $D=10^{12}$ and let $L$ be the sum through $n=120$ in $G(x)$ with each square root rounded down to a multiple of $1/D$. Then
+\[
+ L\le G(x)\le U=L+\frac{x}{D(1-x)}+\frac{(3x/2)^{121}}{1-3x/2}.
+\]
+This follows from $F_n\le2^n$. Integer square roots and rational arithmetic in \texttt{fibonacci.py} give $xL^2>1$ at the first point and $xU^2<1$ at the second. Thus the root exists, with the bounds stated above. Moreover $(1.914606)^{10000}<2^{9371}$, so $\alpha<0.9371$.
+
+\hdr{A consequence for growth.}
+In any three consecutive rows, two words of length at most $k$ give a pair at lag one or two. The lemma bounds the total number of such exceptional triples anywhere by $(2K_2+K_1)q^k$. For any fixed $0<\beta<1/\alpha$, among the first $N$ rows at least $2N/3-O(N^{\alpha\beta})$ values exceed $N^\beta$. Use disjoint triples and $k=1+\lfloor\beta\log N\rfloor$. In particular $\beta=1.06$ is allowed.
+
+\newpage
+\sect{C3\quad A pair moves towards the target}
+Let $m\ge1$ have $k$ digits and zero set $S$ of a single parity, with $j=\min S$ and $D=\max S-j$. For the proof of Theorem III assume $\tau(m)\ge N+3$, allowing infinity. All constants here may depend on $D$. Our goal is $N=O_D(q^k)$.
+
+\hdr{Bounded starting column.}
+If $j$ is bounded in terms of $D$, Section 6 gives $f_N(S)\gg_D N-O_D(1)$ by the fixed construction. Shorten on these turns and prescribe zeros on $S$ and ones on $N_1(S)$, at bounded cost. The output at $u$ frees $S$ both at $u$ and at $u+2$, since $X_{u+1}$ avoids $N_2(S)$. Greed puts both values below $m$. The two-row lemma with $s=1$ bounds the number of such $u$ by $K_1q^k$. This proves the claim in this case. If $S$ is empty, the word is always legal, so we apply the same bound to every lag-two pair before $N$.
+
+\hdr{Moving a pair.}
+Write $S_i=\{i,i+2\}$, $b_i=i+2$ and
+$P_i=N_2(S_{i+1})=\{i-1,i+1,\ldots,b_i+3\}\cap\N$.
+Let $G_i$ count turns $t<N$ with $S_i$ free and word length at least $b_i+3$.
+
+For any such turn, shorten to an earlier word $X$ at $u<t$, setting $S_i$ to zeros and $P_i$ to ones where present below the leading bit. Sites above it already have no zeros. This is legal and smaller. There are at most $128$ preimages since $|P_i|\le4$.
+
+At $u+1$, $S_{i+1}$ is free, since $N_1(S_{i+1})\subseteq N_2(S_i)$. If the word $Y$ there has length at least $b_i+4$, we have a turn for $G_{i+1}$. Otherwise $Y$ has no zero at $b_i+4$, and it avoids $N_2(S_i)$ by the zeros of $X$. Together these exclusions cover $N_2(S_{i+2})$. Also $X$ avoids $N_1(S_{i+2})\subseteq P_i$. Therefore
+\boxeq{S_{i+2}\subseteq F_{u+2}\quad\text{whenever the first move is too short.}}
+If the word at $u+2$ has length at least $b_i+5$, it gives a turn for $G_{i+2}$, except possibly at the right endpoint $u+2=N$. Otherwise $Y$ and its successor form a consecutive pair of length at most $b_i+4$. For $0\le i\le j-2$ we have $b_i+4\le k+2$. By the two-row lemma there are $O(q^k)$ such indices $u$, including the possible endpoint exception.
+
+
+Hence for $0\le i\le j-2$,
+\[
+ G_i\le128\big(G_{i+1}+G_{i+2}+O(q^k)\big).
+\]
+
+\newpage
+\sect{C4\quad Finishing near the target}
+We now assume $j>D+1$. We will bound both $G_{j-1}$ and $G_j$ before using the recurrence in Section C3.
+\hdr{Expanding near the target.}
+For a block $L=\{a,a+2,\ldots,b\}$ let $G(L)$ count its free turns before $N$ of length at least $b+3$. From the starting pair at $j$ or $j-1$ perform $D$ expansions. The two possible new blocks are
+\[
+ L_1=\{a-1,a+1,\ldots,b+1\},\qquad
+ L_2=\{a,a+2,\ldots,b+2\}.
+\]
+Before each expansion $a\ge1$. On a counted turn shorten, prescribing zeros on $L$ and avoiding $N_2(L_1)$, with multiplicity at most $2^{2|L|+4}$. The resulting row at $u$ frees $L_1$ at $u+1$ since $N_1(L_1)\subseteq N_2(L)$. If the next word is too short, its length is at most $b+3$, so it has no zero at $b+4$. Now
+\[
+ N_2(L_2)\subseteq N_2(L)\cup\{b+4\},\qquad N_1(L_2)\subseteq N_2(L_1).
+\]
+Thus $L_2$ is free at $u+2$. As before, if this too is short the two consecutive words have length at most $b+4\le k+O(D+1)$. By the two-row lemma, including a possible endpoint exception,
+\[
+ G(L)\le 2^{2|L|+4}\left(G(L_1)+G(L_2)+2^{O(D+1)}q^k\right) .
+\]
+
+\hdr{Stopping at the target.}
+At every leaf $a\le j$ and $b\ge j+D+1$ since the upper endpoint increases at least once per step. If $L$ has the target parity, then $S\subseteq L$. Shorten into a row with zeros on $L$ and avoiding $N_1(S)$, so $S$ is free at $u$ and $u+2$. Otherwise $L$ extends at least one site beyond each end of $S$. Shorten into a row with zeros on $L$ and avoiding $N_2(S)$. As $N_1(S)\subseteq N_2(L)$ and $N_2(S)\subseteq N_1(L)$, $S$ is free at $u+1$ and $u+3$. In either case greed gives two words below $m$ at lag two. The two-row lemma gives $G(L)\le 2^{O(D+1)}q^k$, as only $O(D+1)$ sites are edited.
+
+For the opposite parity case, the two steps to $u+3$ use $X_{u+1}\cap N_1(S)=\varnothing$ and $X_{u+2}\cap N_2(S)=\varnothing$, forced by the zeros on $L$ at $u$. All prescriptions of ones here or above are only needed below the leading bit. At and beyond it there are no zeros. For a singleton $S$ there are no expansion steps, and the same leaf argument applies directly.
+
+The tree has bounded size in terms of $D$ and every edit costs a bounded factor. Thus $G_{j-1}+G_j=O_D(q^k)$. For any fixed integer $R>0$ with $j>R+D$, the recurrence in Section C3 now gives
+\[
+  \max_{j-R\le l\le j}G_l=O_{D,R}(q^k).
+\]
+It remains to show that some suitable starting column in this range is available sufficiently often or that the total prefix is already short.
+
+\newpage
+\sect{C5\quad A starting column independent of the height}
+Use Section 4 with run length two on $[i,i+h)$, where $h$ is a sufficiently large absolute constant. If $M$ counts turns $t<N$ with $\ell_t<i+h+3$, the number of turns without a clean marker in that interval is at most
+\[
+ C(1+M)+N/4.
+\]
+Indeed the exponential term is at most $N/4$ by choosing $h$ large. The replacement of the short-row term at the end of the limiting argument in Section 4 is essential.
+
+Choose $\eta>0$ with $(C+1)\eta<1/8$, then an integer $K$ so large that $2(15/16)^K<\eta/2$. Fix $R=h+8K+20$. By Section C3 we may assume $j>R+D$ and put $i=j-R$.
+
+\hdr{Few short words.}
+If $M<\eta N$, at least $N/2-O(1)$ turns have length at least $i+h+3$ and an actual marker inside this interval. Each contributes to some $G_l$ there. Section C4 bounds their sum by $O_D(q^k)$.
+
+\hdr{Many short words.}
+Otherwise consider triples of successive rows $X,Y,Z$ in the prefix starting with one of these $M$ short words. Outside two endpoint losses and $O(q^k)$ triples, both $Y,Z$ have length at least $j+5$. Indeed if either is shorter it pairs with $X$ at lag one or two, so we use Section C1 at length $j+4\le k+2$.
+
+For $l=i+h+10+8t$ with $0\le t<K$, the short $X$ has no zero in $N_1(S_l)$. Hence $S_l$ is free at $Z$ unless $Y$ has a zero in
+\[
+ N_2(S_l)=\{l-2,l,l+2,l+4\}.
+\]
+These $K$ sets are disjoint below $j$. At most $2N(15/16)^K$ long $Y$ hit every set. Apply the deletion test of Section B1 to four sites at a time, with no short-word exceptions since $Y$ is long. Each group has conditional probability at least $1/16$ to be clear. Every remaining $Z$ contributes to some $G_l$. It follows that
+\[
+ \eta N/2\le 2+O(q^k)+\sum_l G_l=O_D(q^k).
+\]
+This proves Theorem III, since $2^{k-1}\le m$ and $q=2^\alpha$.\hfill$\square$
+
+\newpage
+\sect{Review guide and provenance}
+\hdr{The open step.}
+The conjecture asks whether every nonnegative integer occurs. This is equivalent to simultaneous freedom infinitely often for every finite initial interval of columns. Sufficiency follows from the occurrence principle. For necessity, all positive multiples of $2^k$ require the first $k$ sites to be free. Even for the two lowest columns, Theorem I does not establish this. In Section 13 the exceptional position is variable. In Section 16 the first alternative can involve a pair far from zero. The two positive proportions in Appendix B allow moving positions as well.
+
+\hdr{Independent checks requested.}
+The sharpest points for review are the passage from a finite collection of frequency tests to Section 4, the reverse multiplicity and exponential moment in Sections 9--10, and the skipped successors in Appendix A. In Appendix C the length of a word is its actual displayed length. This matters when an attempted move gives a word too short to continue directly.
+
+\hdr{Reproducibility.}
+From the directory containing this preprint run \texttt{python3 verify.py}. The scripts use only the standard library. The gap tests in Sections 5--6 and the directed graph and low counters in Appendix A are reproducible finite enumerations. Two implementations find the same 43 cyclic states by checking return paths and by computing strongly connected components. Other scripts check the rational bound in Appendix C, examples of the geometry of edits and the first million terms. No numerical prefix estimate is used in the proofs.
+
+\hdr{Sources and credit.}
+\begin{itemize}
+\item Scott R. Shannon, \href{https://oeis.org/A397519}{OEIS A397519}, for the sequence.
+\item Kirill Romashov research project, \href{https://github.com/rkvrkvrkv/a397519-binary-knight/tree/0ef6e7bfa66040fbfe7dadda22b2c622bbfa36f7/parity}{the one-parity preprint} and \href{https://github.com/rkvrkvrkv/a397519-binary-knight/tree/0ef6e7bfa66040fbfe7dadda22b2c622bbfa36f7/uniform-bounds}{uniform bounds}, December 2026. Appendix A refines the earlier two-list argument. The proofs needed here are included.
+\item \href{https://lefttosolve.com/p/oeis-a397519}{Left to Solve, A397519}. We acknowledge @survexman for \href{https://lefttosolve.com/p/oeis-a397519.R1.H1}{the free-column reduction} and @ANaka for \href{https://lefttosolve.com/p/oeis-a397519.R1.H2}{the greedy implication}. The gap approach builds on discussions including notes 2392241 and 2392326 by @brennanmceachran. Section 13 uses the latter contributor's first-change argument and quantitative note, available in the \href{https://lefttosolve.com/api/desk/board?problem=oeis-a397519&since=2469153}{record of notes 2469154--2469156}. Its local formalization does not certify the estimates of this paper.
+\end{itemize}
+
+{\small\color{muted}Version 1. This manuscript consolidates selected results from the project's working drafts. It makes no claim to a complete or formally verified solution.}
+\end{document}
