@@ -1,0 +1,316 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype,tikz}
+\definecolor{sea}{RGB}{0,101,99}
+\definecolor{ink}{RGB}{22,43,69}
+\definecolor{ice}{RGB}{234,246,244}
+\definecolor{muted}{RGB}{65,85,101}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Single-orbit codes and exact matching in graph powers},pdfauthor={Kirill Romashov research project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea} Information theory / Matching channels}
+\fancyhead[R]{\small\sffamily\color{muted} Working paper\enspace\textbar\enspace 13 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted} Kirill Romashov research project\quad$\cdot$\quad Draft for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3.7pt}\setlength{\parindent}{0em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\pdfstringdefDisableCommands{\def\quad{ }}
+\newcounter{partmark}
+\newcommand{\sect}[1]{\stepcounter{partmark}\pdfbookmark[1]{#1}{topic\arabic{partmark}}\section*{\sffamily\color{ink}#1}}
+\newcommand{\hdr}[1]{\par{\sffamily\color{sea}\bfseries #1}\enspace}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\bb}[1]{\bigl\{#1\bigr\}}
+\newcommand{\casehead}[1]{\par{\bfseries\color{ink}#1}\enspace}
+\newcommand{\boxeq}[1]{\begin{center}\colorbox{ice}{\parbox{0.94\linewidth}{\centering\vspace{5pt}\color{ink}$\displaystyle #1$\vspace{5pt}}}\end{center}}
+\linespread{1.108}\newcommand{\rate}{\mathcal R}
+\newcommand{\mask}{\mathcal T}
+\newcommand{\PP}{P_p}
+\newcommand{\Q}{P_q}
+\newcommand{\gap}{\mathcal{D}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\oo}{\otimes}
+\newcommand{\br}[1]{\{0,\ldots,#1-1\}}
+\begin{document}
+{\sffamily\bfseries\fontsize{23}{28}\selectfont\color{ink}
+Single-orbit codes and exact matching\\[3pt] in powers of bipartite graphs\par}
+\vspace{7pt}
+{\large\sffamily\color{sea}Research project of Kirill Romashov\enspace / \enspace 13 December 2026}
+\vspace{10pt}
+
+Given a finite alphabet of allowed pairs, how many pairs of long words can one use if either word must identify the message? Can a single pair generate the whole code by permutations of positions?
+
+\sect{Two constructions}
+Let $G=(X,Y,E)$ be a finite bipartite graph with an edge. In $G^{\oo n}$ the two parts are $X^n,Y^n$, with adjacency in every coordinate. Write $M_n$ for its matching number. All logarithms are natural. Put
+\[
+ C=\lim_{n\to\infty} n^{-1}\log M_n=\sup_b b^{-1}\log M_b.
+\]
+The limit follows from $M_{j+k}\ge M_jM_k$ and the elementary superadditivity lemma. A code is a set of allowed pairs with both projections injective.
+
+\hdr{Theorem A.}
+For each length there is an explicit single orbit of simultaneous coordinate permutations forming a code, with rate tending to $C$. Along a sequence of lengths the group can also be transitive on positions. A fixed alphabet permits polynomial-time encoding and decoding.
+
+\hdr{Theorem B.}
+For a fixed $G$, one can compute $M_n$ and index a code of size exactly $M_n$ in time polynomial in $n$. Given a message one recovers its pair, and given either word one recovers its index or detects nonmembership. This second code has no imposed orbit condition.
+
+\hdr{Context.}
+Ahlswede and Cai [1, Theorem 2 and Problem 2, p.~551] ask for explicit capacity-achieving matchings and an orbit construction. Theorem A uses their asymptotic capacity and groups of coordinate permutations allowed to depend on length. It needs no structural decomposition. For Theorem B we combine a matching decomposition with an integer rounding argument and a bound for linear forms in logarithms.
+
+\vfill
+{\small\color{muted}Working manuscript for independent review. Kirill Romashov initiated and directed the project. OpenAI's ChatGPT developed the arguments, code and exposition. Priority and formal verification are not asserted.}
+
+\newpage
+\sect{1\quad A single orbit at every length}
+The setting in [1] is a deterministic channel with a controller. Join $x$ to $y$ when some control state sends $x$ to $y$. Fix one such state for each edge. A matching supplies the input, the control sequence and an output that identifies the message with zero error. Conversely the selected outputs of distinct messages have to be distinct. Thus the finite graph model applies directly.
+
+\hdr{The basic idea.}
+Take any matching of $m$ pairs of length $b$. Concatenate its $m$ pairs once each. Permuting these blocks together gives $m!$ pairs, and the block order can be read from either word. Indeed each input block and each output block identifies its paired index. The rate is at least $(\log m-1)/b$. For $m=M_b$ this already gives capacity along a sequence.
+
+\hdr{All lengths.}
+Let $D=\max(2,|X|,|Y|,|E|)$ and set
+\[
+ b=\max(1,\lfloor\tfrac12\log_D n\rfloor),\qquad
+ k=\lfloor n/b\rfloor,\quad r=n-kb,\quad m=M_b .
+\]
+Find a maximum matching of the $b$-letter graph by augmenting paths, with ties broken in a fixed order. Concatenate $k$ blocks. Give each block label a multiplicity $c_i$ equal to $\lfloor k/m\rfloor$ or $\lceil k/m\rceil$ so that $\sum c_i=k$. Complete the seed with $r$ copies of any fixed edge. Let $S_k$ permute the first $k$ blocks and fix the tail.
+
+\boxeq{\frac{m^k}{(k+1)^m}\ \le\ |\Orb_n|=\frac{k!}{\prod_{i=1}^{m} c_i!}\ \le\ M_n.}
+
+The middle expression is the largest multinomial coefficient with these parameters, by transferring one unit between counts differing by at least two. There are at most $(k+1)^m$ count vectors and their coefficients sum to $m^k$. Each rearrangement is recoverable from either projection, as above.
+
+Since $m\le D^b\le\sqrt n$ for large $n$, $m\log(k+1)=o(n)$. As $kb/n\to1$ and $b\to\infty$, the rate tends to $C$. The block graph has polynomial size. To index the orbit in lexicographic order, count completions after each possible next label by the same multinomial formula. These integers have polynomial bit length. This proves the all-length part of Theorem A.
+
+\newpage
+\sect{2\quad Transitivity on positions}
+Block permutations alone preserve offsets inside a block. One additional cyclic action can erase this distinction while keeping the message recoverable.
+
+If $M_1=1$, all edges meet a common vertex. Indeed a pair of edges sharing a left vertex and having distinct right ends forces every other edge to share that left vertex, and the other case is symmetric. Then $M_n=1$. A constant pair and the full symmetric group suffice.
+
+Otherwise fix disjoint edges $(u,v)$ and $(u',v')$. For $b\ge2$ reserve the marker
+\[
+ z_*=\big(u^{b-1}u',v^{b-1}v'\big).
+\]
+Each projection has $b$ distinct cyclic shifts. Remove from a maximum $b$-letter matching every pair whose left or right word is a cyclic shift of the corresponding marker word. At most $2b$ pairs are removed, since each projection is injective. The remaining $m'$ satisfy $M_b-2b\le m'\le M_b$ and $M_b\ge 2^b$.
+
+Choose $k=D^{2b}$ and $n=bk$. Concatenate one marker with $k-1$ ordinary blocks having balanced counts $c_i$. Act with $S_k$ on blocks and, independently, with the cyclic group $C_b$ by the \emph{same} rotation in every block. On the grid of $k$ rows and $b$ columns this direct product is transitive on its $bk$ positions.
+
+\hdr{Why no two messages collide.}
+On either tape the marker is the unique block in its reserved cyclic class. Its position and phase can be read without seeing the other tape. Undo the phase. Each remaining block now determines its label. Thus
+\boxeq{|\Orb_{bk}|=bk\,\frac{(k-1)!}{\prod_i c_i!}.}
+The factor $bk$ counts marker positions and phases. The rate again tends to $C$ by Section 1 since $m'\le\sqrt{k}$ and $b^{-1}\log m'\to C$. The procedure remains polynomial in the displayed length. This completes Theorem A.
+
+\hdr{Scope.}
+The short argument of Section 1 also applies to an allowed relation on any fixed number of tapes if every tape separately determines the message, with capacity defined from maximum matching sizes. For this extension the rate proof is existential if finding the inner matching is hard. A noisy channel would require control of cumulative decoding errors, which the argument does not supply.
+
+\newpage
+\sect{3\quad Minimum expansion and product matchings}
+Discard isolated vertices. In the current graph take the largest nonempty left set $U$ maximizing $|U|/|N(U)|$, let $V=N(U)$, record the induced cell on $U,V$, and delete both. Repeat. This is the familiar block decomposition by minimum expansion [2]. Write $a_i=|U_i|,\ b_i=|V_i|,\ \rho_i=a_i/b_i$.
+
+\hdr{Properties.}
+If the maximum is $\rho$, the nonnegative submodular function $\rho |N(S)|-|S|$ has its zero sets closed under unions. This proves the tie rule. No remaining left vertex becomes isolated, since it could have been added to $U$. No remaining right vertex was adjacent to $U$. The next ratio is strictly smaller, since a set with residual ratio at least $\rho$ could be joined to $U$ without decreasing the ratio. An edge from $U_i$ to $V_j$ therefore has $j\le i$ and $\rho_i\le\rho_j$.
+
+For $S\subseteq U_i$ its neighborhood within the cell has size at least $|S|b_i/a_i$. Hence a supported nonnegative integer matrix exists with row sums $b_i$ and column sums $a_i$. For example, clone every left vertex $b_i$ times and every right vertex $a_i$ times and apply Hall's theorem. Call this the normalized property.
+
+\hdr{Exact formula.}
+Take any list of graphs $G_1,\ldots,G_n$ with local cell sizes $a_{ji},b_{ji}$. For a label word $\alpha$ put $P_\alpha=\prod_j a_{j\alpha_j}$ and $Q_\alpha=\prod_j b_{j\alpha_j}$. Then
+\boxeq{\nu(G_1\oo\cdots\oo G_n)=\sum_\alpha\min(P_\alpha,Q_\alpha).}
+
+Indeed the equal-label blocks have the normalized property by tensoring the supported matrices. Hall's theorem saturates their smaller sides. For a cover, take the whole left block when $P_\alpha\le Q_\alpha$ and the right block otherwise. Every edge from labels $\alpha$ to $\beta$ satisfies $P_\alpha/Q_\alpha\le P_\beta/Q_\beta$. Thus omission of its left end forces inclusion of its right end. This proves the formula by matching and cover of equal size.
+
+For powers this extends the counting argument for starred graphs in [1, Theorem 6]. The same formula gives the term rank of the Kronecker product of the support matrices, in the terminology of [3].
+
+\newpage
+\sect{4\quad The rate and an exact finite correction}
+For repeated $G$ define
+\[
+ F(t)=\sum_i a_i^t b_i^{1-t},\qquad
+ \Lam=\min_{0\le t\le1} F(t),\qquad t_*\in\arg\min F .
+\]
+Take $t=t_*$, let $d_i=\log(a_i/b_i)$, and draw $D'$ with value $d_i$ with probability $a_i^t b_i^{1-t}/\Lam$. With $S_n$ the sum of $n$ independent copies, the product formula gives exactly
+\boxeq{\frac{M_n}{\Lam^n}=\mathbb E\,g(S_n),\qquad
+ g(s)=\min\{\exp((1-t)s),\exp(-ts)\}.}
+The mean is $F'(t)/F(t)$. At a strict endpoint optimum with nonzero derivative, the law of large numbers gives a limit of 1 for the displayed ratio. If the derivative is zero at an endpoint and the variance is positive, the central limit theorem gives $1/2$. For instance at $t=0$ the nonnegative half contributes $1/2+o(1)$ and the negative half outside $[-A,0]$ contributes at most $e^{-A}$. The probability of that fixed interval tends to zero. A constant $D'$ gives $M_n=\Lam^n$ directly.
+
+\hdr{Interior case.}
+Suppose $0<t<1$ and $\sigma^2=\mathrm{Var}(D')>0$. The mean is zero. In the nonlattice case,
+\[
+ \sqrt n\,M_n/\Lam^n\longrightarrow
+ \frac{1/t+1/(1-t)}{\sigma\sqrt{2\pi}} .
+\]
+For support in $d+h\mathbb Z$ with maximal span $h>0$, set $\delta_n=nd\bmod h$ in $[0,h)$. Then
+\[
+ \frac{\sqrt n\,M_n}{\Lam^n}=\frac{h}{\sigma\sqrt{2\pi}}
+ \left(\frac{e^{-t\delta_n}}{1-e^{-th}}+
+ \frac{e^{(1-t)(\delta_n-h)}}{1-e^{-(1-t)h}}\right)+o(1).
+\]
+Section 5 proves both claims. In particular $C=\log\Lam$ in all cases. With an interior nondegenerate optimum one loses exactly $\tfrac12\log n+O(1)$ nats against $nC$. Substitution into Section 1 gives a gap of at most $O(n\log\log n/\log n)$ nats from the optimum for the one-orbit construction.
+
+\newpage
+\sect{5\quad The leading factor}
+Here is a short Fourier argument that treats possible near-periods in the nonlattice case. Write $\phi(u)=\mathbb E e^{iuD'}$. The Fourier transform of $g$ with the negative sign convention is
+\[
+ \widehat g(u)=\frac{1}{(t+iu)(1-t-iu)} .
+\]
+This is integrable. Inversion gives $\mathbb E g(S_n)=(2\pi)^{-1}
+\int_{\mathbb R}\widehat g(u)\phi(u)^n\,du$.
+
+Select two distinct atoms with separation $a>0$ and positive masses $p,q$. Expanding $|\phi|^2$ gives
+\[
+ |\phi(u)|^n\le\exp\{-npq(1-\cos(au))\}.
+\]
+Divide the line into cells centered at $u_j=2\pi j/a$, each of width $2\pi/a$. With $u=u_j+v/\sqrt n$ in the cell, the transformed integrand is bounded by $K(1+j^2)^{-1}e^{-cv^2}$ for some fixed $K,c>0$. This bound is summable and integrable after multiplying the original integral by $\sqrt n$.
+
+If $|\phi(u_j)|<1$, the corresponding scaled integral tends to zero. At a peak with $|\phi(u_j)|=1$, all phases coincide and $\phi(u_j+w)=e^{iu_jd}\phi(w)$ for any one atom $d$. Since $\mathbb E D'=0$,
+$\phi(v/\sqrt n)^n\to e^{-\sigma^2 v^2/2}$. Apply dominated convergence to the differences from these approximants after removing the unit phase. This gives
+\[
+ \sqrt n\,\mathbb E g(S_n)=\frac{1}{\sigma\sqrt{2\pi}}
+ \sum_{j:\,|\phi(u_j)|=1}\widehat g(u_j)e^{iu_jnd}+o(1).
+\]
+In the nonlattice case only zero survives. In the lattice case the peaks are $2\pi\mathbb Z/h$. The continuous periodization $h\sum_{k\in\mathbb Z}g(z+kh)$ has exactly these Fourier coefficients, with absolute convergence. Summing its two geometric tails at $z=\delta_n$ proves Section 4.
+
+\hdr{Example.}
+Take disjoint complete cells of dimensions $2\times1$ and $1\times3$. Here $M_n=\sum_j\binom nj\min(2^j,3^{n-j})$, $h=\log 6$ and $t=\log(3\log3/\log2)/h$. The phases $n\log2\bmod h$ are dense by unique factorization. The leading factor is continuous, periodic and strictly convex inside each period. The scaled sequence has an entire nontrivial interval of limit points.
+
+\newpage
+\sect{6\quad Indexing the optimum}
+The sum in Section 3 has exponentially many terms. For powers of a fixed support we now describe a polynomial-time algorithm for individual messages. The graph and the number $q$ of cells are constants. All choices of order are fixed in advance.
+
+\hdr{Label word and local index.}
+Let $W(l,P,Q)$ be the sum of the contributions of all possible suffixes of length $l$ after a prefix with products $P,Q$. Use
+\[
+ W(0,P,Q)=\min(P,Q),\qquad
+ W(l,P,Q)=\sum_{i=1}^q W(l-1,Pa_i,Qb_i).
+\]
+There are only $O((n+1)^q)$ prefix count vectors and all integers have $O(n+1)$ bits. Memoization gives $M_n=W(n,1,1)$. Counts for successive branches identify the label word $\alpha$ in lexicographic order, and a residual rank in its contribution. Conversely they give the total offset from $\alpha$.
+
+Orient the equal-label block so the input side is smaller, breaking ties in favor of the original left side. Both projections determine $\alpha$ and hence this orientation. The local index is simply the mixed-radix rank of the smaller word. It remains to inject every smaller word into the larger side, respecting all local edges, and to invert this injection efficiently.
+
+\hdr{An elementary step.}
+A chunk of coordinates with cell dimensions $A,B$ in product has the normalized property. Write $[s]=\{0,\ldots,s-1\}$. Whenever $sA\le tB$, there is an edge-respecting injection
+\boxeq{[s]\times X_{\rm chunk}\ \longrightarrow\ [t]\times Y_{\rm chunk}.}
+Indeed a normalized flow scaled to row sum $s$ gives column sum $sA/B\le t$. A deterministic integral maximum flow on the unreplicated chunk graph therefore gives integer edge counts, row sum $s$ and column totals at most $t$. At each vertex put the incident counts in consecutive intervals in a fixed order. The offset within the interval crosses the edge unchanged. This implements the injection and its partial inverse without listing $s$ copies.
+
+\hdr{Composition.}
+Process disjoint chunks in a fixed order carrying the integer state along. A smaller output state set embeds in the next input state set by inclusion. Start and finish with one state. Reverse the steps to decode, rejecting unused intervals or states. All intermediate integers have linear bit length for the schedules below.
+
+\newpage
+\sect{7\quad Balanced and strictly unequal products}
+Write $A_i,B_i$ for the dimensions of each oriented coordinate. The entire product has $\prod A_i\le\prod B_i$.
+
+\hdr{Equality.}
+Count vectors of nonempty balanced subproducts are the nonzero nonnegative integer vectors $z$ with $\prod_i(a_i/b_i)^{z_i}=1$, using cell types in the common orientation. Their coordinatewise minimal elements form a finite set by Dickson's lemma. For completeness, an infinite sequence of nonnegative integers has an infinite nondecreasing subsequence, by either repetition or successive increases. Applying this successively to each coordinate prevents an infinite antichain.
+
+Select a shortest nonempty balanced subvector of the current counts by enumerating count vectors. It is minimal, so its total size is bounded by a constant depending only on the support. Use it as a single chunk with $s=t=1$. The remainder is balanced. Repetition takes polynomial time and requires no knowledge of the constant.
+
+\hdr{Strict inequality.}
+Process coordinates with $A_i=B_i$ separately. For the others put
+\[
+ R=\prod_{A_i>B_i}A_i/B_i,\qquad
+ S=\prod_{A_i<B_i}B_i/A_i,\qquad 1\le R<S.
+\]
+If $R=1$, use single-coordinate injections. Otherwise build the schedule from the two ends. Order each list by its position in the word. At each end group the first $L$ available coordinates, or the whole list if shorter, into one chunk. Keep later coordinates as singletons. Starting from state sizes $u=v=1$, update
+\[
+ \begin{array}{ll}
+  u\gets\lceil uA/B\rceil & \text{from the expanding end},\\
+  v\gets\lfloor vB/A\rfloor & \text{from the contracting end}.
+ \end{array}
+\]
+Here $A,B$ denote chunk products. The second update computes the input capacity when the output capacity is known. Every step meets the required inequality in Section 6.
+
+If $u\le v$ at the join, concatenate the left schedule with the reversed right schedule. Otherwise double $L$, starting at 1, and retry. When at most $2L$ nonflat coordinates remain in the whole problem, use all of them as one chunk with one state on each side. Termination is immediate. The essential question is how large $L$ can get.
+
+\newpage
+\sect{8\quad Why the chunks have logarithmic length}
+Let $\eta>1$ and $B_0$ be the smallest and largest factors in either list, using ratios above one. Let $p,q'$ be the two list lengths. Divide each rounding error by the running exact product. For a list of length at least $L$ the sum of these normalized errors is bounded by
+\[
+ \eta^{-L}\sum_{j\ge0}\eta^{-j}=K\eta^{-L}.
+\]
+Thus $1\le u/R\le1+K\eta^{-L}$ and $1-K\eta^{-L}\le v/S\le1$ when both lists have that length. For any shorter expanding list $u/R\le2$. For a shorter contracting list $v/S=\lfloor S\rfloor/S\ge1/2$.
+
+\hdr{A separation bound.}
+For a fixed finite set of positive rational numbers, the theorem of Baker and W\"ustholz [4] gives a constant $c>0$ such that a nonzero integer linear form in their real logarithms, with coefficients of size at most $n$, has absolute value at least $(n+2)^{-c}$. Apply this to $\log(S/R)>0$. In particular
+\[
+ S/R-1\ \ge\ \log(S/R)\ \ge\ (n+2)^{-c}.
+\]
+The algorithm never computes this constant or takes a numerical logarithm.
+
+Choose a sufficiently large $L_0=O_G(\log(n+2))$, so $K\eta^{-L_0}\le (n+2)^{-c}/4$. If both lists reach $L_0$, the bounds ensure $u\le v$ at $L_0$. To cover the doubling rule and short lists, consider the first tested power of two $L\ge L_0$. If both lists have length at least $L$, the same argument applies. Otherwise a failed join implies $S/R<4$, using the rough bounds just proved. If $p<L$, then $\eta^{q'}\le S<4B_0^L$. If $q'<L$, then $\eta^p\le R<S\le B_0^L$. Either way the total number of nonflat coordinates is $O_G(L)$. Even grouping them all takes logarithmic width.
+
+Every explicit chunk therefore has polynomially many vertices and edges. A polynomial-time maximum-flow algorithm works with capacities of $O_G(n+1)$ bits. Together with Section 6 this proves Theorem B. The exponent can depend strongly on $G$. No practical uniform bound for varying alphabets is claimed.
+
+\newpage
+\sect{9\quad Interpretation and reproducibility}
+\hdr{From forbidden binary patterns.}
+In [5] a word was a subset of bit positions. The relation forbade occupation of both ends of a conflict edge. Closure under the nonconflict relation split the compatibility graph into complete diagonal cells with ordered side ratios. The proof in Section 3 only needs the normalized property and the edge ordering. This permits sparse diagonal cells and arbitrary finite supports. It does not show that a particular greedy walk realizes an extremal matching.
+
+\hdr{A worked example.}
+Use the graph on $\{0,1,2\}$ on each side with edges
+\[
+  (0,0),\quad (1,0),\quad (2,0),\quad (2,1),\quad (2,2).
+\]
+Its cells have sizes $(2,1),(1,2)$, with an extra edge between the cells. Section 3 gives
+\[
+ M_n=\sum_{j=0}^n\binom nj 2^{\min(j,n-j)},\qquad
+ \Lam=2\sqrt{2}.
+\]
+In particular $M_2=6> M_1^2=4$. A maximum two-letter matching is
+\[
+ (00,00),\ (02,01),\ (12,02),\ (20,10),\ (21,20),\ (22,11).
+\]
+Permuting these six blocks once each produces a 720-message orbit of length 12. The two length-12 projections both determine the order. The asymptotic statement uses growing block lengths.
+
+\hdr{Regression tests.}
+The accompanying \texttt{check\_products.py} compares the formula against a separate augmenting-path search on all 511 nonempty $3\times3$ supports through power three, testing 13,110 messages. It also checks all 3,969 pairs of nonempty supports of sizes $2\times3$ and $3\times2$, tests state schedules with nonintegral expansions, and enumerates four small orbits by generators. These finite checks supplement the proofs.
+
+\hdr{Where the ingredients come from.}
+The capacity characterization is due to [1]. The block decomposition is established machinery [2]. The normalized case of the tensor argument is also closely related to [6, Lemma 3.3 and Theorem 2]. The analytic estimates follow from the product count. Only the complexity bound for exact indexing uses [4]. The one-orbit argument is independent of that result. The scope of the priority search is recorded with the source files.
+
+\newpage
+\sect{10\quad An entropy certificate}
+One can also see exactly where equality occurs in the capacity formula of [1]. Let $P$ be any probability law on the edges, with marginals $P_X,P_Y$. Let $i(x)$ and $j(y)$ be the two cell labels. Use the probabilities $p_i=a_i^t b_i^{1-t}/\Lam$ from Section 4. Set $Q_X(x)=p_{i(x)}/a_{i(x)}$ and $Q_Y(y)=p_{j(y)}/b_{j(y)}$. For relative entropy $D$ and Shannon entropy $H$, expansion of the logarithms gives
+\[
+\begin{aligned}
+ \log\Lam-&\,tH(P_X)-(1-t)H(P_Y)\\
+  ={}& t D(P_X\Vert Q_X)+(1-t)D(P_Y\Vert Q_Y)\\
+     &\quad + t(1-t)\,\mathbb E_P\big[d_{j(Y)}-d_{i(X)}\big].
+\end{aligned}
+\]
+The ordering in Section 3 makes the last term nonnegative. Every edge law therefore satisfies
+\[
+  \min(H(P_X),H(P_Y))\le\log\Lam.
+\]
+
+\hdr{An explicit optimizer.}
+Choose a cell with probability $p_i$, then choose an edge in it using its normalized flow divided by $a_i b_i$. The resulting marginals are $Q_X,Q_Y$. Their entropies equal $\log\Lam+(1-t)\mathbb E D'$ and $\log\Lam-t\mathbb E D'$ respectively. The derivative conditions in Section 4 show that their minimum is $\log\Lam$, including at either endpoint.
+
+\hdr{Stability in the interior.}
+If $0<t<1$, both entropies are at least $\log\Lam-\epsilon$, and at least one off-diagonal edge exists, put $\Delta=\min_{i<j}(d_i-d_j)>0$. Then
+\boxeq{P\{i(X)\ne j(Y)\}\le \epsilon/[t(1-t)\Delta].}
+At exact optimality the marginals are forced, and all off-diagonal edges have zero mass. Conversely every coupling of these marginals supported inside the diagonal cells is optimal. The bound also controls each marginal divergence directly, by $\epsilon/t$ and $\epsilon/(1-t)$. Thus the finite matching argument identifies precisely which intercell edges are unnecessary at capacity.
+
+\hdr{Application to a code.}
+Take a uniform message, choose a uniform position independently, and let $P$ be the resulting pair law at that position, averaged over positions. Each entire word has entropy $\log |\mc|$ by injectivity. Entropy subadditivity and then concavity give $H(P_X),H(P_Y)\ge n^{-1}\log|\mc|$. The displayed inequality therefore bounds the mean fraction of positions using cross-cell edges in every code of rate at least $C-\epsilon$.
+
+\newpage
+\sect{11\quad References and checks for readers}
+\small
+\begin{enumerate}
+\item[{[1]}] R. Ahlswede and N. Cai, \href{https://doi.org/10.1109/18.661504}{\emph{Information and Control: Matching Channels}}, IEEE Transactions on Information Theory 44(2) (1998), 542--563. See Theorems 2, 4 and 6, and \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/133.pdf\#page=10}{Section VIII.A, Problem 2, p.~551}.
+\item[{[2]}] M. Kapralov, G. Maystre and J. Tardos, \href{https://theory.epfl.ch/kapralov/papers/matching-coresets.pdf}{\emph{Communication Efficient Coresets for Maximum Matching}}, Section 4, 2021. The block decomposition there is attributed to Goel, Kapralov and Khanna.
+\item[{[3]}] R. A. Brualdi, \href{https://doi.org/10.4153/CJM-1966-017-5}{\emph{Term Rank of the Direct Product of Matrices}}, Canadian Journal of Mathematics 18 (1966), 126--138.
+\item[{[4]}] A. Baker and G. W\"ustholz, \href{https://doi.org/10.1515/crll.1993.442.19}{\emph{Logarithmic forms and group varieties}}, Journal f\"ur die reine und angewandte Mathematik 442 (1993), 19--62. See also the \href{https://webspace.science.uu.nl/~beuke106/diophantine/LinearForms.pdf}{statement in F. Beukers' notes}, Theorem 5.2.3.
+\item[{[5]}] Kirill Romashov research project, \emph{Matching binary strings under local restrictions and greedy digit sequences}, 13 December 2026, Sections 1 and 8. Background for the transfer, with no logical dependence of the proofs above.
+\item[{[6]}] I. I. Bogdanov, F. Petrov, A. Sadovnichiy and F. Ushakov, \href{https://arxiv.org/abs/2603.18253v2}{\emph{Biregular bipartite multigraphs and matchings in tensor products of bipartite graphs}}, arXiv:2603.18253v2 (2026).
+\item[{[7]}] S. Arzumanyan, \href{https://doi.org/10.1016/j.aml.2004.02.009}{\emph{An algorithm for computing the matching capacity}}, Applied Mathematics Letters 18 (2005), 455--461.
+\end{enumerate}
+\normalsize
+\hdr{Questions for independent review.}
+The two main issues are whether Problem 2 was intended to impose a stronger requirement on the group than simultaneous position permutations, and whether an earlier source contains the exact indexing construction. The mathematics here specifies the group, orbit and complexity directly. For the state construction the key checks are the reversed direction of the floor update, the equal-product subcase and the constant dependence in the logarithmic lower bound.
+
+\vfill
+{\small\color{muted}The code is a research implementation. The proofs concern a fixed finite relation and deterministic control. They do not address Shannon capacity for general noisy channels with a single orbit.}
+\end{document}

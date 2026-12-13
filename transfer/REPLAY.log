@@ -1,0 +1,73 @@
+10 3 1165 285 8302816499443200 8302816499443200 PASS
+10 4 121790 3439 1289144584143523800 1289144584143523800 PASS
+10 5 601055 7925 6736218287430460752 6736218287430460752 PASS
+11 3 7454 938 7673688777463632000 7673688777463632000 PASS
+12 3 56349 3284 9254768770160124288000 9254768770160124288000 PASS
+6 3 7 5 297200 297200 PASS
+7 3 16 12 68938800 68938800 PASS
+8 3 51 31 24046189440 24046189440 PASS
+8 4 194 66 116963796250 116963796250 PASS
+9 3 224 90 12025780892160 12025780892160 PASS
+9 4 3529 432 315031400802720 315031400802720 PASS
+n 13 d 3 final prefixes 1944 lex 1086 symmetric 148 residual 527
+roots 527 verified moves 2931 uncovered 0
+n 14 d 3 final prefixes 4356 lex 2430 symmetric 241 residual 1406
+roots 1406 verified moves 13198 uncovered 0
+n 15 d 3 final prefixes 9723 lex 5448 symmetric 438 residual 3504
+roots 3504 verified moves 46270 uncovered 0
+1 7 100 max reductions 0 nontrivial 0
+2 5 100 max reductions 0 nontrivial 0
+3 7 100 max reductions 0 nontrivial 0
+4 6 100 max reductions 0 nontrivial 0
+5 13 100 max reductions 0 nontrivial 0
+6 9 100 max reductions 1 nontrivial 24
+7 10 100 max reductions 2 nontrivial 21
+8 12 100 max reductions 4 nontrivial 65
+9 13 100 max reductions 10 nontrivial 91
+10 3 100 max reductions 6 nontrivial 77
+10 10 100 max reductions 0 nontrivial 0
+10 11 100 max reductions 0 nontrivial 0
+10 12 100 max reductions 0 nontrivial 0
+10 13 100 max reductions 5 nontrivial 81
+10 14 100 max reductions 9 nontrivial 95
+10 15 100 max reductions 10 nontrivial 98
+10 16 100 max reductions 9 nontrivial 98
+10 17 100 max reductions 5 nontrivial 76
+10 18 100 max reductions 0 nontrivial 0
+10 19 100 max reductions 0 nontrivial 0
+10 25 100 max reductions 10 nontrivial 97
+10 53 100 max reductions 5 nontrivial 73
+10 97 100 max reductions 5 nontrivial 73
+10 103 100 max reductions 4 nontrivial 76
+11 14 100 max reductions 7 nontrivial 86
+11 19 100 max reductions 6 nontrivial 85
+12 15 100 max reductions 9 nontrivial 95
+12 21 100 max reductions 9 nontrivial 92
+Verified 2800 physical configurations. Example reductions 10 nontrivial swaps 64
+3x3 nonempty supports 511 powers checked 1533 messages 13110
+different ordered factors 2x3 by 3x2 3969
+sparse [(3, 2), (2, 3)] 1 4
+sparse [(3, 2), (2, 3)] 2 20
+sparse [(3, 2), (2, 3)] 3 88
+sparse [(3, 2), (4, 3)] 1 5
+sparse [(3, 2), (4, 3)] 2 25
+sparse [(3, 2), (4, 3)] 3 125
+rational cells 5 max grouped width 5 450 random round trips
+rational cells 8 max grouped width 2 450 random round trips
+rational cells 24 max grouped width 2 450 random round trips
+double star n 2 size 6 sample 6
+double star n 3 size 14 sample 13
+double star n 6 size 306 sample 30
+double star n 8 size 2274 sample 30
+double star n 50 size 11303273860565036681106 sample 30
+double star n 128 size 1255523586747162786160762427970487359046539566565406077954 sample 30
+noncomplete cells 34 122
+orbit b k marked 2 6 False pairs 720
+orbit b k marked 3 5 True pairs 360
+orbit b k marked 3 7 True pairs 15120
+orbit b k marked 4 4 True pairs 96
+lattice n 40 scaled 2.355931819 leading 3.988114420
+lattice n 271 scaled 3.456469254 leading 4.081754243
+lattice n 1013 scaled 3.871191149 leading 4.102580455
+lattice n 3203 scaled 4.013450161 leading 4.096095739
+ALL CHECKS PASSED

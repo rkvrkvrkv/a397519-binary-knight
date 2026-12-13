@@ -4,6 +4,15 @@ Kirill Romashov · Updated 13 December 2026 · Research notes for independent re
 
 Scott R. Shannon’s binary knight takes the smallest unused nonnegative integer whose right-aligned binary expansion places no two zero cells a chess knight’s move apart. Whether every nonnegative integer appears remains open. [OEIS A397519](https://oeis.org/A397519)
 
+## Two related working papers · 13 December 2026
+
+[Research page and verification package](transfer/) · [Interactive examples](https://romashov-math.ruezhik.chatgpt.site/) · [Обзор по-русски](transfer/Two-Problems-RU.pdf)
+
+- [Disjoint swaps with ten participants](transfer/Petrov-Swaps.pdf) gives a computer-assisted proof of Petrov’s balls conjecture for ten participants and any number of colours. For 11–15 participants it also treats colour counts congruent to ±3 modulo the number of participants.
+- [Single-orbit codes and exact matching](transfer/Matching-Codes.pdf) addresses Ahlswede and Cai’s Problem 2 for deterministic matching channels, interpreting capacity asymptotically. A separate algorithm indexes an exact maximum code for a fixed graph.
+
+Both manuscripts are open for independent review. The [code](transfer/src/) and [certificates](transfer/A397519-Transfer-Verification.zip?raw=true) accompany the proofs. These results leave the general swap conjecture and the A397519 permutation question open.
+
 ## Beyond A397519 · 13 December 2026
 
 **Matching binary strings under local restrictions and greedy digit sequences**

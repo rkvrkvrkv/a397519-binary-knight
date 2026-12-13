@@ -1,0 +1,275 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype,tikz}
+\definecolor{sea}{RGB}{0,101,99}
+\definecolor{ink}{RGB}{22,43,69}
+\definecolor{ice}{RGB}{234,246,244}
+\definecolor{muted}{RGB}{65,85,101}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Disjoint swaps with ten participants},pdfauthor={Kirill Romashov research project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea} Combinatorics / Disjoint swaps}
+\fancyhead[R]{\small\sffamily\color{muted} Working paper\enspace\textbar\enspace 13 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted} Kirill Romashov research project\quad$\cdot$\quad Draft for independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3.7pt}\setlength{\parindent}{0em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\pdfstringdefDisableCommands{\def\quad{ }}
+\newcounter{partmark}
+\newcommand{\sect}[1]{\stepcounter{partmark}\pdfbookmark[1]{#1}{topic\arabic{partmark}}\section*{\sffamily\color{ink}#1}}
+\newcommand{\hdr}[1]{\par{\sffamily\color{sea}\bfseries #1}\enspace}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\bb}[1]{\bigl\{#1\bigr\}}
+\newcommand{\casehead}[1]{\par{\bfseries\color{ink}#1}\enspace}
+\newcommand{\boxeq}[1]{\begin{center}\colorbox{ice}{\parbox{0.94\linewidth}{\centering\vspace{5pt}\color{ink}$\displaystyle #1$\vspace{5pt}}}\end{center}}
+\linespread{1.112}\newcommand{\rate}{\mathcal R}
+\newcommand{\mask}{\mathcal T}
+\newcommand{\PP}{P_p}
+\newcommand{\Q}{P_q}
+\newcommand{\gap}{\mathcal{D}}
+\newcommand{\swap}{\mathbin{\triangle}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\ind}[1]{\mathbf1_{\{#1\}}}
+\begin{document}
+{\sffamily\bfseries\fontsize{23}{28}\selectfont\color{ink}
+Disjoint swaps with ten participants\\[3pt]
+and further cases of Petrov's conjecture\par}
+\vspace{8pt}
+{\large\sffamily\color{sea}Research project of Kirill Romashov\enspace / \enspace 13 December 2026}
+\vspace{12pt}
+
+Ten people hold fifteen balls each. There are ten balls of each of fifteen colours. The initial distribution may be arbitrary. Can everyone get one ball of each colour in a single round of exchanges if each individual ball may move at most once?
+
+We give a computer-assisted proof that this is possible for \emph{every} number of colours when there are ten participants. We also obtain infinite families with larger dimensions. All proof objects and verification programs are supplied separately.
+
+\sect{The result}
+In general there are $n$ participants, $k$ balls per participant, and $k$ colours with $n$ balls each. Write $\mathsf P(n,k)$ for the assertion that disjoint pairwise exchanges suffice for every initial distribution. Define
+\[
+ d(n,k)=\min_{z\in\Z}|k-zn|.
+\]
+\hdr{Theorem.}
+For positive integers $n,k$, the following are sufficient for $\mathsf P(n,k)$. Either condition can also be applied after interchanging $n,k$.
+\boxeq{\begin{gathered}
+ n\le 10,\quad\text{or}\\
+ 11\le n\le15\quad\text{and}\quad d(n,k)\le3 .
+\end{gathered}}
+For $d(n,k)\le2$ there is no restriction on $n$. This last assertion is known, as are the cases with smaller side at most nine [2]. The numerical extension addressed here begins at ten. The general conjecture is left open.
+
+\hdr{Nature of the proof.}
+The numerical parameters entering the certificates are $n$ and $d(n,k)$ only. In particular there is no finite cutoff on $k$. The finite proof is an induction over possible binary matrices, with a universal check over path pairings at each reduction.
+
+\vfill
+{\small\color{muted}Working manuscript for independent review. Kirill Romashov initiated and directed the project. OpenAI's ChatGPT developed the arguments, code and exposition. No priority claim or external certification is made.}
+
+\newpage
+\sect{1\quad From balls to a square binary matrix}
+Write $u(e)$ for the original owner of ball $e$ and $v(e)$ for its colour. The desired involution $\iota$ satisfies that $e\mapsto (u(\iota(e)),v(e))$ is bijective onto $[n]\times[k]$. Here $[n]=\{1,\ldots,n\}$. By replacing $e$ by $\iota(e)$ and exchanging the output coordinates, the assertion is invariant under interchanging owners and colours. This proves transposition symmetry.
+
+\hdr{Auxiliary labels.}
+View balls as edges of a bipartite multigraph between owners and colours. Give each ball an auxiliary label in $[n]$. We require all $n$ labels to appear once at each colour. For each owner $x$ and label $j$, let $B_{xj}$ count balls of owner $x$ with label $j$. The assignment can be chosen so that
+\[
+  B_{xj}\in\{\lfloor k/n\rfloor,\lceil k/n\rceil\}.
+\]
+Indeed split each owner into groups of $n$ incident edges and at most one smaller group. The resulting bipartite multigraph has maximum degree $n$, hence a proper $n$-edge-colouring. To see this directly, pad both parts to equal size, fill the equal total deficits by extra edges to obtain an $n$-regular multigraph, and remove perfect matchings using Hall's theorem. Each full group sees all labels and the smaller group sees each at most once.
+
+Let $m$ be a nearest integer to $k/n$, choosing the larger in a tie. Write $k=mn+\epsilon$, $d=|\epsilon|$ and $s=\mathrm{sign}(\epsilon)$. Then
+\boxeq{B=mJ+sA,\qquad A\in\{0,1\}^{n\times n},\qquad A{\bf1}=A^{\mathsf T}{\bf1}=d{\bf1}.}
+Here $J$ is the all-ones matrix. Take $A=0$ if $d=0$. Each column sum of $B$ is $k$ since every colour uses each label once. We call $A$ the exception matrix following the approach of [2, Section 3.3].
+
+\hdr{The target.}
+If the columns of $A$ can be labelled by owners so that $A$ becomes symmetric, the same is true of $B$. Each ball's label now specifies its destination. For $x\ne y$, pair the $B_{xy}$ balls intended for $y$ with the $B_{yx}$ balls intended for $x$. Leave diagonal balls in place. The pairs are disjoint, and the destination condition holds at every colour. This is the only physical exchange step.
+
+\newpage
+\sect{2\quad What two auxiliary labels can do}
+For a column $i$, denote its set of ones by $C_i$. Fix two columns $i,j$, and put $X=C_i\setminus C_j$, $Y=C_j\setminus C_i$. Then $|X|=|Y|$.
+
+\hdr{Switch lemma.}
+For every actual auxiliary assignment giving $A$, there exists a bijection $\pi:X\to Y$ for which \emph{every} subset $U\subseteq X$ can be exchanged with $\pi(U)$. In the resulting feasible matrix replace the two columns by
+\boxeq{ C_i\swap (U\cup\pi(U)),\qquad C_j\swap (U\cup\pi(U)). }
+Here $\triangle$ denotes symmetric difference. All other columns stay fixed.
+
+\hdr{Proof.}
+For each original colour draw a directed arc from the owner of its $i$-labelled ball to the owner of its $j$-labelled ball. Loops and repeated arcs are allowed. The outdegree minus indegree at $x$ is $B_{xi}-B_{xj}$. Thus the excess and deficit vertices are $X,Y$ in one order or the other, each with absolute imbalance one. Reverse all arcs for $s=-1$.
+
+Pair incoming and outgoing arcs locally, leaving a single unpaired outgoing arc at each excess and a single unpaired incoming arc at each deficit. This decomposes the arcs into directed trails joining $X$ to $Y$ and cycles, with distinct endpoints for the open trails. Let $\pi$ record the trail endpoints. Equivalently, repeatedly remove a directed path from a surplus to a deficit.
+
+On any chosen collection of these trails, interchange auxiliary labels $i,j$ at each original colour represented by a trail arc. The arcs are disjoint as labelled edges. Each colour still sees both labels exactly once. At internal vertices the changes cancel. At each selected endpoint the two counts exchange values. This proves the claim for either sign of $\epsilon$.\hfill$\square$
+
+\hdr{The crucial quantifiers.}
+The matrix alone need not determine the available pairing. For a reduction we choose $i,j$ and prove that \emph{for every} bijection $\pi:X\to Y$ there exists a subset $U$ giving an already justified outcome. The actual pairing is among those checked. We never prescribe a particular pairing to the original configuration.
+
+\newpage
+\sect{3\quad A finite induction for arbitrary multiplicities}
+Call a binary matrix \emph{successful} if every feasible auxiliary assignment producing it can be changed to one with a symmetrizable exception matrix. Success is invariant under independent permutations of rows and columns. These are relabellings of owners and of auxiliary labels. We keep the two parts distinct.
+
+\hdr{Initial matrices.}
+A matrix is symmetrizable precisely when there is a bijection $f$ from columns to rows such that
+\[
+ A_{f(i),j}=A_{f(j),i}\qquad\text{for all }i,j.
+\]
+Our verifier tests this directly by assigning one column at a time and deleting inconsistent choices. For $d=0$ it is automatic. For $d=1$ the matrix is a permutation matrix. For $d=2$ its bipartite graph splits into even cycles. Number rows and columns of each component cyclically so row $i$ meets columns $i,i+1$. Renaming column $j$ by $-j$ makes the condition on a pair of labels that their sum is $0$ or $-1$ modulo the component size, which is symmetric. This recovers the small-residue result of [2].
+
+\hdr{Inductive rule.}
+The certificates for $n\le12$ are lists of pairwise inequivalent matrices. Each entry supplies either a symmetry test or two column indices. For the latter the verifier enumerates all $|X|!$ bijections of Section 2 and checks that for each one a subexchange gives a matrix equivalent to some \emph{earlier} entry. The empty and full choices are unnecessary since they preserve the class. Subsets and their complements yield equivalent matrices by swapping the two columns.
+
+Induction on list position and the switch lemma prove success of every listed class. The proof works whichever integer $m$ and sign $s$ occur. Even unrealizable matrices may be included. Section 4 checks that the lists exhaust all possibilities.
+
+\hdr{Small illustration.}
+Suppose $X=\{a,b\}$ and $Y=\{c,d\}$. If exchanging $a$ with $c$ succeeds and exchanging $a$ with $d$ succeeds, then the entry is justified. There are only two possible partners for $a$. A successful exchange with $c$ alone would leave the case $\pi(a)=d$ unproved.
+
+\newpage
+\sect{4\quad Counting every class exactly once}
+For fixed $n,d$ let $L(n,d)$ count labelled binary matrices with all margins $d$. We compute it independently of the generator of representatives. Fill rows in order. Let $h_j$ count columns with remaining demand $j$, $0\le j\le d$. Choosing $t_j$ of the $h_j$ columns for the current row has multiplicity $\prod_j\binom{h_j}{t_j}$ and results in
+\[
+ h'_j=h_j-t_j+t_{j+1},\qquad
+ t_0=t_{d+1}=0,\qquad\sum_{j=1}^d t_j=d.
+\]
+Sum the weighted recursive counts over $0\le t_j\le h_j$. Start with $h_d=n$ and all other entries zero. The terminal count when all demands vanish is one. A demand exceeding the remaining row count gives zero.
+
+\hdr{Disjointness.}
+The verifier rejects any representative equivalent to an earlier one. It enumerates possible column bijections, splitting the rows into classes according to the bits already examined. Matching classes must have equal sizes. At a leaf the row bijections within classes are arbitrary, giving a factor $\prod_H |H|!$. Identical target columns in a branch are interchangeable, so a grouped choice has multiplicity equal to the number still available in that group.
+
+Intersection profiles of columns are used to prune impossible matches. They are invariant under row and column permutations. Every hash match is checked by the full bijection test. Thus collisions only affect running time. Applying the same procedure to a representative and itself gives its part-preserving automorphism order $a(A)$.
+
+\hdr{Completeness.}
+The orbit of $A$ under $S_n\times S_n$ has size $(n!)^2/a(A)$. For every supplied list the following integer equality holds.
+\boxeq{\sum_{A\ {\rm listed}}\frac{(n!)^2}{a(A)}=L(n,d).}
+Every listed matrix is separately checked for its margins. Disjointness and this equality prove coverage. A second implementation uses nauty to canonicalize the transposed representation, recomputes symmetry, and enumerates exchange subsets in a different order. It agrees on the counts and the validity of all entries.
+
+\newpage
+\sect{5\quad The finite certificates}
+The table gives the numbers of representatives, initial symmetry witnesses, and independently counted labelled matrices. Each line is a separate induction. For $n=10$ the three nontrivial lists contain $724\,010$ classes altogether.
+
+\begin{center}\small
+\begin{tabular}{@{}rr r r r@{}}
+\toprule
+$n$ & $d$ & Classes & Seeds & $L(n,d)$\\
+\midrule
+6&3&7&5&297\,200\\
+7&3&16&12&68\,938\,800\\
+8&3&51&31&24\,046\,189\,440\\
+8&4&194&66&116\,963\,796\,250\\
+9&3&224&90&12\,025\,780\,892\,160\\
+9&4&3\,529&432&315\,031\,400\,802\,720\\
+\midrule
+10&3&1\,165&285&8\,302\,816\,499\,443\,200\\
+10&4&121\,790&3\,439&1\,289\,144\,584\,143\,523\,800\\
+10&5&601\,055&7\,925&6\,736\,218\,287\,430\,460\,752\\
+\midrule
+11&3&7\,454&938&7\,673\,688\,777\,463\,632\,000\\
+12&3&56\,349&3\,284&9\,254\,768\,770\,160\,124\,288\,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\hdr{Example of the strongest list.}
+For $n=10,d=5$ the second checker examines $2\,523\,232$ possible bijections in the nonsymmetric entries. It checks at least one successful subexchange for each. The much larger figure in the last column counts labelled exception matrices. A single such matrix can stand for many initial ball distributions.
+
+\hdr{Translation to the original parameters.}
+For $n=10$, residues $0,\pm1,\pm2$ were dealt with in Section 3. Residues $\pm3$ use the first list for ten, residues $\pm4$ use the second, and $5$ uses the third. For example $k=15$ gives $B=2J-A$ with $d=5$. The same certificate applies to $k=10m+5$ for every $m\ge0$. This accounts for all $k$. For $n=11,12$ the new lists cover both signs of residue three.
+
+\hdr{What is trusted.}
+The replay requires ordinary C++17 and Python integer arithmetic. The graph generator is dispensable for the standalone proof check. Independent implementations and integer totals reduce the risk of a computational error. A proof assistant has not certified the programs.
+
+\newpage
+\sect{6\quad An extremal argument in place of enumeration}
+For $n=13,14,15$ and $d=3$ we need no list of all isomorphism classes. Suppose a counterexample exists. Choose the largest exception matrix $R$ in row-major lexicographic order among feasible auxiliary assignments of that example, allowing all permutations of both parts. Equivalently include relabellings of the original owners. The following restrictions are consequences of maximality.
+
+\hdr{Row order and column heights.}
+Rows are nonincreasing as binary words, with the leftmost bit most significant. For every prefix of $k'$ rows the column sums $h_1,\ldots,h_n$ in that prefix satisfy
+\boxeq{ h_1\ge h_2\ge\cdots\ge h_n. }
+Indeed, fix two columns $i<j$. Pair their exclusive rows using the actual switch lemma. Each row having pattern $01$ must be paired with an \emph{earlier} row having pattern $10$. Otherwise flipping this pair increases the first changed row at column $i$, contradicting maximality. This gives an injection inside each prefix, hence the inequalities.
+
+\hdr{Prefix generation.}
+Begin at height zero. Within each run of equal heights the next row must place its ones before its zeros. Enumerate every such choice with $d$ ones in total, never exceeding $d$ in a column or leaving more demand than there are unfilled rows. Skip rows larger than their predecessor. This includes every possible extremal matrix.
+
+After choosing a prefix discard it if a permutation of its rows and the columns makes it strictly larger. Such a permutation extends to the rest of the matrix. The comparison routine tries next rows in all orders, skipping equal copies. Within groups of columns tied on previous rows, putting ones first gives the best next row and splits each group into two. This greedy refinement is exact because a loss in the current row cannot be recovered in a later row.
+
+\hdr{A stronger test.}
+For each pair $i<j$, enumerate the injections matching every $01$ row of the prefix to a distinct earlier $10$ row. At least one injection must survive. Reject an injection if some subexchange on its matched pairs gives a larger prefix up to permutations. At full length, reject also if a subexchange gives a symmetrizable matrix. All those flips are simultaneously available for the true pairing. No assumption is made about partners outside the prefix.
+
+\newpage
+\sect{7\quad Small strategies for the remaining matrices}
+For an extremal candidate $R$ and a matrix $S$ reached by legal auxiliary switches, either of the following outcomes excludes the candidate.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item Some reordering of $S$ is strictly larger than $R$. This contradicts extremality.
+\item $S$ is symmetrizable. This gives a solution of the original instance.
+\end{itemize}
+
+The certificate supplies a finite ordered list of moves for each surviving $R$. A move is a matrix $S$ and two column indices. For every bijection of their exclusive rows one tests the nonempty proper subexchanges. Some choice must give one of the outcomes above or, after sorting its rows, an earlier matrix in this same list. All successful moves are therefore justified by induction. The last requirement is that $R$ itself occur in its list. This contradicts the assumed counterexample.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Stage of the proof for $d=3$ & $n=13$ & $n=14$ & $n=15$\\
+\midrule
+Final rows appended to prefixes &1\,944&4\,356&9\,723\\
+After the final permutation test &1\,086&2\,430&5\,448\\
+Immediately symmetrizable at that stage &148&241&438\\
+Excluded by the last two-column test &411&783&1\,506\\
+Candidate roots requiring a strategy &527&1\,406&3\,504\\
+Verified move records over all roots &2\,931&13\,198&46\,270\\
+Roots remaining uncovered &0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first four lines concern already pruned prefixes, so these numbers cannot be compared directly to the class counts of Section 5. The verifier regenerates each possible root from scratch, checks every proof record, and rejects repeated, unexpected or missing roots.
+
+\hdr{Proof of the theorem.}
+Sections 1--5 prove all the claimed cases through $n=12$. The extremal contradiction proves $d=3$ for the last three dimensions. The elementary cases and transposition complete the assertion.\hfill$\square$
+
+\hdr{Limit of the argument.}
+A failed finite search at some new size would only show that the chosen strategy was insufficient. A potential counterexample would also have to arise from actual balls and rule out all successful assignments, including assignments without the balancing constraint.
+
+\newpage
+\sect{8\quad From certificates to actual exchanges}
+Here is a constructive implementation for the full-class tables in Section 5. The extremal certificates of Section 7 are used for existence only.
+
+\hdr{Step 1.}
+Read the original colours in owner order. Each physical ball has its own index, even among balls of identical colour. Split the owners as in Section 1. Build a proper auxiliary edge-colouring incrementally. For a new edge $uv$ choose a label $a$ missing at $u$ and a label $b$ missing at $v$. If $a=b$ use it. Otherwise switch the alternating $b,a$ path starting at $u$. This path cannot contain $v$. A path from $u$ to $v$ would have odd length and would have to end with $b$ at $v$, where it is missing. Label the new edge $b$.
+
+\hdr{Step 2.}
+Use the exception matrix to find its representative and carry back the two column indices by the isomorphism. Compute directed paths on owners as in Section 2. Of the available subexchanges take one giving an earlier list entry. Update auxiliary labels. If the current matrix is already symmetrizable, move directly to Step 3. Strict decrease of the list position proves termination.
+
+\hdr{Step 3.}
+Find a symmetrizing bijection and pair opposite shipments as in Section 1. Return the involution of physical ball indices. Every ball is in at most one pair. If both members have the same colour one may remove that exchange, since it has no effect on any owner's colours.
+
+\hdr{Concrete instance.}
+The accompanying example contains 150 labelled balls, ten participants and fifteen colours. The input is listed in ten consecutive groups of fifteen. Ten auxiliary reductions led to a solution with 64 nontrivial exchanges, leaving 22 balls in place after same-colour swaps are removed. A reader can verify it directly by applying the listed disjoint pairs once and checking that each of the ten rows contains exactly the numbers zero through fourteen.
+
+\hdr{Independent validation of the outputs.}
+The sample runner generated 2,800 distributions over 28 choices of dimensions. It checked the involution property and the final colour counts directly. This checks the constructive implementation. The universal claims are proved by the switch lemma and the certificate checks, independently of the sample size. No minimum number of exchanges is claimed.
+
+\newpage
+\sect{9\quad Reproduction and sources}
+\hdr{Standalone replay.}
+Run \texttt{sh run.sh} in the accompanying archive with a C++17 compiler and Python 3. No network connection is needed. The complete run includes the unrelated matching-code tests from the companion manuscript. To inspect just the central $10,15$ case, use the following commands in the directory containing \texttt{cert/}.
+
+\begin{quote}\small\ttfamily
+c++ -O3 -std=c++17 petrov.cpp -o check\\
+./check 10 5 verify cert/10.5.txt 2> replay.log\\
+python3 count.py replay.log
+\end{quote}
+
+The expected last two integers in the output line are both $6\,736\,218\,287\,430\,460\,752$. The line ends in \texttt{PASS}. The files use zero-based indices. Each plain table entry is a graph6 record with the owners first, followed by two column indices or $-1,-1$ for a symmetry check. The extremal strategy files instead use row masks and a two-bit column mask. Their format is documented in the archive.
+
+\hdr{Audit points.}
+The highest priorities for review are the universal quantifier over path pairings, the multiplicity factors in the automorphism counts, and the extension of a prefix improvement to a legal move on a full matrix. The optional second replay uses nauty 2.8.9 [3] for the full-class tables. The standalone checker of Sections 6--7 operates directly on bit masks.
+
+\hdr{Sources.}
+\begin{enumerate}
+\item[{[1]}] F. Petrov, \href{https://mathoverflow.net/questions/325477/resolution-of-multiple-edges}{\emph{Resolution of multiple edges}}, MathOverflow, question 325477 (2019), including the square case due to I. Bogdanov.
+\item[{[2]}] I. I. Bogdanov, F. Petrov, A. Sadovnichiy and F. Ushakov, \href{https://arxiv.org/abs/2603.18253v2}{\emph{Biregular bipartite multigraphs and matchings in tensor products of bipartite graphs}}, arXiv:2603.18253v2 (2026). See Conjecture 1, Theorem 3, Section 3.3 and Remark 4.1.
+\item[{[3]}] B. D. McKay and A. Piperno, \href{https://pallini.di.uniroma1.it/}{\emph{nauty and Traces}}. The program \texttt{genbg} provided the candidate representatives. The mass checks are independent of its completeness.
+\end{enumerate}
+
+{\small\color{muted}The companion manuscript on matching channels concerns edge support. Petrov's question also prescribes multiplicities and a disjoint-swap requirement. A matching in a support product alone does not establish this theorem.}
+\end{document}
