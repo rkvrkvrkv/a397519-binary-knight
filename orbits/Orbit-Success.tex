@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=22pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,unicode-math,booktabs,tabularx,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Correct decoding for a single permutation orbit},pdfauthor={Kirill Romashov research project}}
+\setmainfont{Latin Modern Roman}
+\setsansfont[Scale=0.90]{Noto Sans}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{15283A}
+\definecolor{accent}{HTML}{046B69}
+\definecolor{muted}{HTML}{4A6073}
+\definecolor{pale}{HTML}{EAF5F2}
+\definecolor{rulegray}{HTML}{BCCED1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{accent}\bfseries ORBITAL CODES\quad / \quad CORRECT DECODING}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}14 December 2026\quad · \quad Research draft}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Kirill Romashov research project\quad · \quad For independent review}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.8pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\hd}[2]{\hypertarget{sec#1}{}\pdfbookmark[1]{#2}{s#1}{\sffamily\bfseries\fontsize{18.5}{23}\selectfont\textcolor{accent}{#1}\quad #2\par}\vspace{3pt}}
+\newcommand{\term}[1]{\textcolor{accent}{\sffamily\bfseries #1}\enspace}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\setlength{\parskip}{3pt}#1\end{minipage}}\par\endgroup}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\M}{\mathcal M}
+\newcommand{\W}{\mathcal W}
+\newcommand{\D}{\mathcal D}
+\newcommand{\code}[1]{\textsf{#1}}
+\newcommand{\closeproof}{\hfill\qedsymbol}
+\newcommand{\paperlink}{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/133.pdf}
+\newcommand{\mergenlink}{https://www.gokhanmergen.com/agentic-information-theory/problems/orbital-codes-capacity.html}
+\newcommand{\priorlink}{https://github.com/rkvrkvrkv/a397519-binary-knight/tree/main/transfer}
+\newcommand{\rate}{\tau}
+\newcommand{\eee}{\mathsf e}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\aaV}{\mathbf a}
+\newcommand{\bbV}{\mathbf b}
+\newcommand{\Lagr}{\mathcal L}
+\newcommand{\Agrp}{\mathcal A}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\jump}[1]{\hyperlink{sec#1}{\S#1}}
+\newcommand{\Pc}{P_{\rm c}}
+\newcommand{\BSC}{\operatorname{BSC}}
+\newcommand{\srcM}{https://www.gokhanmergen.com/agentic-information-theory/papers/orbital-codes-bsc-converse.pdf}
+\newcommand{\srcL}{https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/orbital-codes-capacity/2026-12-08-claude-opus-5-5-list-and-rate-distortion.md}
+\newcommand{\GIT}{https://github.com/gokhanmergen/agentic-information-theory/blob/main}
+\begin{document}
+\color{ink}\raggedbottom
+\pdfbookmark[1]{The proposed exponential bound}{opening}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont Correct decoding for a single\\permutation orbit\par}
+{\sffamily\large\color{muted}On the third open question in §VII of Mergen's December draft\par}
+\medskip
+Let \(W\) be a finite discrete memoryless channel of capacity \(C>0\). For a code \(U\) of distinct words of length \(n\), let \(\Pc(U)\) be the best average probability of correct decoding with uniform messages and a single guess. Logs are base two. A single orbit is \(U=vG\) with \(G\le S_n\) permuting coordinates.
+
+\panel{\term{Proposition 1.} For every fixed \(0<R<C\) and all sufficiently large \(n\), there is a single orbit of rate at least \(R\) with
+\[
+                  \Pc(U)\ge 2^{-O(n/\log n)}.
+\]
+For any \(g>0\) take \(\max\{0,C-g\}<R<C\). This rules out a uniform exponential upper bound on success for all orbits at rates above \(C-g\).}
+
+\term{Direct proof.} Pick \(R<r<C\). Put \(b=\lfloor (\log n)/(2r)\rfloor\), \(m=\lfloor 2^{br}\rfloor\) and \(k=\lfloor n/b\rfloor\). By the ordinary channel coding theorem, there are \(m\) distinct length-\(b\) words with a decoder correct with probability at least \(1/2\) on each word, for all large \(b\). One can start at any rate between \(r\) and \(C\) and expurgate the worse half.
+
+Arrange \(k\) blocks using these \(m\) words with multiplicities differing by at most one. Let \(S_k\) permute the blocks and fix a constant tail. This is a single coordinate-permutation orbit. The balanced multinomial coefficient is maximal, so
+\[
+  \log |U|\ge k\log m-m\log(k+1)=nr-o(n),\qquad m\le\sqrt n .
+\]
+Decode the blocks separately. If the decoded tuple is inadmissible, return a fixed member of \(U\). Every tuple is recovered whenever all blocks are correct, an event of probability at least \(2^{-k}\) by memorylessness. This proves the claim.\closeproof
+
+\term{Connection with the project.} A decoder returning at most \(L\) candidates gives \(\Pc\ge (1-P_{\rm list\ error})/L\) by a random guess in the list and derandomization. Thus Claim 2 of the \href{\srcL}{8 December project note} already implies a zero exponent. That note uses the same block-permutation idea. The proof above needs only the ordinary coding theorem.
+
+\term{Quantitative version.} If the inner words have maximal error at most \(2^{-bE}\), \(E>0\), replace \(2^{-k}\) by \((1-2^{-bE})^k\). With the same choice of \(b\) this gives \(-\log\Pc=O(n^{1-E/(2r)}/\log n)\).
+
+\term{Scope.} For the binary symmetric channel this addresses the proposed strengthening in \href{\srcM\#page=27}{§VII, item 3}. It is compatible with Theorem 1's claim \(\Pc\to0\). It settles neither the exact reliable rate nor the question on overlapping unions. Pages 2--5 give separate refinements.
+\vfill
+{\small\color{muted}Kirill Romashov initiated and directed this project. OpenAI's ChatGPT developed the proofs, code and exposition. Unrefereed draft. No priority claim or Lean verification is asserted.}
+\newpage
+\hd{1}{The exponent for a finite channel}
+Write \(\mathcal X,\mathcal Y\) for the alphabets, with \(q=|\mathcal X|\ge2\). For \(0<R<\log q\), let
+\[
+ S_n(R)=\max_{G\le S_n,\ v\in\mathcal X^n:\ |vG|\ge2^{nR}} \Pc(vG).
+\]
+The maximum is nonempty for large \(n\) by the balanced type class. For a joint distribution \(J=PV\) on \(\mathcal X\times\mathcal Y\) write \(P=J_X\), \(Q=J_Y\), \(I_J=I_J(X;Y)\) and
+\[
+ D_J=D(J\Vert P W)=\sum_{x,y}J(x,y)\log\frac{V(y\mid x)}{W(y\mid x)} .
+\]
+Terms of zero mass vanish. A positive mass where \(W=0\) gives infinite divergence. We can restrict to the closed face supported on allowed pairs, where \(D_J\) is continuous.
+
+\panel{\term{Proposition 2.} With \([t]_+=\max(t,0)\),
+\[
+ \lim_{n\to\infty}-\frac1n\log S_n(R)
+   = E(R):=\min_{J:\, H(J_X)\ge R}
+       \left\{D_J+[R-I_J]_+\right\}.\tag{1}
+\]
+The exponent is unchanged if one allows arbitrary codes whose words have a common empirical distribution.}
+
+\term{Why the constraint appears.} Every word in an orbit has the same letter counts. The expression in (1) is the classical correct-decoding objective with the input entropy constraint for distinct words of a single type. The step specific to this note is to realize it with one permutation orbit. The endpoint \(R=\log q\) is excluded since a single type class is smaller than the full alphabet power.
+
+\term{Converse.} Consider any code of size \(M\ge 2^{nR}\) of type \(P\). Then \(M\le |T_P|\le 2^{nH(P)}\), where \(T_P\) is the set of all words with empirical distribution \(P\). Group the correctly decoded input-output pairs by joint type \(J\). Each pair has likelihood \(2^{-n(H_J(Y\mid X)+D_J)}\) under the channel. The number of such pairs for a deterministic decoder is bounded by
+\[
+       \min\left\{ M\,2^{nH_J(Y\mid X)},\ 2^{nH_J(Y)}\right\}.
+\]
+The first term counts outputs for each word. The second counts distinct outputs because a decoder makes one guess. Divide by \(M\) and sum over at most \((n+1)^{q|\mathcal Y|}\) joint types. Thus \(\Pc\le(n+1)^{q|\mathcal Y|}2^{-nE(R)}\).
+
+\term{Boundary at capacity.} By compactness the minimum is attained. It is zero exactly when \(R\le C\), since \(D_J=0\) forces \(J=PW\), and \(I(P,W)\le H(P)\). In particular (1) includes the exact threshold \(|U|\ge2^{nC}\) if \(0<C<\log q\).
+\vfill
+{\small\color{muted}The type estimates used here and below follow by counting sequences with fixed counts via multinomial coefficients and applying Stirling's bounds. References appear on page 5.}
+\newpage
+\hd{2}{Achievability with one orbit}
+\term{An inner code with a guarantee for every word.} Let \(J\) be a joint type of length \(b\) with finite divergence. In the bipartite graph of pairs of type \(J\), the parts \(T_P,T_Q\) have sizes \(N,B\). The degrees \(d,e\) are constant on the two sides by coordinate symmetry, so \(Nd=Be\).
+
+Choose a uniformly random subset of \(2m\le N\) input words. For an included word \(x\), average over its \(d\) neighbors the number of selected inputs adjacent to the neighbor, including \(x\). Call this average the load. Its conditional expectation is
+\[
+ A=1+\frac{(2m-1)(e-1)}{N-1}\le1+\frac{2md}{B}.
+\]
+Some sample has average load at most \(A\). Retain \(m\) words of load at most \(2A\). Loads only decrease. Decode each output uniformly among the retained neighbors, with an arbitrary default if there are none. Each retained word has correct probability at least
+\[
+   s_b=\frac{d\,2^{-b(H_J(Y\mid X)+D_J)}}{2(1+2md/B)}
+\]
+by convexity of the reciprocal. Since \(\log d=bH_J(Y\mid X)+O(\log b)\) and \(\log B=bH(Q)+O(\log b)\), this yields
+\[
+ -b^{-1}\log s_b\le D_J+[b^{-1}\log m-I_J]_+ +O((\log b)/b).\tag{2}
+\]
+
+\term{Choosing the types.} Fix a minimizer \(J_*\) of (1). Mix it with the joint law of a uniform input through \(W\), using weight \(b^{-1/4}\) on the latter. Round the resulting joint probabilities to multiples of \(1/b\) on the allowed support with total mass one. The resulting types \(J_b\to J_*\) satisfy \(H((J_b)_X)\ge R+3b^{-1/3}\) eventually. Indeed concavity gives slack at least \((\log q-R)b^{-1/4}\) before rounding, which changes entropy by \(O((\log b)/b)\). Hence \(m_b=\lceil 2^{b(R+b^{-1/3})}\rceil\) satisfies \(2m_b\le |T_{(J_b)_X}|\) for large \(b\).
+
+\term{Lifting.} Set \(b=\lfloor\sqrt{\log n}\rfloor\), \(k=\lfloor n/b\rfloor\). Apply the balanced block construction on page 1 with \(m_b=n^{o(1)}\). Its rate is at least
+\[
+ \frac{kb}{n}(R+b^{-1/3})-\frac{m_b\log(k+1)}n\ge R
+\]
+eventually. Independent inner decoders give success at least \(s_b^k\) for every tuple. An optimal deterministic decoder does at least as well on average. By (2) and continuity the upper limit of the negative normalized log success is at most \(E(R)\). This proves (1).\closeproof
+\vfill
+{\small\color{muted}The sampling argument is existential. It does not assert efficient construction of optimal finite codebooks. Repetition of the inner words is essential for keeping the loss from balancing negligible.}
+\newpage
+\hd{3}{Noise, symmetry and the choice of length}
+\panel{Two separate restrictions still allow a zero exponent below capacity. One can ask for transitivity on positions at selected lengths, or insist that the old permutations persist at all larger lengths. Page 5 shows what changes when both are imposed.}
+\term{Binary symmetric channel.} For \(0<p<1/2\) write \(h_2\) for binary entropy and \(d_2\) for binary relative entropy. If \(C=1-h_2(p)<R<1\), let \(u\in(0,p)\) satisfy \(h_2(u)=1-R\). Then
+\[
+                      E(R)=d_2(u\Vert p).\tag{3}
+\]
+A uniform input through crossover \(u\) in (1) gives the upper bound. For the other direction, take any code of size \(M\ge 2^{nR}\). For each noise string \(z\), let \(f(z)\) be the fraction of messages decoded correctly under that additive error. Then \(0\le f\le1\) and \(\sum_z f(z)\le 2^n/M\), by counting received words. For \(u<t<p\), the ball of radius \(\lfloor nt\rfloor\) eventually contains more than \(2^{n(1-R)}\) strings and contains the most likely noise strings. Hence
+\[
+   \Pc\le \Pr\{\mathrm{Bin}(n,p)\le nt\}\le 2^{-n d_2(t\Vert p)}.
+\]
+Let \(t\downarrow u\). Thus a single orbit realizes the unrestricted BSC exponent, including zero at and below capacity.
+
+\term{Transitive at selected lengths.} In the lifting argument take \(n=bk\), \(b\to\infty\), \(b=o(\log n)\). Add a simultaneous cyclic shift within every block. The enlarged group is transitive on all \(n\) positions. Its orbit contains the original code and is at most \(b\) times larger. The old decoder therefore retains at least \(1/b\) of its average success. The optimal exponent (1) survives.
+
+Such divisors exist on a set of natural density one. For each fixed \(j\ge2\), integers having no prime divisor in \([j,B]\) have density \(\prod_{j\le p'\le B}(1-1/p')\), tending to zero as \(B\to\infty\) by Euler's product. Choose \(B_j\) making this less than \(1/j\). Take increasing cutoffs \(N_j\) such that at every \(N\ge N_j\) this exceptional fraction up to \(N\) is below \(2/j\) and \(B_j\le\sqrt{\log N}\). Choose also \(N_{j+1}\ge jN_j\). In \([N_j,N_{j+1})\) use any such prime divisor. Up to \(N\) in that interval the discarded proportion is at most \(1/(j-1)+2/(j-1)+2/j\) for \(j\ge3\), by counting the two latest intervals and the earlier prefix.
+
+\term{Nesting alone.} Alternatively, take consecutive stages of \(2^{j^2}+7\) rows of width \(j\). On every prefix permute the complete rows independently within each stage. These groups are nested. For each \(W,R\) use one infinite word, cycling through the inner code of page 3 in each sufficiently late stage. In earlier stages use one constant word. Decode independently. If \(J\) is the current stage, the total log-size loss from balancing is at most \(Jq^J\log(n+1)=o(nJ^{-1/3})\), since \(n\ge(J-1)2^{(J-1)^2}\) for \(J\ge2\). At most \(J-1\) letters are incomplete. The rate slack on page 3 absorbs these losses. The normalized negative log success is bounded above by a length-weighted average of (2) with vanishing weight on any fixed initial segment. This again attains (1).
+\newpage
+\hd{4}{When exponential decay does hold}
+Return to \(\BSC(p)\) with \(0<p<1/2\). Suppose \(G\le S_n\) is transitive on positions and contains a subgroup \(K\) that acts transitively on an \(a\)-set \(A\), \(a\ge2\), and fixes its complement pointwise. Write \(R_n=n^{-1}\log |vG|\).
+
+\panel{\term{Proposition 3.} For uniform messages on \(vG\),
+\[
+       \Pc(vG)\le\left(1-\frac{(2p)^a}{2}\right)^{\frac{n}{a^2}[R_n-2/a]_+}.\tag{4}
+\]
+In particular, if groups are nested by fixing newly added positions and are position-transitive along an unbounded subsequence, any rate bounded away from zero there forces exponentially small success along that subsequence.}
+
+\term{Entropy.} Let \(\mathcal F\) be the distinct images of \(A\) under \(G\). Each position belongs to \(d=a|\mathcal F|/n\) images. Let \(t\) be the fraction on which \(v\) is nonconstant. This fraction is the same for every codeword. For uniform \(X\in vG\), each image has nonconstant restriction with probability \(t\), by symmetry. Thus
+\[
+ dH(X)\le\sum_{B\in\mathcal F}H(X_B)
+ \le |\mathcal F|\big(h_2(t)+1-t+t\log(2^a-2)\big)\le |\mathcal F|(2+at).
+\]
+The first inequality follows by expanding in coordinate order and conditioning each term on all earlier coordinates. Hence \(t\ge R_n-2/a\).
+
+\term{Packing.} Greedily choose disjoint nonconstant images. Each choice removes at most \(ad\) images, so there are at least \(tn/a^2\) choices. The corresponding conjugates of \(K\) are supported on disjoint sets. Acting on \(v\) they generate a Cartesian product subcode with at least two alternatives per chosen set.
+
+\term{Decoding.} Symmetrize an optimal decoder by a uniform element of \(G\) and undo the permutation on its answer. Channel symmetry gives the same success \(\Pc(vG)\) on every word. Restricting to the product subcode bounds it by that subcode's optimal average success, which factors by independence and the maximum-likelihood formula. On each chosen set, with probability \((2p)^a\) every output bit is an independent fair coin unrelated to the input, using the mixture of identity and fair resampling. Conditional success there is at most \(1/2\). Multiplication proves (4). For the subsequence, fix one earlier transitive length \(a>4/\inf R_n\) after discarding any initial low rates. Nesting supplies \(K\) forever. Even lists of size \(2^{o(n)}\) cannot overcome this loss.\closeproof
+
+\vfill
+{\footnotesize\color{muted}\textsf{References.} G. Mergen, \href{\srcM\#page=27}{\emph{Negative Resolution of Ahlswede's Orbital-Codes Question on Every Binary Symmetric Channel}}, §VII.3, draft accessed 14 December 2026. AIT, \href{\srcL}{\emph{List and rate-distortion construction}}, 8 December 2026. G. Dueck and J. Körner, \href{https://doi.org/10.1109/TIT.1979.1056003}{\emph{Reliability function of a discrete memoryless channel at rates above capacity}}, 1979. H.-C. Cheng and B. Nakiboğlu, \href{https://arxiv.org/abs/2002.11414}{\emph{Refined Strong Converse for the Constant Composition Codes}}, 2020.}
+\end{document}

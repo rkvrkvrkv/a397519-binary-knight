@@ -1,0 +1,154 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=22pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,unicode-math,booktabs,tabularx,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={One orbit at every length},pdfauthor={Kirill Romashov research project}}
+\setmainfont{Latin Modern Roman}
+\setsansfont[Scale=0.90]{Noto Sans}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{15283A}
+\definecolor{accent}{HTML}{046B69}
+\definecolor{muted}{HTML}{4A6073}
+\definecolor{pale}{HTML}{EAF5F2}
+\definecolor{rulegray}{HTML}{BCCED1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{accent}\bfseries MATCHING CHANNELS\quad / \quad A SHORT NOTE}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}14 December 2026\quad · \quad Research draft}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Kirill Romashov research project\quad · \quad For independent review}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.8pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\hd}[2]{\hypertarget{sec#1}{}\pdfbookmark[1]{#2}{s#1}{\sffamily\bfseries\fontsize{18.5}{23}\selectfont\textcolor{accent}{#1}\quad #2\par}\vspace{3pt}}
+\newcommand{\term}[1]{\textcolor{accent}{\sffamily\bfseries #1}\enspace}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\setlength{\parskip}{3pt}#1\end{minipage}}\par\endgroup}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\M}{\mathcal M}
+\newcommand{\W}{\mathcal W}
+\newcommand{\D}{\mathcal D}
+\newcommand{\code}[1]{\textsf{#1}}
+\newcommand{\closeproof}{\hfill\qedsymbol}
+\newcommand{\paperlink}{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/133.pdf}
+\newcommand{\mergenlink}{https://www.gokhanmergen.com/agentic-information-theory/problems/orbital-codes-capacity.html}
+\newcommand{\priorlink}{https://github.com/rkvrkvrkv/a397519-binary-knight/tree/main/transfer}
+\newcommand{\rate}{\tau}
+\newcommand{\eee}{\mathsf e}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\aaV}{\mathbf a}
+\newcommand{\bbV}{\mathbf b}
+\newcommand{\Lagr}{\mathcal L}
+\newcommand{\Agrp}{\mathcal A}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\jump}[1]{\hyperlink{sec#1}{\S#1}}
+\begin{document}
+\color{ink}\raggedbottom
+\pdfbookmark[1]{Two quantifiers}{intro}
+{\sffamily\bfseries\fontsize{26}{31}\selectfont One orbit at every length\par}
+\vspace{2pt}
+{\sffamily\large\color{muted}On two quantifiers in Ahlswede and Cai's Problem 2\par}
+\vspace{10pt}
+\term{The question.} In \href{\paperlink\#page=10}{§VIII.A, p.~551 of their 1998 paper}, Ahlswede and Cai ask for explicit matchings attaining capacity, in particular by a permutation orbit. The question neither specifies a family of groups across lengths nor imposes transitivity on positions. In \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/57.pdf\#page=3}{Ahlswede's 1987 definition, §3.11, p.~59}, the group is a subgroup of \(S_n\) at the given length \(n\). This supports allowing the group to vary. Since §IV, (4.1) uses a limit, we give the original orbit construction at every length.
+
+\term{Model.} Fix a finite bipartite graph \(G=(X,Y,E)\) with at least one edge. A pair \((x,y)\) of length-\(n\) words is allowed if \(x_i y_i\in E\) for all \(i\). A matching is a set of allowed pairs for which both projections are injective. For a deterministic matching channel the edges record attainable input-output pairs. Choosing a realizing state for each edge gives a zero-error code.
+
+Let \(M_n\) be the maximum matching size. With logarithms in base two, write
+\[
+           r=M_1,\qquad R_n=\frac{\log M_n}{n},\qquad C=\lim_n R_n=\sup_n R_n .
+\]
+The limit follows from \(M_{n+m}\ge M_nM_m\) by concatenation. An orbit uses the same permutation on both words. Write \(T_n\) for the largest matching orbit when the group is transitive on the \(n\) positions. Transitivity on pairs in an orbit is automatic.
+
+\panel{\term{Conclusions.}
+\begin{enumerate}\setlength{\itemsep}{3pt}\setlength{\parskip}{1pt}
+\item Two fixed permutations \(s,t\) of the positive integers suffice for the original orbit requirement. Use \(H_n=\langle s,t\rangle\cap S_n\), where \(S_n\) fixes all positions above \(n\). One infinite seed per graph gives matching prefixes at all lengths, with rates tending to \(C\).
+\item A different prescribed family is transitive on positions at every length and attains \(C\) along a common set of density one. With at most two position orbits it attains \(C\) through all lengths.
+\item With position transitivity required, the best rates satisfy
+\[
+ \liminf_n\frac{\log T_n}{n}=\log r,\qquad
+ \limsup_n\frac{\log T_n}{n}=C .
+\]
+\item Under nesting \(H_m\le H_n\) for \(m<n\), even transitivity and capacity on the same unbounded subsequence are possible exactly when \(C=\log r\).
+\end{enumerate}}
+\medskip
+\term{A further distinction.} The two permutations in part 1 preserve stages of the tape. If the infinite group \(\Gamma\) itself must be transitive, the rule \(H_n=\Gamma\cap S_n\) has a positive rate loss for every fixed \(\Gamma\) whenever \(C>\log r\), even with fresh seeds. The supremum over such groups is still \(C\). This stronger result is proved separately in Theorem R, §§50a--50g of the longer manuscript. The extended version also shows that the two generators in part 1 can have orders two and three. The four conclusions above are proved on pages 2--5.
+\vfill
+{\small\color{muted}Gökhan Mergen raised the two questions. Kirill Romashov initiated and directed the project. OpenAI's ChatGPT developed the proofs, code and exposition. Unrefereed draft, 14 December 2026. No priority claim or general noisy-channel result is intended.}
+\newpage
+\fontsize{12}{16.3}\selectfont \hd{1}{A single group and a single seed}
+A fixed finite abstract group has bounded orbit sizes in all its actions. For an infinite group one can ask for more than a fixed rule for \(H_n\). We give one action on the positive integers with \(H_n\) obtained by intersection. The group is a B. H. Neumann group, in the form recalled by \href{https://arxiv.org/abs/1910.11722}{Levit and Lubotzky, §2}.
+
+\term{Two generators.} Partition the positive integers into consecutive stages \(j=1,2,\ldots\). Stage \(j\) consists of \(l_j=2^{j^2}+7\) rows of length \(j\), indexed from 0. On all stages at once, \(s\) cyclically advances the rows and \(t\) applies the three-cycle on rows \(0,1,2\). Both preserve offsets inside rows. Since the \(l_j\) are odd, the projection of \(\Gamma=\langle s,t\rangle\) to each row set is alternating. It is the full alternating group since consecutive three-cycles generate it.
+
+Each stage's alternating group is present with support on that stage alone. To see this, commute \(t\) with \(s^{l_j-2}t s^{-(l_j-2)}\). On every later stage the supports of the triples are disjoint, since the lengths increase by at least 3. On stage \(j\) the triples meet only at 0, so their commutator is nonidentity. By induction the earlier projections can be cancelled. Conjugation by \(\Gamma\) now gives a nontrivial normal subgroup of the alternating group on stage \(j\) alone, hence the whole group by simplicity.
+
+Consequently \(H_n=\Gamma\cap S_n\) consists of the independent even permutations of the complete rows of each stage inside the prefix. All other rows are fixed because each contains a point outside the prefix. This family is nested, independent of \(G\), and need not be transitive on positions.
+
+\term{The seed.} In stage \(j\), list the \(M_j\) pairs of a maximum matching of \(G^{\otimes j}\) and repeat cyclically. Either projection identifies every complete row. This is true after any allowed permutation, and a partial row is fixed. Thus every prefix generates a matching orbit.
+
+Among \(k\) complete rows of stage \(j\) the counts are balanced. Hence their orbit has size at least \(M_j^k/(2(k+1)^{M_j})\). Indeed the largest multinomial coefficient is attained by balanced counts and there are at most \((k+1)^{M_j}\) count vectors. Restricting to even permutations costs at most a factor two.
+
+\term{The rate.} If \(J\) is the current stage and \(k_j\) is the number of complete rows of stage \(j\) in the prefix, the log size is at least
+\[
+         \sum_{j\le J} j k_j R_j-J-JD^J\log(n+1),\qquad D=\max(2,|E|).
+\]
+Since \(n\ge(J-1)2^{(J-1)^2}\) and \(\log(n+1)=O(J^2)\), the subtracted terms are \(o(n)\). At most \(J-1\) positions are in an incomplete row. Each fixed initial collection of stages has vanishing weight. Since \(R_j\to C\), division by \(n\) proves the first conclusion. The inner graphs have size \(D^{O(J)}=n^{o(1)}\) for fixed \(G\). Use ordinary matching and multiset indexing. When the rows are all distinct, keep the even orders by tracking inversion parity. With repetition all multiset orders occur.\closeproof
+\newpage
+\hd{2}{Transitivity for almost every length}
+\term{An invariant inner matching.} We first show that a cyclically invariant maximum matching exists on \(b\) coordinates. Use the block decomposition of \href{https://arxiv.org/abs/2011.06481}{Kapralov, Maystre and Tardos, §4}, as in our \href{\priorlink}{earlier working paper}. Discard isolated vertices. In the residual graph repeatedly choose a largest nonempty left set \(U_i\) maximizing \(\rho_i=|U_i|/|N(U_i)|\), put \(V_i=N(U_i)\), and delete both. The ratios strictly decrease, since otherwise the next set could be joined to the current one. No remaining left vertex loses all its neighbors by the same maximality. Remaining right vertices retain all their neighbors.
+
+Write \(a_i=|U_i|,b_i=|V_i|\). Every \(S\subseteq U_i\) has at least \(b_i|S|/a_i\) neighbors inside \(V_i\). Clone each left vertex \(b_i\) times and each right vertex \(a_i\) times. Hall's theorem gives a supported matrix with constant row and column sums. Tensoring these matrices gives Hall's condition from the smaller side on every product of corresponding cells.
+
+For a length-\(b\) label word \(\alpha\), the two sizes are \(A_\alpha=\prod_j a_{\alpha_j}\), \(B_\alpha=\prod_j b_{\alpha_j}\). Take the whole smaller side, breaking ties to the left. The chosen vertices form a cover. Indeed an edge from labels \(\alpha\) to \(\beta\) satisfies \(A_\alpha/B_\alpha\le A_\beta/B_\beta\) because an edge from \(U_i\) to \(V_j\) has \(j\le i\). Thus every edge omitted on the left is covered on the right. Saturating the smaller sides on corresponding products attains the cover size.
+
+For each cyclic orbit of label words choose one representative. Let \(K\) be its stabilizer under shifts, and take one representative from each \(K\)-orbit of positions. On these positions saturate the smaller side. The translates of the positions under \(K\) partition the full word since the action is free. Tensor the translated matchings. All factors have the same size comparison. This matching is \(K\)-invariant and saturates the smaller side. Transport it along the orbit of label words. The resulting union is cyclically invariant and maximum.
+
+\term{Rows.} For \(n=bk\), act by independent cyclic shifts on \(k\) rows of length \(b\) and arbitrary row permutations. The group \(W_{b,k}=C_b\wr S_k\) is transitive on positions. Use the invariant matching above with balanced counts on the \(k\) rows. Either tape determines the ordered list of pairs. Row permutations alone give at least \(M_b^k/(k+1)^{M_b}\) pairs, so the rate tends to \(C\) whenever \(b\to\infty\) and \(b=o(\log n)\). In column order two generators suffice, the ordinary \(n\)-cycle and the swap of the first two rows. Cycle conjugates give all adjacent row swaps, after which undoing the row cycle gives a rotation of one row. For one row use the cycle alone.
+
+\term{Next step.} We exhibit the required divisors on a common set of natural density one, then treat the remaining lengths separately.
+\newpage
+\hd{3}{Density one and the prime obstruction}
+\term{Divisors.} Put \(B(n)=\lfloor\sqrt{\log n}\rfloor\) and \(L(n)=\lfloor\log B(n)\rfloor\) for large \(n\). If a divisor \(b\in[L(n),B(n)]\) exists, use the largest such \(b\) in §2. For \(\sqrt N\le n\le N\) put \(l=L(N)\), \(u=B(\lceil\sqrt N\rceil)\). Eventually \(l^2\le u\). A length failing the test has no divisor in \([l,u]\). Its entire factor \(a\) made of primes at most \(u\) must then be less than \(l\). Otherwise these primes are all below \(l\), and the first partial product reaching \(l\) is below \(l^2\).
+
+Let \(Q\) be the product of primes at most \(u\). Counting numbers \(n=am\) with \(a<l\) and \(\gcd(m,Q)=1\) by complete residue periods and one remainder gives at most
+\[
+           \sqrt N+N\sum_{a<l}\frac1a\frac{\varphi(Q)}{Q}+lQ=o(N)
+\]
+exceptions through \(N\). Indeed \(Q\le u!=N^{o(1)}\), and \(Q/\varphi(Q)\ge\sum_{j\le u}1/j\) by expanding the Euler product. The ratio of the two harmonic sums tends to zero since \(l=O(\log u)\).
+
+\term{Exceptional lengths.} To keep transitivity everywhere, use \(S_n\) on a balanced sequence of \(r\) disjoint edges at the remaining lengths. To keep capacity everywhere with at most two position orbits, instead take \(b=B(n)\), let \(j\) be the largest integer at most \(n/(2(b+1))\) congruent to \(n\bmod b\), and put \(k=(n-(b+1)j)/b\). The lengths \(bk,(b+1)j\) are each \(n/2+O(b^2)\). On them use the product of the two row groups of §2. The product of their matching orbits is a single matching orbit. Both rates tend to \(C\). Use \(S_n\) for any initial exceptions.
+
+\term{Primes.} At any length \(n\), the symmetric group on a balanced sequence of \(r\) matched pairs achieves \(r^n/(n+1)^r\) or more. At prime length \(p\) a transitive group is primitive. If it omits \(A_p\), \href{https://www.renyi.hu/~maroti/base-with-constants-HLM2.pdf\#page=2}{Halasi, Liebeck and Maróti, Corollary 1.3}, give a base of size at most \(\max(\sqrt p,25)\). Its order is at most \(p^{\max(\sqrt p,25)}=2^{o(p)}\).
+
+Otherwise \(p>|E|\) eventually forces a repeated edge in the seed. Swapping the two equal edges changes parity and fixes the seed. All rearrangements therefore occur. Two distinct edges sharing a vertex could be interchanged in violation of injectivity, so the support is a matching. This gives at most \(r^p\) pairs. The lower limit is exactly \(\log r\), and the upper limit is \(C\) by the density-one construction.\closeproof
+
+\panel{For \(E=\{00,01,02,10,20\}\), §2 gives \(M_b=\sum_i\binom bi2^{\min(i,b-i)}\). Bounding by \(2^{b/2}\sum_i\binom bi\) and using the single central term give \(C=3/2\). At primes the limiting rate is \(\log 2=1\).}
+
+\term{Additional consistency.} The constructions in §§2--3 here can choose a fresh seed at each length. The longer manuscript gives a simultaneous version with one fixed infinite seed per graph and the groups prescribed in the original coordinate labels (Theorem O, §§54a--54e). This refinement is separate from the proof of the limits.
+\newpage
+\fontsize{11.7}{15.2}\selectfont \hd{4}{Why nesting matters even on a subsequence}
+\term{A dual bound.} Using the cells of §2 put \(Z(t)=\sum_i a_i^t b_i^{1-t}\). Choose a minimizer \(\theta\) on \([0,1]\), and set \(p_i=a_i^\theta b_i^{1-\theta}/Z(\theta)\). Then \(C=\log Z(\theta)\). Indeed the cover formula of §2 gives the upper bound by replacing each minimum by the weighted geometric mean. For the reverse bound retain the label words with counts within one of \(np_i\), rounded to sum to \(n\). By Stirling's formula their contribution has rate tending to
+\[
+ \mathcal H(p)+\min\left(\sum_i p_i\log a_i,\sum_i p_i\log b_i\right)=\log Z(\theta),
+\]
+where \(\mathcal H\) is entropy. The equality follows since \(\sum_i p_i\log(a_i/b_i)\) is zero at an interior minimum, nonnegative at 0 and nonpositive at 1.
+
+Give mass \(p_i\) uniformly within each cell on either side, obtaining positive distributions on the active letters \(P,Q\). For any edge from cell \(i\) to \(j\),
+\[
+                P(x)^\theta Q(y)^{1-\theta}
+        =2^{-C}(\rho_j/\rho_i)^{\theta(1-\theta)}\ge 2^{-C}.
+\]
+
+\term{A forbidden pattern.} Suppose \(C>\log r\) and nested groups are position-transitive and attain capacity along the same unbounded subsequence. Choose an earlier length \(a\) in it with \(|K|>r^a\), where \(K=H_a\). Take a minimum cover of size \(r\). The left letters outside it form a set \(U\) with neighbors among the \(d\) right cover vertices. Since each active side has size greater than \(r\), we have \(|U|>d\ge1\).
+
+Pick a coloring of the \(a\) places in \(d\) colors with a largest \(K\)-orbit. Its stabilizer is nontrivial since \(|K|>d^a\). Give a moved point a new color. The new stabilizer is strictly smaller, since merging the color back recovers the old coloring. Use \(d+1\) letters of \(U\) as colors. The resulting left pattern has a larger orbit than any possible right pattern opposite it. It cannot occur in a later matching orbit, since \(K\) fixes all other positions and injectivity forces equality of the two stabilizers. Interchanging sides gives a forbidden right pattern.
+
+\term{Propagation.} At a later transitive length take a maximal collection of \(l\) disjoint images of the \(a\) positions. A uniform image meets their union in \(la^2/n\) points on average, hence \(l\ge n/a^2\). The forbidden patterns apply on each image by conjugacy. Set \(\delta=\min(\min_x P(x),\min_y Q(y))\). Each projected set has product probability at most \((1-\delta^a)^l\). Sum the dual bound in product form over the orbit \(\M\) and use Hölder's inequality and injectivity to obtain
+\[
+             |\M|\,2^{-nC}\le (1-\delta^a)^l .
+\]
+This fixed rate loss contradicts capacity, also when \(\theta\) is an endpoint. Conversely if \(C=\log r\), use \(S_n\) and cycle through \(r\) matched edges in a single infinite seed.\closeproof
+\end{document}

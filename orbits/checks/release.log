@@ -1,0 +1,20 @@
+SHA-256 verified for 178 files
+certificate Tail estimates and monotonicity constants: PASS
+analytic_check All 21 two-column tests passed.
+values 47 16123801841550 16123801841550 1 0 0
+threep Independent count maximization for 5..130 and numerical comparisons passed.
+examples PASS.
+nine Explicit 45-coordinate witness has claimed size 9877998794711040
+audit PASS. Ledger checks are not a substitute for re-running the searches.
+cycles Burnside 5 colors: 815151231 pair orbits. Direct counts matched in 495 groups.
+four Two alphabets agree on 546 class maxima. 22658472336 four-letter visits and 154270955 orbits.
+primitive All 43 distinct primitive exceptions verified. 976 subset representatives, 10105 transporters and 12 nontrivial cases.
+witness 49 witnesses checked independently.
+prefix Rational conditional moments on 4 rows, 2,044 cases: PASS
+local_tests PASS
+seeds All projections, shift tests, edge counts and integer lattices verified.
+infinite Theorem R finite checks passed.
+two_three All checks for the two generators passed.
+setwise Finite checks for Theorems U and V passed.
+separation Finite checks for Theorems W and X passed.
+Release check passed. Upper-bound searches and full decoder runs are separate.

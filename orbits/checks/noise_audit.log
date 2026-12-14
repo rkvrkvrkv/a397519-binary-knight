@@ -1,0 +1,3 @@
+Block decoder, synchronized cyclic enlargement and sphere bound: 330 exact BSC tests.
+Local symmetry, entropy, packing and success: 496 orbit-window cases at two noise levels; 186 above simple entropy threshold, 6 constant-window cases.
+All binary type-shell samples through b=5: 12995 exact load checks.

@@ -1,8 +1,18 @@
 # Shannon’s binary knight (OEIS A397519)
 
-Kirill Romashov · Updated 13 December 2026 · Research notes for independent review
+Kirill Romashov · Updated 14 December 2026 · Research notes for independent review
 
 Scott R. Shannon’s binary knight takes the smallest unused nonnegative integer whose right-aligned binary expansion places no two zero cells a chess knight’s move apart. Whether every nonnegative integer appears remains open. [OEIS A397519](https://oeis.org/A397519)
+
+## Orbit codes · 14 December 2026
+
+[Three research drafts, source files and verification package](orbits/) · [BibTeX](orbits/CITATIONS.bib)
+
+- **[One orbit at every length](orbits/Orbit-Answer-EN.pdf)** (5 pages). How much does it matter whether the group is fixed or transitive on positions? In a five-edge example the optimal transitive rate tends to 1 bit along primes and 1.5 bits on a set of lengths of density one.
+- **[A divisor law for transitive matching codes](orbits/Orbit-Divisor-Law.pdf)** (105 pages). The full deterministic argument relates the rate at length $n$ to the divisors of $n$ and includes finite computations.
+- **[Correct decoding for a single permutation orbit](orbits/Orbit-Success.pdf)** (5 pages). A separate note on the probability of correct decoding on noisy channels, including a proposed bound for nested groups.
+
+The drafts are open for independent review. The [13 December matching paper](transfer/Matching-Codes.pdf) remains available in its original form.
 
 ## Two related working papers · 13 December 2026
 

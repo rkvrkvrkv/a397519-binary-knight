@@ -1,0 +1,10 @@
+Cyclic matching: b=1, 511 supports, equality and period counts passed.
+Cyclic matching: b=2, 511 supports, equality and period counts passed.
+Cyclic matching: b=3, 511 supports, equality and period counts passed.
+Cyclic matching: b=4, 511 supports, equality and period counts passed.
+Cyclic matching: b=5, 511 supports, equality and period counts passed.
+n=2, 1 labeled transitive groups, 511 supports, T distribution {1: 33, 2: 478}
+n=3, 2 labeled transitive groups, 511 supports, T distribution {1: 33, 3: 231, 6: 247}
+n=4, 9 labeled transitive groups, 511 supports, T distribution {1: 33, 6: 213, 12: 265}
+n=5, 20 labeled transitive groups, 511 supports, T distribution {1: 33, 10: 213, 20: 18, 30: 247}
+All checks passed: 2555 cyclic comparisons, 1533 prime comparisons.
