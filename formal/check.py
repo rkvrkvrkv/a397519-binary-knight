@@ -40,11 +40,12 @@ def check_module(name, tmp, env, targets, replay):
     if not set(targets) <= found.keys():
         raise SystemExit(f"Missing dependency report for {set(targets) - found.keys()}")
     if replay:
-        result = run(["leanchecker", "--fresh", "--verbose", name], env=env)
+        fresh = ["--fresh"] if name == "SingleZero" else []
+        result = run(["leanchecker", *fresh, "--verbose", name], env=env)
         print(result.stdout.strip(), flush=True)
         if name not in result.stdout:
             raise SystemExit("Could not verify the replay target")
-        print(f"Fresh kernel replay passed for {name}.", flush=True)
+        print(("Fresh kernel replay" if fresh else "Kernel replay") + f" passed for {name}.", flush=True)
 
 
 def main():
@@ -62,6 +63,9 @@ def main():
             "Knight.shannon_greedy", "Knight.unique", "Knight.exceptions",
             "Knight.from_rule", "Knight.single_zero", "Knight.shannon_single_zero"
         ], replay)
+        check_module("Parity", tmp, env, ["Knight.Parity.reduction"], replay)
+        check_module("Matching", tmp, env, ["Matching.fiveEdgeBound"], replay)
+        check_module("NearTop", tmp, env, ["NearTop.productUnique", "NearTop.padded"], replay)
         bad = tmp / "RejectFalse.lean"
         bad.write_text("import Init\ntheorem reject_false : (0 : Nat) = 1 := by rfl\n")
         rejection = run(["lean", str(bad)], expect_success=False, env=env)

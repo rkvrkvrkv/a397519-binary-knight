@@ -10,6 +10,16 @@ Scott R. Shannon’s binary knight takes the smallest unused nonnegative integer
 
 The same source passes Lean 4.33.1 and 4.19.0 with only the standard axioms. The general permutation conjecture is open. Please check the correspondence between the [expanded rule](formal/SingleZero.lean#L745-L754) and the [problem statement](https://lefttosolve.com/p/oeis-a397519).
 
+[Review note on Left to Solve, #2640078](https://lefttosolve.com/api/desk/board?problem=oeis-a397519&since=2640077) · [Interactive examples](https://romashov-math.ruezhik.chatgpt.site/#knight)
+
+## Binary products and short intervals · 15 December 2026
+
+[Research note, 3 pages](notes/2026-12-15/Products-and-Windows.pdf) · [Data, programs and reproduction](notes/2026-12-15/) · [Обзор по-русски](notes/2026-12-15/Knight-Orbits.pdf)
+
+- For 16 binary blocks chosen from 10 and 11, two exhaustive programs find 2,147,515,584 distinct products among 2,147,516,416 unordered pairs, including squares. The conjecture that the relative loss tends to zero is open. [A padded version](formal/NearTop.lean) has exact uniqueness.
+- Assuming Corollary 6 of the divisor-law manuscript, for each sufficiently large $X$ one can find lengths within $O((\ln X)^3)$ above $X$ approximating every rate in $[1,3/2]$. Page 2 gives the precise quantifiers, the version for progressions and a sharper bound.
+- The [additional formal results](formal/#further-lean-files) include the equivalence reducing one-parity occurrence to recurrence of the free pair 0 and 2, and a finite bound on five-edge matchings with explicit swap assumptions. The recurrence and full divisor law remain outside these checks.
+
 ## Orbit codes · 14 December 2026
 
 [Three research drafts, source files and verification package](orbits/) · [BibTeX](orbits/CITATIONS.bib)
@@ -26,6 +36,8 @@ The drafts are open for independent review. The [13 December matching paper](tra
 
 - [Disjoint swaps with ten participants](transfer/Petrov-Swaps.pdf) gives a computer-assisted proof of Petrov’s balls conjecture for ten participants and any number of colours. For 11–15 participants it also treats colour counts congruent to ±3 modulo the number of participants.
 - [Single-orbit codes and exact matching](transfer/Matching-Codes.pdf) addresses Ahlswede and Cai’s Problem 2 for deterministic matching channels, interpreting capacity asymptotically. A separate algorithm indexes an exact maximum code for a fixed graph.
+
+[Bibliographical addendum for the matching paper](transfer/RELATED-WORK.md) · [BibTeX](transfer/RELATED-WORK.bib). Proposition 4.2 of Alman, Li and Pratt already supplies the weighted entropy formula in Sections 4 and 10.
 
 Both manuscripts are open for independent review. The [code](transfer/src/) and [certificates](transfer/A397519-Transfer-Verification.zip?raw=true) accompany the proofs. These results leave the general swap conjecture and the A397519 permutation question open.
 

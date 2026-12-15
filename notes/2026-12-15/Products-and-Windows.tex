@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,unicode-math,booktabs,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{006458}
+\definecolor{ink}{HTML}{152F40}
+\definecolor{graytext}{HTML}{44596C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdfauthor={Kirill Romashov research project},pdftitle={Products of binary words and short windows for matching codes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea}KIRILL ROMASHOV RESEARCH PROJECT}
+\fancyhead[R]{\sffamily\small\color{graytext}15 December 2026}
+\fancyfoot[L]{\sffamily\small\color{graytext}Research note for review\quad /\quad Version 1}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage\quad /\quad 3}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\hd}[1]{{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par}
+\newcommand{\term}[1]{{\bfseries\color{ink}#1}}
+\newcommand{\git}[2]{\href{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/main/#1}{#2}}
+\begin{document}
+\raggedbottom
+\color{ink}
+\hd{Products of binary words and short windows for matching codes}
+\textit{Two questions from the binary knight and orbit-code projects. The first is a conjecture with finite tests. The second is a deduction from an explicitly stated hypothesis.}
+\sub{1. How many different products can the blocks 10 and 11 make?}
+Let $A_k$ consist of all $k$-digit base-four numbers using only 2 and 3. Equivalently,
+\[
+ A_k=\left\{4^k-1-\sum_{j=0}^{k-1}\epsilon_j4^j : \epsilon_j\in\{0,1\}\right\},\qquad N=2^k.
+\]
+The \git{parity/one-parity.pdf}{one-parity preprint} places these numbers in OEIS A397519 because only even binary positions can be zero. The following product question makes sense independently of that inclusion. Write $D_k=|\{xy:x,y\in A_k\}|$.
+\[
+ \boxed{\text{Conjecture.}\qquad D_k\sim N(N+1)/2\qquad(k\to\infty).}
+\]
+There are exactly $3^k$ sums, since each base-four digit of the subtracted part takes the values 0, 1, 2 independently. For each fixed $\epsilon>0$, the \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-03/logs/ErdosSzemeredi.lean}{three-set sum--product statement} with $A=B=A_k$ implies $|A_k C|>N^{2-\epsilon}$ for every set $C$ of $N$ nonzero rationals and all large $k$. Choose $1/(t+1)<\min(\epsilon,2-\log_2 3)$. For $C=A_k$, even the classical divisor bound suffices for the exponent since products are below $N^4$ and have $N^{o(1)}$ divisors. Neither argument yields the conjectured leading constant.
+\begin{center}
+\small
+\begin{tabular}{r r r r r}
+\toprule
+$k$ & $N$ & Unordered pairs & Distinct products & Lost pairs \\
+\midrule
+6 & 64 & 2,080 & 2,080 & 0 \\
+7 & 128 & 8,256 & 8,255 & 1 \\
+10 & 1,024 & 524,800 & 524,781 & 19 \\
+12 & 4,096 & 8,390,656 & 8,390,598 & 58 \\
+13 & 8,192 & 33,558,528 & 33,558,460 & 68 \\
+14 & 16,384 & 134,225,920 & 134,225,681 & 239 \\
+15 & 32,768 & 536,887,296 & 536,887,023 & 273 \\
+16 & 65,536 & 2,147,516,416 & 2,147,515,584 & 832 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The count includes the diagonal pairs $x=y$. The loss is $N(N+1)/2-D_k$. For $1\le k\le16$ no product has more than two unordered representations. The first collision is
+\[
+ 11\,194\cdot16\,058=11\,966\cdot15\,022=179\,753\,252.
+\]
+The four factors occur at zero-based indices $1065,1275,1139,1189$, respectively. Two exhaustive programs agree. One groups products by their last ten bits, the other by intervals of their numerical value. Both use exact unsigned 64-bit arithmetic. See the \git{notes/2026-12-15/products.csv}{full counts} and \git{notes/2026-12-15/README.md}{reproduction guide}.
+\newpage
+\hd{2. A local form of the divisor law}
+In the five-edge channel each coordinate is one of $00,01,02,10,20$. A matching is a set of pairs of words in which either word determines the pair. Let $M_a$ be the largest unrestricted matching size at length $a$ and set $R_a=(\log_2 M_a)/a$. Write $T(n)$ for the best rate in bits per position under the additional requirement of a single orbit of a group transitive on positions. The group may vary with $n$. Here $R_1=1$ and the unrestricted capacity is $C=3/2$.
+ 
+\term{Input from the working paper.} We use \git{orbits/Orbit-Divisor-Law.tex\#L414-L421}{Corollary 6, Section 11} of the divisor-law manuscript. For fixed $a$, write $n=am$ and let $s(m)$ be the least prime divisor of $m>1$. As $s(m)\to\infty$, the input is
+\[
+ T(n)=\max\{R_a,\min(C,(\log_2 n)/s(m))\}+o(1). \tag{1}
+\]
+The inference below is conditional on (1). It does not require the Riemann hypothesis.
+
+\term{Local consequence.} Fix integers $q\ge1$ and $0\le v<q$, and put $a=\gcd(v,q)$. For every sufficiently large $X$ and every $\lambda\in[R_a,3/2]$, one can choose an integer $n\equiv v\pmod q$ satisfying
+\[
+   X\le n\le X+O_q\big((\ln X)^3\big),\qquad T(n)=\lambda+o(1).
+\]
+The error tends to zero uniformly in $\lambda$. In particular, when $q=1$, every such window approximates the full interval $[1,3/2]$ to an error tending to zero.
+
+\term{Proof.} Set $Q=q/a$ and $u=v/a$. Choose the first prime $p\ge (\log_2 X)/\lambda$. The prime number theorem gives $p\sim(\log_2 X)/\lambda$ uniformly over the target interval. For large $X$, $p>Q$. Choose $b$ with $pb\equiv u\pmod Q$. Use $b=0$ if $Q=1$.
+We seek $n=ap(b+Qt)$ with $t$ starting at $t_0=\lceil(X/(ap)-b)/Q\rceil$.
+
+Every prime dividing $Q$ is already avoided by $b+Qt$. For each prime $\ell<p$ not dividing $Q$, exactly one residue class of $t$ is forbidden. By the Chinese remainder theorem these classes are the reductions of a single integer $z$. Let $P$ be the product of these primes and $k$ their number. It is enough to find $t$ with $\gcd(t-z,P)=1$. By definition of Jacobsthal's function $h(k)$, one of the first $h(k)$ choices works. Then $s(n/a)=p$ and
+\[
+ 0\le n-X< qp\,h(k),\qquad k\sim p/\ln p.
+\]
+Iwaniec's bound $h(k)\ll(k\ln k)^2$ gives the stated width. We have $(\log_2 n)/p=\lambda+o(1)$, so (1) gives the result, including both endpoints. Uniformity also follows by applying (1) to any sequence of targets $\lambda=\lambda(X)$.
+
+\term{Refinement.} With the \href{https://github.com/openai/math/blob/main/lean/docs/021.md}{OpenAI September bound} $h(k)\ll k^2/(\ln\ln(3k))^2$, the same argument gives the smaller width
+\[
+ O_q\!\left(\frac{(\ln X)^3}{(\ln\ln X)^2(\ln\ln\ln X)^2}\right).
+\]
+This concerns the existence of nearby lengths. It gives no numerical guarantee on the rate error at a prescribed finite length.
+\newpage
+\hd{3. What the formal results cover}
+\sub{An exact product theorem after padding}
+Let $H,M$ be positive integers with $M>H^2$. Among the numbers $M-x$ with $0\le x\le H$, every unordered pair is determined by its product. Indeed, equality of two products gives
+\[
+ M\big((x+y)-(u+v)\big)=xy-uv.
+\]
+The absolute value on the right is at most $H^2<M$. Thus $x+y=u+v$ and $xy=uv$. The unordered pairs are the roots of the same quadratic.
+
+For example, prefix each binary word of $A_k$ with $2k$ ones. With $h=2k$, $M=2^{2h}-1$ and $H=2^h-1$, the inequality holds, and all $N(N+1)/2$ products are distinct. These padded words still have zeros confined to even positions. This elementary short-interval argument, checked in \git{formal/NearTop.lean}{NearTop.lean}, does not extend to $A_k$ without padding. No priority claim is made for it.
+\sub{The binary knight and the matching lemma}
+\git{formal/SingleZero.lean}{SingleZero.lean} proves existence and uniqueness for the greedy rule and occurrence of $2^r-3$ for all $r\ge2$. \git{formal/Parity.lean}{Parity.lean} proves equivalence between one-parity occurrence and arbitrarily late simultaneous availability of columns 0 and 2. Establishing this last condition itself still requires the separate argument in the one-parity preprint. This differs from the open pair of columns 0 and 1.
+
+\git{formal/Matching.lean}{Matching.lean} proves a finite bound of $2^n$ messages for $n\ge6$ for a matching with the support and two-swap hypotheses satisfied by a single orbit containing the alternating-group action. Two letters in the initial word coincide. Swapping them before any other swap permits the latter swap through an even permutation. Two different letters sharing one endpoint would then contradict injectivity of that projection. The mask of zero left endpoints determines the whole word. The classification of primitive groups and (1) are outside this formalization.
+\sub{Bibliographic correction and sources}
+\term{Weighted entropy.} Proposition 4.2 of \href{https://arxiv.org/abs/2604.01386}{Alman, Li and Pratt, The edge of the asymptotic spectrum of tensors} (v2, p. 33) already gives the same block formula and optimal weights as the entropy calculation in \git{transfer/Matching-Codes.pdf}{Single-orbit codes and exact matching}, Sections 4 and 10. Identify the balanced diagonal cells with block sizes $(a_i,b_i)$ in decreasing order of $a_i/b_i$. With $t=\rho$ one obtains
+\[
+ F(t)=\sum_i a_i^t b_i^{1-t},\qquad p_i=a_i^t b_i^{1-t}/F(t).
+\]
+Their entropy is $\log_2 F(t)$ while the matching paper uses natural logarithms. We credit this overlap explicitly. The formula alone does not furnish a single-orbit construction.
+
+\small
+\term{Further sources.} H. Iwaniec, \textit{On the problem of Jacobsthal} (1978), also quoted by \href{https://arxiv.org/abs/1306.1064}{Costello and Watts, p. 1}. OpenAI, \href{https://github.com/openai/math/tree/main/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026}{A quadratic bound for Jacobsthal's function} (25 September 2026). A. Sutherland, \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-03/}{verification of the Alpöge--Anonymous--Claude sum--product statement}.
+
+\textcolor{graytext}{Kirill Romashov initiated and directed the project. OpenAI's ChatGPT developed the arguments, code and text. This working note has not been independently refereed.}
+\end{document}

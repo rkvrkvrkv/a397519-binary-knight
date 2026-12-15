@@ -26,6 +26,8 @@ The matrix count is finite even though the number of colours is unbounded. The w
 
 ## Ahlswede and Cai’s matching channels
 
+**15 December 2026.** See the [bibliographic addendum for Sections 4 and 10](RELATED-WORK.md) and its [BibTeX entry](RELATED-WORK.bib). Proposition 4.2 of Alman, Li and Pratt already gives the weighted block formula. The original paper and verification archive retain their original contents.
+
 [Paper, 12 pages](Matching-Codes.pdf) · [LaTeX](Matching-Codes.tex) · [BibTeX](Matching-Codes.bib) · [Problem 2, Section VIII.A, p. 551](https://www.math.uni-bielefeld.de/ahlswede/homepage/public/133.pdf#page=10)
 
 For a fixed finite bipartite graph, a matching in its tensor power is a set of allowed pairs of words in which either word determines the message.

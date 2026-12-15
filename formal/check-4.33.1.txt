@@ -8,4 +8,17 @@ SingleZero.lean SHA-256 f61fb440cacdcaa0b256bffe1916f3b917e9b14a7732d9dde4f93a3f
 'Knight.shannon_single_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying SingleZero with --fresh
 Fresh kernel replay passed for SingleZero.
+Parity.lean SHA-256 e19b03ccea5a691eb439d023c6988a011ebd5dafb2205cd5ed1ea856514a28d8
+'Knight.Parity.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Parity
+Kernel replay passed for Parity.
+Matching.lean SHA-256 04096127bbf1a3c7de7bc9569a828e9b7df2e90b9cff07d0c1aedcf2659a8e25
+'Matching.fiveEdgeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Matching
+Kernel replay passed for Matching.
+NearTop.lean SHA-256 870786f173e97926b25808bdcaa4986b17d461214a2638254c3dc3062710f95a
+'NearTop.productUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearTop.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NearTop
+Kernel replay passed for NearTop.
 Negative control passed. Lean rejected the proposed proof of 0 = 1.
