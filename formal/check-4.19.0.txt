@@ -1,0 +1,10 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Additional version check only. Fresh replay is run with Lean 4.33.1.
+SingleZero.lean SHA-256 f61fb440cacdcaa0b256bffe1916f3b917e9b14a7732d9dde4f93a3fd12d12e1
+'Knight.shannon_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knight.from_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knight.unique' depends on axioms: [propext, Quot.sound]
+'Knight.exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knight.single_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knight.shannon_single_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Negative control passed. Lean rejected the proposed proof of 0 = 1.

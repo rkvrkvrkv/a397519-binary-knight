@@ -1,8 +1,14 @@
 # Shannon’s binary knight (OEIS A397519)
 
-Kirill Romashov · Updated 14 December 2026 · Research notes for independent review
+Kirill Romashov · Updated 15 December 2026 · Research notes for independent review
 
 Scott R. Shannon’s binary knight takes the smallest unused nonnegative integer whose right-aligned binary expansion places no two zero cells a chess knight’s move apart. Whether every nonnegative integer appears remains open. [OEIS A397519](https://oeis.org/A397519)
+
+## A Lean 4 proof for 2ʳ − 3 · 15 December 2026
+
+**For every natural number r ≥ 2, the value 2ʳ − 3 occurs in A397519.** The [self-contained proof](formal/SingleZero.lean) constructs the greedy sequence, proves uniqueness and proves this entire family. [Read the argument and reproduce the checks](formal/) · [Three-page preprint](A397519-single-zero-preprint.pdf) · [Fresh kernel replay log](formal/check-4.33.1.txt).
+
+The same source passes Lean 4.33.1 and 4.19.0 with only the standard axioms. The general permutation conjecture is open. Please check the correspondence between the [expanded rule](formal/SingleZero.lean#L745-L754) and the [problem statement](https://lefttosolve.com/p/oeis-a397519).
 
 ## Orbit codes · 14 December 2026
 
