@@ -66,6 +66,7 @@ def main():
         check_module("Parity", tmp, env, ["Knight.Parity.reduction"], replay)
         check_module("Matching", tmp, env, ["Matching.fiveEdgeBound"], replay)
         check_module("NearTop", tmp, env, ["NearTop.productUnique", "NearTop.padded"], replay)
+        check_module("Collision", tmp, env, ["Collision.loss_lower_bound"], replay)
         bad = tmp / "RejectFalse.lean"
         bad.write_text("import Init\ntheorem reject_false : (0 : Nat) = 1 := by rfl\n")
         rejection = run(["lean", str(bad)], expect_success=False, env=env)

@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,unicode-math,booktabs,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{006458}
+\definecolor{ink}{HTML}{152F40}
+\definecolor{graytext}{HTML}{44596C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdfauthor={Kirill Romashov research project},pdftitle={Product collisions in a two-digit Cantor set}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea}KIRILL ROMASHOV RESEARCH PROJECT}
+\fancyhead[R]{\sffamily\small\color{graytext}15 December 2026}
+\fancyfoot[L]{\sffamily\small\color{graytext}Research note for review\quad /\quad Version 1}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage\quad /\quad 3}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\hd}[1]{{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par}
+\newcommand{\term}[1]{{\bfseries\color{ink}#1}}
+\newcommand{\git}[2]{\href{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/main/#1}{#2}}
+\begin{document}
+\raggedbottom
+\color{ink}
+\hd{Product collisions in a two-digit Cantor set}
+\textit{A 12-state construction gives exponentially many repeated representations. A complementary bound limits the contribution of any one rational ratio.}
+
+\sub{1. The question and two estimates}
+Let $A_k$ consist of all integers with exactly $k$ digits in base four, every digit either 2 or 3. Equivalently, concatenate $k$ binary blocks 10 or 11. For example $A_2=\{10,11,14,15\}$. This family arose in the \git{parity/one-parity.pdf}{one-parity study of OEIS A397519}. No property of that sequence is needed here.
+
+With $N=2^k$, let $D_k$ be the number of distinct products $xy$ with $x,y\in A_k$. Count each unordered pair once, including squares, and put
+\[
+  L_k=\binom{N+1}{2}-D_k=\sum_{z\in A_k A_k}(r_k(z)-1),
+\]
+where $r_k(z)$ counts unordered representations. Thus a product with three representations contributes two to the loss. This distinction matters when passing from equalities to a bound on $L_k$.
+
+\term{Theorem 1.} For every $k\ge16$,
+\[
+  \boxed{\displaystyle L_k\ \ge\ 4\left(\frac94\right)^{k-16}.}
+\]
+In particular $L_k/|A_k|\to\infty$. The proof uses the ratio $61/49$. Its lower bound, including the passage from words to distinct lost pairs, is formalized in \git{formal/Collision.lean}{Lean 4}.
+
+\term{Theorem 2.} For all $k\ge1$ and every rational $r>1$, let
+$M_k(r)=\#\{(x,y)\in A_k^2:x=ry\}$. Then
+\[
+  \boxed{\displaystyle M_k(r)^4\le 10^k.}
+\]
+Thus any fixed ratio accounts for at most $10^{k/2}/2$ pairwise equalities of unordered representations. Theorem 2 and its consequence on page 3 are proved here in ordinary mathematics.
+
+\sub{How close to uniqueness?}
+\begin{center}
+\small
+\begin{tabular}{r r r r r}
+\toprule
+$k$ & Unordered pairs & $D_k$ & $L_k$ & $M_k(61/49)$ \\
+\midrule
+7 & 8,256 & 8,255 & 1 & 0 \\
+10 & 524,800 & 524,781 & 19 & 2 \\
+12 & 8,390,656 & 8,390,598 & 58 & 1 \\
+15 & 536,887,296 & 536,887,023 & 273 & 4 \\
+16 & 2,147,516,416 & 2,147,515,584 & 832 & 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The first equality, at seven blocks, is $11194\cdot16058=11966\cdot15022$. At sixteen blocks the ten solutions with ratio $61/49$ already give 45 disjoint pairs of representations. The \git{notes/2026-12-15/products.csv}{full counts} were reproduced by two algorithms.
+
+\term{Open question.} Does $L_k=o(4^k)$? This is equivalent to $D_k\sim N^2/2$. The lower bound grows strictly more slowly than $4^k$, and the upper bound controls only a single ratio at a time.
+\newpage
+\hd{2. Proof of the loss lower bound}
+\sub{A small integer certificate}
+Read both words from left to right, recording $s=49x-61y$ for their current prefixes. On appending digits $a,b\in\{2,3\}$ the new state is $4s+49a-61b$. Keep only the transitions in the table. An entry $(s,ab)$ in row $t$ means a move from $s$ to $t$ with digit pair $a,b$. Starting at 0, each path ending at 0 gives a solution $49x=61y$.
+
+\begin{center}
+\small
+\begin{tabular}{r l r r r}
+\toprule
+State $t$ & Incoming moves & Weight $w_t$ & $(Bw)_t$ & $(B^{16}e_0)_t$ \\
+\midrule
+$-5$ & $(20,23)$ & 3 & 5 & 8 \\
+$-4$ & $(5,22),\ (8,33)$ & 12 & 18 & 28 \\
+0 & $(9,33)$ & 5 & 8 & 10 \\
+5 & $(-5,32)$ & 2 & 3 & 6 \\
+8 & $(8,22),\ (11,33)$ & 16 & 24 & 31 \\
+9 & $(-4,32)$ & 8 & 12 & 17 \\
+11 & $(24,23)$ & 8 & 12 & 10 \\
+12 & $(9,22),\ (12,33)$ & 16 & 24 & 23 \\
+15 & $(25,23)$ & 2 & 3 & 2 \\
+20 & $(11,22)$ & 5 & 8 & 8 \\
+24 & $(12,22),\ (15,33)$ & 12 & 18 & 14 \\
+25 & $(0,32)$ & 3 & 5 & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+For a vector $v$, define $(Bv)_t$ by summing $v_s$ over the incoming moves in row $t$. Let $e_0$ have just one nonzero entry, a 1 at state 0. For a fixed terminal state, the last digit of $x$ distinguishes all incoming moves. Reading backwards therefore recovers the whole path from $x$. Distinct paths returning to 0 give distinct $x$ and hence distinct $y$.
+
+The table verifies $B^{16}e_0\ge w$ and $2Bw\ge3w$ coordinatewise. Since $B$ has nonnegative entries, for $k=16+n$ the number $K$ of paths returning to 0 satisfies
+\[
+ K=(B^{16+n}e_0)_0\ge (3/2)^n w_0=5(3/2)^n.
+\]
+
+\sub{Disjoint pairs of representations}
+Write the resulting solutions as $(x_i,y_i)$, $1\le i\le K$. Every $x_i$ exceeds every $y_j$. Indeed, the ratio of the largest to the smallest element of $A_k$ is $3/2$, while $(61/49)^2>3/2$. Thus $x_i/y_j=(61/49)^2 y_i/x_j>1$.
+
+For $i<j$, the two distinct unordered pairs $\{x_i,y_j\}$ and $\{x_j,y_i\}$ give the same product. The larger factor identifies the $x$ index and the smaller identifies the $y$ index. Consequently these pairs of representations are disjoint as $i,j$ vary. Deleting one representation per equality leaves every product represented, even if several equalities have the same product. Thus $L_k\ge\binom K2$.
+
+For the stated bound it suffices to split the solutions into two groups of $m=\lfloor K/2\rfloor$ each, ignoring any leftover, and use only cross-group equalities. Then $m\ge 2(3/2)^n$, giving $L_k\ge m^2\ge4(9/4)^n$. This is the version checked in Lean. $\mdlgwhtsquare$
+\newpage
+\hd{3. Proof of the uniform ratio bound}
+Write $r=p/q>1$ in lowest terms. We may assume $p/q\le3/2$, since outside this range there are no solutions. For a solution $qx=py$ write $h$ for the number of positions where the two digits differ. Two different encodings give complementary weighted counts.
+
+\sub{First count. Branching is possible only at equal digits}
+Consider the tree of paired prefixes extendible to a full solution of length $k$. At any node let $s=qx'-py'$ be the difference of the current prefixes. With $j$ digits left, each suffix lies between $2(4^j-1)/3$ and $4^j-1$. The final difference is zero. Consequently
+\[
+ \frac{2p-3q}{3}\le s\le\frac{3p-2q}{3}.
+\]
+This interval contains zero and has width $(p+q)/3<q$. Appending the digit pair $(a,b)$ changes the state to $4s+qa-pb$. Of the four possible increments, only the pair arising from $(2,2)$ and $(3,3)$ can differ by less than $q$. All other differences in absolute value are $q$, $p$ or $p+q$.
+
+A node therefore has at most two children. If it has two, both carry equal digits. Give an equal-digit edge weight 1 and an unequal-digit edge weight 2. The sum of outgoing weights at every node is at most 2. Multiplying along paths and summing over leaves gives
+\[
+ \sum_{qx=py} 2^h\le 2^k.
+\]
+
+\sub{Second count. Differences determine solutions}
+The string of digit differences belongs to $\{-1,0,1\}^k$ and determines the integer $x-y$. Because $p\ne q$, the equations $qx=py$ and $x-y=d$ determine at most one pair. Thus different solutions give different strings, even without any uniqueness assertion for signed-digit expansions. Assign weight 1 to zero and $1/8$ to either nonzero difference. Summing over all possible strings gives
+\[
+ \sum_{qx=py}8^{-h}\le(1+2/8)^k=(5/4)^k.
+\]
+Hölder's inequality with exponents $4/3$ and 4 now yields
+\[
+ M_k(r)=\sum_{qx=py}(2^h)^{3/4}(8^{-h})^{1/4}
+ \le (2^k)^{3/4}((5/4)^k)^{1/4}=10^{k/4}.\quad\mdlgwhtsquare
+\]
+
+\sub{What remains to be bounded}
+Two distinct representations of a product can be ordered as $xv=yu$ with $x>y$ and $u>v$, giving $x/y=u/v>1$. For any fixed ratio there are at most $\binom{M_k(r)}2$ such equalities. Even a collection of $o((4/\sqrt{10})^k)$ ratios accounts for only $o(4^k)$ equalities. This includes all reduced ratios with numerator at most $c^k$ for fixed $1<c<2/10^{1/4}$. It leaves the aggregate contribution of larger ratios unresolved.
+
+\small
+\term{Verification.} \git{formal/Collision.lean}{Lean source} and \git{notes/2026-12-15/collisions/check_ratios.py}{independent finite checks}. Kirill Romashov initiated and directed the project. OpenAI's ChatGPT developed the arguments, code and text. This working note has not been independently refereed. No priority claim is made.
+\end{document}

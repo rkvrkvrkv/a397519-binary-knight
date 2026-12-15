@@ -12,11 +12,19 @@ The same source passes Lean 4.33.1 and 4.19.0 with only the standard axioms. The
 
 [Review note on Left to Solve, #2640078](https://lefttosolve.com/api/desk/board?problem=oeis-a397519&since=2640077) · [Interactive examples](https://romashov-math.ruezhik.chatgpt.site/#knight)
 
+## Product collisions in a two-digit Cantor set · 15 December 2026
+
+[Three-page paper](notes/2026-12-15/collisions/Digit-Products.pdf) · [Lean proof of Theorem 1](formal/Collision.lean) · [Certificate and checks](notes/2026-12-15/collisions/)
+
+Form all words of $k$ binary blocks 10 or 11. Let $L_k$ count unordered pairs including squares minus distinct products. For **every** $k\ge16$, we obtain $L_k\ge4(9/4)^{k-16}$. The construction uses the ratio $61/49$ and a twelve-state graph. This applies to the original words without padding.
+
+A separate proof bounds the number of solutions of $x=ry$ by $10^{k/4}$ for **any** fixed rational $r>1$. The upper bound is given on paper. The conjecture $L_k=o(4^k)$ is still open.
+
 ## Binary products and short intervals · 15 December 2026
 
 [Research note, 3 pages](notes/2026-12-15/Products-and-Windows.pdf) · [Data, programs and reproduction](notes/2026-12-15/) · [Обзор по-русски](notes/2026-12-15/Knight-Orbits.pdf)
 
-- For 16 binary blocks chosen from 10 and 11, two exhaustive programs find 2,147,515,584 distinct products among 2,147,516,416 unordered pairs, including squares. The conjecture that the relative loss tends to zero is open. [A padded version](formal/NearTop.lean) has exact uniqueness.
+- For 16 binary blocks chosen from 10 and 11, two exhaustive programs find 2,147,515,584 distinct products among 2,147,516,416 unordered pairs, including squares. [A padded version](formal/NearTop.lean) has exact uniqueness.
 - Assuming Corollary 6 of the divisor-law manuscript, for each sufficiently large $X$ one can find lengths within $O((\ln X)^3)$ above $X$ approximating every rate in $[1,3/2]$. Page 2 gives the precise quantifiers, the version for progressions and a sharper bound.
 - The [additional formal results](formal/#further-lean-files) include the equivalence reducing one-parity occurrence to recurrence of the free pair 0 and 2, and a finite bound on five-edge matchings with explicit swap assumptions. The recurrence and full divisor law remain outside these checks.
 

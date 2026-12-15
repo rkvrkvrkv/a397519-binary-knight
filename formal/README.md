@@ -29,12 +29,13 @@ The reported dependencies are contained in `propext`, `Classical.choice` and `Qu
 
 ## Further Lean files
 
-Use `python3 check.py` in this directory to compile and audit all four modules. The 4.33.1 transcript includes fresh replay of SingleZero and standard kernel replay of the three additional modules.
+Use `python3 check.py` in this directory to compile and audit all five modules. The 4.33.1 transcript includes fresh replay of SingleZero and standard kernel replay of the four additional modules.
 
 | Source | Statement checked | Scope |
 | --- | --- | --- |
 | [Parity.lean](Parity.lean) | `Knight.Parity.reduction` | For any greedy sequence, occurrence of **all** words whose zero positions have one parity is equivalent to simultaneous freedom of columns 0 and 2 arbitrarily late. This proves both implications. The recurrence input itself is the argument of Sections 2–3 of the [one-parity paper](../parity/one-parity.pdf) and is still outside this formalization. |
 | [Matching.lean](Matching.lean) | `Matching.fiveEdgeBound` | At length $n\ge6$ a matching on the five allowed edges has at most $2^n$ messages if all letters come from the first word and every composition of two swaps of that word occurs. This applies to one orbit containing the alternating-group action. The theorem uses explicit finite hypotheses and does not formalize the classification of permutation groups or the divisor law. |
+| [Collision.lean](Collision.lean) | `Collision.loss_lower_bound` | On the original base-four words with digits 2 and 3, for each $k\ge16$ the number of unordered pairs minus the number of distinct products is at least $4(9/4)^{k-16}$. This verifies Theorem 1 in the [product paper](../notes/2026-12-15/collisions/). Theorem 2 is a separate argument on paper. |
 | [NearTop.lean](NearTop.lean) | `NearTop.productUnique` and `NearTop.padded` | For $M>H^2$, two numbers from $[M-H,M]$ are determined up to order by their product. Prefixing any binary words of fixed length $h\ge1$ with $h$ ones gives this property. The [unpadded question](../notes/2026-12-15/) remains a conjecture. |
 
 ## What a reviewer can check

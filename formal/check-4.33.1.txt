@@ -21,4 +21,8 @@ NearTop.lean SHA-256 870786f173e97926b25808bdcaa4986b17d461214a2638254c3dc306271
 'NearTop.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying NearTop
 Kernel replay passed for NearTop.
+Collision.lean SHA-256 2a5ec386254c745d62cce73648f565357d086a14c4f3d6104158e47a935a8bd1
+'Collision.loss_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Collision
+Kernel replay passed for Collision.
 Negative control passed. Lean rejected the proposed proof of 0 = 1.

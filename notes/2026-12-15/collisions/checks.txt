@@ -1,0 +1,26 @@
+k= 1  paths= 0  disjoint equalities= 0  total loss=0
+k= 2  paths= 0  disjoint equalities= 0  total loss=0
+k= 3  paths= 0  disjoint equalities= 0  total loss=0
+k= 4  paths= 0  disjoint equalities= 0  total loss=0
+k= 5  paths= 0  disjoint equalities= 0  total loss=0
+k= 6  paths= 0  disjoint equalities= 0  total loss=0
+k= 7  paths= 0  disjoint equalities= 0  total loss=1
+k= 8  paths= 1  disjoint equalities= 0  total loss=3
+k= 9  paths= 1  disjoint equalities= 0  total loss=4
+k=10  paths= 2  disjoint equalities= 1  total loss=19
+k=11  paths= 1  disjoint equalities= 0  total loss=21
+k=12  paths= 1  disjoint equalities= 0  total loss=58
+k=13  paths= 1  disjoint equalities= 0  total loss=68
+k=14  paths= 2  disjoint equalities= 1  total loss=239
+k=15  paths= 4  disjoint equalities= 6  total loss=273
+k=16  paths=10  disjoint equalities=45  total loss=832
+All 16 transitions and the integer certificate passed.
+k= 1  ratios=1  largest class=1
+k= 2  ratios=6  largest class=1
+k= 3  ratios=28  largest class=1
+k= 4  ratios=120  largest class=1
+k= 5  ratios=496  largest class=1
+k= 6  ratios=2016  largest class=1
+k= 7  ratios=8126  largest class=2
+k= 8  ratios=32634  largest class=2
+k= 9  ratios=130809  largest class=3

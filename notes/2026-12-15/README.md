@@ -4,6 +4,10 @@ Kirill Romashov research project · 15 December 2026 · Working notes for indepe
 
 [Three-page English note](Products-and-Windows.pdf) · [LaTeX source](Products-and-Windows.tex) · [Complete table](products.csv) · [Обзор по-русски](Knight-Orbits.pdf) · [Lean 4 proofs and scope](../../formal/)
 
+## Follow-up on the original words
+
+[Product collisions in a two-digit Cantor set](collisions/) gives an exponential lower bound on the loss for every $k\ge16$, proved in Lean, and an upper bound for any fixed ratio, proved on paper. Both results apply to the unpadded words. The limiting proportion remains open.
+
 ## A product question
 
 Let $A_k$ consist of the $2^k$ binary words built from exactly $k$ blocks chosen independently from 10 and 11. For example $A_2=\{10,11,14,15\}$ in decimal. The [one-parity manuscript](../../parity/one-parity.pdf) places this family in A397519. The following conjecture can also be studied independently of that sequence.
