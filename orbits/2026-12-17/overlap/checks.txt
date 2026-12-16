@@ -1,0 +1,9 @@
+Three-word success 21/25
+Fractional cover bound at s = 0 9/10
+Subgroups of S4 30
+Distinct permutation orbits 65
+Nonempty binary codes of length four 65535
+Orbit inclusions 1119232
+Inclusions with orbit size > 1 594944
+Exact coefficient inequalities 9451520
+Violations 0

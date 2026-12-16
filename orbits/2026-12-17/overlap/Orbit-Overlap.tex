@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm,top=16mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,xcolor,microtype}
+\usepackage[scaled=.92]{helvet}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Overlapping orbits at channel capacity},pdfauthor={Kirill Romashov research project with OpenAI ChatGPT},pdfsubject={A fractional cover bound for correct decoding}}
+\definecolor{ink}{HTML}{182C3E}
+\definecolor{teal}{HTML}{006964}
+\definecolor{slate}{HTML}{40586B}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\Pc}{P_{\mathrm c}}
+\newcommand{\heads}[1]{\par\vspace{3pt}{\color{teal}\sffamily\bfseries\large #1}\par\nobreak}
+\newcommand{\msource}{https://www.gokhanmergen.com/agentic-information-theory/papers/orbital-codes-bsc-converse.pdf}
+\newcommand{\mhistory}{https://github.com/gokhanmergen/agentic-information-theory/blob/99ba513a5fdb84bf069b0e179283c2cafc145c4f/paper/orbital-codes-bsc-converse/main.tex}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+{\sffamily\small\bfseries\color{teal} KIRILL ROMASHOV\quad / \quad INFORMATION THEORY\hfill 17 DECEMBER 2026}
+\par\vspace{-5pt}{\color{teal}\rule{\linewidth}{0.9pt}}\par\vspace{2pt}
+{\fontsize{23}{26}\selectfont\bfseries Overlapping orbits at channel capacity\par}
+{\large Mergen's Theorem 1 implies his Corollary 1 even when orbits overlap and use different groups. Compare decoding probabilities one word at a time, counting each word once.\par}
+\heads{A fractional cover bound}
+Fix a finite discrete memoryless channel $W$ and a nonempty length-$n$ code $U$. Write $\Pc(D)$ for the optimal probability of correctly decoding one uniformly chosen word of a code $D$ in one guess. Let $O_1,\ldots,O_m\subseteq U$ be orbits under coordinate permutations. Assign weights $w_i\ge 0$ satisfying $\sum_{i:x\in O_i} w_i\ge1$ for every $x\in U$. For $0\le s\le1$ and $t_+=\max(t,0)$,
+\begin{equation}
+\color{teal}
+\bigl(\Pc(U)-s\bigr)_+
+\ \le\ \frac{1}{|U|}\sum_i w_i\,|O_i|\,\bigl(\Pc(O_i)-s\bigr)_+ .
+\tag{1}
+\end{equation}
+\textbf{Proof.} Use maximum likelihood with uniform tie breaking. For output $y$, let $A_D(y)$ be the set of maximizing words in $D$. For $x\in O_i$,
+\[
+  \frac{\mathbf{1}\{x\in A_U(y)\}}{|A_U(y)|}
+   \ \le\ \frac{\mathbf{1}\{x\in A_{O_i}(y)\}}{|A_{O_i}(y)|}.
+\]
+If $x$ wins in $U$, it wins in $O_i$ with at most as many ties. Average over $y$ drawn from $W^n(\cdot\mid x)$. The conditional success $\rho_U(x)$ is at most $\Pc(O_i)$ because coordinate symmetry and transitivity on the words of $O_i$ make its conditional success constant.
+Consequently,
+\[
+ \bigl(\rho_U(x)-s\bigr)_+\le
+ \sum_{i:x\in O_i} w_i\,\bigl(\Pc(O_i)-s\bigr)_+ .
+\]
+Average once per distinct $x\in U$ and use convexity of the positive part to obtain (1). \hfill$\square$
+\heads{Application to the binary symmetric channel}
+Let $R_n=n^{-1}\log_2 |U|$, $M_n=\sum_i w_i$, and let $S_n(r)$ be the supremum of $\Pc(O)$ over all single orbits of size at least $2^{nr}$, or zero if none exist. Set $s=S_n(r)$ in (1). Only smaller orbits can contribute, so
+\begin{equation}
+\color{teal}
+\Pc(U)\le S_n(r)+ M_n\,2^{-n(R_n-r)} .
+\tag{2}
+\end{equation}
+For crossover probability $0<p<1/2$ and capacity $C=1-h_2(p)$, Mergen's Theorem 1 gives $S_n(C-g)\to0$ for some $g=g(p)>0$. If $\liminf R_n\ge C$ and $\limsup n^{-1}\log_2 M_n<g$, the second term in (2) also vanishes at $r=C-g$. Thus $\Pc(U)\to0$. Taking $w_i=1$ gives the requested extension to arbitrary unions. The sharp decay for general fixed rates between $C-g$ and $C$ remains open here.
+
+\heads{Three words and three overlapping pairs}
+Take $U=\{100,010,001\}$ on a binary symmetric channel with $p=0.1$. Each two-word subset is an orbit under a transposition and has success $0.9$. Give each of the three pairs weight $1/2$. Every word is covered with total weight one. At $s=0$, (1) gives
+\[
+  \Pc(U) \le \frac{3\cdot(1/2)\cdot2\cdot0.9}{3}=0.9 .
+\]
+Direct maximum-likelihood decoding gives $\Pc(U)=0.84$. Counting two whole pairs with unit weights at $s=0$ would give $1.2$, since one word would be counted twice.
+\vfill
+{\color{slate}\small
+\textbf{Finite check.} For all $65{,}535$ nonempty binary codes of length four, the per-word comparison holds for every contained permutation orbit. Exact counts by Hamming distance give $9{,}451{,}520$ coefficient checks for the entire range $0<p<1/2$.\par
+\textbf{Reference.} G.~Mergen, \href{\msource}{\emph{Negative Resolution of Ahlswede's Orbital-Codes Question on Every Binary Symmetric Channel}}, preprint, pp.~6 and 27, \S VII.3, \href{\mhistory}{source revision 99ba513}.\par}
+\vspace{1pt}{\color{teal}\rule{\linewidth}{0.55pt}}\par\vspace{-3pt}
+{\sffamily\fontsize{9.3}{11.4}\selectfont\color{slate}Kirill Romashov initiated and directed the project. OpenAI's ChatGPT developed the proof, code and text.\\
+Unrefereed note. The application assumes Mergen's Theorem 1. No independent review or priority claim.\par}
+\end{document}
