@@ -1,0 +1,519 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=24pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amsthm,unicode-math,booktabs,tabularx,xcolor,tikz,fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={How many permutation orbits are needed at channel capacity?},pdfauthor={Kirill Romashov research project},pdfsubject={Coding theory and orbit counts}}
+\setmainfont{Latin Modern Roman}
+\setsansfont[Scale=0.88]{Noto Sans}
+\setmonofont[Scale=0.94]{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{sea}{HTML}{006862}
+\definecolor{slate}{HTML}{446076}
+\definecolor{ice}{HTML}{E7F5F1}
+\definecolor{line}{HTML}{C2D3DB}
+\definecolor{warm}{HTML}{A84725}
+\definecolor{warmbg}{HTML}{FBEFE7}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea} ORBITAL CODES \hspace{5pt}/\hspace{5pt} ORBIT COUNTS}
+\fancyhead[R]{\sffamily\footnotesize\color{slate} Draft \quad 15 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate} Kirill Romashov research project \quad \textperiodcentered \quad For independent review}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.3pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\hd}[2]{\clearpage\hypertarget{p#1}{}\pdfbookmark[1]{#2}{b#1}{\sffamily\bfseries\fontsize{18.5}{23}\selectfont\textcolor{sea}{#1}\quad #2\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textcolor{sea}{\sffamily\bfseries #1}\enspace}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\setlength{\parskip}{3pt}#1\end{minipage}}\par\endgroup}
+\newcommand{\footnoteinfo}[1]{\vfill{\sffamily\footnotesize\color{slate}#1\par}}
+\newcommand{\linksec}[1]{\hyperlink{p#1}{\S#1}}
+\newcommand{\pc}{P_{\mathrm c}}
+\newcommand{\bs}{\operatorname{BSC}}
+\newcommand{\crossref}[1]{\hyperlink{bib#1}{[#1]}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=21pt\hangafter=1\hypertarget{bib#1}{}\makebox[21pt][l]{\color{sea}\bfseries[#1]}#2\par}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\AB}{\mathrm{ab}}
+\newcommand{\mix}{\mathrm{mix}}
+\newcommand{\one}{\mathrm{orb}}
+\newcommand{\ma}{\mu_{\AB}}
+\newcommand{\mm}{\mu_{\mix}}
+\newcommand{\Co}{C_{\one}}
+\newcommand{\Eh}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PR}{\mathbb P}
+\newcommand{\ml}{\mathrm{ML}}
+\newcommand{\ait}{https://github.com/gokhanmergen/agentic-information-theory/blob/875e8c6d4493c4e459f8f6bd9fa962ce9a2b0a32}
+\newcommand{\attempts}{\ait/attempts/orbital-codes-capacity}
+\newcommand{\mnote}{\ait/paper/orbital-codes-bsc-converse/main.tex}
+\newcommand{\jq}{\mathcal J}
+\newcommand{\rad}{\rho}
+\begin{document}
+\color{ink}\raggedbottom
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{Results}{summary}
+{\sffamily\bfseries\fontsize{23}{28}\selectfont How many permutation orbits\\are needed at channel capacity?\par}
+{\sffamily\large\color{slate}Overlapping covers, abelian groups and a change of optimal block size\par}
+\medskip
+One seed word and a group of coordinate permutations generate a codebook. Ahlswede asked how many seeds a \emph{single} group needs to reach capacity \crossref{1}. Write \(m\) for the number of orbits and \(\mu\) for the asymptotic cost \((\log_2 m)/n\). The group may change with length. We also study what changes when it may vary across seeds.
+
+\boxnote{\lead{Main quantitative result.} On the binary symmetric channel with crossover \(0<p\le0.15\) and capacity \(C=1-h_2(p)\), the minimum cost for one common \emph{abelian} group is
+\[
+  \ma(p)=C-\max\{J_5(p),J_7(p)\}.
+\]
+Here \(J_b\) is the information per bit carried by a cyclic shift of a uniformly random \(b\)-bit block, given the unshifted block. There is one switch, certified at
+\[
+          0.1363828997758<p_0<0.1363828997759.
+\]
+Five positions attain the optimum below the switch, seven above it up to \(0.15\). A common linear code couples the shifts across blocks. For binary erasures the same change occurs at \(e_0=0.5790113409806\ldots\) on the interval \(0\le e\le0.60\).}
+
+\lead{Example at ten percent noise.} The asymptotic total rate is \(0.5310044\) bits per channel use. Of this, up to \(0.3182791\) can be supplied within orbits. The remaining \(0.2127253\) must come from the orbit index. This is an exact asymptotic split for abelian coordinate actions. It gives no finite-length error guarantee by itself.
+
+\begin{center}
+\begin{tikzpicture}[x=14.85cm,y=1cm,font=\sffamily\footnotesize]
+\fill[ice] (0,0) rectangle (.599391,.68);
+\fill[warmbg] (.599391,0) rectangle (1,.68);
+\node[sea] at (.299695,.34){Within orbits \quad 0.31828};
+\node[warm] at (.799695,.34){Orbit index \quad 0.21273};
+\draw[slate,line width=.6pt] (0,0)--(1,0);
+\draw[slate] (0,0)--(0,-.10);
+\draw[slate] (1,0)--(1,-.10);
+\draw[slate] (.599391,.68)--(.599391,-.10);
+\node[below right,slate] at (-.007,-.08){0};
+\node[below left,slate] at (1.007,-.08){Capacity \quad 0.53100 bits per position};
+\end{tikzpicture}
+\end{center}
+\lead{Arbitrary overlaps.} A pointwise comparison of per-word maximum-likelihood scores transfers any single-orbit strong converse to overlapping covers by unrelated groups. Applied to Mergen's Theorem 1 \crossref{2}, it gives the overlap conclusion in his \S VII.3, conditional only on that theorem. The transfer itself is unconditional. No exponential single-orbit converse is needed.
+
+\lead{Other consequences.} With freely varying groups the exact BSC cost is \(C-\Co\), where \(\Co\) is the reliable single-orbit rate. At high noise \(\ma\sim 2.14063\, C^2\) on binary flip channels. A general law covers erasures, asymmetric channels and larger alphabets (\linksec{12}--\linksec{15}). At low noise a common nonabelian group strictly improves on every abelian group. The unrestricted common-group optimum remains open.
+
+\footnoteinfo{Kirill Romashov initiated and directed this research. OpenAI's ChatGPT developed the proofs, code and exposition. Working paper, 15 December 2026. No independent review, formal verification or priority claim.}
+
+\linespread{1.115}\selectfont
+\hd{1}{The overlap question}
+Let \(W:\XX\to\YY\) be a finite discrete memoryless channel. Logs are base two, except \(\ln\). Messages are uniform over the distinct words of a nonempty \(U\subseteq\XX^n\). Let \(R_n=n^{-1}\log|U|\) and let \(\pc(U)\) denote optimal average single-guess success. A permutation orbit is \(O=vG\) for a coordinate permutation group \(G\le S_n\). We impose no transitivity on positions and no fixed local action.
+
+\lead{Theorem 1 (overlap transfer).} Suppose \(U=\bigcup_{i=1}^m O_i\), with arbitrary intersections and possibly unrelated groups. Define \(S_n(r)\) as the supremum of \(\pc(O)\) over single orbits of size at least \(2^{nr}\), with empty supremum zero. Then
+\[
+ \pc(U)\le\frac{1}{|U|}\sum_{x\in U}\min_{i:x\in O_i}\pc(O_i)
+ \le S_n(r)+m\,2^{-n(R_n-r)} . \tag{1}
+\]
+
+\lead{Proof.} For each output \(y\) let \(A_D(y)\) be the words maximizing \(W^n(y\mid x)\) over a code \(D\). Break ties uniformly. If \(x\in O\subseteq U\), then for every \(y\)
+\[
+ \frac{\mathbf 1\{x\in A_U(y)\}}{|A_U(y)|}
+ \le\frac{\mathbf 1\{x\in A_O(y)\}}{|A_O(y)|}. \tag{2}
+\]
+If \(x\) wins globally, it wins locally and every local tie is also a global tie. Multiply by \(W^n(y\mid x)\) and sum over \(y\). On the orbit \(O\) all conditional successes are equal to \(\pc(O)\) by channel equivariance and transitivity on words. Minimize over covering orbits and average once per distinct word. At most \(m2^{nr}\) words lie solely in smaller orbits. This proves (1). \hfill\qedsymbol
+
+\boxnote{\lead{Consequence for Mergen's question.} Assume \(S_n(C-g)\to0\) for some \(g>0\). For any covers with \(\liminf R_n\ge C\) and \(\limsup n^{-1}\log m<g\), (1) gives \(\pc(U)\to0\). Mergen's Theorem 1 asserts this premise on every nontrivial BSC \crossref{2}. His Corollary 1 originally treated disjoint unions. This extension also applies to nontransitive position actions.}
+
+\lead{Uniform ties are essential to this proof.} On the orbit \(\{01,10\}\) at \(p=0.1\), always favoring \(01\) gives conditional successes \(0.99\) and \(0.81\). Uniform ties give \(0.9\) on both. For lists of the same size in both codes, the proof survives by assigning each word an independent continuous priority to resolve ties. A word selected globally remains selected locally with the same priorities.
+
+\lead{A three-word check.} On the same BSC take \(O_1=\{100,010\}\), \(O_2=\{100,001\}\). Each pair has success \(0.9\). The three-word union has success \(0.84\), found by summing the largest likelihood for each output and dividing by three. The common word \(100\) enters (1) once. A sum of the two uncorrected orbit contributions divided by three would give the vacuous bound \(1.2\).
+
+\footnoteinfo{A uniform exponential bound on all single orbits below capacity is impossible \crossref{3}. Equation (1) uses a vanishing bound with no requirement on its speed. It measures the fraction of words in small orbits only once.}
+
+\hd{2}{The cost when the group may vary}
+A sequence is reliable if \(\pc\to1\). Rates and costs refer to unbounded lengths, allowing subsequences. For \(0<R\le C(W)\), define \(\mm(W,R)\) as the infimum of \(\limsup n^{-1}\log m\) over reliable covers with \(\liminf R_n\ge R\), allowing a different group for each orbit. Define \(B_W(R)\) as the supremum of limiting rates of reliable single orbits whose input types converge to some \(P\) with \(I(P,W)\ge R\). Singletons are allowed. A type is the empirical distribution of the symbols of a word.
+
+\boxnote{\lead{Theorem 2.} For every finite channel, \(\mm(W,R)=[R-B_W(R)]_+\). On a BSC,
+\[
+   \mm(W,R)=[R-\Co(W)]_+,\qquad
+   \mm(W,C)=C-\Co(W), \tag{3}
+\]
+where \(\Co\) is the supremum reliable single-orbit rate. Both statements also hold when each generating group must be abelian, with the corresponding restricted quantities.}
+
+\lead{Converse.} Suppose a reliable cover has cost at most \(\mu<R\). Almost all words have conditional success tending uniformly to one under uniform ML ties, by discarding the fraction with error exceeding the square root of the average error. Discard also words covered only by orbits of size below \(2^{n(R-\mu-o(1))}\), choosing the vanishing slack to absorb the rate and cost deviations plus \(n^{-1/2}\). Their fraction is at most \(2^{-\sqrt n}\).
+
+Among the remaining words choose a largest type class within the code. Its rate is at least \(R-o(1)\) since there are at most \((n+1)^{|\XX|}\) types. Its decoder remains reliable by (2). Fano's inequality and entropy subadditivity give \(I(P_n,W)\ge R-o(1)\) for this type. Any one retained word in it belongs to a large orbit, reliable by (2) and orbit symmetry. Extract convergence of type and rate by compactness.
+
+\lead{Construction.} Take reliable orbits \(O\) with limiting rate \(r<R\) and types \(P_n\to P\) as above. Independently permute copies of \(O\) by uniform coordinate permutations. Each copy is an orbit under a conjugate group. Choose the number of copies so the total number \(N\) of indexed messages, counting multiplicity, has rate approaching \(R\) from below.
+
+For a sent word \(x\) and output \(y\), test
+\[
+  \log\frac{W^n(y\mid x)}{(P_nW)^n(y)}>\log N+n\eta .
+\]
+Use any fixed small slack \(\eta>0\) and total rate \(R-2\eta>r\) first. The sent word passes with probability tending to one. The mean is \(n I(P_n,W)\) and the variance is \(O(n\log^2 n)\), since positive type masses are at least \(1/n\). Any competing copy's fixed word is uniform on the type class, dominated by \((n+1)^{|\XX|}P_n^n\). Markov's inequality and a union bound give cross-copy error at most \((n+1)^{|\XX|}2^{-n\eta}\). The remaining steps are on the next page.
+
+
+\hd{3}{Reliable coding with one shared action}
+\lead{Completion of Theorem 2.} Identify the unique copy with a passing word, then use its own decoder. A union bound with the inner error proves reliability on indexed messages. For any indexed book of \(N\) words with distinct image \(U\), the ML formula gives
+\[
+ P_{\rm c,index}=\frac1N\sum_y\max_{x\in U}W^n(y\mid x)
+                 =\frac{|U|}{N}\pc(U). \tag{4}
+\]
+Thus reliability implies both \(|U|/N\to1\) and reliability on distinct words. Let the slack tend to zero and take a diagonal sequence. If \(r\ge R\), use one orbit directly. Finally on a BSC any orbit \(O\) can be replaced by \(O\times\overline O\) with \(\overline O\) its bitwise complement. The direct product action yields one orbit with uniform type, the same rate and squared success. This proves (3), including the abelian restriction. \hfill\qedsymbol
+
+\lead{A shared group.} Now let a fixed elementary abelian group \(A\simeq\F_\ell^d\), \(\ell\) prime, act by permutations within a block of \(b\) coordinates. Use \(t\) blocks and any one subgroup \(G\le A^t\) for the entire code. For a block input \(X\) let \(J=AX\) be its orbit label, and let \(Y\) be its output through \(W^b\). Rates below are per original coordinate.
+
+\boxnote{\lead{Theorem 3.} The closed region of reliable rates \(R\) with orbit-count cost at most \(\mu\) is the union, over all \(A\)-invariant block input laws, of
+\[
+    bR\le I(X;Y),\qquad b(R-\mu)\le I(X;Y\mid J). \tag{5}
+\]
+Outside this region the optimal success decays exponentially. The converse even permits arbitrary codes having at most \(2^{bt(\mu+o(1))}\) distinct label sequences, with no group requirement.}
+
+\lead{Converse via joint types.} Use block alphabet \(\XX^b\), block channel \(V=W^b\), and a code of size \(M\) with at most \(m\) label sequences. For a joint type \(Q\) of inputs and outputs, a deterministic decoder can have at most
+\[
+ \min\{M2^{tH_Q(Y|X)},\ 2^{tH_Q(Y)},\ m2^{tH_Q(Y|J)}\}
+\]
+correct pairs. The last count fixes the label sequence and uses the conditional output type. Each pair has probability \(M^{-1}2^{-t(H_Q(Y|X)+D_Q)}\), where \(D_Q=D(Q\Vert Q_X V)\). Sum over polynomially many types. With \(r=t^{-1}\log M,\ u=t^{-1}\log m\), the exponent per block is at least
+\[
+ \min_Q\{D_Q+\max(0,r-I_Q(X;Y),r-u-I_Q(X;Y\mid J))\}-o(1). \tag{6}
+\]
+The minimum over supported laws is attained. Zero requires the true channel. Both information terms are concave in the input law for this channel and invariant under \(A\). Averaging the input over \(A\) proves the converse.
+
+\hd{4}{One linear map for all seeds}
+\lead{Construction for Theorem 3.} Choose an invariant block law \(P\). Split the total block rate \(bR\) into an inner rate \(r\) and a seed rate \(s\le b\mu\). For strict interior points take
+\[
+   r<I(X;Y\mid J),\qquad s+r<I(X;Y).
+\]
+The first test is unnecessary if there is only one inner message. Use closure at the boundary, reducing rates by an arbitrarily small amount. Choose \(k\) with \(k\log\ell/t\to r\), and \(M_0\) with \(\log M_0/t\to s\).
+
+Draw \(M_0\) independent seeds \(S_i\sim P^t\) and one uniform linear map \(F:\F_\ell^k\to A^t\). For message \((i,u)\) send \(X_{iu}=F(u)S_i\). All seeds use the same subgroup \(G=\operatorname{im} F\). The image of the indexed book is exactly a union of at most \(M_0\) orbits.
+
+\boxnote{\lead{Pair law.} Conditional on the sent \(X_{iu}=x^t\), a competitor from another seed has law \(P^t\). For \(u'\ne u\) a competitor from the same seed is uniform on the product of the local orbits \(J_1\times\cdots\times J_t\). In fact \(F\) remains uniform given \(X_{iu}\), by invariance of \(P^t\), and \(F(u'-u)\) is uniform on \(A^t\). Stabilizers cause no bias.}
+
+Set \(N=M_0\ell^k\). For a candidate \(x^t\) and received \(y^t\), test the two likelihood ratios
+\[
+ \frac{V^t(y^t\mid x^t)}{P_Y^t(y^t)}>N2^{t\epsilon},\qquad
+ \frac{V^t(y^t\mid x^t)}{\prod_{i=1}^t P_{Y|J}(y_i\mid J_i(x_i))}
+     >\ell^k2^{t\epsilon}. \tag{7}
+\]
+Treat an impossible candidate as failing. Use just the first test for \(k=0\). The true candidate passes with probability tending to one by the law of large numbers for small fixed \(\epsilon>0\). Conditional on the sent word and output, each other-seed competitor has expected first ratio one. Each same-seed competitor has expected second ratio one. Markov's inequality and a union bound give total false acceptance at most \(2\cdot 2^{-t\epsilon}\).
+
+Keep a good deterministic realization. Equation (4) removes repetitions without a rate loss. This proves (5). Fixed tails shorter than \(b\) extend the construction to all lengths. \hfill\qedsymbol
+
+\lead{One orbit as a special case.} At zero seed cost the best rate is \(\max_j I(X;Y\mid J=j)/b\) for \(X\) uniform on the indicated orbit. At capacity, a different optimization appears. For a nontrivial BSC the block input must become uniform and the relevant conditional information is an average over all orbit labels.
+
+\boxnote{\lead{Example of the encoder.} For \(A=\mathbb Z_5\), one inner symbol \(u\) and three blocks, the map \(F(u)=(u,2u,4u)\bmod 5\) selects three linked cyclic shifts. Every seed uses that same rule. A constant block is unchanged by all five shifts. The coding proof uses many blocks and a random matrix in place of this illustrative column.}
+
+\hd{5}{A converse for every abelian group}
+From now on \(W=\bs(p)\) with \(0<p<1/2\), \(C=1-h_2(p)\). Write \(\mu^*\) for the minimum orbit-count exponent at capacity with one common group, and \(\ma\) for the same cost with an abelian common group. Groups may vary with length. For a finite abelian group \(A\) of order \(b\), label \(b\) positions by \(A\) and let \(A\) act by translations. For a uniform random block \(X\), its label \(J=AX\), and its noisy output \(Y\), define
+\[
+ J_A(p)=\frac{I(X;Y\mid J)}b,\qquad
+ C-J_A(p)=\frac{I(J;Y)}b,\qquad J_b=J_{\mathbb Z_b}. \tag{8}
+\]
+Equivalently \(bJ_A\) is the information carried by a uniform random translation of a uniform seed given the seed. Always \(J_A\le\log b/b\).
+
+\boxnote{\lead{Theorem 4.} With \(A\) ranging over finite abelian groups,
+\[
+ C-\sup_A J_A\ \le\ \ma(p)\ \le\
+ C-\sup_{A\ {\rm elementary\ abelian}} J_A. \tag{9}
+\]
+At rates tending to \(C\), any fixed cost below the left side forces exponentially small success. Equality holds if an elementary abelian group maximizes \(J_A\).}
+
+\lead{Proof.} The upper bound follows from (5) at uniform input. For the converse suppose along a sequence \(\log M/n\to C\) and \(-\log\pc=o(n)\). Partition positions into the coordinate orbits of the common group. On each block \(i\) its induced faithful action is transitive abelian and hence regular. Indeed an element fixing one point fixes every translate. Denote the local group by \(A_i\), size \(b_i\), and the word label by \(J_i=A_i X_i\). The vector of labels is constant within each global orbit.
+
+Use the law \(Q\) of the sent and received words conditioned on success of a deterministic ML decoder. Thus \(X^n\) is a function of \(Y^n\) and
+\[
+ \log M-H_Q(X^n)+D_c=-\log\pc=o(n),\qquad
+ D_c=D(Q_{Y^n|X^n}\Vert W^n\mid Q_{X^n}).
+\]
+Both terms are nonnegative. For any partition into blocks,
+\[
+ D_c=\sum_i D(Q_{Y_i|X_i}\Vert W^{b_i}\mid Q_{X_i})
+       +\sum_i H_Q(Y_i\mid X_i)-H_Q(Y^n\mid X^n). \tag{10}
+\]
+The last difference is nonnegative. For singleton blocks, Pinsker's inequality and Cauchy--Schwarz give mean crossover \(p+o(1)\). Hence the conditional cross entropy against \(W^n\) is \(nh_2(p)+o(n)\). Subtract \(D_c\) to obtain the conditional entropy. Since \(X^n\) is determined by the output, \(H_Q(Y^n)=n-o(n)\).
+
+
+\hd{6}{Five positions, then seven}
+\lead{Completion of Theorem 4.} Under the conditioned law, use \(J^*=(J_i)_i\), \(H_Q(J^*)\le\log m\), and (10) to write
+\[
+\begin{aligned}
+ \log M-o(n)&=I_Q(X^n;Y^n)\\
+ &\le\log m+\sum_i H_Q(Y_i\mid J_i)-H_Q(Y^n\mid X^n)\\
+ &\le\log m+\sum_i I_Q(X_i;Y_i\mid J_i)+D_c .
+\end{aligned} \tag{11}
+\]
+For every fixed cutoff \(B\), on blocks of size at most \(B\) the sum of the information terms equals \(\sum_{b_i\le B} b_i J_{A_i}+o(n)\). Indeed the sum of the output deficits \(b_i-H_Q(Y_i)\) is \(o(n)\) by subadditivity, and the local divergence sum in (10) is \(o(n)\). At fixed size, zero deficit and zero divergence force the uniform input because \(W^{b_i}\) is invertible and preserves uniformity. Compactness and continuity make the approximation uniform on the finitely many block types, apart from \(o(n)\) exceptional blocks at each fixed tolerance.
+
+For \(b_i>B\), use \(I_Q(X_i;Y_i\mid J_i)\le\log b_i\), valid for every law. Divide (11) by \(n\), then let \(B\) grow. This proves the lower bound. If a sequence below it had no positive exponential loss, a subsequence would have \(-\log\pc=o(n)\), giving the same contradiction. \hfill\qedsymbol
+
+\boxnote{\lead{Theorem 5 (computer-assisted).} For \(0<p\le 3/20\),
+\[
+ \ma(p)=C-\max(J_5(p),J_7(p)).
+\]
+The unique crossing on this interval satisfies
+\[
+  0.1363828997758<p_0<0.1363828997759 .
+\]
+The maximizer is \(\mathbb Z_5\) for \(p<p_0\) and \(\mathbb Z_7\) for \(p>p_0\), up to isomorphism.}
+
+\lead{Proof outline.} Both groups have prime order and qualify for the upper bound. Since \(J_7(0.15)>1/4\) and \(J_A\le\log b/b\), orders \(b\ge16\) are excluded by degradation. The trivial group gives zero. The remaining 19 invariant-factor lists of orders 2 through 15 are compared by directed rational enclosures in \linksec{10}. That section also proves strict monotonicity of the difference on the interval containing the switch. \hfill\qedsymbol
+
+\lead{A rigidity consequence.} At fixed \(p\) away from the switch, every capacity-achieving abelian family of optimal cost has all but \(o(n)\) coordinates in blocks of the winning size. In (11) all other blocks have a uniform strict gap, because the tail bound tends to zero. At the switch all but \(o(n)\) coordinates belong to blocks of size five or seven.
+
+\hd{7}{The high-noise constant}
+Write \(\rho=1-2p,\ v=\rho^2\). We next determine the leading behavior of the abelian cost even where the maximizing group is unknown.
+
+\boxnote{\lead{Theorem 6.} As \(p\uparrow 1/2\),
+\[
+ \frac{\ma(p)}{C^2}\longrightarrow
+     2\ln 2\min_{t>0}\frac{\exp(t)-1}{t^2}
+     =2.1406307065\ldots . \tag{12}
+\]
+The positive minimizer \(t_*=1.5936242600\ldots\) solves \(t=2(1-\exp(-t))\). Cyclic groups of prime order \(b\sim t_*/v\) attain the leading term.}
+
+\lead{A second moment on two cubes.} For independent uniform sign vectors \(x,y\) indexed by \(A\), define
+\[
+ L_\rho(x,y)=\frac{1}{b}\sum_{g\in A}\prod_{i\in A}(1+\rho x_{i+g}y_i).
+\]
+This is the density relative to uniform of a seed and the noisy output of its uniformly translated version. The conditional output law depends only on the seed's orbit label. Set \(D_A=I(J;Y)=b(C-J_A)\). Under the independent uniform law,
+\[
+ (\ln2) D_A=\Eh L_\rho\ln L_\rho,\qquad
+ \chi^2_\rho=\Eh(L_\rho-1)^2
+    =\frac1b\sum_{g\in A}(1+v^{d_g})^{b/d_g}-1,\quad d_g=\operatorname{ord}(g). \tag{13}
+\]
+For the last identity expand two translations, average over the \(y_i\), and group by their relative translation \(g\). On averaging over \(x\), every selected edge must have even incidence. Each cycle of length \(d_g\) contributes \(1+v^{d_g}\), including loops and two-cycles.
+
+\lead{Controlling the remainder.} Put \(t=bv\). For \(t\le(\ln b)/64\) and \(b\to\infty\), the identity element in (13) and \(d_g\ge2\) otherwise give
+\[
+ \chi^2_{3\rho}\le\frac{\exp(9t)-1}{b}
+                 +\exp(81t^2/(2b))-1=O(b^{-55/64}).
+\]
+By the Boolean \(2\)-to-\(4\) inequality \crossref{7},
+\(\|L_\rho-1\|_4\le\|L_{3\rho}-1\|_2\).
+Indeed the noise operator of parameter \(1/\sqrt3\) multiplies the degree \(2k\) term by \(3^{-k}\). The norm bound follows by induction from the one-bit expansion
+\(\Eh_\epsilon(a+\epsilon c/\sqrt3)^4\le(a^2+c^2)^2\)
+and the triangle inequality in \(L^2\).
+
+Since \((1+u)\ln(1+u)=u+u^2/2+O(|u|^3)\) uniformly on \(u\ge-1\), the third absolute moment is \(O(b^{-165/128})=o(1/b)\). Uniformly in this range,
+\[
+  D_A=\frac{\chi^2_\rho}{2\ln2}+o(1/b). \tag{14}
+\]
+
+\hd{8}{Optimizing the block size}
+\lead{Lower bound at bounded scale.} In view of (9), it suffices to minimize \(D_A/b\). Take any sequence \(p\uparrow1/2\) and orders \(b\) and pass to a subsequence on which \(t=bv\) has a limit in \([0,\infty]\). If \(t\to t_0\in(0,\infty)\), the identity term of (13) gives
+\[
+ \chi^2_\rho\ge\frac{(1+v)^b-1}{b},\qquad
+ \liminf\frac{D_A}{bv^2}\ge\frac{\exp(t_0)-1}{2\ln2\,t_0^2}. \tag{15}
+\]
+All nonidentity contributions after subtracting their unit terms are nonnegative. For prime cyclic order they contribute only \((1-1/b)v^b\). Thus (15) is attained at every fixed positive scale by prime orders, which are available with \(b\sim t_0/v\) by the prime number theorem.
+
+\lead{Very small blocks.} Given a seed \(x\), every output sign has mean \(\rho\,\bar x\), with \(\bar x\) the seed average. Entropy subadditivity and \(1-h_2((1+u)/2)\ge u^2/(2\ln2)\) imply
+\[
+ D_A\ge b v\,\Eh\bar x^2/(2\ln2)=v/(2\ln2).
+\]
+Hence \(D_A/(bv^2)\to\infty\) if \(t\to0\), including bounded orders.
+
+\lead{Very large blocks.} Suppose \(t\to\infty\). If \(t\le(\ln b)/64\), then \((1+v)^b\ge\exp(t/2)\) eventually. Equations (13)--(14) imply \(D_A/(bv^2)\to\infty\). For
+\[
+  (\ln b)/64<t\le4\ln b
+\]
+degrade the channel to \(v'=(\ln b)/(64b)\). Information about the orbit label can only decrease. At \(v'\) the identity term gives \(D_A\ge c\,b^{1/128}/b\) for an absolute \(c>0\) eventually. Dividing by \(bv^2=t^2/b\) again yields divergence. For \(t>4\ln b\), use \(J_A\le\log b/b\) and \(C\ge v/(2\ln2)\). Then \(D_A/b\ge v/(4\ln2)\).
+
+\lead{Conclusion.} Only the finite positive scale can minimize the leading term. Differentiating \((\exp(t)-1)/t^2\) yields the stated equation. Strict concavity of \(2(1-\exp(-t))-t\), its initial positive slope and eventual negativity give a unique positive root. Finally \(C=v/(2\ln2)+O(v^2)\). The upper and lower bounds in (9) now agree to leading order, proving (12). \hfill\qedsymbol
+
+\boxnote{\lead{Interpretation.} The share of capacity paid for by the orbit index is \(\ma/C\sim2.14063\,C\) and tends to zero. The absolute data rate \(C\) also tends to zero. This statement takes large code lengths first for each fixed channel.}
+
+
+\hd{9}{A common nonabelian group}
+For the BSC set \(Z=2\sqrt{p(1-p)}\). We adapt the single-orbit cycle argument of \crossref{5}. The extra requirement is enough good seeds for many orbits \emph{of the same group}.
+
+\boxnote{\lead{Theorem 7.} With arbitrary common coordinate groups,
+\[
+ \mu^*(p)\le C-\sup_{0<s\le1}\psi_p(s),\qquad
+ \psi_p(s)=\frac{1-\log(1+Z^{2s})}{1+s}. \tag{16}
+\]
+In particular \(\mu^*<\ma\) at \(p=0.01\) and for all sufficiently small \(p>0\).}
+
+\lead{Good arrays.} Fix \(s\) and \(0<r<\psi_p(s)\). Let \(M=2^{br+o(b)}\) and \(n=bM\). Draw \(2M\) independent uniform binary rows of length \(b\). The expected sum of \(Z^{2s d_{ij}}\) over ordered distinct indices is at most \(4M^2\beta^b\), where \(d_{ij}\) is Hamming distance and \(\beta=(1+Z^{2s})/2\). With probability at least \(1/2\) it is at most twice this. Retain \(M\) rows with row sums at most \(8M\beta^b\). On that subset put \(E_{ij}=Z^{d_{ij}}\) off the diagonal and \(E_{ii}=0\). By subadditivity of the power \(s\),
+\[
+ T=\operatorname{tr}(E^2)=\sum_{i\ne j}Z^{2d_{ij}}
+       \le M(8M\beta^b)^{1/s}=o(1).
+\]
+Call an \(M\)-row array good if it satisfies this bound. Its rows must eventually be distinct. The union bound over subsets shows that a fresh uniform \(M\)-row array is good with probability at least \(1/(2\binom{2M}{M})=2^{-o(n)}\).
+
+\lead{Permuting the rows.} Use the whole symmetric group \(S_M\) on rows. The Bhattacharyya union bound for incorrect permutations gives
+\[
+ P_e\le\operatorname{perm}(I+E)-1
+ \le\exp\!\left(\sum_{k\ge2}\operatorname{tr}(E^k)/k\right)-1
+ \le\exp\!\left(\frac{T}{2(1-\sqrt T)}\right)-1=o(1).
+\]
+Each moved row contributes \(Z^{d_{ij}}\). Expanding the exponential counts all disjoint cycles and additional nonnegative closed walks. For the last step use symmetry of \(E\) and \(|\operatorname{tr}(E^k)|\le T^{k/2}\). Thus the Frobenius norm already controls the longer cycles.
+
+\lead{Packing.} Draw independent seeds conditioned on goodness. Each permuted word has probability at most \(2^{-n+o(n)}\). The inner rate \(\log(M!)/n\) tends to \(r\). Apply the copy test of \linksec{2} with fair product output and total rate \(C-2\eta>r\). For any input the sent information density has mean \(nC\) and variance \(O(n)\). Foreign words give error at most \(2^{-n\eta+o(n)}\). Equation (4) and limits in \(\eta,r\) prove (16). The strict comparisons appear in \linksec{14}. \hfill\qedsymbol
+
+\hd{10}{Certifying the binary flip threshold}
+\lead{Finite reduction.} For \(A=\prod_i\mathbb Z_{d_i}\) in invariant-factor form, \(1<d_1\mid\cdots\mid d_k\) and \(\prod_i d_i=b\), enumerate translations of a seed \(x\). Write \(d(gx,y)\) for Hamming distance. The relevant mixture is
+\[
+ Q_x(y)=\frac1b\sum_{g\in A}p^{d(gx,y)}(1-p)^{b-d(gx,y)},\quad
+ J_A=-\frac{\sum_{x,y}Q_x(y)\log Q_x(y)}{b\,2^b}-h_2(p). \tag{17}
+\]
+Set \(0\log0=0\). Translating either word independently or exchanging the two words leaves the sorted distance list unchanged. The program groups ordered pairs by this list and counts all translations, including those producing duplicate words. The multiplicities sum to \(4^b\).
+
+\lead{Dominance on intervals.} Each \(J_A\) is nonincreasing by channel degradation, applied with the orbit label known. For every candidate other than orders five and seven, bisect \([0,3/20]\) until each cell \([u,w]\) satisfies
+\[
+     J_A(u)<\max\{J_5(w),J_7(w)\}.
+\]
+Separately verify \(J_7(u)<J_5(w)\) on cells covering \([0,1/8]\). The program also certifies \(J_7(3/20)>1/4\). The comparisons include zero by continuity.
+
+\lead{A single crossing.} Set \(\Delta=J_5-J_7\). On \([1/8,3/20]\), differentiate the two entropies in (17). The \(h_2'\) terms cancel and each row's derivative sums to zero. A mixture component with distance \(d\) has natural-log score \(S=(d-bp)/(p(1-p))\). Under that component, \(\Eh S^2=\Eh(-S')=b/[p(1-p)]\), with \(S'\le0\). Cauchy--Schwarz and the triangle inequality give, writing \(Q=Q_x\),
+\[
+  \sum_y\frac{(Q')^2}{Q}\le\frac{b}{p(1-p)},\qquad
+  \sum_y |Q''|\le\frac{2b}{p(1-p)}.
+\]
+Here \(|\log Q|\le3b\). Consequently \(|\Delta''|\le(6(5+7)+2/\ln2)/(7/64)<700\). Using 512 equal cells, the largest upper enclosure of \(\Delta'\) at a left endpoint plus 700 times the width is below \(-0.08786474\). Opposite signs of \(\Delta\) at the rational endpoints in Theorem 5 complete the certificate.
+
+\boxnote{\lead{Directed arithmetic.} The script \texttt{abelian.py} extracts powers of two, then for \(1\le u\le2\) uses \(\ln u=2\sum_{j\ge0}z^{2j+1}/(2j+1)\), \(z=(u-1)/(u+1)\le1/3\). At scale \(2^{84}\), the tail after 30 terms is below one unit. Successive downward-rounded powers have error below \(9/8\) units and integer division adds less than one per term. Adding 151 units after doubling encloses the natural log. Division by enclosed \(\ln2\) is directed.}
+
+\hd{11}{Erasures and other finite channels}
+\lead{Theorem 8.} Let \(W\) be any finite channel with linearly independent input rows. In (8) use \(X\sim P_*^b\) for the capacity-achieving input law \(P_*\). With this change, both bounds and the exponential converse in (9) hold at capacity.
+
+\lead{Proof.} The upper bound uses (5) with \(P_*^b\). For the converse, keep (10)--(11). Let \(Q_*=P_*W\), ignoring output symbols that never occur. It has full support, since introducing a missing output with positive probability would give infinite positive directional derivative of mutual information. The directional derivative toward each input \(x\) gives \(D(W_x\Vert Q_*)\le C\).
+
+Under the success-conditioned law of \linksec{5}, the mean of \(\log(W(Y_i\mid X_i)/Q_*(Y_i))\) over single positions is at most \(C+o(1)\). Indeed this function is bounded on channel support, and (10) with singleton blocks and Pinsker allow replacement of each conditional law by \(W\) in the average. Consequently
+\[
+  I_Q(X^n;Y^n)+D(Q_{Y^n}\Vert Q_*^n)
+  =D_c+\Eh_Q\log\frac{W^n(Y^n\mid X^n)}{Q_*^n(Y^n)}
+  \le nC+o(n).
+\]
+Since \(I_Q(X^n;Y^n)=nC-o(n)\), the sum of block output divergences to \(Q_*^{b_i}\) is \(o(n)\). Linear independence passes to tensor powers and forces the unique input \(P_*^{b_i}\) at zero divergence under the true channel. The bounded-block argument of \linksec{6} applies verbatim. \hfill\qedsymbol
+
+\boxnote{\lead{Theorem 9 (computer-assisted).} For the binary erasure channel with erasure probability \(0\le e\le 3/5\),
+\[
+ \ma=1-e-\max\{J_5,J_7\},\qquad
+ 0.5790113409806<e_0<0.5790113409807 .
+\]
+The optimum changes from five to seven at this unique crossing \(e_0\).}
+
+\lead{Certificate.} For each uniform seed \(x\) and erased set \(E\), let \(N(x,E)\) count shifts matching \(x\) at every surviving position. Given the seed and observed bits, the posterior on shifts is uniform on the matches. By group symmetry take the true shift to be zero. Thus \(J_A(e)\) is a Bernstein polynomial of degree \(b\) with coefficient at \(k\) equal to the average of \(b^{-1}\log(b/N(x,E))\) over seeds and \(k\)-sets.
+
+The script \texttt{erasures.py} verifies \(J_7(3/5)>\log(14)/14\), excluding \(b\ge14\). After degree elevation and restriction to \([0,3/5]\), all coefficients of \(J_5-J_A\) are positive for the 15 other groups of orders 2 through 13. For \(J_5-J_7\) the coefficients are positive on \([0,1/2]\), and the derivative coefficients are negative on \([1/2,3/5]\). The Bernstein basis is nonnegative and sums to one. Directed endpoint signs give the bracket above. \hfill\qedsymbol
+
+\hd{12}{A common law at high noise}
+The BSC scale in (12) extends beyond binary inputs and beyond symmetric noise. A useful channel parameter is the chi-squared divergence at capacity input. It measures how much the law of an input-output pair differs from the product of its marginals.
+
+\boxnote{\lead{Theorem 10.} Consider any family of finite channels as in Theorem 8 with each capacity input mass \(P_*(x)\ge\alpha>0\) uniformly. Set
+\[
+  P=P_*,\quad Q=PW,\quad
+  H(x,y)=W(y\mid x)/Q(y)-1,\quad
+  v=\Eh_{P\times Q}H(X,Y)^2.
+\]
+Along this family, as \(v\to0\) through positive values,
+\[
+ \frac{\ma(W)}{v^2}\longrightarrow
+ \frac{1}{2\ln2}\min_{t>0}\frac{\exp(t)-1}{t^2}
+ =1.1138605881\ldots . \tag{18}
+\]
+Prime cyclic blocks of order \(b\sim t_*/v\) suffice. In particular for binary erasures \(v=1-e=C\), so \(\ma/C^2\to1.1138605881\ldots\).}
+
+\lead{Likelihood and second moment.} Draw independent \(X\sim P^b,Y\sim Q^b\). Write \(D_A=I(AX;Y)\) under the true transmission experiment. The likelihood of the seed and noisy randomly shifted block against the independent law is
+\[
+ L=\frac1b\sum_{g\in A}\prod_{i\in A}(1+H(X_{i+g},Y_i)).
+\]
+As before, \((\ln2)D_A=\Eh L\ln L\). Define the positive semidefinite matrix
+\[
+  K_{xz}=\sqrt{P(x)P(z)}\sum_y Q(y)H(x,y)H(z,y).
+\]
+It has trace \(v\) and annihilates the unit vector \(u_x=\sqrt{P(x)}\). Averaging the product of two translated likelihoods over outputs gives the kernel \(uu^\top+K\) with input weights split between adjacent edges. On a cycle of length \(d\), summing the input labels therefore gives \(\operatorname{tr}((uu^\top+K)^d)=1+\operatorname{tr}(K^d)\). Thus
+\[
+ \Eh(L-1)^2=\frac1b\sum_{g\in A}
+       (1+\operatorname{tr}(K^{d_g}))^{b/d_g}-1,\qquad
+ 0\le \operatorname{tr}(K^d)\le v^d . \tag{19}
+\]
+The identity term and prime-order upper estimate in (15) are unchanged. The issue is approximating relative entropy even when most outputs convey almost nothing and a few outputs reveal the input exactly. We give a direct fourth-moment estimate on the next page.
+
+\hd{13}{A uniform fourth-moment estimate}
+\lead{Proof of Theorem 10, continued.} The kernel \(H\) is centered separately in both variables, and \(|H|\le1/\alpha\). Expand \(L-1\) as the average over \(g\) of sums over nonempty subsets \(S\) of products \(\prod_{i\in S}H(X_{i+g},Y_i)\). In the fourth power there are four sets \(S_j\) and four translations \(g_j\).
+
+\lead{Which terms survive?} Write \(F=\bigcup_j S_j\), \(k=|F|\). Every output index and every translated input index in a surviving term must occur at least twice, by independence and centering. For fixed \(F\) there are at most \(16^k\) set assignments.
+
+Connect vertices \(j,l\) among the four factors when their translated sets intersect. There is no isolated vertex, since each \(S_j\) is nonempty and translation is injective. In particular the graph contains two distinct edges. Choose these in at most \(\binom62=15\) ways. Each edge forces a translation difference into \(F-F\), of size at most \(k^2\). Two distinct edges form a forest, so after choosing both differences, at most \(b^2\) translation tuples remain. This gives at most \(15 b^2 k^4\) tuples.
+
+For \(m(y)=\max_x|H(x,y)|\) one has \(\Eh_Q m^2\le v/\alpha\). Each used output occurs two to four times. Its contribution in absolute value is bounded by \(m(y)^2/\alpha^2\) even after fixing all inputs. Independence of the outputs now gives, with \(B=16/\alpha^3,\ t=bv\),
+\[
+ \Eh(L-1)^4
+ \le\frac{15}{b^2}\sum_{k=1}^b\binom bk k^4(Bv)^k
+ \le\frac{15}{b^2}\exp(Bt)\big((Bt)^4+6(Bt)^3+7(Bt)^2+Bt\big).
+\]
+For \(t\le(\ln b)/(4B)\) the third absolute moment is at most the three-quarter power of this bound, hence \(o(1/b)\). This proves (14) with (19) in place of (13).
+
+\lead{Completing the optimization.} For likelihood ratios in \([0,1/\alpha]\), \(z\ln z-z+1\ge\alpha(z-1)^2/2\) by convexity. Thus \(C\ge cv\), \(c=\alpha/(2\ln2)\). Given a seed, the likelihood ratio of any one output is \(1+b^{-1}\sum_i H(X_i,y)\). Its mean squared deviation averaged over seeds and \(Q\) is \(v/b\). Subadditivity of conditional entropy, using the product output marginal, gives \(D_A\ge cv\).
+
+These bounds exclude \(t\to0\) and \(t>2\ln b/(c\ln2)\) as in \linksec{8}. In the intermediate large range above \((\ln b)/(4B)\), independently erase outputs until \(v'=(\ln b)/(4Bb)\). This multiplies all single-use mutual informations and \(v\) by the survival probability, preserving \(P_*\). Data processing and (19) give \(D_A\ge c' b^{1/(8B)}/b\) eventually. Hence \(D_A/(bv^2)\to\infty\) there as well. The remaining scales follow exactly as in (15) and \linksec{8}. \hfill\qedsymbol
+
+\hd{14}{What the bounds change}
+\lead{Three design constraints.} At capacity, \(\log m/n\) is the normalized log size of the orbit index set. This budget can exceed actual index entropy if orbit sizes are unequal. Entries below are in bits per channel use, rounded to six places. Upper bounds are rounded upward.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+{\sffamily\bfseries Channel}&{\sffamily\bfseries Capacity}&{\sffamily\bfseries Shared abelian}&{\sffamily\bfseries Relaxation}\\
+\midrule
+BSC, \(p=0.01\)&0.919207&0.493421&\(\le0.414349\)\quad (a)\\
+BSC, \(p=0.10\)&0.531004&0.212725&\(\le0.153963\)\quad (b)\\
+BEC, \(e=0.50\)&0.500000&0.177891&\\
+BEC, \(e=0.60\)&0.400000&0.124854&\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\lead{(a) One nonabelian group.} At \(p=0.01\), (16) with \(s=2/3\) yields \(\psi_p(s)>0.504858438260\). Hence \(\mu^*<0.414348426\) while \(\ma>0.493421161\). The construction can use all lengths by choosing \(b=\lfloor\log n/r\rfloor\), \(M=\lfloor n/b\rfloor\) and fixing the short tail. For \(p\downarrow0\), let \(L=\log(1/Z)\) and \(s=(\log L)/(2L)\). Then
+\[
+ \mu^*\le s+\log(1+1/L)\longrightarrow0,\qquad
+ \ma\longrightarrow1-\frac{15}{16}\frac{\log5}{5}=0.56463848\ldots .
+\]
+The second limit uses the two constant five-bit seeds and 30 seeds with five distinct shifts. This proves the remaining part of Theorem 7.
+
+\lead{(b) Abelian groups allowed to vary across seeds.} At \(p=0.1\), the three cyclic shifts of \(001\) give conditional information per position \(4J_3/3\). Indeed six of eight seeds have the same shift information up to complementation and the other two give zero. By (5) with this single label, rate \(0.37704169462\ldots\) is attainable by a single orbit. By (3), the mixed abelian cost is at most \(0.153962711788\).
+
+More generally the mixed abelian cost is strictly smaller than the shared abelian cost for \(0<p\le0.15\). For the winning prime, the average \(J_b>0\) includes constant seeds with zero information. Some label therefore has strictly larger information than the average. Apply (5) to that label and then (3).
+
+\boxnote{\lead{Practical meaning.} A designer who can reuse only one abelian permutation group faces an asymptotic lower bound on the number of seed words. The converse rules out some designs before implementing a decoder. An orbit count alone gives no computational complexity, physical memory requirement or finite-length error rate.}
+
+\hd{15}{How to choose the scale}
+Write \(\kappa=(\exp(t_*)-1)/(2\ln2\,t_*^2)\). Theorem 10 predicts \(\ma\sim\kappa v^2\) and gives an achieving block size \(b\sim t_*/v\). The conversion from \(v\) to capacity depends on the channel. The following limits hold for each fixed input alphabet size \(q\ge2\).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}Xcc@{}}
+\toprule
+{\sffamily\bfseries Noise model near zero capacity}&\(v\)&\(\displaystyle\lim\ma/C^2\)\\
+\midrule
+Binary flips, \(p\uparrow1/2\)&\((1-2p)^2\)&\(2.14063070\ldots\)\\
+Binary erasures, \(e\uparrow1\)&\(1-e\)&\(1.11386058\ldots\)\\
+Binary Z-channel, \(u\downarrow0\)&\(\dfrac{(1-\pi)u}{1-\pi u}\)&\(1.58004899\ldots\)\\
+\(q\)-ary erasures, \(e\uparrow1\)&\((q-1)(1-e)\)&\(\kappa\big(\dfrac{q-1}{\log q}\big)^2\)\\
+Uniform replacement, \(\lambda\downarrow0\)&\((q-1)\lambda^2\)&\(2.14063070\ldots\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\lead{An asymmetric example.} In the binary Z-channel, zero always gives zero and one survives with probability \(u\). For input probability \(\pi\) of one, maximize \(h_2(\pi u)-\pi h_2(u)\). Differentiation gives
+\[
+ \pi=\frac1{u+(1-u)^{-(1-u)/u}}\longrightarrow\exp(-1),\qquad
+ C=\log(1+u(1-u)^{(1-u)/u})\sim\frac{u}{\exp(1)\ln2}.
+\]
+Substitution into the definition of \(v\) gives the table entry, with \(\ma/C^2\to\kappa((\exp(1)-1)\ln2)^2\). The two input masses remain bounded away from zero.
+
+\lead{More than two symbols.} For erasures, only an unerased symbol contributes to \(v\), and \(C=(1-e)\log q\). In the replacement channel, the output copies its input with probability \(\lambda\) and is an independent uniform symbol otherwise. Both channels have uniform capacity input by symmetry. For replacement, the likelihood ratio minus one is \(\lambda(q\,\mathbf1\{x=y\}-1)\) and \(C\sim v/(2\ln2)\) by Taylor expansion.
+
+\boxnote{\lead{Equal capacities, different block sizes.} At the same very small binary capacity \(C\), the prime cyclic blocks supplied by the proof have size about \(1.150/C\) for flips and \(1.594/C\) for erasures. These are leading-order design scales. One must still select the common linear map, choose seeds and test a decoder.}
+
+\lead{A related application.} In noisy barcode identification \crossref{8}\crossref{9}, a known set of distinct rows arrives in unknown order. Section 9 allows a further choice of the set. The decoder must identify both the set and the permutation. This model assumes one received row per input row with independent bit flips. Missing rows, repetitions and synchronization errors require separate analysis.
+
+\hd{16}{Evidence, dependencies and references}
+\lead{Status.} Equations (1) and (3), the coding region, the abelian bounds and the high-noise arguments are independent of the global converse in \crossref{2}. The application of (1) to its specific positive gap uses that preprint's Theorem 1 as an assumption. We have not established the exact unrestricted common-group cost or unrestricted reliable single-orbit capacity. Theorems 5 and 9 include a finite computer-assisted step.
+
+\lead{Reproduction.} The archive includes the source, logs and four Python programs. The threshold comparisons in \texttt{abelian.py} and \texttt{erasures.py} use integer or rational enclosures. The script \texttt{audit.py} checks (1) on 67,889 pairs of intersecting orbits across seven channels, 1,152 conditional pair laws, 20 second moments and both separation witnesses. The script \texttt{moments.py} checks (19) by 24 exact likelihood sums on asymmetric, erasure and nonbinary examples. Finite tests supplement the proofs.
+
+\lead{References and relation to earlier work}
+{\small
+\entry{1}{R. Ahlswede, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/57.pdf}{Codes as orbits}, in T. Cover and B. Gopinath (eds.), \emph{Open Problems in Communication and Computation} (1987), \S3.11, pp.~59--60. Question 2 asks for the asymptotic orbit count for one coordinate group.}
+\entry{2}{G. Mergen, \href{\mnote}{Negative Resolution of Ahlswede's Orbital-Codes Question on Every Binary Symmetric Channel}, preprint, Theorem 1, Corollary 1 and \S VII, item 3. Repository revision \texttt{875e8c6}. The project files below use the same revision.}
+\entry{3}{K. Romashov research project, \href{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/308cae591f3af05f6193979848f73b7d4e2cc21d/orbits/Orbit-Success.tex}{Orbit-Success}, Proposition 1 (14 December 2026). See also the \href{\attempts/2026-12-08-claude-opus-5-5-list-and-rate-distortion.md}{8 December list construction} in Agentic Information Theory.}
+\entry{4}{Agentic Information Theory, \href{\attempts/2026-12-07-codex-scheduled.md}{Abelian single-orbit analysis}, 7 December 2026, working notes. Optimizing one label per block and averaging at the capacity input are different problems. The single-orbit width transitions there concern the former.}
+\entry{5}{Agentic Information Theory, \href{\attempts/2026-12-12-claude-opus-5-5-cycle-permanent-achievability.md}{Cycle-permanent achievability}, 12 December 2026, working notes. This supplies the single-orbit method and the function in (16). Section 9 adds a density bound on good arrays and packing under the same row group.}
+\entry{6}{G. Como and F. Fagnani, \href{https://doi.org/10.1109/TIT.2009.2015992}{The Capacity of Finite Abelian Group Codes Over Symmetric Memoryless Channels}, IEEE Trans. Information Theory (2009). Related group-code methods. Our cost counts orbits of coordinate permutations.}
+\entry{7}{R. O'Donnell, \href{https://www.cs.cmu.edu/~odonnell/papers/Analysis-of-Boolean-Functions-by-Ryan-ODonnell.pdf}{Analysis of Boolean Functions}, Chapter 9. The elementary estimate used here is also given in \linksec{7}.}
+\entry{8}{A. Tandon, V. Y. F. Tan and L. R. Varshney, \href{https://arxiv.org/abs/1905.07868}{Error Exponent Bounds for the Bee-Identification Problem}, arXiv:1905.07868.}
+\entry{9}{R. Tamir \& N. Merhav, \href{https://arxiv.org/abs/2011.09799}{Error Exponents in the Bee Identification Problem}, arXiv:2011.09799.}
+}
+\end{document}

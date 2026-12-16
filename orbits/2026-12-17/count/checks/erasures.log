@@ -1,0 +1,24 @@
+J7(3/5) [0.275145956468, 0.275145956469] > log2(14)/14
+Comparison to J5 on [0,3/5], excluding orders 5,7.
+(2,) cells 1 gap > 1138350210 x 10^-10 f784cbe6b05b77
+(3,) cells 1 gap > 351823709 x 10^-10 3de47148ee48fe
+(2, 2) cells 1 gap > 475878060 x 10^-10 0fe7498f716d8c
+(4,) cells 1 gap > 219878060 x 10^-10 58ae96eb9e4e4a
+(6,) cells 1 gap > 74941556 x 10^-10 2bc6534cd1036c
+(2, 2, 2) cells 1 gap > 304315325 x 10^-10 b1d75bffdea3a6
+(2, 4) cells 1 gap > 146768861 x 10^-10 75ebfbabe0904d
+(8,) cells 1 gap > 59652965 x 10^-10 9d1b15a4b5cfbe
+(3, 3) cells 1 gap > 96259311 x 10^-10 a4f03fc45946d5
+(9,) cells 1 gap > 63856195 x 10^-10 102f90161fb70e
+(10,) cells 1 gap > 128168271 x 10^-10 4154891b54aab8
+(11,) cells 1 gap > 151661196 x 10^-10 d20da21ba1c17c
+(2, 6) cells 1 gap > 266947693 x 10^-10 8496af865c1f89
+(12,) cells 1 gap > 231407920 x 10^-10 af2305aba0ebfa
+(13,) cells 1 gap > 264589156 x 10^-10 7b649e395cc591
+Upper bound on derivative over [1/2,3/5] [-0.059512489162, -0.059512489161] cells 1
+Unique crossing: 0.5790113409806 < e0 < 0.5790113409807
+e 1/10 J [0.430502239332, 0.430502239333] cost [0.469497760667, 0.469497760668]
+e 1/2 J [0.322108911749, 0.322108911750] cost [0.177891088250, 0.177891088251]
+e 3/5 J [0.275145956468, 0.275145956469] cost [0.124854043531, 0.124854043532]
+Independent exhaustive mask checks through order 8 passed.
+PASS

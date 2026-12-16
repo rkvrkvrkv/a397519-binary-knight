@@ -1,0 +1,4 @@
+0.37104292927485 < R_star < 0.37104292927487
+0.00550331549383 < E(0.45) < 0.00550331549385
+n=10000, rate at least 0.45: Pc < 2.72e-17
+PASS (rational interval arithmetic)

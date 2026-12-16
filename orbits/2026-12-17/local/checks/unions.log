@@ -1,0 +1,4 @@
+Invariant unions: 1320
+Nonuniform inputs given success: 904
+Conditional labels failing the single-orbit entropy constraint: 48
+PASS

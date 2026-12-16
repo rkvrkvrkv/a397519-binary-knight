@@ -1,0 +1,415 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=24pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amsthm,unicode-math,booktabs,tabularx,xcolor,tikz,fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={The correct-decoding exponent for permutation orbits with local symmetry},pdfauthor={Kirill Romashov research project},pdfsubject={Finite memoryless channels and transitive groups}}
+\setmainfont{Latin Modern Roman}
+\setsansfont[Scale=0.88]{Noto Sans}
+\setmonofont[Scale=0.94]{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{sea}{HTML}{006862}
+\definecolor{slate}{HTML}{446076}
+\definecolor{ice}{HTML}{E7F5F1}
+\definecolor{line}{HTML}{C2D3DB}
+\definecolor{warm}{HTML}{A84725}
+\definecolor{warmbg}{HTML}{FBEFE7}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea} ORBITAL CODES \hspace{5pt}/\hspace{5pt} LOCAL SYMMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{slate} Draft \quad 15 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate} Kirill Romashov research project \quad \textperiodcentered \quad For independent review}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.4pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\hd}[2]{\clearpage\hypertarget{p#1}{}\pdfbookmark[1]{#2}{b#1}{\sffamily\bfseries\fontsize{18.5}{23}\selectfont\textcolor{sea}{#1}\quad #2\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textcolor{sea}{\sffamily\bfseries #1}\enspace}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\setlength{\parskip}{3pt}#1\end{minipage}}\par\endgroup}
+\newcommand{\footnoteinfo}[1]{\vfill{\sffamily\footnotesize\color{slate}#1\par}}
+\newcommand{\linksec}[1]{\hyperlink{p#1}{\S#1}}
+\newcommand{\pc}{P_{\mathrm c}}
+\newcommand{\bs}{\operatorname{BSC}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\rr}{R_*}
+\newcommand{\ex}{E_K}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\good}{\mathcal S_K}
+\newcommand{\mass}{\sigma}
+\newcommand{\ellp}{L(P)}
+\newcommand{\dvt}{D(V\Vert T\mid P)}
+\newcommand{\maxlike}{\Lambda}
+\newcommand{\old}{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/308cae591f3af05f6193979848f73b7d4e2cc21d/orbits/Orbit-Success.tex}
+\newcommand{\mergen}{https://github.com/gokhanmergen/agentic-information-theory/blob/99ba513a5fdb84bf069b0e179283c2cafc145c4f/paper/orbital-codes-bsc-converse/main.tex}
+\newcommand{\mergenlist}{https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/orbital-codes-capacity/2026-12-08-claude-opus-5-5-list-and-rate-distortion.md}
+\newcommand{\crossref}[1]{\hyperlink{bib#1}{[#1]}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=21pt\hangafter=1\hypertarget{bib#1}{}\makebox[21pt][l]{\color{sea}\bfseries[#1]}#2\par}
+\begin{document}
+\color{ink}\raggedbottom
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{Main result}{intro}
+{\sffamily\bfseries\fontsize{23}{28}\selectfont The correct-decoding exponent for\\permutation orbits with local symmetry\par}
+{\sffamily\large\color{slate}A sharp threshold for finite memoryless channels\par}
+\medskip
+Let \(U=vG\) be the orbit of a word under coordinate permutations. Suppose \(G\) is transitive on the \(n\) positions and contains a transitive group \(K\) on \(a\) positions fixing every other position. Fix \(K\) as \(n\) grows. How fast must the best probability of correctly identifying a uniform codeword decrease?
+
+\boxnote{\lead{Main result.} We give a finite-dimensional formula for the optimal exponent. It bounds every admissible length with no prefactor and is attained along a sequence of lengths. If every pair of input symbols can produce a common output, the critical rate is
+\[
+  \rr=\frac{1}{a}\max_{P_X} I(X;Y_1,\ldots,Y_a),
+  \qquad Y_i\mid X\ \text{independent with law } W(\cdot\mid X).
+\]
+At any fixed rate above \(\rr\), every admissible orbit has exponentially small success. At or below it, the optimal lower-limit exponent is zero. For arbitrary finite channels, \linksec{4} identifies the exact replacement for this repeated-input channel.}
+
+\lead{Example.} Assume \(G\) contains a transposition and the channel flips each bit independently with probability \(0.1\). The sufficient rate in Proposition 3 of \crossref{1} was \(R>1\) for \(a=2\). Keeping the entropy term gives \(R>0.5\). The exact boundary is \(0.37104292927\ldots\) bits per position.
+
+\begin{center}
+\begin{tikzpicture}[x=14.85cm,y=1cm,font=\sffamily\footnotesize]
+\fill[ice] (0,0) rectangle (.371043,.55);
+\fill[warmbg] (.371043,0) rectangle (1,.55);
+\node[sea] at (.1855,.28){Zero lower-limit exponent};
+\node[warm] at (.686,.28){Exponential decay for every admissible orbit};
+\draw[slate,line width=.6pt] (0,0)--(1,0);
+\foreach \x in {0,.371043,.5,1}{\draw[slate] (\x,0)--(\x,-.10);}
+\node[below] at (0,-.08){0};
+\node[below,sea] at (.371043,-.08){0.37104};
+\node[below] at (.5,-.08){0.50};
+\node[below] at (1,-.08){1};
+\draw[sea,thick] (.371043,0)--(.371043,.6);
+\draw[slate,dashed] (.5,0)--(.5,.55);
+\draw[warm,thick] (.45,.55)--(.45,.82);
+\node[above,warm] at (.45,.8){Test rate 0.45};
+\end{tikzpicture}
+\end{center}
+For \(R_n\ge0.45\), we certify \(\pc(U)\le 2^{-0.00550331549383\,n}\). At \(n=10\,000\), this gives \(\pc<2.72\cdot10^{-17}\), even though the ordinary channel capacity is \(0.5310044\ldots\). See \linksec{8} for rational witnesses.
+
+\lead{Proof idea.} Condition on correct maximum-likelihood decoding and keep the randomness in ties. A global winner must win in each local orbit. Two entropy inequalities count the same overlapping windows, once for the output and once for the remaining ambiguity. A construction using disjoint blocks attains the resulting bound.
+
+The distinction between two types of symmetry is essential here. Any single orbit is transitive on its codewords. For example, permuting large blocks can have this property while preserving every within-block position. We require transitivity on positions as well.
+
+\lead{Scope.} The local group must fix every outside position. Position transitivity alone permits a zero exponent below ordinary capacity \crossref{1}. A zero exponent allows success to tend to zero. The reliable rate for unrestricted single orbits remains a separate question.
+
+\footnoteinfo{Kirill Romashov initiated and directed the project. OpenAI's ChatGPT developed the arguments, calculations, software and exposition. This working note has had no independent review or formal verification.}
+
+\hd{1}{The exponent formula}
+Let \(W:\XX\to\YY\) be a discrete memoryless channel with finite alphabets and \(q=|\XX|\ge2\). Logs are base two and \(h_2\) denotes binary entropy. Write \(W^b\) for the product channel of length \(b\). For \(M\) distinct equiprobable words the best single-guess success probability and rate are
+\[
+ \pc(U)=\frac{1}{M}\sum_{y\in\YY^n}\max_{x\in U}W^n(y\mid x),
+ \qquad R_n=\frac{\log M}{n}.
+\]
+Fix a transitive \(K\le S_a\), \(a\ge2\). Call an orbit \(U=vG\) \emph{admissible} if \(G\le S_n\) is transitive on positions and contains a copy of this permutation action on some ordered \(a\)-set \(A\), fixing its complement pointwise. The ambient group may vary with \(n\).
+
+\lead{The local data.} Partition \(\XX^a\) into its \(K\)-orbits \(D_j\), \(j\in\JJ\). For \(z\in\YY^a\) set
+\[
+ m_j=|D_j|,\quad \ell_j=\log m_j,\quad
+ T_j(z)=\frac{\max_{u\in D_j} W^a(z\mid u)}{m_j},
+ \quad \mass_j=\sum_z T_j(z)=\pc(D_j). \tag{1}
+\]
+The rows \(T_j\) may have mass less than one. For a law \(P\) on labels and a stochastic kernel \(V\) from labels to outputs \(z\), put \(L(P)=\sum_j P_j\ell_j\). Write \(I(P,V)\) for mutual information under \(PV\), and define
+\[
+ \dvt=\sum_{j,z} P_jV_j(z)\log\frac{V_j(z)}{T_j(z)}
+ =D(V\Vert T/\mass\mid P)+\sum_j P_j\log(1/\mass_j). \tag{2}
+\]
+Here \(T/\mass\) denotes rowwise normalization. Terms with \(P_jV_j(z)=0\) vanish. Positive mass on a forbidden pair gives infinity.
+
+\boxnote{\lead{Theorem 1.} For \(0\le R<\log q\) and \([x]_+=\max(x,0)\), define
+\[
+ \ex(R)=\frac{1}{a}\min_{\substack{P,V\\H(P)+\ellp\ge aR}}
+ \left\{\dvt+\big[aR-\ellp-I(P,V)\big]_+\right\}. \tag{3}
+\]
+Every admissible orbit of rate \(R_n\ge R\) satisfies \(\pc(U)\le 2^{-n\ex(R)}\).
+If \(S_{n,K}(R)\) is the largest success probability among such orbits, then
+\[
+ \liminf_{n\to\infty} -\frac{1}{n}\log S_{n,K}(R)=\ex(R). \tag{4}
+\]
+In fact the exponents converge to \(\ex(R)\) in natural density along \(n=am\), with density taken in \(m\).}
+
+The maximum is nonempty for large \(n\), since a balanced type class under \(S_n\) qualifies. The minimum exists by continuity in the joint law \(PV\) on the compact face supported by \(T\). The constraint uses the entropy of an orbit label plus the mean log size within that label. Both the domain and the cost show that \(\ex\) is nondecreasing. If only \(a\) is prescribed, take the minimum over the finitely many transitive actions \(K\le S_a\).
+\par\lead{Interpreting (3).} A label pays a cost \(\log(1/\sigma_j)\) for distinguishing its members. Its \(m_j\) choices also supply \(\ell_j\) bits toward the requested rate. The quantity \(I(P,V)\) measures how much information the output carries about the label itself.
+
+\footnoteinfo{The positive-part expression is related to the classical strong-converse exponent \crossref{3}, \crossref{4}. Here its inputs are orbit labels, its rows can lose mass, and each label accounts for an additional \(\ell_j\) bits.}
+
+\hd{2}{Converse on overlapping windows}
+For each \(g\in G\) take the ordered image \(B=gA\), keeping repetitions. Each position occurs \(d=a|G|/n\) times. For any random vector \(F\) and side information \(D\),
+\[
+ \sum_B H(F_B\mid F_{B^c},D)\ \le\ dH(F\mid D)\
+ \le\ \sum_B H(F_B\mid D). \tag{5}
+\]
+Expand in a common coordinate order. The left sum conditions each term on at least its full past, and the right sum on at most its full past. This is the regular-cover form of the entropy bounds in \crossref{5}.
+
+\lead{The law after a correct guess.} Draw \(X\) uniformly from \(U\), transmit through \(W^n\), and break maximum-likelihood (ML) ties uniformly. For the rest of this proof use the joint law conditional on a correct guess. Put \(\Lambda(y)=\max_{x\in U} W^n(y\mid x)\). Then
+\[
+  \Pr(Y=y)=\frac{\Lambda(y)}{M\pc(U)},\qquad
+  X\mid Y=y\ \text{is uniform over all ML winners}.
+\]
+This law is \(G\)-invariant. Transitivity on codewords makes \(X\) uniform even after conditioning. The ordered pairs \((X_B,Y_B)\) all have the same law. On a representative window write \(U_0=X_B,\ Z=Y_B,\ J=j\) when \(U_0\in D_j\). Write \(PV\) for the resulting law of \((J,Z)\). Invariance under the supported \(K\) gives \(H(U_0\mid J)=L(P)\). By (5), \(aR_n\le H(U_0)=H(P)+L(P)\).
+
+\lead{Why ties matter.} Fix \(Y=y\), the outside word \(X_{B^c}\), and \(J=j\) at values of positive probability. Every completion in \(D_j\) belongs to the code, since the conjugate of \(K\) fixes the outside. The outside likelihood is positive and fixed. Thus the winning completions are exactly the local maximizers at \(z=y_B\), all equally likely. This conditional distribution depends only on \((j,z)\). Hence
+\[
+ H(X_B\mid X_{B^c},Y,J)=H(U_0\mid J,Z),\quad
+ W^a(Z\mid U_0)=m_J T_J(Z) \quad\text{almost surely}. \tag{6}
+\]
+Here \(J\) denotes the label in the window being considered. In (5) we may condition further on this label in each summand of the lower bound.
+
+\lead{Two bounds on the same entropy.} Put \(b=n/a\), which need not be integral. In (5), \(H(Y_B\mid X)\le H(Y_B\mid X_B)\). Use (6) for the other direction. This gives
+\[
+\begin{aligned}
+ H(Y)&\le bH(Z),\\
+ H(Y)&=\log M+H(Y\mid X)-H(X\mid Y)\\
+     &\le\log M+b\big[H(Z\mid U_0)-H(U_0\mid J,Z)\big]\\
+     &=\log M+b\big[H(Z\mid J)-L(P)\big].
+\end{aligned} \tag{7}
+\]
+The last line uses the chain rule for \((U_0,Z)\) given \(J\). Each coordinate contributes to exactly \(d\) log likelihoods, so at any winning pair
+\[
+ d\log\Lambda(Y)=\sum_B \log W^a(Y_B\mid X_B).
+\]
+Taking expectations gives \(\mathbb E\log\Lambda(Y)=b\big[L(P)+\mathbb E\log T_J(Z)\big]\). Insert (7) into \(-\log\pc=\log M-H(Y)-\mathbb E\log\Lambda(Y)\). Taking the stronger bound gives
+\[
+ -\frac an\log\pc\ \ge\ \dvt+[aR_n-L(P)-I(P,V)]_+. \tag{8}
+\]
+This particular \(P,V\) is feasible in (3). The finite-length converse follows. \hfill\qedsymbol
+
+\hd{3}{Attaining the exponent with one orbit}
+\lead{Exact reduction on disjoint blocks.} Use \(m\) blocks of size \(a\). Let \(B\subset\JJ^m\) be a single orbit under permutations of the blocks, of common label type \(P\). Replace each label word \(j^m\) by every choice of words in \(\prod_i D_{j_i}\). The union \(U\) is a single orbit under independent copies of \(K\) and the lifted block group. Directly from (1),
+\[
+ |U|=|B|\,2^{mL(P)},\qquad
+ \pc(U)=\frac1{|B|}\sum_{z^m}\max_{j^m\in B}\prod_{i=1}^m T_{j_i}(z_i). \tag{9}
+\]
+Indeed the factor \(\prod_i m_{j_i}\) is constant across \(B\) and cancels. Denote the expression on the right by \(\pc(B;T)\). It is well defined for rows of mass at most one.
+
+\lead{Choosing an outer type.} Start from a minimizer in (3). Mix its joint law with a small positive weight of the law having \(P_j^0=m_j/q^a\) and conditional rows \(T_j/\sigma_j\). Write \(PV\) for this mixture. Then \(H(P)+L(P)>aR\) by concavity, since \(H(P^0)+L(P^0)=a\log q\). It also gives \(H(P)>0\). Choose
+\[
+     [aR-L(P)]_+<r<H(P)
+\]
+as close to the left endpoint as desired, using the perturbed \(P\). For large \(b\), round the perturbed joint law to a joint type \(P_bV_b\) of denominator \(b\) on its support. All quantities converge. For \(k=\lceil 2^{br}\rceil\) the label type class has at least \(2k\) members eventually.
+
+\lead{Uniform inner guarantee.} Join the label and output type classes by pairs of joint type \(P_bV_b\). Write \(N,B_0\) for the part sizes and \(d,e\) for their degrees. Symmetry gives \(Nd=B_0 e\). Choose \(2k\) label words uniformly without replacement. For each chosen word, average the number of selected neighbors over its \(d\) adjacent outputs. Conditional on inclusion this load has expectation
+\[
+  A=1+\frac{(2k-1)(e-1)}{N-1}\le 1+2kd/B_0 .
+\]
+Some sample has average load at most \(A\). Keep \(k\) words with load at most \(2A\). Guess uniformly among retained neighbors, with an arbitrary default if there are none. By convexity of the reciprocal, each retained word has correct mass under \(T^b\) at least
+\[
+  s_b=\frac{d}{2A}\,2^{-b(H_{P_bV_b}(Z\mid J)+D_b)},\qquad D_b=D(V_b\Vert T\mid P_b).
+\]
+Indeed each incident pair has the displayed exponential weight. Multinomial estimates for \(d,B_0\) give \(-b^{-1}\log s_b\le D_b+[r-I(P_b,V_b)]_++O((\log b)/b)\).
+
+\lead{Balancing and transitivity.} Take \(m=bh\) with \(b\to\infty\), \(b=o(\log m)\). Permute \(h\) rows of the retained words with counts differing by at most one. Balanced counts maximize the multinomial coefficient, so this orbit has size at least \(k^h/(h+1)^k\). Separate row decoding gives correct mass at least \(s_b^h\), since every row has the guarantee. Replace any inadmissible tuple by a fixed valid one. Add the same cyclic rotation in every row. This commutes with row permutations and makes the block action transitive, enlarging the orbit by at most \(b\), so success loses at most a factor \(b\) by (9).
+
+Since \(k=m^{o(1)}\), the rate after (9) is at least \((r+L(P_b)-o(1))/a>R\) eventually. The exponent is at most \((D_b+[r-I(P_b,V_b)]_++o(1))/a\). Let \(r\) decrease to its left endpoint, then send the mixing weight to zero. This proves sharpness, for instance with \(h=2^{b^2}\). The density claim is proved in \linksec{7}. \hfill\qedsymbol
+
+\hd{4}{The exact boundary for a finite channel}
+Call a local orbit \(D_j\) \emph{zero-error} if the output supports of every two distinct members under \(W^a\) are disjoint. Let \(\good\) be the union of all such orbits. This set contains all constant words. Write \(C(W^a|_{\good})\) for ordinary Shannon capacity with input limited to this set, in bits per block.
+
+\boxnote{\lead{Corollary 2.} The critical rate is
+\[
+  \rr(K,W)=\frac{C(W^a|_{\good})}{a},\qquad
+  \ex(R)=0\ \Longleftrightarrow\ R\le \rr(K,W). \tag{10}
+\]
+If every two input symbols have intersecting output supports, then
+\[
+ \rr(K,W)=\frac{C(W_{\rep,a})}{a},\qquad
+ W_{\rep,a}(z\mid x)=\prod_{i=1}^{a} W(z_i\mid x).
+ \tag{11}
+\]}
+
+\lead{Proof.} Since a maximum of nonnegative terms equals their sum exactly when at most one is positive, \(\sigma_j=1\) exactly on zero-error orbits. There \(T_j\) is the output law for a uniformly chosen member of \(D_j\). By (2) and attainment, the minimum in (3) is zero exactly when \(P\) can be supported on these labels with \(V_j=T_j\) on its support and
+\[
+ aR\le L(P)+I(P,T).
+\]
+The entropy constraint then holds automatically. On \(\good\), average an arbitrary input law over \(K\). Mutual information cannot decrease by concavity and coordinate symmetry. The resulting input \(U_0\) is uniform within each label. Given its label and the output \(Z\), one recovers \(U_0\) exactly, so
+\[
+ I(U_0;Z)=I(J;Z)+I(U_0;Z\mid J)=I(P,T)+L(P).
+\]
+Maximization gives (10). Under the pairwise intersection hypothesis any two input words of length \(a\) have a possible output in common, by taking a common output at each coordinate. Only singleton orbits survive. These are the constant words by transitivity. \hfill\qedsymbol
+
+\lead{Strict improvement for a noisy binary symmetric channel.} Let \(0<p<1/2\). The repeated-input channel is symmetric under bit complementation, so the uniform input maximizes mutual information. Put \(v_i=(p^i(1-p)^{a-i}+p^{a-i}(1-p)^i)/2\). Then
+\[
+  \rr=\frac{-\sum_{i=0}^a \binom{a}{i}v_i\log v_i-a h_2(p)}a
+       <\min\{1/a,\ 1-h_2(p)\}. \tag{12}
+\]
+Both inputs retain positive posterior probability for every output, giving strictness against \(1/a\). Two outputs are dependent since their probability of agreement is \(p^2+(1-p)^2>1/2\), giving strict subadditivity of output entropy and the other inequality.
+
+\lead{Erasure and asymmetric channels.} On a \(q\)-ary erasure channel with \(0<\epsilon<1\), repetition leaves erasure probability \(\epsilon^a\), so \(\rr=(1-\epsilon^a)\log(q)/a\). On a binary Z-channel with \(0\) fixed and \(1\) mapped to \(0\) with probability \(\lambda\in(0,1)\), the indicator of seeing any \(1\) is sufficient. Writing \(w=\lambda^a\) gives
+\[
+ \rr=\frac1a\max_{0\le t\le1}\{h_2(t(1-w))-t h_2(w)\}.
+\]
+\footnoteinfo{The set \(\good\) uses the zero-error condition within each label only. Distinct labels may remain confusable. Equation (10) consequently uses ordinary capacity on the restricted input set.}
+
+\hd{5}{The entropy refinement and a simple bound}
+The following consequence needs no variational optimization over noisy output laws. Let \(t\) be the fraction of translates of \(A\) on which the seed word is nonconstant. By transitivity on codewords, this equals the probability of a nonconstant restriction of a uniform codeword to \(A\).
+
+\lead{Exact entropy envelope.} Apply (5) to the uniform word. Condition the restriction on its being constant or nonconstant. The two classes have \(q\) and \(q^a-q\) elements, respectively. Hence
+\[
+ aR_n\le H(X_A)\le F(t)
+ :=h_2(t)+(1-t)\log q+t\log(q^a-q). \tag{13}
+\]
+This is the maximum entropy at a given \(t\), attained by uniformity within both classes. It is also asymptotically tight for the orbit rate. Use \(m\) disjoint \(a\)-blocks, all block permutations and independent \(K\)-actions. Prescribe label frequencies approaching the masses of this maximizing law on \(D_j\). Then (9) and the multinomial estimate give \(aR_n\to H(P)+L(P)=F(t)\).
+
+Let \(t_0=1-q^{1-a}\). The derivative \(\log((1-t)(q^a-q)/(tq))\) is positive on \((0,t_0)\), and \(F(0)=\log q,\ F(t_0)=a\log q\). Define \(\tau(R)=0\) for \(aR\le\log q\) and otherwise take the unique root \(F(\tau)=aR\) on \([0,t_0]\). Then \(t\ge\tau(R_n)\), even if \(t>t_0\).
+
+\lead{Keeping all windows.} For \(P\) in (8), the label law of a uniform word, dropping the positive part and using (2) yields
+\[
+  \pc(U)\le\left(\prod_j \sigma_j^{P_j}\right)^{n/a}. \tag{14}
+\]
+The Doeblin coefficient \(\beta\) and least pairwise overlap \(\delta\) satisfy \crossref{6}
+\[
+ \beta=\sum_y\min_x W(y\mid x),\qquad
+ \delta=\min_{x\ne x'}\sum_y\min\{W(y\mid x),W(y\mid x')\}\ge\beta.
+\]
+The first is the largest mass common to every row. The column minima, normalized when \(\beta>0\), give a common output law that the channel can sample with probability \(\beta\) independently of the input. In a nontrivial local orbit choose any two words. Uniform tie breaking on the local orbit has equal success on every word. Restricting to the pair bounds this success by the binary testing optimum, one minus half their overlap. The overlap is at least \(\delta^a\) since the minimum of two products dominates the product of coordinatewise minima.
+
+\boxnote{\lead{Corollary 3.} For any such finite channel,
+\[
+ \pc(U)\le(1-\delta^a/2)^{\,nt/a}
+          \le(1-\delta^a/2)^{\,n\tau(R_n)/a}. \tag{15}
+\]
+For \(\bs(p)\) with \(0<p<1/2\), \(\delta=\beta=2p\). The sufficient rate drops from \(2/a\) to \(1/a\), and the factor \(n/a^2\) in the packing argument becomes \(n/a\).}
+
+
+\lead{How much comes from entropy?} If one keeps the original greedy packing proof, (13) alone gives exponent \(n\tau(R_n)/a^2\) on the base \(1-\beta^a/2\). Indeed at least \(tn/a^2\) nonconstant windows are disjoint, since each chosen window deletes at most \(ad\) translates. The factor \(a\) gained in (15) comes from (14). A uniform exponential estimate from (15) needs fixed \(a\), positive \(\delta\), and a fixed rate margin above \(\log(q)/a\).
+
+\hd{6}{Channels with no common output}
+The condition \(\beta=0\) alone leaves both possibilities open. Rows below index inputs. Two channels already distinguish the cases at alphabet size three.
+\[
+ W_{\triangle}=\frac12
+ \begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix},
+ \qquad
+ W_{\rm split}=\frac12
+ \begin{pmatrix}2&0\\0&2\\1&1\end{pmatrix}.
+\]
+
+\lead{Pairwise overlap without a common component.} For \(W_{\triangle}\), \(\beta=0\) and \(\delta=1/2\). Both (11) and (15) apply. At \(a=2\), the uniform input maximizes mutual information by symmetry. Two outputs from the same input agree with probability \(1/2\). When they agree, two inputs remain equiprobable. Otherwise the input is determined. Therefore
+\[
+  \rr=\frac{\log 3-1/2}{2}=0.54248125\ldots
+\]
+while the ordinary capacity is \(\log 3-1=0.58496250\ldots\).
+
+\lead{A separated pair.} For \(W_{\rm split}\), \(\beta=\delta=0\). Use only the first two inputs and take the balanced orbit under \(S_n\), of size \(\binom{n}{\lfloor n/2\rfloor}\). The receiver identifies every symbol with certainty. Thus \(\pc=1\) and \(R_n\to1\), exceeding \(\log(3)/a\) for every \(a\ge2\). Here \(\rr=1\) because the two noiseless letters achieve the output alphabet bound. The third input shows that the channel can have a genuinely random row. This example rules out any extension of the entropy threshold to all channels with at least one noisy row.
+
+\lead{The action can matter.} Consider a four-symbol channel \(W\) carrying a noiseless bit \(B\) and a bit \(X\) through \(\bs(0.1)\). Take \(a=3\). Write \(c_i=C(W_{\rep,i}^{\rm bit})\), the capacity of \(i\) repeated uses of the noisy bit alone. A local orbit is zero-error precisely when equal tag strings \(B^3\) in the orbit imply equal noisy input strings \(X^3\).
+
+For either the cyclic group \(C_3\) or the full \(S_3\), a constant tag requires a constant noisy input. Each of the six mixed tags has trivial stabilizer in \(C_3\), allowing all eight noisy inputs. In \(S_3\) the two equal tags can be interchanged, forcing their noisy inputs to agree. The capacities per position are therefore
+\[
+\begin{aligned}
+ \rr(C_3,W)&=\tfrac13\log\big(2\cdot 2^{c_3}+6\cdot 2^{3c_1}\big)
+              =1.480691255\ldots,\\
+ \rr(S_3,W)&=\tfrac13\log\big(2\cdot 2^{c_3}+6\cdot 2^{c_2+c_1}\big)
+              =1.393618303\ldots .
+\end{aligned}
+\]
+Indeed, a noiseless tag \(b\) selecting a channel of capacity \(d_b\) gives total capacity \(\max_\pi[H(\pi)+\sum_b\pi_b d_b]=\log\sum_b 2^{d_b}\), attained at \(\pi_b\propto2^{d_b}\). Independent subchannels have additive capacity by entropy subadditivity and product inputs.
+\footnoteinfo{The script \texttt{examples.py} enumerates the allowed inputs and separately computes both three-position capacities. It finds 52 allowed words for \(C_3\) and 28 for \(S_3\).}
+
+\hd{7}{Lengths, nesting and unions}
+\lead{Density in Theorem 1.} For \(m\) large let \(b(m)\) be its largest divisor at most \(\sqrt{\log m}\). For fixed \(B\ge2\) and \(L>B\), all sufficiently large \(m\) with \(b(m)<B\) avoid every prime in \([B,L]\). Their upper density is at most \(\prod_{B\le p\le L,\ p\ {\rm prime}}(1-1/p)\) by periodicity. This tends to zero as \(L\to\infty\) by divergence of the sum of prime reciprocals.
+
+Hence \(b(m)\to\infty\) in density. For each fixed exponent tolerance choose the perturbation and rate in \linksec{3} first. The proof works once \(b(m)\) and \(m\) are sufficiently large, since \(b(m)\le\sqrt{\log m}\). This proves convergence in density. It refers to the relative frequency among the multiples of \(a\).
+
+\lead{Why the lower limit is necessary.} Let \(K=S_2\). On a prime number \(n\) of positions the translates of a transposition form the edges of a graph whose components all have the same size, by position transitivity. The size divides \(n\) and is at least two. The graph is connected, and edge transpositions of a connected graph generate \(S_n\). Thus \(G=S_n\).
+
+Fix a nontrivial BSC and \(0<R<\rr(S_2,W)\). For any fixed integer \(b>1/R\), at sufficiently large prime lengths we may apply (15) with local group \(S_b\). It gives an exponent bounded away from zero. Along the lengths constructed in \linksec{3} the best exponent tends to zero. Consequently a limit over all lengths can fail to exist.
+
+\boxnote{\lead{Corollary 4.} For a finite channel, the following are equivalent.
+
+\(\mathrm{(i)}\) Every two input symbols have intersecting output supports.
+
+\(\mathrm{(ii)}\) For every nested sequence \(G_n\le S_n\) under the embedding fixing each new position, along every unbounded sequence of position-transitive lengths with rates bounded away from zero, success decays exponentially for single orbits.}
+
+\lead{Proof.} If \(R_n\ge\rho>0\) eventually there, choose one transitive length \(a>\log(q)/\rho\) on this sequence and keep it fixed. Nesting provides the supported group \(G_a\) thereafter. Equation (15) gives a positive uniform exponent. If (i) fails, the balanced \(S_n\)-orbit on a separated pair in \linksec{6} has success one. The groups are nested. \hfill\qedsymbol
+
+\lead{Lists and overlapping unions.} A decoder returning at most \(L\) guesses has success at most \(L\pc\), by guessing uniformly in the list. For a union \(U=\bigcup_{i=1}^{m}U_i\) of admissible orbits with the same \(K\), possibly with different groups, assume \(|U|\ge2^{nR}\). For \(\rr<r<R\),
+\[
+ \pc(U)\le\frac{\sum_i |U_i|\pc(U_i)}{|U|}
+ \le m\,2^{-n\min\{R-r,\,\ex(r)\}}. \tag{16}
+\]
+The first bound sums the ML maxima. Small orbits have size below \(2^{nr}\), and larger ones obey (3). This handles subexponentially many overlapping orbits under the stated local hypothesis.
+
+
+\lead{Arbitrarily many orbits of one group.} If a code is invariant under a common position-transitive \(G\) with the required supported \(K\), one may drop the constraint \(H(P)+L(P)\ge aR\) in (3) and retain a converse, regardless of the number of orbits. Under conditioning on success \(X\) may cease to be uniform. The joint law remains \(G\)-invariant, and \(H(X)\le\log M\) still suffices in (7). Thus (8) holds. The proof of (10) shows that the relaxed minimum has exactly the same zero set. Single orbits give sharpness of the threshold.
+
+The constraint can fail for this conditional law. For the full binary cube on the Z-channel of \linksec{4}, conditional on ML success the input bits are independent with probability \((1-\lambda)/(2-\lambda)\) of one. Hence \(H(X_A)<a=aR_n\).
+
+\hd{8}{A certified exponent below capacity}
+Fix \(a=2,\ K=S_2,\ W=\bs(1/10)\), and \(R=0.45\). In label order \(00,11,\{01,10\}\) and output order \(00,01,10,11\), the local data are
+\[
+  T=\frac{1}{200}\begin{pmatrix}
+ 162&18&18&2\\ 2&18&18&162\\9&81&81&9
+ \end{pmatrix},\qquad \ell=(0,0,1).
+\]
+The mixed label has mass \(0.9\). The other two rows have mass one. By (12), \(\rr=(1+h_2(0.18)-2h_2(0.1))/2\).
+
+\lead{A lower certificate for (3).} Take a positive output law \(Q\), \(0<s<1\), and \(\alpha=1/(1-s)\). Define
+\[
+  B_j=s\ell_j+(1-s)\log\sum_z T_j(z)^\alpha Q(z)^{1-\alpha}.
+\]
+For every feasible \(P,V\), use \([x]_+\ge sx\) and \(I(P,V)\le D(V\Vert Q\mid P)\), where the reference is the same \(Q\) in each row. Minimizing the remaining expression over \(V_j\) gives the normalized row proportional to \(T_j^\alpha Q^{1-\alpha}\), by nonnegativity of relative entropy. Thus
+\[
+ \ex(R)\ \ge\ \frac{saR-\max_j B_j}{a}. \tag{17}
+\]
+Indeed for \(Z_j=\sum_z T_j(z)^\alpha Q(z)^{1-\alpha}\) and \(A_j(z)=T_j(z)^\alpha Q(z)^{1-\alpha}/Z_j\), the row calculation is
+\[
+  D(V_j\Vert T_j)-sD(V_j\Vert Q)=(1-s)\big[D(V_j\Vert A_j)-\log Z_j\big].
+\]
+This test needs no duality or optimality assumption. Use the exact decimal rationals
+\[
+ \begin{split}
+ s&=0.081735709048746,\qquad u=0.215268565983831,\\
+ Q&=\tfrac12(1-u,u,u,1-u).
+ \end{split}
+\]
+
+\lead{A feasible upper certificate.} In (3) take \(P=((1-t)/2,(1-t)/2,t)\). The rows of \(V\) are \((x,b,b,1-x-2b)\), its reversal, and \((c,1/2-c,1/2-c,c)\), with
+\[
+ \begin{aligned}
+ t&=0.061244949880852,& x&=0.824134157720479,\\
+ b&=0.084492539979178,& c&=0.037651929764716.
+ \end{aligned}
+\]
+Here \(H(P)+L(P)>0.9\). The supplied script evaluates both bounds by rational interval arithmetic, with explicit remainder bounds for logarithms and exponentials.
+
+\boxnote{\lead{Certified enclosure.}
+\[
+ 0.00550331549383<\ex(0.45)<0.00550331549385. \tag{18}
+\]
+The left endpoint alone bounds success at every length. The right endpoint uses the asymptotic construction of \linksec{3}. Neither is obtained by sampling codes.}
+
+\lead{Checking rounding.} The script reduces positive arguments to \([1,2]\) by powers of two. It bounds \(\ln x\) using \(2\sum_{k\ge0} z^{2k+1}/(2k+1)\), \(z=(x-1)/(x+1)\), and a geometric tail. For the powers in (17) it uses the exponential series at arguments of absolute value at most one.
+
+\footnoteinfo{To reproduce (18), run \texttt{python3 -B checks/certificate.py}. Its only inputs are the rational witnesses above. A numerical optimizer was used to find the witnesses. The verification is independent of it.}
+
+\hd{9}{Checks and relation to prior work}
+\lead{Finite audit.} The accompanying programs use Python's standard library. The main audit generates every labelled transitive group for \(2\le n\le5\), all distinct word orbits for each group, and every transitive subgroup of the pointwise stabilizer of the outside of each window. Window positions are taken in increasing order.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+{\sffamily\bfseries Test family}&{\sffamily\bfseries Evaluations}\\
+\midrule
+Six binary-input and four ternary-input channels, \(2\le n\le5\)&31,042\\
+All 343 nonempty-row ternary support patterns, uniform on each row, \(n=3\)&20,923\\
+Two-block reduction (9), checked separately&120\\
+Unions under one group at \(n=4\), checked separately&1,320\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The two main suites total 51,965 evaluations, with some repeated cases. Each binary channel includes the original 496 nontrivial orbit-window cases for the full local stabilizer. The checks use exact integers for likelihoods, tie splits, (13) after exponentiation, and (14). Entropies in (7) and the objective in (8) use floating point with tolerance \(3\cdot10^{-10}\). The audit evaluates the actual conditional law in the proof. Only the worked example in \linksec{8} uses an interval certificate for the optimized exponent.
+
+\lead{Relation to known work.} The setting goes back to Ahlswede \crossref{2}. The type calculation, block permutations and synchronized rotations build on \crossref{1}, \crossref{7}. The input-entropy envelope is a direct refinement of Proposition 3 in \crossref{1}. The channel coefficients, zero-error criterion and entropy inequalities are established tools \crossref{5}, \crossref{6}, \crossref{8}.
+
+The proposed contribution is the reduction of overlapping local ML decisions to (3), together with a matching construction and the zero set (10). Mergen's draft \crossref{9} treats unrestricted binary orbits and asks about exponential decay and overlapping unions. Equations (3) and (16) require a fixed supported action. They do not establish an unrestricted exponential converse. This comparison does not establish priority.
+
+{\sffamily\bfseries\color{sea}References and source links\par}
+\begingroup\small\setlength{\parskip}{3.3pt}
+\entry{1}{K. Romashov research project, \href{\old}{\emph{Correct decoding for a single permutation orbit}}, 14 Dec 2026, Propositions 1--3, Git revision \texttt{308cae5}.}
+\entry{2}{R. Ahlswede, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/57.pdf}{“Codes as orbits,”} in Cover and Gopinath, \emph{Open Problems in Communication and Computation}, 1987, \S3.11, p.~59.}
+\entry{3}{G. Dueck and J. Körner, \href{https://doi.org/10.1109/TIT.1979.1056003}{“Reliability function of a discrete memoryless channel at rates above capacity,”} \emph{IEEE Trans. Inf. Theory}, 1979.}
+\entry{4}{H.-C. Cheng and B. Nakiboğlu, \href{https://arxiv.org/abs/2002.11414}{“Refined Strong Converse for the Constant Composition Codes,”} 2020.}
+\entry{5}{M. Madiman and P. Tetali, \href{https://arxiv.org/abs/0901.0044}{“Information Inequalities for Joint Distributions, with Interpretations and Applications,”} \emph{IEEE Trans. Inf. Theory}, 2010, Proposition II in the preprint.}
+\entry{6}{A. Makur and J. Singh, \href{https://arxiv.org/abs/2309.08475}{“Doeblin Coefficients and Related Measures,”} arXiv:2309.08475.}
+\entry{7}{Agentic Information Theory, \href{\mergenlist}{list-decoding and rate-distortion construction}, 8 Dec 2026, Claim 2.}
+\entry{8}{C. E. Shannon, \href{https://doi.org/10.1109/TIT.1956.1056798}{“The Zero Error Capacity of a Noisy Channel,”} \emph{IRE Trans. Inf. Theory}, 1956.}
+\entry{9}{G. Mergen, \href{\mergen}{\emph{Negative Resolution of Ahlswede's Orbital-Codes Question on Every Binary Symmetric Channel}}, December 2026 draft, \S VII, items 2--3.}
+\endgroup
+\end{document}

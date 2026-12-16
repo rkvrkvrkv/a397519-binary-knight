@@ -1,0 +1,33 @@
+BSC n 2 orbits 5 overlapping pairs 2 strict 0
+BSC n 3 orbits 16 overlapping pairs 30 strict 6
+BSC n 4 orbits 65 overlapping pairs 507 strict 267
+BSC n 5 orbits 330 overlapping pairs 12354 strict 9550
+Z n 2 orbits 5 overlapping pairs 2 strict 0
+Z n 3 orbits 16 overlapping pairs 30 strict 6
+Z n 4 orbits 65 overlapping pairs 507 strict 267
+Z n 5 orbits 330 overlapping pairs 12354 strict 9550
+BEC n 2 orbits 5 overlapping pairs 2 strict 0
+BEC n 3 orbits 16 overlapping pairs 30 strict 6
+BEC n 4 orbits 65 overlapping pairs 507 strict 267
+blind n 2 orbits 5 overlapping pairs 2 strict 0
+blind n 3 orbits 16 overlapping pairs 30 strict 6
+blind n 4 orbits 65 overlapping pairs 507 strict 267
+blind n 5 orbits 330 overlapping pairs 12354 strict 9550
+asym n 2 orbits 5 overlapping pairs 2 strict 0
+asym n 3 orbits 16 overlapping pairs 30 strict 6
+asym n 4 orbits 65 overlapping pairs 507 strict 267
+asym n 5 orbits 330 overlapping pairs 12354 strict 9550
+triangle n 2 orbits 12 overlapping pairs 6 strict 0
+triangle n 3 orbits 63 overlapping pairs 167 strict 54
+triangle n 4 orbits 471 overlapping pairs 7716 strict 5364
+split n 2 orbits 12 overlapping pairs 6 strict 0
+split n 3 orbits 63 overlapping pairs 167 strict 36
+split n 4 orbits 471 overlapping pairs 7716 strict 4041
+Total overlapping pairs: 67889
+Direct ordered-pair and exact second-moment checks: 20
+Conditional pair laws: 1152
+p=.1, 3-pulse single-orbit rate: [0.377041694623, 0.377041694624]
+p=.1, mixed abelian upper witness: [0.153962711787, 0.153962711788]
+p=.01, common block-permutation achievable inner limit: [0.504858438260, 0.504858438261]
+p=.01, common-group upper witness: [0.414348425843, 0.414348425844]
+PASS
