@@ -1,0 +1,7 @@
+All 32768 codes containing 0, length four
+One-bit corrections 1048576 association inequalities 262144 strict 262136
+Relative permutations with multiplicity 46656 overlapping 31568 partially overlapping 30712
+N 2048 last accepted count 199 lower bound (floor, ppm) 307322
+N 4096 last accepted count 404 lower bound (floor, ppm) 348038
+N 8193 last accepted count 813 lower bound (floor, ppm) 365105
+N 16384 last accepted count 1632 lower bound (floor, ppm) 385247
