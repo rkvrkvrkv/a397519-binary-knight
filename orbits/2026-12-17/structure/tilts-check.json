@@ -1,0 +1,58 @@
+{
+  "C1": {
+    "max_divergence": 0.00012528940685290962,
+    "J_average_upper": 1.1200025493967995e-21
+  },
+  "C2": {
+    "max_divergence": 0.24790000000057835,
+    "J_average_upper": 0.043789248074385306
+  },
+  "C3": {
+    "max_divergence": 0.24790000000059287,
+    "J_average_upper": 0.054439235829813235
+  },
+  "C4": {
+    "max_divergence": 0.24790000000057835,
+    "J_average_upper": 0.05418852142395482
+  },
+  "C5": {
+    "max_divergence": 0.2478999999984563,
+    "J_average_upper": 0.05923618258543235
+  },
+  "C6": {
+    "max_divergence": 0.2479000000093302,
+    "J_average_upper": 0.06037516471806224
+  },
+  "C7": {
+    "max_divergence": 0.24790000000455614,
+    "J_average_upper": 0.06441910949910751
+  },
+  "C2xC2": {
+    "max_divergence": 0.2478999999997262,
+    "J_average_upper": 0.049078178833584465
+  },
+  "D6": {
+    "max_divergence": 0.24790000000625073,
+    "J_average_upper": 0.0570272653932737
+  },
+  "cells": [
+    {
+      "p": 0.1,
+      "u": 0.182,
+      "tangent": 0.033523,
+      "center_cost_upper": 0.3155671928004262,
+      "energy_cost_upper": 0.5629383068067297,
+      "R_lower": 0.3157106174643995,
+      "overlap_margin": 0.0007723106576697715
+    },
+    {
+      "p": 0.102,
+      "u": 0.184,
+      "tangent": 0.034768,
+      "center_cost_upper": 0.3112501943011437,
+      "energy_cost_upper": 0.5558407899586657,
+      "R_lower": 0.31314060163646823,
+      "overlap_margin": 0.005299811677802523
+    }
+  ]
+}

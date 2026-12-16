@@ -1,0 +1,5 @@
+triangle a=2: safe words 3, R_star=0.542481250361
+split a=2: safe words 5, R_star=1.000000000000
+tagged BSC, |K|=3: safe words 52, R_star=1.480691255069
+tagged BSC, |K|=6: safe words 28, R_star=1.393618303572
+PASS

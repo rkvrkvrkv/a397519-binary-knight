@@ -1,0 +1,70 @@
+{
+  "sylow": [
+    {
+      "order": 2,
+      "level": 1,
+      "length": 2,
+      "shape_count": 3,
+      "max_orbit_size": 2,
+      "mean_logq_per_bit": "1/4",
+      "mean_with_possible_top_bits": 0.25
+    },
+    {
+      "order": 2,
+      "level": 2,
+      "length": 4,
+      "shape_count": 6,
+      "max_orbit_size": 4,
+      "mean_logq_per_bit": "13/32",
+      "mean_with_possible_top_bits": 0.40625
+    },
+    {
+      "order": 2,
+      "level": 3,
+      "length": 8,
+      "shape_count": 21,
+      "max_orbit_size": 32,
+      "mean_logq_per_bit": "517/1024",
+      "mean_with_possible_top_bits": 0.6298828125
+    },
+    {
+      "order": 3,
+      "level": 1,
+      "length": 3,
+      "shape_count": 4,
+      "max_orbit_size": 3,
+      "mean_logq_per_bit": "1/4",
+      "mean_with_possible_top_bits": 0.396240625180289
+    },
+    {
+      "order": 3,
+      "level": 2,
+      "length": 9,
+      "shape_count": 24,
+      "max_orbit_size": 81,
+      "mean_logq_per_bit": "67/192",
+      "mean_with_possible_top_bits": 0.5530858726474868
+    },
+    {
+      "order": 3,
+      "level": 3,
+      "length": 27,
+      "shape_count": 4624,
+      "max_orbit_size": 1594323,
+      "mean_logq_per_bit": "7278827/18874368",
+      "mean_with_possible_top_bits": 0.6405858140851162
+    }
+  ],
+  "groups": {
+    "runs": 720,
+    "kernel_profiles": 25,
+    "nontrivial_multi_factor_cases": 155,
+    "max_group_order": 144
+  },
+  "parity": {
+    "top": 12,
+    "base": 1024,
+    "constraint_index": 8,
+    "projections": 6
+  }
+}

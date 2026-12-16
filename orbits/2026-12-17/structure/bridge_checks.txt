@@ -1,0 +1,8 @@
+Primitive affine cases 8, first-block cases 73, jump cases 7
+Saving in first-block cases > 236402 /10000000 at worst index 80
+Saving in jump cases > 427345 /10000000 at worst index 6
+Walsh identity, subsets 27214 coefficients 211
+Direct conditional output checks 334
+c0 (decimal approximation) 1.593624260040040092323042
+kappa (decimal approximation) 1.113860588110210638268669
+All checks passed

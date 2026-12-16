@@ -1,0 +1,513 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=25pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,xcolor,microtype,booktabs,fancyhdr}
+\usepackage[scaled=.92]{helvet}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={A nilpotent reduction for permutation orbit codes},pdfauthor={Kirill Romashov research project with OpenAI ChatGPT}}
+\definecolor{ink}{HTML}{182C3E}
+\definecolor{teal}{HTML}{006660}
+\definecolor{slate}{HTML}{40586B}
+\definecolor{pale}{HTML}{ECF6F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}ORBITS\quad / \quad SMALL NOISE}
+\fancyhead[R]{\sffamily\small\color{slate}17 December 2026\quad $\cdot$\quad Draft 1}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Kirill Romashov research project\quad $\cdot$\quad For independent review}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.6pt}
+\setlength{\emergencystretch}{1.1em}
+\newcommand{\Pc}{P_{\rm c}}
+\newcommand{\BSC}{\operatorname{BSC}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ur}{\underline{r}}
+\newcommand{\hdr}[2]{\newpage\pdfbookmark[1]{#2}{s#1}{\sffamily\bfseries\fontsize{18.2}{22}\selectfont\textcolor{teal}{#1}\quad #2\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\bfseries\sffamily #1}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\setlength{\parskip}{3.5pt}#1\end{minipage}}\par\endgroup}
+\newcommand{\fnote}[1]{\vfill{\color{slate}\small #1\par}}
+\newcommand{\gmpaper}{https://www.gokhanmergen.com/agentic-information-theory/papers/orbital-codes-bsc-converse.pdf}
+\newcommand{\gmsource}{https://github.com/gokhanmergen/agentic-information-theory/blob/99ba513a5fdb84bf069b0e179283c2cafc145c4f/paper/orbital-codes-bsc-converse/main.tex}
+\newcommand{\ours}{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/308cae591f3af05f6193979848f73b7d4e2cc21d/orbits/Orbit-Success.tex}
+\linespread{1.18}
+\begin{document}
+\color{ink}\raggedbottom
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{Results and scope}{start}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\A}{\mathcal A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ct}{\mathcal T}
+\newcommand{\Reg}{\mathsf{reg}}
+\newcommand{\wrreg}{\mathsf{row}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\cin}{I_{\rm in}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\crp}{\mathfrak c}
+\newcommand{\code}{\mathcal U}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\hint}{h_{\rm in}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\emp}{\widehat V}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\SP}{\mathfrak S}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cc}{\mathrm c}
+\newcommand{\st}{\star}
+
+\newcommand{\lgp}{\log_2}
+\newcommand{\CC}{C_{\mathrm{orb}}}
+\newcommand{\mmu}{\mu^*}
+\newcommand{\nil}{\mathsf{nil}}
+\newcommand{\bits}{\mathsf{bits}}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\alt}{\operatorname{Alt}}
+\newcommand{\Mi}{\mathcal M}
+\newcommand{\Cker}{\mathcal K}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\gmlog}{https://www.gokhanmergen.com/agentic-information-theory/problems/orbital-codes-capacity.html}
+{\sffamily\bfseries\color{teal}\small RESEARCH NOTE\quad / \quad QUESTIONS VII.1 AND VII.3 IN [1]\par}
+\vspace{7pt}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont A nilpotent reduction for\\permutation orbit codes\par}
+\vspace{7pt}
+{\large\color{slate}A common subgroup and small-noise bounds\\for both of Ahlswede's quantities\par}
+\medskip
+
+The main algebraic step is short. Instead of counting individual nonabelian chief factors, record the distinct kernels of conjugation on \emph{all} chief factors, including abelian ones. Every such kernel must reappear in enough local groups, or a codeword can be changed on few coordinates. An entropy inequality counts repeated appearances only once.
+
+\boxit{\lead{Finite statement.} Let $G\le S_n$ have coordinate orbits of size $\le s$. Suppose every nonsingleton word orbit in a specified family has minimum Hamming distance $\ge d$. There is one nilpotent subgroup $K\le G$ such that every orbit in the family splits into at most
+\[
+                            (s!)^{n/d}
+\]
+$K$-orbits. In particular every seed retains all but at most $(n/d)\lgp(s!)$ bits of log-size. A cost-dependent bound also holds without a distance assumption.}
+
+Combining the lemma with G\"okhan Mergen's reductions [1], arbitrary binary single orbits of minimum distance satisfying $d/\log n\to\infty$ have rate at most $(\lgp 3)/2+o(1)$. At rates close to one, an average over seed words is more useful. We obtain the following unrestricted small-noise bounds. Put $L=\lgp(1/p)$ and $w=(\lgp L)/L$.
+\[
+ \boxed{\quad (0.179707-o(1))w\le C-\CC\le\mmu
+                   \le(0.564639+o(1))w\quad}
+\]
+Here $C$ is Shannon capacity in bits, $\CC$ is the reliable single-orbit capacity and $\mmu$ the minimum orbit-count exponent at capacity for unions with one common group. The two outside constants come from different arguments and remain separated.
+
+\lead{Main reduction (Sections 14--20).} For both asymptotic optima, it suffices to consider one full array with all row permutations and a nilpotent inner group with bounded coordinate orbits. Take the supremum or infimum over the bounds on their size. This step may change the sequence of lengths.
+
+\fnote{Kirill Romashov initiated and directed this project. OpenAI's ChatGPT developed the proofs, code and text. Draft for independent mathematical review. No formal certification or priority claim.}
+
+
+\hdr{1}{An entropy bound for subdirect products}
+All group and code sizes use base-two logarithms. A chief series of a finite group $F$ is a chain of normal subgroups from $1$ to $F$ with no intermediate normal subgroup at any step. A chief factor $A/B$ carries the conjugation action of $F$. The kernel of this action is $\{f:[f,A]\le B\}$. Ignore the trivial actions. A finite group is nilpotent if it has a central series, a normal series in which the group acts trivially on each factor.
+
+Suppose $F\le\prod_{i=1}^t F_i$ projects onto each factor. Assign each coordinate a positive weight $w_i$. Every nonidentity element has support of weight at least $d>0$. Choose a chief series of each $F_i$, regarded as a series with $F$-action. Let $\mathcal K_i$ be the set of distinct proper kernels in $F$ of the local conjugation actions. Put $\mathcal K=\bigcup_i\mathcal K_i$ and $N=\bigcap_{J\in\mathcal K}J$, taking the empty intersection as $F$.
+
+\boxit{\lead{Lemma 1.} The subgroup $N$ is normal and nilpotent, and
+\[
+           \lgp[F:N]\le \frac{1}{d}\sum_i w_i\lgp|F_i|.
+           \tag{1}
+\]
+One may replace $|F_i|$ here by the order of the joint action of $F_i$ on its chief factors.}
+
+\lead{Occurrence of kernels.} If the projections to a set $I$ are jointly faithful, $F$ admits a chief series whose factors with action all occur in the local series for $i\in I$. Start at $F$ and intersect successively with the inverse images of each descending local series, proceeding one coordinate at a time. At each step the quotient embeds equivariantly as an invariant normal subgroup of the local chief factor, so is trivial or the full factor. The terminal group is trivial. Drop repetitions.
+
+Every chief section $A/B$ of $F$ occurs, up to equivariant isomorphism, in \emph{any} such series. Indeed in a descending series $F_j$, the groups $B(A\cap F_j)$ drop from $A$ to $B$ in a single step $j\to j+1$. Then $A\cap F_j$ covers $A/B$, with $A\cap F_{j+1}\le B$. Its nontrivial image in $F_j/F_{j+1}$ is the whole factor by minimality, and this factor surjects equivariantly onto $A/B$, hence is isomorphic. In particular every local factor, pulled back to a chief section of $F$ by surjectivity, also occurs.
+
+
+\hdr{2}{Repetitions, entropy and a common lift}
+For each $J\in\mathcal K$ write $S_J=\{i:J\in\mathcal K_i\}$. By Section 1 the projections outside $S_J$ cannot be jointly faithful. Thus some nonidentity element is supported in $S_J$, giving $\sum_{i\in S_J}w_i\ge d$. The same section shows that $N$ acts trivially on every factor of a chief series of $F$. Intersecting with $N$ gives a central series of $N$.
+
+Choose $f$ uniformly from $F$ and write $X_J=fJ$. The joint entropy is $\lgp[F:N]$. Fix an ordering of $\mathcal K$. The entropy of $(X_J:J\in\mathcal K_i)$ is bounded by the log order of the local action, and it is at least the sum over $J\in\mathcal K_i$ of the conditional entropies given \emph{all} preceding variables, by the chain rule. Multiply by $w_i$ and sum. Each conditional entropy is counted with weight at least $d$. This proves (1).
+
+\lead{Theorem 1 (common subgroup).} Take a $G$-invariant set $U$ of words on any finite alphabet. Assume distance at least $d$ between distinct words of each individual $G$-orbit in $U$. For each coordinate orbit $O_i$ use the induced action $F_i$ on restrictions of the words in $U$ to $O_i$. Let $F$ be the image of $G$ in $\prod_i F_i$. Every nonidentity element moves some word in $U$, so its support has weight at least $d$ with $w_i=|O_i|$. Apply Lemma 1. If $|O_i|\le s$, (1) gives at most $(n/d)\lgp(s!)$ bits.
+
+There is a nilpotent $K\le G$ mapping onto $N$. Indeed choose an inclusion-minimal subgroup mapping onto $N$ in its preimage, and let $B$ be the kernel there. Every maximal subgroup of $K$ contains $B$, since otherwise its product with $B$ is $K$ and it already maps onto $N$. Every maximal subgroup of $K$ is therefore normal since the same holds in the finite nilpotent quotient. For completeness, if a Sylow subgroup were not normal, its normalizer would lie in a maximal subgroup $M$. As $M$ is normal, Sylow conjugacy inside $M$ gives $K=M N_K(P)=M$ for this Sylow subgroup $P$, impossible. Thus $K$ is nilpotent.
+
+Each $F$-orbit splits into at most $[F:N]$ orbits of $N$, which are exactly the $K$-orbits on $U$. Every seed loses at most this factor in size. The index being estimated is the index in the effective group $F$. The physical index $[G:K]$ can be larger.
+
+
+\hdr{3}{If the success probability is small}
+For a binary symmetric channel $\BSC(p)$ with $0<p<1/2$ use distinct equiprobable words and one guess. Write
+\[
+ \Pc(U)=\frac{1}{|U|}\sum_y\max_{x\in U}W^n(y\mid x),
+       \qquad \mathcal L(U)=-\ln\Pc(U)
+\]
+with a natural logarithm for cost only. Maximum likelihood with uniform tie breaking on a single orbit gives equal success at every word by covariance. Restricting to any subgroup orbit can only increase success. Costs add on Cartesian products. A competitor at distance $h$ forces error at least $p^h$, by flipping all differing positions.
+
+\boxit{\lead{Theorem 2.} If coordinate orbits have size at most $s$, then for a single orbit $U=vG$ and any $D>0$ there is a nilpotent subgroup $K\le G$ such that
+\[
+ \lgp\frac{|vG|}{|vK|}\le \lgp(s!)
+       \left(\frac nD+D p^{-D}\mathcal L(U)\right).
+ \tag{2}
+\]
+Its effective index obeys the same bound on the logarithm.}
+
+Indeed split the kernels $J$ into those with support weight $\sum_{i\in S_J}w_i>D$ and the rest. On the former use the entropy argument of Section 2, costing at most $(n/D)\lgp(s!)$. Among the small supports choose a maximal disjoint family of size $k$. Each admits an effective element supported there which moves the seed, by Section 2 and conjugation to the seed. The subgroup generated by lifts has orbit exactly a product of the $k$ cyclic orbits on these supports and a fixed remainder. This follows by applying the effective actions, even if the lifts do not commute. Thus $\mathcal L(U)\ge k p^D$.
+
+Every small support meets their union. The actions on local factors indexed by this union determine all the remaining cosets $fJ$. Their additional entropy is at most $kD\lgp(s!)$, since every weight is at least one. Use the same lift as before.
+
+\lead{Consequence.} At fixed $s,p$, sublinear cost $\mathcal L(U)=o(n)$ gives $\lgp(|vG|/|vK|)=o(n)$ by first fixing $D$ and then taking $D\to\infty$. In particular the single-orbit reliable capacity for groups with coordinate orbits of size $\le s$ is unchanged by requiring nilpotence. This also holds for any success floor $e^{-o(n)}$ specified along the lengths.
+
+
+\hdr{4}{Removing the bound on coordinate orbits}
+We use two structural results from Mergen [1], the amortized dyadic halving lemma and the alternating class isolation theorem. We state the inputs to make explicit which part depends on that work. For a fixed integer $S\ge1024$ the reduction on the current group uses ordinary halving steps and simultaneous top-kernel steps. The charged loss per position, in bits, is at most
+\[
+        \epsilon(S)=7\lgp S/S^{1/3}+2/\lgp S.
+\]
+At termination all coordinate orbits have size at most $S^2$. The exceptional step concerns a maximum-degree diagonal class with $m>S$ blocks of total width $B<(\lgp m)^2$. After relabeling, the group contains the pure simultaneous $\alt(m)$ fixing the exterior. Passing to the kernel of the top action is included in the stated charge if the orbit loss is at most one bit. After any simultaneous step a position lies in a block of size $<\sqrt m$, so the next such degree at that position is $<\sqrt m$. The kernels are normal at each step. The ordinary charges bound log indices.
+
+\boxit{\lead{Theorem 3.} For arbitrary $G\le S_n$ and a family of word orbits at internal distance at least $d>0$, one nilpotent subgroup, with coordinate orbits of size $\le S^2$, splits each orbit into at most $2^{n\eta}$ parts with each log-size loss at most $n\eta$, where
+\[
+    \eta=\epsilon(S)+\frac{6\lgp n+\lgp((S^2)!)}d .
+    \tag{3}
+\]
+For $d>3(\lgp n)^2$ the term $6\lgp n$ can be omitted.}
+
+\lead{Proof.} Use the reduction on the group once for the whole family. At an exceptional step, if $3B<d$, every generating pure three-cycle fixes every word under consideration, since it can change at most $3B$ positions. Hence the image of each stabilizer in the top group contains $\alt(m)$. There are at most two suborbits of equal size by normality and the orbit-stabilizer formula. Otherwise pay the full index in bits, at most $\lgp(m!)$, charging at most $3\lgp m/d$ per position. The sum of $\lgp m$ over such steps at one position is at most $2\lgp n$ by geometric decrease. All other charges remain as in [1]. Apply Theorem 1 to the terminal group with the same invariant family. Multiplying the splitting bounds proves (3).
+
+If $d/\lgp n\to\infty$, first fix $S$ and then let it increase slowly. Every single seed loses $o(n)$ bits and the number of orbits covering a union rises by a factor $2^{o(n)}$. No channel assumption enters this step.
+
+
+\hdr{5}{A sharp ceiling for nilpotent groups}
+\boxit{\lead{Theorem 4.} For a nilpotent permutation group $K$ on $n$ positions and a binary word $v$,
+\[
+                 \lgp|vK|\le n\kappa,\qquad
+                   \kappa=\frac{\lgp 3}{2}=0.79248125\ldots .
+\]
+This constant is sharp for orbit size alone. For arbitrary groups under the superlogarithmic distance assumption of Section 4 the same bound holds up to $o(n)$.}
+
+Bound orbit size by the product on coordinate orbits. A faithful transitive nilpotent group is a product of transitive Sylow actions on prime-power sets with their Cartesian product action. Indeed the group is the direct product of its Sylow groups and a point stabilizer splits likewise, by taking powers. The coset action factors accordingly and faithfulness passes to each factor.
+
+A transitive $q$-group on $m=q^k$ points lies in a Sylow subgroup of $S_m$, with order $q^{(m-1)/(q-1)}$ by the factorial formula. This order is realized by iterating the cyclic permutation of $q$ children above $q$ independent copies of the preceding action. Call this group $W_{q,k}$, with trivial starting group on one point. If at least two distinct primes occur, the log order is at most $\sum_i(m_i-1)\le(\prod_i m_i)/2$. For two factors this is $(m_1-2)(m_2-2)\ge0$, and additional factors follow by induction.
+
+For one odd prime, $\lgp q/(q-1)\le\kappa$. For $q=2$ the largest binary orbit at four positions has size four. In fact there are three such orbits, with representatives $0001,0101,0111$ for the split into adjacent pairs. For $k\ge2$ an orbit on $2^k$ positions has log-size at most $3\cdot2^{k-2}-1$, since each new level at most doubles the preceding log-size and adds one.
+
+\lead{Sharpness.} For $q=3$ there are two distinct one-level word orbits of size three, of weights one and two. From two distinct maximal types at a level make the two triples with multiplicities $(2,1)$ and $(1,2)$. These are distinct types with full cyclic top orbit and full child sizes. Thus at length $3^k$ the log-size reaches $(3^k-1)\kappa$. This construction makes no assertion of reliable decoding. The last part of the theorem follows by (3).
+
+
+\hdr{6}{An entropy constraint improves the ceiling}
+Let $X$ be a random binary row of length $b$ with entropy at least $b(1-\tau)$ bits. For any nilpotent permutation group $K$ on the row we claim
+\[
+  b^{-1}\EE\lgp|XK|\le
+   \kappa_0+\sqrt{(27\ln2)\tau/2},
+       \qquad \kappa_0=0.640586 .
+       \tag{4}
+\]
+The bound does not require $K$-invariance of $X$.
+
+Use Section 5 component by component. Mixed-prime components have rate at most $1/2$ and primes $q\ge5$ give at most $(\lgp5)/4$. In a $2$-power component enlarge to $W_{2,k}$ and cut it into bottom blocks of size $2^h$ with $h=\min(k,3)$. For $q=3$ use $3^h$ with the same rule. At the top add the log order of the action on the blocks, which per position is at most $(\lgp q)/(q^h(q-1))$ when $k>h$, and zero otherwise.
+
+\lead{Fair input.} For a uniform block of length $q^h$ let $a_{q,h}$ be the expected log orbit size divided by $q^h$. At the next level each child type $T$ occurs with probability $\pi_T=|T|/2^{q^h}$. Only a constant tuple of child types fails to have full cyclic orbit. Therefore
+\[
+        a_{q,h+1}=a_{q,h}
+              +\frac{\lgp q}{q^{h+1}}\left(1-\sum_T\pi_T^q\right).
+\]
+Start with the two singleton types at level zero. The relevant upper bounds including a possible top action at $h=3$ are
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$q$ & $a_{q,1}$ & $a_{q,2}$ & $a_{q,3}+(\lgp q)/(q^3(q-1))$\\
+\midrule
+2 & $0.250000$ & $0.406250$ & $0.629882813$\\
+3 & $0.396241$ & $0.553086$ & $0.640585815$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In this table entries are rounded upward. The accompanying code uses rational bounds. For a general input, on a bottom block $B$ of size $j\le27$ the expectation can increase by at most $j$ times the total variation from fair bits. Apply Pinsker and Cauchy--Schwarz using $\sum_B(j-H(X_B))\le b\tau$ by subadditivity and $\sum_B j^2\le27 b$. This proves (4).
+
+
+\hdr{7}{The small-noise statement}
+For $\BSC(p)$ set $C=1-h_2(p)$ with binary entropy $h_2$. We use sequences of lengths tending to infinity. Write $\CC$ for the supremum of limiting rates of single orbits with $\Pc\to1$ and $\mmu$ for the infimum of $\limsup n^{-1}\lgp M$ for reliable unions at limiting rate $C$ of at most $M$ orbits of one common group. The groups may depend on length. Always $C-\CC\le\mmu$. Indeed, reveal the true orbit. For an exponent at most $\mu$ the fraction of words in orbits smaller than $2^{n(C-\mu-\epsilon)}$ tends to zero for each fixed $\epsilon>0$. Thus some large orbits are reliable. The constructions below can be padded to all sufficiently large lengths.
+
+Let $L=\lgp(1/p)$, $w=(\lgp L)/L$ and
+\[
+  \sigma_0=1-\kappa_0=0.359414,\qquad
+  r_0=\frac{30}{32}\frac{\lgp 5}{5}=0.43536151779\ldots .
+\]
+For the minimum natural-log cost $\mathcal L_n(R)$ of a single orbit with at least $2^{nR}$ words put $a_n(R)=\ln\mathcal L_n(R)/\ln n$.
+
+\boxit{\lead{Theorem 5.} As $p\downarrow0$, for arbitrary permutation groups,
+\[
+   (\sigma_0/2-o(1))w\le C-\CC\le\mmu
+                         \le(1-r_0+o(1))w .
+         \tag{5}
+\]
+Moreover for fixed $0<\theta<\sigma_0/2$ and $R=1-\theta w$,
+\begin{align*}
+ 1-\frac{2\theta}{\sigma_0}-o(1)
+      &\le\liminf_n a_n(R)\le\limsup_n a_n(R)\\
+      &\le 1-\frac{\theta}{1-r_0}+o(1).
+\end{align*}
+The $n$ limits come first. The same lower gap in (5) holds if one requires only success bounded away from zero.}
+
+Sections 8--10 prove the converse using [1]. Sections 11--13 give the construction independently of that structural input. The constants concern asymptotic orders. At a fixed nonzero crossover the error terms in (5) cannot simply be dropped.
+
+
+\hdr{8}{A second use of the structural reduction}
+Use the same amortized halving and isolation results [1] as in Section 4, with fixed large $S$. This time isolate the exceptional classes instead of killing the top action. Write $T_j$ for the restricted word orbit on each such class, $F$ for the remaining word orbit with coordinate orbits of size $\le S^2$, and $Q_j$ for the corresponding full array on $m_j>S$ rows of length $1\le b_j<(\lgp m_j)^2$. A full array has the form $v(H\wr S_m)$ with arbitrary $H\le S_b$ acting independently within rows and all permutations of the rows. Lengths sum to $n$.
+
+The consequences of the reduction we use are
+\begin{align*}
+ \lgp|vG|&\le n\epsilon(S)+\lgp|F|+
+                   \sum_j(\lgp|Q_j|+\lgp(2 b_j!)),\\
+ \mathcal L(vG)&\ge\mathcal L(F)+\sum_j\mathcal L(T_j),\\
+ \mathcal L(T_j)&\ge\mathcal L(Q_j)-\ln(2 b_j!).
+\end{align*}
+Indeed the pure restriction is a direct product with the remaining group and costs index at most $2b_j!$. The wreath splitting and isolation sandwich it inside the full array at index at most $2b_j!$. Enlargement by a factor $A$ in word count reduces success by at most that factor, by keeping the smaller code's decoder. The total rate penalty from the factorial terms tends uniformly to zero as $S$ increases, since $\lgp(2b!)/(mb)=O((1+\lgp b)/m)$.
+
+\lead{Terminal factor.} Fix $R_0>\kappa$ and $p$. At rate at least $R_0$, the cost of the terminal factor of length $N$ is at least $c_{p,S,R_0}N$. To see this, take $D$ so large in (2) that $\lgp((S^2)!)/D<(R_0-\kappa)/2$, then apply Section 5 to the nilpotent subgroup. We need no uniform bound on the constant as $p$ or $S$ varies.
+
+Consequently, if every high-rate full array with $m$ large has cost at least $m^{v-o(1)}$, for some $v\in(0,1)$, then $\liminf_n a_n(R)\ge v$ for any $R>R_0$. Choose $S$ large for the rate losses and a fixed $0<v'<v$. Each high-rate $T_j$ whose full array has rate $\ge R_0$ costs at least $(m_jb_j)^{v'}$ since the subtraction is polylogarithmic. A positive fraction of the length lies in high-rate factors. Sum using $\sum N_j^{v'}\ge(\sum N_j)^{v'}$ and let $v'\uparrow v$.
+
+
+\hdr{9}{How many bits must come from the rows?}
+Suppose $\lgp|Q|\ge mbR_0$, $m\to\infty$ and $b<(\lgp m)^2$. Write $x_b=(\lgp m)/b$. On any subsequence with $\mathcal L(Q)\le m^{1-\xi}$ for fixed $\xi>0$, we claim
+\[
+             \liminf x_b\ge x_0(R_0)
+       :=R_0-\kappa_0-\sqrt{(27\ln2)(1-R_0)/2} .
+       \tag{6}
+\]
+We use this only for $R_0$ so close to one that the right side is positive.
+
+Bounded $b$ cannot have the stated cost. Take one nontrivial inner move per nonsingleton row. Greedily pair unequal singleton rows and allow a swap per pair. All remaining rows are identical. There must be $\Omega(m)$ disjoint moves, or the choice of exceptional positions and their bits gives only $o(mb)$ bits. Each move costs at least $p^{2b}$ by Section 3.
+
+For $b\to\infty$, remove rows with a competitor in their own inner orbit within $3(\lgp b)^2$ positions. Restricting to independent inner actions shows their number is at most $m^{1-\xi}p^{-3(\lgp b)^2}=o(m)$ for fixed $p$. Deleting $t=o(m)$ rows loses at most $bt+\lgp\binom mt=o(mb)$ bits by recording their locations and values. The remaining seeds all have the distance required in Section 4, by transitivity.
+
+Use (3) at length $b$ for \emph{all} these inner orbits simultaneously, taking the cutoff there to infinity sufficiently slowly. Replacing $H$ by the same nilpotent subgroup $K$ within each row retains rate $\ge R_0-o(1)$. Indeed each original inner orbit splits into $2^{o(b)}$ suborbits, each obeying the stated size bound. Splitting row labels can only increase the number of row arrangements, even if a repeated label is split among different sublabels.
+
+Let $X$ be the marginal of one row in the resulting uniform array. Its entropy is at least $b(R_0-o(1))$ by subadditivity. Its mean $\EE\lgp|XK|$ is the arithmetic mean of the log inner sizes over the retained seeds. Thus $b(R_0-o(1))\le\lgp m+\EE\lgp|XK|$. Apply (4) and take the limit to obtain (6).
+
+
+\hdr{10}{Close pairs force loss of success}
+Put $Z=2\sqrt{p(1-p)}$, $D_p=-\lgp Z$, and $\delta=h_2^{-1}(1-R_0)$ on $[0,1/2]$. Suppose $x_0(R_0)>0$ and take $2\delta<u<1$. In a full array mark each row with a distinct word in its own inner orbit within $ub$ positions of the seed. Then greedily pair unmarked rows of distinct inner labels whenever their orbits have cross-distance at most $ub$.
+
+Every marked row admits a move of distance at most $ub$. Every paired couple admits a swap with inner actions of distance at most $2ub$. Indeed a minimizing pair may be translated to place its first word at the first seed, and one can use the inverse action to align the second row in the other direction. These moves act on disjoint sets of rows.
+
+The union of the unused inner orbits has minimum distance $>ub$, including within each orbit by transitivity. Even if some unused labels repeat, the union has at most $2^{b(1-h_2(u/2)+o(1))}$ words by packing Hamming balls. If $\alpha$ is the fraction of marked or paired rows, encode their positions, their bits and each remaining row using the union. Thus
+\[
+ R_0\le h_2(\alpha)/b+\alpha+
+                    (1-\alpha)(1-h_2(u/2)+o(1)).
+\]
+Hence $\alpha$ stays positive. For distance $h$ the probability of losing to a particular competitor, including half the tie probability, is at least $c_p Z^h/(h+1)$ by the central binomial term. Restrict to the product of the cyclic moves to get
+\[
+ \mathcal L(Q)\ge c m Z^{2ub}/(2ub+1).
+\]
+On every subsequence challenging a positive power below one, (6) applies. Thus by Section 8, taking $u\downarrow2\delta$ gives for $R>R_0$
+\[
+       \liminf_n a_n(R)\ge 1-\frac{4D_p\delta}{x_0(R_0)}
+       \tag{7}
+\]
+whenever the right side is positive and $R_0>\kappa$.
+
+Take $R_0\uparrow R=1-\theta w$. As $p\downarrow0$, $D_p\sim L/2$, $h_2^{-1}(\theta w)\sim\theta/L$ by expansion at zero, and $x_0(R)\to\sigma_0$. This gives the lower power in Theorem 5. For each $\theta<\sigma_0/2$ success therefore vanishes above this rate for all sufficiently small $p$. Since $h_2(p)=o(w)$, the lower gap follows.
+
+
+\hdr{11}{A dense set of well separated inner orbits}
+Fix $0<r<r_0$. Let $b=5k$ and let $M$ be a random $k\times\ell$ matrix with independent uniform entries in $\mathbb F_5$, where $\ell=\lfloor br/\lgp 5\rfloor$. A message $z$ specifies on the $k$ five-bit blocks the cyclic shifts $Mz$. We will take $p$ sufficiently small for this fixed $r$.
+
+\boxit{\lead{Claim.} For some $\rho>0$ depending only on $r$ and all large $b$, a fixed matrix gives a group $H$ of $5^\ell$ distinct rotations and an invariant set $D_b$ of at least $2^{b-1}$ rows such that every nontrivial group element moves every row there by distance $>\rho b$.}
+
+Draw a fair row. Its fraction of nonconstant blocks is at least $30/32-\epsilon$ with probability tending to one, for each fixed $\epsilon>0$. On a nonconstant block every nonzero shift changes at least two bits. For each nonzero message the shifts are independent uniform, so on any such row with $a$ nonconstant blocks the probability over $M$ of distance $\le\rho b$ is at most
+\[
+           5^{-a}\sum_{j\le\rho b/2}\binom aj4^j .
+\]
+Choose first $\epsilon$ and then $\rho$ sufficiently small. The bound is $2^{-b(r+c)}$ for some $c>0$, since the log sum divided by $b$ tends uniformly to zero as $\rho\downarrow0$. Union bound over $5^\ell-1$ nonzero messages and average over rows. Some matrix therefore has a fraction at least $1/2$ of good rows. This precludes a nonzero kernel. The good set is invariant because rotations commute and preserve distance.
+
+\lead{Noise.} The square-root overlap of two BSC likelihoods at distance $h$ is $Z^h$. Thus the union bound on inner error including ties is $5^\ell Z^{\rho b}$. For all sufficiently small $p$ choose $\rho D_p>r+2$. Then even over $m=2^{bx+O(1)}$ rows with $x<1$ the probability of any internal competitor is exponentially small in $b$.
+
+The order of choices is important. We first keep $r$ strictly below $r_0$. We send $p$ to zero for this fixed $r$, and only then take $r$ up to $r_0$ in the final bound.
+
+
+\hdr{12}{Controlling all permutations of the rows}
+Fix $0<t\le1$ and write $K_t=1-\lgp(1+Z^t)$. Choose $x>0$ with $R=r+x<K_t$. Draw $2m$ independent uniform rows $X_i$ from $D_b$, with $\lgp m=bx+O(1)$. For $i\ne j$ let
+\[
+  E_{ij}=\sum_{g\in H} Z^{d_H(X_i,gX_j)},\qquad E_{ii}=0 .
+\]
+This symmetric matrix includes \emph{all} internal choices on a directed edge. For a fixed $X_i$, comparison with a fair row gives
+\[
+     \EE(E_{ij}^t\mid X_i)\le
+          \sum_{g\in H}\EE(Z^{t d_H(X_i,gX_j)}\mid X_i)
+                       \le 2\cdot 2^{b(r-K_t)} .
+\]
+Here we used $t\le1$ before averaging over the other row.
+
+With probability at least $1/2$ the sum of all entries raised individually to $t$ is at most $16m^2 2^{b(r-K_t)}$. Therefore some $m$ rows have all their restricted row sums of $E_{ij}^t$ at most $16m2^{b(r-K_t)}$ (take rows with the smallest sums). By a union bound over subsets, the fraction of these good arrays among all binary $m$-row arrays is at least
+\[
+       2^{-m}\big/(2\textstyle\binom{2m}{m})=2^{-O(m)}.
+\]
+Every such array has maximum row sum of $E$ at most
+\[
+           q_b=(16m2^{b(r-K_t)})^{1/t}=2^{-b(K_t-R)/t+O(1)} .
+\]
+In particular its inner orbits are distinct when $b$ is large. The conditions are invariant under $H\wr S_m$, and the word orbit size is always $m! 5^{\ell m}$.
+
+For the original ordered transmission, any nontrivial competitor with likelihood at least the truth either has a competing cycle of length at least two or a competing internal message in a fixed row. The square-root bound on a specified cycle multiplies along its independent rows. Sum first over its internal choices, giving the product of the edge weights. Then sum over cycles and bound by closed walks. The expected number of competing labeled cycles is at most $\sum_{j\ge2}\tr E^j\le m q_b^2/(1-q_b)$. This requires no independence between cycles.
+
+
+\hdr{13}{From one good array to a reliable union}
+If $x<2(K_t-R)/t$, all the arrays in Section 12 are reliable uniformly. Their invariant set has density $2^{-o(n)}$ at $n=mb$, with common orbit size $A=2^{n(R+o(1))}$. We obtain $\mmu\le C-R$ whenever $R<C$.
+
+Indeed choose $M=\lfloor2^{n(C-\epsilon)}/A\rfloor$ independent uniform samples from the good set for fixed $0<\epsilon<C-R$ and include their entire orbits. For a transmitted word $X$ and its output $Y$ the information $I=n+\lgp W^n(Y\mid X)$ exceeds $n(C-\epsilon/2)$ with probability tending to one. At any output, at most $1/W^n(Y\mid X)$ words have likelihood at least the true one, since the BSC is doubly stochastic. An independent sampled orbit contains each good word with probability $A$ divided by the set size. Thus the probability of outside competition on the indicated event is at most $M A\,2^{-I+o(n)}=o(1)$. Internal competition including ties has probability $o(1)$ as well. Choose a sample with average labeled error including ties $o(1)$, remove all duplicated indices (a vanishing fraction), and send $\epsilon\downarrow0$ diagonally.
+
+For a prescribed length take $b$ the largest multiple of five with $m=\lfloor n/b\rfloor\ge2^{bx+6}$. Then $\lgp m=bx+O(1)$ and the unfilled length is $O(b)$. Pad with fixed coordinates. The same density and exponent statements hold.
+
+\lead{The cost when the array may fail.} Without the reliability inequality, fix a good array. With probability at least $1/2$ there is no internal competitor and at most $h=\lceil 8m q_b^2\rceil$ competing cycles by Markov's inequality and Section 11. Delete one vertex per bad cycle, extending to exactly $h$ deletions. A fixed deletion set works with probability at least $1/(2\binom mh)$. The surviving rows decode uniquely on that event and the probability bound transfers to their marginal and by symmetry to every message. The padded orbit still has at least $2^{nR}$ words by Stirling, the margin of six bits and $bh=o(m)$. Hence
+\[
+        \limsup_n a_n(R)\le\max\{0,1-2(K_t-R)/(tx)\}.
+\]
+Take $t=(\lgp L)/D_p\sim 2w$. Then $Z^t=1/L$ and $1-K_t=o(w)$. For $R=1-\theta w$ the reliability inequality holds if $\theta>1-r$, and otherwise the displayed power gives the upper estimate. Let $r\uparrow r_0$. This proves Theorem 5.
+
+
+\hdr{14}{A common form for both coding questions}
+This section returns to \emph{every} fixed $0<p<1/2$. For a permutation group $H$ on $b$ positions write
+\[
+  H^{(0)}_m=\{(h_1,\ldots,h_m)\in H^m:
+                         h_1\cdots h_m\in[H,H]\},\qquad
+  T_m(H)=H^{(0)}_m\rtimes\alt(m).
+\]
+The condition is the kernel of multiplication in the abelianization. Use $\mathcal N_s$ for direct products on disjoint positions of the following actions, allowing any relabeling and fixed coordinates.
+\begin{itemize}
+\item A nilpotent group with coordinate orbits of size $\le s$.
+\item $T_m(K)$ with $K$ nilpotent and each coordinate orbit of $K$ of size $\le s$. There is no bound on $b$ or $m$.
+\end{itemize}
+The same inner group is used in each row of a given factor. Different factors may use different inner groups. The group of the entire array can be nonsolvable.
+
+\boxit{\lead{Theorem 6.} For every $\epsilon>0$ there exist $s<\infty$ and $\tau>0$ depending only on $p,\epsilon$ with the following property, at every length $n$. Given \emph{any} $G\le S_n$ and any collection of $G$-orbits, each with single-orbit success at least $1-\tau$, there is \emph{one} $G'\le G$ in $\mathcal N_s$ splitting every specified orbit into at most $2^{\epsilon n}$ suborbits. For every word $v$ of every such orbit,
+\[
+            \lgp|vG'|\ \ge\ \lgp|vG|-\epsilon n .
+\]
+In particular, writing $\CC(\mathcal N_s),\mmu(\mathcal N_s)$ for the two restricted asymptotic quantities,
+\[
+       \CC=\sup_{s}\CC(\mathcal N_s),\qquad
+       \mmu=\inf_{s}\mmu(\mathcal N_s).
+       \tag{8}
+\]}
+
+The proof leaves the alternating top and the abelianization constraint in place. Passing to the full wreath product as a final step could destroy reliability. Instead we enlarge only for a count of rows, and finish with an actual subgroup.
+
+
+\hdr{15}{The same inner group for every seed}
+\lead{Local assertion.} Fix $0<\alpha<1$ and $0<\xi<1$. For all sufficiently large $m$ and all $1\le b<(\lgp m)^2$, take any $H\le S_b$. There is $K\le H$, nilpotent with coordinate orbits of size $\le s_1(\alpha)$, such that every word $v$ with
+$\mathcal L(vT_m(H))\le m^{1-\xi}$ satisfies
+\[
+  \lgp|vT_m(K)|\ge\lgp|vT_m(H)|-3\alpha mb .
+  \tag{9}
+\]
+The lower cutoff on $m$ may depend on $p,\alpha,\xi$. The group $K$ is chosen even before the word is given.
+
+\lead{Proof.} Choose a cutoff $S_1$ with $\epsilon(S_1)<\alpha/2$ in (3). Set $s_1=S_1^2$ and choose a constant integer $D_1>2\lgp(s_1!)/\alpha$. On one row call all $H$-orbits with distance at least
+\[
+    d_b=\max\{D_1,1+\lceil 3(\lgp b)^2\rceil\}
+\]
+good, including singletons. Apply (3) to all good orbits to obtain a common $K$ with log-size loss at most $\alpha b$ there. If there are no good orbits use the trivial group.
+
+Write $Q_H=v(H\wr S_m)$. Since $[H\wr S_m:T_m(H)]\le 2 b!$, we have $\mathcal L(Q_H)\le m^{1-\xi}+\ln(2 b!)$. Restricting to independent inner actions shows that the number of bad rows is at most
+\[
+ (m^{1-\xi}+\ln(2b!))p^{-d_b}=o(m).
+\]
+This is uniform in $b$ because $d_b=O_\alpha(1+(\lgp\lgp m)^2)$ for large $m$. Losing at most $b$ bits on each bad row and $\alpha b$ on each good row costs at most $2\alpha mb$. Replacing $H$ by $K$ in the full array can only increase the label-arrangement factor $m!/\prod_i c_i!$, since the multiplicities $c_i$ of the inner labels are refined. Finally $T_m(K)\le T_m(H)$ and passing from the full $K$ array to $T_m(K)$ costs at most $\lgp(2 b!)\le\alpha mb$ for large $m$. This proves (9).
+
+\fnote{The proof uses the common distance threshold within each orbit separately. No separation between words from different orbits is required.}
+
+
+\hdr{16}{Proof of Theorem 6}
+Take $\alpha<\min(1,\epsilon/6)$, use $\xi=1/2$ in (9), and perform the group reduction of Section 8 with outer cutoff $S$ sufficiently large. We take $S$ above the threshold in (9), with $\epsilon(S)<\alpha$ and $\lgp(2 b!)/(mb)<\alpha$ throughout its range of isolated factors.
+
+The reduction produces, simultaneously for every word, an actual subgroup $G_0\le G$ of index at most $2^{2\alpha n}$, a direct product of a terminal group $F_0$ with coordinate orbits of size $\le S^2$ and the groups $T_{m_j}(H_j)$ of Section 15. This is exactly the pure product in [1, Lemma 4 and Theorem 4], iterated with the ordinary charged steps. It is determined by the group and cutoff. We align coordinates once, identically for all seeds.
+
+Choose $D_2>\lgp((S^2)!)/\alpha$ an integer and $0<\tau<\min(1/2,p^{D_2})$. Every $G_0$-orbit in the specified family has success at least $1-\tau$ by restriction. Every factor has this success as well, by the product formula. Thus every occurring terminal orbit has distance greater than $D_2$, or is a singleton. Theorem 1 replaces $F_0$ by one nilpotent subgroup at a loss of at most $\alpha$ bits per terminal position. On every array factor the cost is at most $\ln2$. Apply (9), keeping all rows and using the indicated common $K_j$ in each factor.
+
+The product $G'$ lies in $\mathcal N_s$ for $s=\max(S^2,s_1)$. The total log-size loss for every word is at most $(2\alpha+3\alpha)n<\epsilon n$. Since this holds pointwise on the full specified family, counting words bounds the number of parts of each original orbit. This proves the finite statement.
+
+For single-orbit capacity take any representative at large length. For a reliable union, reveal the original orbit. The mean resulting error, weighted by words, is bounded by the original error. Remove whole orbits with error exceeding $\tau$. The lost word fraction tends to zero and the remaining code is still reliable by restriction of its decoder. Repartition the very same remaining words under $G'$. Their rate still tends to $C$, and the count exponent increases by at most $\epsilon$. Let $\epsilon$ decrease to zero to prove (8). No uniform choice of $s$ in $\epsilon$ is asserted.
+
+
+\hdr{17}{A reduction for vanishing success}
+\boxit{\lead{Theorem 7.} Fix $0<\xi<1$ and $\epsilon>0$. For fixed $p$ there exist $s,n_0$ such that if $n\ge n_0$ and $\mathcal L(vG)\le n^{1-\xi}$, some $G'\le G$ in $\mathcal N_s$ has $\lgp|vG'|\ge \lgp|vG|-\epsilon n$. In particular $\Pc(vG')\ge\Pc(vG)$.}
+
+Use Section 16 with $\alpha<\min(1,\epsilon/7)$ and the local assertion (9) with $\xi/2$. Apply (2) to the terminal factor with fixed large $D$ such that $\lgp((S^2)!)/D<\alpha$. The loss on that factor is at most $\alpha$ times its length plus $O_{p,S,D}(n^{1-\xi})$. Discard the action on any array factor whose cost exceeds $m^{1-\xi/2}$. The sum of their lengths is at most
+\[
+  (\lgp n)^2 n^{\xi/2}\mathcal L(vG)\le (\lgp n)^2 n^{1-\xi/2}=o(n).
+\]
+Here costs add after restriction to the product. Use (9) on the other arrays and sum as before.
+
+\lead{Consequence for powers.} For $0<R<C$, define $a^\pm(R)$ as the upper and lower limits, respectively, of $a_n(R)$ of Section 7. Let $a_s^\pm$ be the analogues for $\mathcal N_s$. For every $0<R'<R<C$,
+\[
+      a^\pm(R')\le\inf_s a_s^\pm(R')\le a^\pm(R).
+      \tag{10}
+\]
+To see this when the last number is $<1$, use Theorem 7 on the relevant subsequence for the lower limit, or all sufficiently large $n$ for the upper limit. If it is one, the middle term is at most one by the alternating orbit on a balanced binary word, with cost at most $n\ln2$. Thus at continuity points of the respective unrestricted monotone function the infimum of restricted powers equals its unrestricted value. At most countably many rates are excluded for each function.
+
+\lead{Scope.} Equations (8) and (10) narrow the group optimization. They leave the numerical values of the two unrestricted optima and the existence of a single decay-power limit open. The companion note treats a subclass with a full symmetric top and gives a fixed-rate formula there.
+
+
+\hdr{18}{One full array suffices for both optima}
+The exact subgroup in Section 16 preserves the given length. When optimizing over sequences of lengths there is a further simplification.
+
+Let $\mathcal W_s$ consist of \emph{one} full array group $K\wr S_m$, with $K$ nilpotent and all its coordinate orbits of size $\le s$. Allow $m=1$. Here there are no additional product factors, no parity constraint and no condition on the product of the internal messages.
+
+\boxit{\lead{Theorem 8.} At each fixed $0<p<1/2$,
+\[
+           \CC=\sup_s \CC(\mathcal W_s),\qquad
+           \mmu=\inf_s \mmu(\mathcal W_s).
+           \tag{11}
+\]
+The restricted quantities on the right optimize over sequences with a fixed bound $s$. For the count, the whole union at any chosen length uses one and the same full array group. The passage to one array can change the lengths.}
+
+\lead{Starting point.} By Section 16 we may work at fixed $s$ with products of one terminal nilpotent action and factors $T_m(K)$ with $b<(\lgp m)^2$. More precisely we need only the products actually obtained in that proof. For a single orbit we get uniform error tending to zero. For a reliable union at capacity we may remove orbits of error exceeding the square root of the mean decoder error, retaining all if the mean is zero, before applying that proof. The remaining individual orbit errors are uniformly $o(1)$ and stay so after splitting. The total rate still tends to $C$. The count exponent increases by at most the arbitrarily chosen $\epsilon$.
+
+Let $X$ be uniform on the resulting code and call the product group $G'$. Put $\beta_n=n^{-1}\EE\lgp|XG'|$. For one orbit this is the rate. For a union of $M'$ orbits at capacity,
+\[
+    \beta_n\ge C-\frac{\lgp M'}n-o(1),
+    \qquad I(X;Y)\ge nC-o(n).
+\]
+The first assertion is the chain rule for the orbit label and the second is Fano's inequality. We show how to obtain, on a sequence of diverging lengths, a single full array with at least the limiting average internal rate, allowing an arbitrarily small loss. In the union case it will also carry a nearly capacity-achieving input law.
+
+
+\hdr{19}{Splitting an array into smaller full arrays}
+Consider any factor $T_m(K)$ in Section 18 and any word $v$ occurring there. Its cost is uniformly $o(1)$ by restriction to the product. For sufficiently large $b$ split the $m$ rows into $k=\lceil b^3\rceil$ equal or nearly equal parts, of sizes $m_j$. Use the full groups $Q_j=K\wr S_{m_j}$ on the parts, of lengths $N_j=bm_j$. Since $m>2^{\sqrt b}$, we have $m/k\to\infty$ and at least two rows lie outside each part. Write $v_j$ for the restricted words. Then
+\begin{align*}
+ \sum_j\lgp|v_j Q_j|&\ge\lgp|vT_m(K)|-m\lgp k,\\
+ \sum_j\mathcal L(v_j Q_j)&\le o(1)+\ln(2 b!).
+\end{align*}
+Indeed the product is a subgroup of the full array at index $\binom{m}{m_1,\ldots,m_k}\le k^m$. Use the full array size as an upper bound and its cost as an upper bound on the product cost. Thus the loss per bit is $o_b(1)$ and the mean cost per piece is $o_b(1)$, even with length weights as $m_j$ differ by at most one.
+
+Each marginal $X_j$ is invariant under the full $Q_j$. A permutation of its rows can have its parity corrected by a transposition outside, and its internal messages can have their product corrected modulo $[K,K]$ on one outside row. The resulting transformation lies in $T_m(K)$. Marginal invariance suffices and the pieces need not be independent.
+
+\lead{Small widths.} At any fixed upper bound on $b$ the total rate contribution of those factors tends uniformly to zero. For $m\to\infty$ the full array has bounded cost $o(1)+\ln(2b!)$. The disjoint moves of Section 9 show that only a bounded number of its rows may differ from one common singleton row. Their positions and values contribute $o(mb)$ bits. At bounded $m,b$ every nontrivial word orbit has error bounded away from zero. The same last assertion applies to bounded terminal lengths.
+
+Choose a threshold for $b$ tending to infinity sufficiently slowly that the discarded contributions still vanish, by diagonalization. Keep the terminal action as one piece with $m=1$ when its length also exceeds a slowly increasing threshold. All retained lengths then tend uniformly to infinity.
+
+
+\hdr{20}{Selecting a piece and sampling a union}
+Give each retained piece weight $N_j/n$. By Section 19 the weighted sum of its mean cost is $o(1)$ and that of its mean internal rate is at least $\beta_n-o(1)$. In the union case the weighted sum of its nonnegative information deficits per bit is $o(1)$, by the memoryless channel, entropy subadditivity over the full partition and $I(X;Y)\ge nC-o(n)$. Drop pieces with mean cost or relevant deficit above a threshold tending slowly to zero. Their weight is $o(1)$ by Markov. When $\liminf\beta_n>0$ some retained piece has mean internal rate at least $\beta_n-o(1)$. In the single-orbit case within this piece choose a seed of cost $o(1)$ and rate at least $\beta_n-o(1)$ by the same argument. This proves the capacity claim by approximation. A target internal rate zero is trivial, with the trivial group and ordinary coding for the count.
+
+\lead{The count requires one extra step.} On the selected piece of length $N\to\infty$ we have an invariant input law with $I(X;Y)=NC-o(N)$, mean internal rate at least $r-o(1)$ and mean internal error $o(1)$, where $r$ can be any positive lower limit of the rates targeted above. Uniform output is the capacity output, so $D_2(P_Y\|\mathrm{unif})=o(N)$ in bits. Remove orbits of error above a slowly vanishing threshold and keep those with rate at least $r-\eta$ for a fixed $\eta>0$. The retained probability is bounded below for fixed $\eta$.
+
+Bin the remaining orbits by integer part of log-size, assigning discarded words a separate bin. The entropy of this bin is $O(\lgp N)$. Thus the mean divergence of the conditional output laws from uniform is still $o(N)$ by the chain rule. Some retained bin has divergence $o(N)$, and sizes in $[A,2A)$ with $\lgp A\ge N(r-\eta)-1$. Within this bin, $\lgp(W^N(Y\mid X)/P_Y(Y))\ge N(C-o(1))$ with probability tending to one. Here $P_Y$ is the bin output. Use the BSC noise law and the divergence bound, since the expected negative part of the log density relative to uniform is bounded by an absolute constant.
+
+Draw $\max(1,\lfloor 2^{N(C-\eta)}/A\rfloor)$ independent orbit labels from the bin. For any true pair, another sampled orbit has probability at most $2A P_Y(Y)/W^N(Y\mid X)$ of containing a competing word. Sum on the typical event. Internal error including ties is uniformly $o(1)$. As in Section 13 remove duplicates. The factor of two in sizes changes the average error by at most a factor of two. The reliable rate is at least $C-\eta-o(1)$ and the count exponent is at most $C-r+o(1)$. Diagonalize in $\eta$, then approximate the original quantities. This proves (11).
+
+
+\hdr{21}{What needs independent review}
+\lead{Local proof.} Sections 1--3 can be checked without any asymptotic coding theorems. The key distinction from the chief-factor count in [1] is that an abelian section can disappear from particular projections along one chosen chief series. The \emph{kernel of its action} must still occur in the local series of every jointly faithful set of projections. This is the step to check before applying the entropy bound.
+
+\lead{Structural input.} Sections 4, 8 and 16 use [1], particularly the charge lemma, wreath splitting and alternating isolation. The dependence is on the arguments and hypotheses at the listed revision. This note does not independently establish those three results. Check the effect of replacing a one-bit top loss by the full charge in (3), and that the isolated pure group in Section 16 is $T_m(H)$ for one relabeled $H$. Sections 18--20 change blocklengths. The identities (11) use the sequence convention of Section 7.
+
+\lead{Calculations.} The script \emph{kernel\_checks.py} computes the small Sylow orbit means by exact counting. It also checks 720 instances of the finite lemma, comparing chief action kernels from two series constructions, testing the weighted inequality and computing upper central series. It tests the projection argument for an order-eight dihedral base at four rows. These finite tests cannot replace the proofs.
+
+\lead{Numerical follow-up.} At crossover $p=0.1$, the unrestricted reductions lead to $C_{\rm orb}\le C-0.01339$ and $\mu^*\ge0.06469$ bits, by Sections 27--28 of [4]. Those two sections also use the row test and the finite entropy certificates in that note. These bounds are separate from the asymptotics in Section 7.
+
+{\small
+\lead{References and context.}\par
+[1] G.~Mergen, \href{\gmpaper}{\emph{Negative Resolution of Ahlswede's Orbital-Codes Question on Every Binary Symmetric Channel}}, preprint. \href{\gmsource}{Source revision 99ba513}. See the bounded-coordinate proof, Lemmas 3--4, Theorem 4, the proof of Theorem 2 and Section VI. The project \href{\gmlog}{research log} records earlier work on abelian groups and permutation arrays.\par
+[2] R.~Ahlswede, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/57.pdf}{\emph{Codes as orbits}}, in \emph{Open Problems in Communication and Computation}, Section 3.11, 1987.\par
+[3] K.~Romashov research project with ChatGPT, \href{\ours}{\emph{Correct decoding for a single permutation orbit}}, December 2026. The earlier \emph{Orbit-Bridge} draft contains the one-level cycle argument and the previous small-noise bounds.\par
+[4] K.~Romashov research project with ChatGPT, \emph{Sharp decay powers for permutation arrays with regular inner actions}, companion draft, December 2026.}
+\end{document}

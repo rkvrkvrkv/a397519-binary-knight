@@ -1,0 +1,2 @@
+Exact rational checks passed. Rounded decimal values below.
+E 1.5100413615246832e-12 upper 3.328128918539842e-09 converse 6.8512030739787945e-09

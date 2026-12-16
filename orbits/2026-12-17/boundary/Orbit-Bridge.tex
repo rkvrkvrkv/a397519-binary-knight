@@ -1,0 +1,474 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=25pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,xcolor,microtype,booktabs,fancyhdr}
+\usepackage[scaled=.92]{helvet}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Counting orbits and decoding a single orbit},pdfauthor={Kirill Romashov research project with OpenAI ChatGPT}}
+\definecolor{ink}{HTML}{182C3E}
+\definecolor{teal}{HTML}{006660}
+\definecolor{slate}{HTML}{40586B}
+\definecolor{pale}{HTML}{ECF6F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}ORBITS\quad / \quad THE BINARY SYMMETRIC CHANNEL}
+\fancyhead[R]{\sffamily\small\color{slate}16 December 2026\quad $\cdot$\quad Draft 1}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Kirill Romashov research project\quad $\cdot$\quad For independent review}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.6pt}
+\setlength{\emergencystretch}{1.1em}
+\newcommand{\Pc}{P_{\rm c}}
+\newcommand{\BSC}{\operatorname{BSC}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ur}{\underline{r}}
+\newcommand{\hdr}[2]{\newpage\pdfbookmark[1]{#2}{s#1}{\sffamily\bfseries\fontsize{18.2}{22}\selectfont\textcolor{teal}{#1}\quad #2\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\bfseries\sffamily #1}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\setlength{\parskip}{3.5pt}#1\end{minipage}}\par\endgroup}
+\newcommand{\fnote}[1]{\vfill{\color{slate}\small #1\par}}
+\newcommand{\gmpaper}{https://www.gokhanmergen.com/agentic-information-theory/papers/orbital-codes-bsc-converse.pdf}
+\newcommand{\gmsource}{https://github.com/gokhanmergen/agentic-information-theory/blob/99ba513a5fdb84bf069b0e179283c2cafc145c4f/paper/orbital-codes-bsc-converse/main.tex}
+\newcommand{\ours}{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/308cae591f3af05f6193979848f73b7d4e2cc21d/orbits/Orbit-Success.tex}
+\linespread{1.18}
+\begin{document}
+\color{ink}\raggedbottom
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{Results and scope}{start}
+\newcommand{\Reg}{\mathsf{reg}}
+\newcommand{\Ab}{\mathsf{ab}}
+\newcommand{\all}{\mathsf{all}}
+\newcommand{\wrreg}{\mathsf{wr}}
+\newcommand{\capo}{C_{\mathrm{orb}}}
+\newcommand{\Bstar}{B_{\mathrm{pr}}}
+\newcommand{\Li}{\mathcal{L}}
+\newcommand{\ls}{\log_2}
+\newcommand{\pg}{\mathrm{PG}}
+\newcommand{\Astar}{A_{\mathrm{pr}}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\gmnotes}{https://www.gokhanmergen.com/agentic-information-theory/problems/orbital-codes-capacity.html}
+{\fontsize{22.2}{26}\selectfont\bfseries Counting orbits and decoding a single orbit\par}
+{\sffamily\large\color{slate}Low noise, regular constituents and the Shannon boundary\par}
+\medskip
+Let $C=1-h(p)$ be the capacity of the binary symmetric channel, $0<p<1/2$. Let $\capo$ be the best reliable rate of one orbit under coordinate permutations. Let $\mu^*$ be the least exponent of the number of orbits of a common group needed to attain $C$. All logs are base two except $\ln$ and $\exp$. The blocklength limit precedes the noise limit.
+
+\boxit{\lead{I. Arbitrary groups at low noise.} Put $L=\log(1/p)$ and $w=(\log L)/L$. With the structural inputs from Mergen [2] specified on pages 5--6, as $p\downarrow0$,
+\[
+ (1/96-o(1))w\ \le\ C-\capo\ \le\ \mu^*\ \le\ (1+o(1))w .
+\]
+In fact the lower bound holds with the positive-success threshold $C_+$ in place of $\capo$. At rate $1-\theta w$ for $0<\theta<1/96$ the power of $n$ in the negative log of the best single-orbit success lies between $1-96\theta-o(1)$ and $1-\theta+o(1)$, in the liminf and limsup sense.}
+
+\lead{II. An exact common constant.} For $0<p\le1/8$ we determine the orbit-count exponent for any class between abelian actions and actions with regular coordinate constituents. The optimum uses cyclic shifts of five bits. The same constant is the sharp coefficient of $n/\log n$ in the negative log of optimal success at capacity for a single orbit with unrestricted row permutations and regular internal constituents. At $p=0.1$,
+\[
+ \mu_{\Reg}=\mu_{\Ab}=0.21272531516655\ldots,\qquad
+ C-\capo^{\Reg}=0.15396271178717\ldots .
+\]
+Thus the common-group requirement costs extra compared with separate groups. The construction gives both $\mu^*\le0.21272531516656$ and the same upper bound on the limiting upper coefficient of $n/\log n$ in the unrestricted cost at capacity.
+
+\lead{III. Near pure noise.} As $p\uparrow1/2$, the two restricted orbit-count exponents are asymptotic to $1.1138605881\ldots(1-2p)^4$. This concerns the orbit count. The abelian single-orbit capacity gap is a different quantity, studied in [3].
+
+\fnote{Kirill Romashov initiated and directed this project. OpenAI's ChatGPT developed these arguments, calculations and text. Research draft for independent review. The unrestricted exponent at general fixed rates remains open. No priority claim or formal verification.}
+
+\hdr{1}{Definitions and the three rate comparisons}
+A code is a set of distinct binary words with the uniform prior. For a channel $W=\BSC(p)$ write $\Pc(U)=|U|^{-1}\sum_y\max_{x\in U}W^n(y\mid x)$ for single-guess success. A single orbit is $vG$ for $G\le\Sym(n)$ permuting positions. The group may vary with $n$. An $M$-orbital code is a union of at most $M$ orbits of one such group [1]. No coordinate transitivity is imposed.
+
+\lead{Rate conventions.} Use sequences of lengths tending to infinity. Write $\capo$ for the supremum of limiting rates of single orbits with $\Pc\to1$ and $C_+$ for the supremum of limsup rates with $\liminf\Pc>0$. The orbit-count exponent $\mu^*$ is the infimum of $\limsup n^{-1}\log M$ for unions with rate tending to $C$ and $\Pc\to1$. Our constructions can be padded to all lengths. For an indicated class $\mathcal A$ write
+\[
+ \LL_{\mathcal A}(n,R)=-\log\max_{\substack{|vG|\ge 2^{nR}\\ G\in\mathcal A}}\Pc(vG),
+ \qquad a_n(R)=\frac{\log\LL_{\all}(n,R)}{\log n}.
+\]
+The usual inequalities are
+\[
+ \capo\le C_+\le C,\qquad C-C_+\le C-\capo\le \mu^*. \tag{1}
+\]
+Indeed reveal the orbit of the true message. Orbits of size below $2^{n(C-\mu-\epsilon)}$ have total weight tending to zero if $M\le2^{n(\mu+o(1))}$. If the union is reliable, some larger orbit has error tending to zero. This also proves the version with $C_+$ for unions with positive success. Distinct orbits of a single group are disjoint.
+
+\lead{Classes.} On each orbit of coordinates take the faithful permutation image. Write $\Reg$ for groups for which every such image acts regularly, meaning transitively and with trivial point stabilizers. This includes all abelian groups $\Ab$, since a point stabilizer in a transitive abelian action fixes every point. Global couplings between the constituent actions are arbitrary. A regular group acting on $d$ points is, up to relabeling, a group of order $d$ acting by translation on itself.
+
+The larger construction used for decay, denoted $\wrreg$, consists of Cartesian products of single orbits of $H\wr\Sym(m)$ on $m$ rows of length $b$, with $H\in\Reg$ acting independently within rows. Factors may differ and fixed bits are allowed. The top group is usually nonabelian.
+
+\lead{Two comparisons.} Passing to a subgroup makes decoding at least as easy, by revealing the coset of a uniformly chosen group element. Enlarging from $T$ to $Q$ costs at most $\log[Q:T]$ extra bits of negative log success, since $vT\subseteq vQ$ and the cardinality ratio is at most the index. Costs add on Cartesian products by the maximum-likelihood formula.
+
+\hdr{2}{A large supply of reliable orbits}
+\boxit{\lead{Lemma 1.} Suppose a fixed group at each length $n$ has an invariant set $D_n$ of at least $2^{n-o(n)}$ words. On this set all orbits have the same size $K_n=2^{n(r+o(1))}$, $r<C$, and their maximum within-orbit error tends to zero. Then $\mu^*\le C-r$, using these very groups.}
+
+\lead{Proof.} Independently sample $M=\lfloor2^{n(C-\epsilon)}/K_n\rfloor$ uniform words from $D_n$ and include their entire orbits. Take $0<\epsilon<C-r$. Decode the pair of orbit index and word by likelihood, treating collisions of representations as errors. With $X$ transmitted and $Y$ received let $I=n+\log W^n(Y\mid X)$. Except with exponentially small probability, $I\ge n(C-\epsilon/2)$. For any output, at most $1/W^n(Y\mid X)$ words have likelihood at least the true one. Each independent sampled orbit contains each word of $D_n$ with probability $K_n/|D_n|$. Thus the chance of any outside competitor is at most
+\[
+             M K_n\,2^{n-I}/|D_n|\ \le\ 2^{-n\epsilon/2+o(n)}
+\]
+on the indicated event. Inside an orbit the probability of a competitor including ties is at most twice its optimum error by uniform tie breaking. Some sample has average pair error $o(1)$. Remove duplicates, which affected only an $o(1)$ fraction of indices, and use the surviving union. Let $\epsilon\downarrow0$ diagonally. \hfill$\square$
+
+\lead{Producing the supply.} Put $Z=2\sqrt{p(1-p)}$, $D=-\log Z$, and
+\[
+ J_s=1-\log(1+Z^{2s}),\qquad
+ B_{\rm cyc}=\sup_{0<s\le1}\frac{J_s}{1+s}.
+\]
+Fix a row width $b$ and $m$ with $\log m/b\to x>0$. Draw $2m$ independent uniform rows of length $b$. For $0<s\le1$ the mean of $Z^{2s d_H(X_i,X_j)}$ for $i\ne j$ is $2^{-bJ_s}$. By Markov's inequality, with probability at least $1/2$ the sum over ordered unequal indices is at most $8m^2 2^{-bJ_s}$. Some $m$ rows then have, in their own subarray, every off-diagonal row sum at most $8m2^{-bJ_s}$. A union bound over subsets shows that the fraction of ordered $m$-row arrays with this property is at least
+\[
+          \frac{1}{2\binom{2m}{m}}=2^{-O(m)}=2^{-o(mb)} . \tag{2}
+\]
+If $x<J_s$, the rows are distinct eventually. Their orbit under all row permutations has size $m!$ and the good set is invariant. This density estimate lets us sample many orbits while paying only a sublinear penalty in the likelihood test.
+
+\hdr{3}{Reliable unions and a bound on vanishing success}
+Let $E_{ij}=Z^{d_H(X_i,X_j)}$ off the diagonal, $E_{ii}=0$. Under the ordered transmission a cycle competes if its reassignment has likelihood at least the true one. The probability of this event is at most the product of its edge weights, by the square-root likelihood inequality. Every competing nonidentity permutation contains a competing cycle.
+
+\lead{Reliable unions.} For arrays in (2), subadditivity of the $s$-power gives
+\[
+  \|E\|_F^2\le m(8m2^{-bJ_s})^{1/s}=o(1)
+      \qquad\text{if } x<J_s/(1+s).
+\]
+The sum of competing-cycle probabilities is at most $\sum_{j\ge2}\tr(E^j)/j=o(1)$, since $0\le\tr(E^j)\le\|E\|_F^j$. This is the cycle argument of [3, December 12] with Frobenius norm control. The error is uniform by symmetry. These reliable orbits imply $B_{\rm cyc}\le C$ by the ordinary coding converse. Take $x<B_{\rm cyc}$ and let $x$ tend to this threshold. Lemma 1 gives
+\[
+              \mu^*\le C-B_{\rm cyc}. \tag{3}
+\]
+To work at every large length $n$, take $b=\lfloor\log n/x\rfloor$, $m=\lfloor n/b\rfloor$ and pad by fixed coordinates. Then $\log m/b\to x$, $\log(m!)/n\to x$ and (2) still gives density $2^{-o(n)}$.
+
+\lead{When many cycles may compete.} Put $K_u=1-\log(1+Z^u)$, $0<u\le1$. Use (2) with $s=u/2$ at target rate $R<K_u$. Choose the largest integer $b$ with $m=\lfloor n/b\rfloor\ge2^{bR+5}$, so $\log m=bR+O(1)$. Now the maximum row sum of $E$ is at most $q=(8m2^{-bK_u})^{1/u}=o(1)$. The expected number of competing cycles is at most $\sum_{j\ge2}m q^j/j\le2m q^2$. With probability at least $1/2$ at most $h_0=\lceil4m q^2\rceil$ cycles compete. Delete one vertex per competing cycle and pad the deletion set to size $h_0$. Some fixed set works with probability at least $1/(2\binom m{h_0})$. The remaining array has unique recovery on this event, which implies the same lower bound for success on the retained rows alone. By symmetry this applies to every message.
+
+Since $b h_0=o(m)$, we still have $\log((m-h_0)!)\ge nR$ by Stirling. Taking logarithms of the cost bound $1+\log\binom m{h_0}$ gives
+\[
+ \limsup_n a_n(R)\le\max\left(0,1-\frac{2(K_u-R)}{u R}\right). \tag{4}
+\]
+\fnote{The deletion set is fixed before using the shortened code. Only the retained rows are used for transmission.}
+
+\hdr{4}{A counting improvement for solvable actions}
+\boxit{\lead{Lemma 2.} If $G$ is solvable, then for every binary seed
+\[
+             \log|vG|\le(1-\sigma)n,\qquad \sigma=1/48 .
+\]
+This refines the $4096^{-2}$ saving in [2, Proposition 1] using the same block-chain approach.}
+
+\lead{Order bound.} Every transitive solvable group of degree $d$ has log-order at most $c(d-1)$ with $c=8/5$. For a primitive group, a minimal normal subgroup is elementary abelian and regular, so $d=q^k$ for a prime $q$ and the group has order at most $d|\mathrm{GL}(k,q)|$. Its log-order is at most $f(d)=(1+\log d)\log d$, which is below $c(d-1)$ for $d\ge12$ by comparison at 12 and differentiation. For the smaller prime powers use the affine bounds
+\[
+ \begin{array}{c|rrrrrrrr}
+ d&2&3&4&5&7&8&9&11\\ \hline
+ d|\mathrm{GL}(k,q)|&2&6&24&20&42&1344&432&110 .
+ \end{array}
+\]
+For an imprimitive action with $a$ blocks of size $b$ use induction on the block action and the block stabilizer actions, with $c(a-1)+ac(b-1)=c(ab-1)$.
+
+\lead{Orbit bound.} It suffices to treat a transitive component of length $N$. Put $h_s=s-\log\binom{s}{\lfloor s/2\rfloor}$. This is a fixed-weight saving in bits. For $N<8$ use $h_N\ge1$. Otherwise take a maximal chain of invariant partitions and let $s$ be the first block size at least 8. For $8\le s\le80$, the top action costs at most $c$ bits per block while the kernel preserves each block weight. The saving per position is at least $(h_s-c)/s>1/48$.
+
+For $s>80$ the preceding size $b$ is at most 7. A size-$s$ block has $d=s/b$ children, with primitive solvable stabilizer action. The index of the kernel fixing all children costs at most $(c+f(d))/d$ bits per child. The saving per position is at least
+\[
+      \frac{h_b-(c+f(d))/d}{b}>1/48.
+\]
+Indeed $(c+f(d))/d$ decreases for $d\ge12$ and it suffices to check $d=\lfloor80/b\rfloor+1$ for each of the seven values of $b$. The companion program verifies the finite inequalities by rational bounds. \hfill$\square$
+
+\fnote{The unrestricted argument uses the group reductions of [2], specifically the subgroup comparisons, chief-factor marking and lifting, the amortized charges, and alternating-class isolation. The next page specifies the consequences used. The remainder concerning regular constituents is independent of these inputs.}
+
+\hdr{5}{The structural inputs for arbitrary groups}
+We spell out the dependence on [2]. The numerical gap in its main theorem is not needed. Use the fixed cutoff $S$ of [2, Lemma 3] and write $\varepsilon(S)\to0$ for the charge per position. All applications fix $p$ first.
+
+\lead{Bounded coordinate orbits.} For each fixed size bound $s$ and $\epsilon>0$, a single orbit $U$ on $N$ coordinates with coordinate orbits of size $\le s$ satisfies
+\[
+ \log |U|\le (1-\sigma+\epsilon)N+K_{s,p,\epsilon}(-\log\Pc(U)+1). \tag{5}
+\]
+Indeed, steps 3--4 of [2, Theorem 3] give a solvable lift covering a suborbit with log-size loss bounded by
+\[
+ \frac{N}{D_0}\log(s!)\log((s!)!)
+ +D_0 p^{-sD_0}\ln(1/\Pc(U))\log(s!)\log((s!)!).
+\]
+Choose a sufficiently large fixed integer $D_0$ and use Lemma 2.
+
+\lead{Large minimum distance.} For single orbits of length $b\to\infty$ with minimum distance $>3\log^2 b$ and success at least $1/2$, the rate is at most $1-\sigma+o(1)$. In the proof of [2, Theorem 2] each isolated pure alternating three-cycle changes fewer than $3\log^2 b$ positions. It fixes the seed, allowing the top kernel step for at most one bit. Choose $S$ with arbitrarily small charge, apply (5) with $s=S^2$, then take $\epsilon$ arbitrarily small.
+
+\lead{General reduction.} By [2, Lemmas 3--4, Theorem 4 and Section VI], each isolation has $m>S$, $1\le b<\log^2 m$, $N=mb$, and yields a factor $T$ on those coordinates contained in a full row orbit $Q$ of $H\wr\Sym(m)$, where $H$ is arbitrary. We write $T$ for the restricted orbit, so $T\subseteq Q$. With $\Li(U)=-\log\Pc(U)$, the remaining terminal factor $F$ has coordinate orbits of size at most $S^2$, and
+\begin{align*}
+ \log |vG|&\le n\varepsilon(S)+\log|F|+\sum_j[\log |Q_j|+\log(2b_j!)],\\
+ \Li(vG)&\ge\Li(F)+\sum_j\Li(T_j),\qquad
+ \Li(T_j)\ge\Li(Q_j)-\log(2b_j!). \tag{6}
+\end{align*}
+Here $|F|$ counts words. The lengths add to $n$. The two group index losses come from the sandwich in [2, Lemma 4]. Isolation restricts to a Cartesian product, which justifies addition of costs. The term $\log(2b!)/(mb)$ tends uniformly to zero as $S$ increases. We use these inputs only in the converse on pages 7--8.
+
+\hdr{6}{From close pairs to an unrestricted power bound}
+\boxit{\lead{Theorem 1.} Under the inputs on page 6, for $1-\sigma<R<C$, write $\delta=h^{-1}(1-R)$ using the branch $[0,1/2]$. If the right side is positive, then
+\[
+           \liminf_n a_n(R)\ \ge\ 1-\frac{4D\delta}{R-1+\sigma} . \tag{7}
+\]}
+\lead{Proof.} Fix $R_0<R$ close enough that $x_0=R_0-1+\sigma>0$. Choose $0<\xi<x_0$ and $2h^{-1}(1-R_0)<d<1$ so $v=1-2Dd/(x_0-\xi)>0$. We prove that every full row factor with rate at least $R_0$ and $m$ large has cost at least $m^{v-o(1)}$. Set $x=(\log m)/b$.
+
+\lead{Small $x<x_0-\xi$.} The row permutation contributes at most $m\log m$ bits. Thus the mean internal rate exceeds $1-\sigma+\xi$ and a positive fraction of rows exceed $1-\sigma+\xi/2$. Here $b\to\infty$. By page 6 such an inner orbit has success below $1/2$ or a competitor at distance at most $3\log^2 b$. This gives error at least $\min(1/2,p^{3\log^2 b})$ by flipping all differing positions and orbit symmetry. Restricting to independent inner actions gives cost $m^{1-o(1)}$ or larger since $b<\log^2m$.
+
+\lead{Larger $x$ and diverging widths.} Mark each row whose inner orbit has a pair of words at distance at most $db$. By transitivity its seed has such a neighbor. On unmarked rows greedily match pairs from different inner orbits whose minimum cross-distance is at most $db$. A matched pair admits a swap with internal actions changing at most $2db$ bits. Indeed a minimizing pair can be transported so its first member equals the first seed, and one uses the inverse internal action on the other row.
+
+The union of the inner orbits on unmatched, unmarked rows has minimum distance $>db$, even if a class repeats. Its log-size is at most $b(1-h(d/2)+o(1))$ by packing Hamming balls. If all rows are marked or matched the desired fraction bound is immediate. Otherwise, write $u$ for the fraction marked or matched. Label each row by that status before the random permutation. By entropy subadditivity,
+\[
+ R_0\le h(u)/b+u+(1-u)(1-h(d/2)+o(1)).
+\]
+Thus $u$ is bounded below. There are $\Omega(m)$ disjoint moves. Their cyclic subgroups give an exact product, and each orbit has an equivariant maximum-likelihood rule with uniform tie breaking. At distance $k\le2db$ each costs at least $c_p Z^k/(k+1)$ by the central binomial term in the pairwise comparison, allowing half weight for ties. Consequently $\Li(Q)\ge c m Z^{2db}/(2b+1)\ge m^{v-o(1)}$.
+
+\hdr{7}{The low-noise scale without a group restriction}
+\lead{Completion of Theorem 1.} For bounded $b$, move each row with nontrivial inner orbit and pair unequal remaining rows greedily. All unused rows are identical. The bound $R_0\le h(u)/b+u$ forces a positive involved fraction, giving cost $\Omega(m)$. The cases cover all sequences by passing to subsequences.
+
+In (6) take $S$ sufficiently large. A fixed positive fraction of the coordinates belongs to factors of rate at least $R_0$, since all rates are at most one and the total size loss is less than $n(R-R_0)/2$. The terminal factor at this rate has linear cost up to an additive constant by (5). For isolated factors $\log(2b!)$ is polylogarithmic in $m$ and $mb=m^{1+o(1)}$. Hence any exponent $v'<v$ with $v'>0$ works as a lower bound $\Li(T_j)\ge (m_jb_j)^{v'}$ by increasing the fixed cutoff. Sum using $\sum N_j^{v'}\ge(\sum N_j)^{v'}$, treating a large terminal contribution separately. Let $R_0\uparrow R$, $\xi\downarrow0$, $d\downarrow2\delta$ and $v'\uparrow1-4D\delta/(R-1+\sigma)$. This proves (7). \hfill$\square$
+
+\lead{Corollary 1.} Let $L=\log(1/p)$, $w=(\log L)/L$, and fix $0<\theta<1/96$. At $R=1-\theta w$,
+\[
+ 1-96\theta-o(1)\le\liminf_n a_n(R)
+   \le\limsup_n a_n(R)\le1-\theta+o(1),\qquad p\downarrow0 . \tag{8}
+\]
+Indeed $D\sim L/2$, $h^{-1}(\theta w)\sim\theta/L$, and $R-1+\sigma\to\sigma$. For (4) take $u=(\log L)/D$, giving $K_u=1-\log(1+1/L)$. The converse follows from (7). The two powers need not coincide.
+
+By (8), $C_+\le1-\theta w$ eventually, for each such $\theta$. In (3) take $s=(\log L)/(2D)$, giving $B_{\rm cyc}\ge 1-(1+o(1))w$. Since $h(p)=o(w)$, (1) now yields
+\boxit{\[
+ (1/96-o(1))w\le C-C_+\le C-\capo\le\mu^*\le(1+o(1))w . \tag{9}
+\]}
+This is an order statement as noise vanishes. No assertion about a universal leading constant follows. The cycle construction works for any $p$, but (8)--(9) are not estimates at $p=0.1$.
+
+\fnote{The packing step optimizes the small-noise method of [2, Corollary 2]. The project notes [3, December 12] treat the order of the single-orbit gap for giant constituents. Here the structural reduction is what allows unrestricted groups in the converse.}
+
+\hdr{8}{The cost of a typical seed}
+For a finite group $A$ of order $d$, take a uniformly random translation $T$ of its regular action. For each binary seed $x$ on $A$ put $Q_x=\mathrm{Law}(Tx+Z_p)$, where addition is modulo two and $Z_p$ is independent BSC noise. Define
+\[
+ j_A(x)=\frac{H(Q_x)}d-h(p),\quad
+ A_*=\max_{A,x}j_A(x),\qquad B_*=\max_A 2^{-d}\sum_x j_A(x).
+\]
+Use $\Astar,\Bstar$ for the same optimizations over prime cyclic groups. Each $j_A(x)$ is mutual information per bit, between the shift and the output given the seed. It is at most $(\log d)/d$, so all four positive maxima are attained at finite sizes. Also $A_*<C$, since uniform output would force uniform input by invertibility, whereas translates have fixed weight.
+
+\boxit{\lead{Theorem 2.} At every fixed $p$,
+\begin{align*}
+ \Astar&\le \capo^{\Ab}\le\capo^{\Reg}\le C_+^{\Reg}\le A_*,\\
+ C-B_*&\le\mu_{\Reg}\le\mu_{\Ab}\le C-\Bstar . \tag{10}
+\end{align*}
+In particular $\mu^*\le C-\Bstar$. The left orbit-count inequality is a strong converse for a common group.}
+
+\lead{Product reference bound.} On a single orbit of $G\in\Reg$ use as output reference $\prod_B Q_{x_B}$ over the coordinate constituents $B$ of sizes $d_B$ with groups $A_B$. This reference is unchanged by the group. For each input word the log-likelihood ratio against this reference has mean
+\[
+                  J(x)=\sum_B d_B j_{A_B}(x_B).
+\]
+Indeed the divergence against $Q_{x_B}$ is the same at every translate, hence equals the mutual information. Changing one output bit changes the log-ratio by at most $2\lambda$, where $\lambda=\log((1-p)/p)$. By bounded differences and the likelihood test, for $t>0$,
+\[
+ \Pc(xG)\le e^{-nt^2/(2\lambda^2)}+2^{-nt}
+       \quad\text{if}\quad \log |xG|\ge J(x)+2nt. \tag{11}
+\]
+To see the test, sum the likelihood on each decoding region where the log-ratio is at most $J(x)+nt$ using the common reference. This gives at most $2^{-nt}$ after averaging. The remaining event has the stated concentration bound. Equation (11) already gives the first converse in (10).
+
+\fnote{Maximizing over a single seed and averaging over all seeds represent different coding tasks. The next step explains why capacity forces the average in the second task even for a code whose seed distribution is highly structured.}
+
+\hdr{9}{Why averaging is forced at capacity}
+\lead{A local test.} Partition the coordinates into disjoint sets of size at most $d_0$, allowing some unused positions. On each set $B$ let $f_B$ have mean zero under independent fair bits and satisfy $|f_B|\le d_0$. Write $F(x)=\sum_B f_B(x_B)$. For any fixed $\epsilon>0$, in any code of size $2^{n(C-o(1))}$ or larger, the contribution to average success from inputs with $F(x)>\epsilon n$ is exponentially small.
+
+To prove this claim, solve $W^{\otimes |B|}g_B=f_B$ as an operator from output functions to their conditional means given the input. The inverse exists and $\|g_B\|_\infty\le d_0(1-2p)^{-d_0}$. These functions also have uniform mean zero. The test
+\[
+          \mathcal T=\{y:\ \sum_B g_B(y_B)>\epsilon n/2\}
+\]
+has uniform measure $\le 2^{-cn}$ and is passed with probability at least $1-2^{-cn}$ by each indicated input, by Hoeffding, for some $c>0$. Except with exponentially small probability, $\log(2^n W^n(Y\mid x))\le n(C+c/2)$. The decoding regions within $\mathcal T$ have total uniform measure at most $2^{-cn}$. Multiplying by $2^{n(C+c/2)}$ and dividing by code size proves the claim. It holds also at rate $\ge C-\eta$ for a sufficiently small fixed $\eta=\eta(p,d_0,\epsilon)>0$.
+
+\lead{Orbit-count converse.} Choose $d_0$ with $(\log d)/d\le B_*$ for all $d>d_0$. Use the actual constituent sets of size at most $d_0$ and take
+\[
+ f_B(x_B)=d_B\left(j_{A_B}(x_B)-2^{-d_B}\sum_z j_{A_B}(z)\right).
+\]
+This test is invariant on each orbit and $J(x)\le nB_*+F(x)$. Suppose at most $2^{n(C-B_*-4\epsilon)}$ orbits of one group are used. The orbits smaller than $2^{n(B_*+2\epsilon)}$ have total weight exponentially small at rate tending to $C$. Inputs with $F>\epsilon n$ contribute exponentially little by the test. On every remaining large orbit use (11) with $t=\epsilon/2$, even after revealing the orbit index. This proves $\mu_{\Reg}\ge C-B_*$ with exponential loss below that threshold.
+
+\lead{Stability.} If the maximizer of the average in $B_*$ is a unique group type, every sequence attaining $\mu_{\Reg}=C-B_*$ with positive success must use that type on $n-o(n)$ coordinates. Indeed the tail tends to zero and the remaining group types have a fixed gap. If a positive fraction had such a gap, the same test would lower the effective $B_*$ by a fixed amount, contradicting positive success.
+
+\hdr{10}{Linear shifts and the two achievability proofs}
+Fix a prime $q$, a length $b=qk$, and a random linear map from $\mathbb F_q^a$ to $\mathbb F_q^k$ specified by a matrix of independent uniform entries. Each output symbol rotates its $q$-bit block. The image is one abelian group, used for every seed. Choose $a=\lfloor br/\log q\rfloor$. For a fixed nonzero message its vector of shifts is uniform, with independent components.
+
+\lead{One seed.} Use $k$ copies of the same $q$-bit seed $x$. Given transmission of the unshifted word and output $Y$, compare its likelihood with the product reference $Q_x^{\otimes k}$. The log-ratio has mean $b j_{C_q}(x)$. Here $C_q$ denotes the cyclic group. Each nonzero message has conditional mean likelihood equal to the reference, averaging over the matrix. If $r<j_{C_q}(x)$, use the threshold $b(r+\epsilon)$ strictly below that mean. The probability of missing the threshold is exponentially small, and a union bound above it over the $q^a-1$ competitors costs at most $2^{-b\epsilon}$. Ties count as errors. Thus some map has exponentially small error and no duplicate representation, giving the first lower bound in (10).
+
+\lead{Uniform seeds.} Draw the $k$ blocks independently and uniformly. Conditional on the seed, use its own product reference, as in (11). The log-ratio is a sum of independent bounded terms under the joint seed and noise law, with mean $b B_q$, where $B_q=2^{-q}\sum_x j_{C_q}(x)$. Exactly the same argument works for $r<B_q$. In particular the mean probability that any other shift message ties or beats the true one is exponentially small, averaged over map, seed and noise. Some fixed map therefore works with exponentially small error on a $1-o(1)$ fraction of all binary seeds by Markov's inequality. This set is invariant because shifts act isometrically, and all its orbits have exactly $q^a$ words.
+
+Padding by fewer than $q$ fixed bits allows arbitrary lengths. Lemma 1 now gives $\mu_{\Ab}\le C-B_q$. Choose a maximizing prime and let $r\uparrow\Bstar$. This finishes (10). \hfill$\square$
+
+\lead{Implication for single-orbit decay.} For different independently sampled seeds, a specified shifted competitor is uniform even conditional on the matrix. This separates mistakes within a seed's orbit from mistakes between seeds. We will use the same matrix on many rows and keep only rows with small extra error. At the Shannon boundary accounting for the latter error to first order suffices.
+
+\fnote{A collision of representations forces a tie with probability one. Counting even such ties in the construction is what guarantees the claimed orbit sizes. The decoder in the definition of success still guesses a single distinct word.}
+
+\hdr{11}{A certified interval with different optimizers}
+\boxit{\lead{Corollary 2.} For $0<p\le1/8$,
+\[
+ \capo^{\Ab}=\capo^{\Reg}=C_+^{\Reg}=j_{C_3}(100),\qquad
+ \mu_{\Reg}=\mu_{\Ab}=C-B_5 .
+\]
+In each case the indicated constituent type is necessary on $n-o(n)$ coordinates for positive-success sequences whose rates and, where applicable, orbit-count exponents converge to the stated optima.}
+
+The first formula for abelian groups already appears over a wider interval in [3, December 7]. The second formula optimizes the average over the entire binary cube. To check both for regular constituents it suffices to compare orders through 12, since for $d\ge13$ the tail is bounded by $(\log 13)/13$. The table reports selected values at $p=0.1$.
+
+\begin{center}\small
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Constituent & Best seed & Mean over all seeds\\
+\midrule
+$C_2$ & 0.371042929 & 0.185521465\\
+$C_3$ & \textbf{0.377041695} & 0.282781271\\
+$C_4$ & 0.371042929 & 0.294165610\\
+$C_5$ & 0.353551534 & \textbf{0.318279091}\\
+$C_6$ & 0.356287989 & 0.303767100\\
+$C_7$ & 0.351974249 & 0.311395779\\
+$Q_8$ & 0.333426854 & 0.299893660\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lead{Certificate.} The program \textsf{certify.py} enumerates the 24 group types through order 12 [5], including the nonabelian ones, checking their regular actions and distinct element-order profiles. It aggregates all 27,214 group--seed pairs into 412 spectra counted within group types. For a fixed output $y$, if $v_i$ translations of $x$ have distance $i$ to $y$, the probability to use in $H(Q_x)$ is $d^{-1}\sum_i v_i p^i(1-p)^{d-i}$. This includes stabilizer multiplicity.
+
+Each score is nonincreasing in $p$ by degradation. On each interval $[i/1000,(i+1)/1000]$, $0\le i<125$, the lower bound for each winning score at the right endpoint beats the upper bounds for every other type at the left endpoint and the tail. The smallest certified margins exceed $0.000088$ and $0.000727$ respectively. Integer log bounds use $2\operatorname{atanh}((x-1)/(x+1))$ on $1\le x\le2$. Details accompany the code. Nonconstant seeds of length three are equivalent under translation and complementation. Apply (10), (11) and stability on page 10. \hfill$\square$
+
+\hdr{12}{The row inequality and its two scales}
+We include the argument from the companion draft [4] to make the decay calculation self-contained. In $Q=v(H\wr\Sym(m))$, let the occurring $H$-orbits have sizes $s_i$ and multiplicities $c_i$. Set $a_i=\log(ms_i/c_i)$. Then
+\[
+ |Q|=\frac{m!}{\prod c_i!}\prod s_i^{c_i},\qquad \sum_i c_i a_i\ge\log|Q|.
+\]
+For row noise probabilities $w(z)$ let $F_b(t)$ be the sum of the largest $2^{b-t}$ probabilities, with a fractional last point and cap one. For every $u>0$,
+\[
+                 \Pc(Q)\le \exp(mu)\prod_i F_b(a_i+\log u)^{c_i}. \tag{12}
+\]
+Indeed split $w$ in class $i$ into $(w-\lambda_i)_+$ of mass $A_i$ and $\min(w,\lambda_i)$. Reveal all flags and the input in the first part. If $d_i$ rows of class $i$ are hidden, $j=\sum d_i$, there are $j!\prod_i(s_i^{d_i}/d_i!)$ completions. They have equal prior before the flags. Sum the maximum hidden likelihood $\le\prod_i\lambda_i^{d_i}$ over $2^{bj}$ outputs and divide by the number of completions. The revealed outputs sum to $\prod_i A_i^{c_i-d_i}$. There are $\prod_i\binom{c_i}{d_i}$ choices of the hidden positions for each transmitted array. Using $d_i!\le c_i^{d_i}$ and $1/j!\le \exp(mu)/(mu)^j$ and summing gives $\exp(mu)\prod_i(A_i+2^{b-a_i}\lambda_i/u)^{c_i}$. Minimize over the thresholds to get (12).
+
+\lead{Noise estimates.} For the standard normal cdf $\Phi$ define
+\[
+ D_b(t)=-\log F_b(t),\qquad V=p(1-p)\lambda^2,\qquad f(v)=-\log\Phi(-v/\sqrt V).
+\]
+For actual noise put $I=b+\log w(Z_p)$. Sorting gives for $k>0$
+\[
+ \Pr(I\ge t+k)\le F_b(t)\le\Pr(I\ge t-k)+2^{-k}.
+\]
+The high-likelihood set fits the volume, and each remaining atom in the second bound has mass at most $2^{t-k-b}$. Taking $k=b^{1/4}$ gives $D_b(bC+v\sqrt b)\to f(v)$ uniformly on compacts by the CLT. For $v>0$ use $k=v\sqrt b/2$ and Hoeffding to get $D_b\ge c\min(v^2,v\sqrt b)-1$. Thus each tangent of the increasing convex $f$ is a uniform lower bound up to $o(1)$ on the whole line, by the two tails and Gaussian log-concavity.
+
+For $e\to0$, $be^2\to\infty$ we also have
+\[
+ \ln D_b(b(C-e))=-(1+o(1))be^2/(2V). \tag{13}
+\]
+Use the sorting bounds with $k=Kbe^2$ for a sufficiently large constant $K$, and the ordinary moderate deviation estimate for $I$ given on page 15. Here $-\log F_b$ is comparable to $1-F_b$.
+
+\hdr{13}{The exact coefficient at the Shannon boundary}
+Set $l=\log n$, $\Delta_-=C-B_*$, $\Delta_+=C-\Bstar$, and $\Psi_z(y)=y f(-z/\sqrt y)$. For $z\ge0$ fixed put $R_n=C-z/\sqrt l$.
+
+\boxit{\lead{Theorem 3.} The single-orbit class $\wrreg$ of page 2 satisfies
+\[
+ \Psi_z(\Delta_-)\le\liminf_n\frac{l}{n}\LL_{\wrreg}(n,R_n)
+ \le\limsup_n\frac{l}{n}\LL_{\wrreg}(n,R_n)\le\Psi_z(\Delta_+). \tag{14}
+\]
+For $0<p\le1/8$ the limit is $\Psi_z(\mu_{\Reg})$. At $z=0$ it is precisely $\mu_{\Reg}$. The upper bound on the cost holds for arbitrary groups as well, by inclusion.}
+
+\lead{A restriction on high-rate factors.} For one factor $Q$ of length $N=mb$, rate $s\to C$ and cost $\Li(Q)=o(N)$ with $N\to\infty$, one necessarily has
+\[
+                      \frac{\log m}{b}\ \ge\ \Delta_--o(1). \tag{15}
+\]
+Use the test on page 10 for the internal constituents in all rows. Its sum is invariant under internal actions and row permutations. Therefore $F\le o(N)$ in the one-sided sense, since otherwise the entire factor has exponentially small success. Pass to the product of the internal actions, whose cost is no larger. By (11) its rate is at most $B_*+o(1)$. The row permutations add at most $m\log m$ bits. This proves (15).
+
+\lead{Converse for products.} Put $t=(s-C)\sqrt l$. Let $T$ be the tangent at $-z$ to $\Delta_- f(t/\sqrt{\Delta_-})$. We claim $l\Li(Q)/N\ge T(t)-o(1)$ uniformly. For $t\to-\infty$ the tangent is negative. For $t\to+\infty$ use the uniform-output likelihood test giving $\Li(Q)\ge cNt^2/l-1$ by Hoeffding. The additive constant is absorbed by $\Li(Q)\ge c m$ at $s\ge C$ from (12), using $u=1/b$ and the tangent at zero for large $b$. For bounded $b$ use the disjoint moves on page 8. The same row lower bound with a smaller positive constant holds when $(C-s)_+\sqrt b$ is bounded, using a tangent at a fixed lower bound for the mean normalized argument and $s$ bounded away from zero.
+
+For bounded $t$, consider only subsequences with bounded scaled cost. Bounded $N$ is impossible for a positive rate and vanishing cost per position. By (15), $y=l/b\ge\Delta_- -o(1)$, and $y\to\infty$ is excluded by the preceding row lower bound. Now $b\to\infty$. Pass to convergent subsequences of $t,y$. Apply (12) with $u=1/b$ and the tangent at the limit of $t/\sqrt y$ to get $l\Li(Q)/N\ge y f(t/\sqrt y)-o(1)$.
+
+\hdr{14}{Moderate deviations and aggregation}
+For $t\le0$, $y f(t/\sqrt y)$ increases with $y$. For $t\ge0$ use its tangent at zero, with intercept $y f(0)$ and slope $\sqrt y f'(0)$, both increasing in $y$. Thus the lower bound on page 14 dominates $T(t)-o(1)$. Average with weights $N/n$ and use the mean $t\ge-z$. This gives the lower bound in (14).
+
+\boxit{\lead{Theorem 4.} If $d_n\to0$ is positive, $l=\log n$ and $w_n=l d_n^2\to\infty$, put
+\[
+ U_n=\frac{1}{w_n}\ln\frac{n/l}{\LL_{\wrreg}(n,C-d_n)}.
+\]
+Then
+\[
+ \frac{1}{2V\Delta_+}\le\liminf U_n\le\limsup U_n\le\frac{1}{2V\Delta_-}. \tag{16}
+\]
+In particular $U_n\to1/(2V\mu_{\Reg})$ for $0<p\le1/8$.}
+
+\lead{Scalar estimate in (13).} The normalized log-likelihood is $I/b=C-\lambda(K/b-p)$ with $K$ binomial $(b,p)$. For $e\to0$ and $be^2\to\infty$, a Chernoff bound and the quadratic expansion of binary divergence in nats give $\ln\Pr(I\le b(C-e))\le-(1+o(1))be^2/(2V)$. For the reverse inequality tilt to Bernoulli parameter $p+e/\lambda+2/\sqrt b$ and restrict to counts within $\sqrt b$ of the tilted mean. The tilted mass is bounded below by Chebyshev and the log-likelihood cost differs from $be^2/(2V)$ by $O(be^3+\sqrt b\, e+1)=o(be^2)$. This proves the estimate, including shifts $o(be)$ of the threshold.
+
+\lead{Converse in (16).} Fix $\epsilon>0$ and put $e=(1+\epsilon)d_n$. Call a factor high if $s\ge C-e$. For every high factor
+\[
+ \frac{l\Li(Q)}{N}\ \ge\
+ \exp\left(-\left[\frac{(1+\epsilon)^4}{2V\Delta_-}+o(1)\right]w_n\right). \tag{17}
+\]
+Indeed on any subsequence challenging this inequality the scaled cost tends to zero, so $s\to C$ by the likelihood test, $N\to\infty$, and $b\le l/(\Delta_--o(1))$ by (15). If $be^2$ stays bounded, use the row lower bound on page 14. Otherwise pass to $be^2\to\infty$. Use $u=\exp(-Kbe^2)$ in (12), with $K$ large. The mean of $v_i=(a_i+\log u-bC)/\sqrt b$ with weights $c_i/m$ is at least $-(1+o(1))e\sqrt b$. The next page completes the estimate.
+
+\hdr{15}{Attaining the two boundary laws}
+Set $a=(1+\epsilon)e\sqrt b$ and $H=D_b(bC-a\sqrt b)$. Uniformly for real $v$ and large $b$,
+\[
+                     D_b(bC+v\sqrt b)\ge H(1+v/a).
+\]
+To the left of $-a$ the right side is negative, and up to zero use monotonicity. For $v\ge0$ use the tangent at zero on page 13 and $H\to0$, $a\to\infty$. Averaging gives at least $H(\epsilon/(1+\epsilon)-o(1))$. By (13), $u/(\ln 2)=o(H)$ for large $K$. Equation (12) proves (17).
+
+If high factors cover a fixed fraction $\epsilon/(2+2\epsilon)$ of positions, sum (17). Otherwise the total rate excess over $C$ in the positive-excess factors is at least $n\epsilon d_n/2$. Apply the ordinary likelihood test to their joint product, of length at most $n$, obtaining cost $\Omega_\epsilon(nd_n^2)$. In both cases the upper bound on $\limsup U_n$ follows on sending $\epsilon$ to zero.
+
+\lead{One construction for both achievability bounds.} Choose a prime $q$ and $r<B_q$ positive. For the target $R_n$ of (14) or (16) choose the largest multiple $b$ of $q$ with $m=\lfloor n/b\rfloor\ge2^{b(R_n-r)+6}$. Thus $b\sim l/(C-r)$, $\log m=b(R_n-r)+O(1)$. Choose the random map of page 11 and $2m$ independent uniform seeds. There are $M=2m q^{\lfloor br/\log q\rfloor}=2^{bR_n+O(1)}$ labeled candidates for decoding one row.
+
+For each unshifted seed, apart from the event $I\le\log M+\tau$, the mean probability of a competitor from another seed is at most $2^{-\tau}$ by uniformity and likelihood counting. Add $2^{-\Omega(b)}$ for competing shifts of that seed by page 11. Fix a map and keep $m$ seeds for which this extra error is at most twice the mean bound, by averaging. Their per-row success is at least
+\[
+ P_b=\Pr(I>\log M+\tau)-2(2^{-\tau}+2^{-\Omega(b)}).
+\]
+This holds for every shifted message by symmetry, with ties counted as errors. Positivity guarantees distinct full orbits. Independent row decoding gives success at least $P_b^m$ on the single orbit of size $m!\,q^{m\lfloor br/\log q\rfloor}\ge2^{nR_n}$ eventually. Pad unused bits.
+
+For (14) take $\tau=b^{1/4}$, giving $P_b\to\Phi(z/\sqrt{V(C-r)})$. For (16) take $\tau=Kbd_n^2$ with $K$ large. Then $1-P_b\le\exp(-(1+o(1))bd_n^2/(2V))$. Use $ml/n\to C-r$, then let $r\uparrow\Bstar$ using a maximizing prime. This proves both theorems. \hfill$\square$
+
+\hdr{16}{Near pure noise, a fourth-power law}
+\boxit{\lead{Theorem 5.} Let $t=1-2p\downarrow0$, and let $c_0$ be the unique strictly positive solution of $c=2(1-e^{-c})$. Then
+\[
+  \mu_{\Reg}\sim\mu_{\Ab}\sim \kappa t^4,\qquad
+  \kappa=\frac{e^{c_0}-1}{2c_0^2\ln2}=1.1138605881\ldots . \tag{18}
+\]
+Prime cyclic shifts on $d\sim c_0/t^2$ positions suffice. In particular $\mu^*\le(\kappa+o(1))t^4$ without a group restriction.}
+
+\lead{The averaged information deficit.} Let $X$ be uniform on $d$ fair signs and $Y$ the noisy result of applying an independent uniform translation from the group $A$. With $U$ the product uniform law of $X,Y$, write $L_t$ for the joint density relative to $U$. Then
+\[
+ C-2^{-d}\sum_x j_A(x)=\frac{I(X;Y)}d
+ =\frac{\EE_U L_t\ln L_t}{d\ln2},\qquad
+ L_t=\frac1d\sum_{g\in A}\prod_{i\in A}(1+t X_iY_{gi}).
+\]
+Here $Y$ is uniform unconditionally. Indeed $I(X;Y)=H(Y)-H(Y\mid X)=d-\EE H(Q_X)$. Write $L_t=1+\sum_{j=1}^d t^j P_j$, where $P_j$ has Walsh degree $2j$ and the levels are orthogonal. If $o(g)$ is the order of $g$, then
+\[
+ \EE_U L_t^2=\frac1d\sum_{g\in A}(1+t^{2o(g)})^{d/o(g)}. \tag{19}
+\]
+In the product of two copies indexed by translations, averaging over $X$ leaves factors $1+t^2Y_iY_{gi}$ for their relative translation. Averaging over $Y$ selects unions of whole cycles. The identity term contributes $d^{-1}(1+t^2)^d$. All coefficients in (19) are nonnegative. For fixed $j\ge1$ this gives
+\[
+ \frac1d\binom dj\le \|P_j\|_2^2\le
+ \frac1d\binom dj+O_j(d^{\lfloor j/2\rfloor}). \tag{20}
+\]
+In particular $\|P_1\|_2^2=1$.
+
+\lead{Compact scaling.} If $dt^2$ stays in a compact subinterval of $(0,\infty)$, then $\|L_t-1\|_4=O(t)$. Indeed the Boolean noise operator with correlation $1/\sqrt3$ sends $L_{3t}-1$ to $L_t-1$. By hypercontractivity [6] the fourth norm is bounded by $\|L_{3t}-1\|_2$. In (19) the identity adds $O(1/d)$ above its constant term and every other summand before averaging is $1+O(dt^4)$. Thus the squared norm is $O(t^2)$.
+
+\hdr{17}{Excluding small and large constituent sizes}
+The bound $|(1+u)\ln(1+u)-u-u^2/2|\le K|u|^3$ holds for $u\ge-1$ with $0\ln0=0$. Hence in the compact scaling regime, with $c=dt^2$,
+\[
+ \frac{I(X;Y)}{d t^4}
+ =\frac{\EE_U(L_t-1)^2+O(t^3)}{2d t^4\ln 2}
+ \ \ge\ \frac{e^c-1}{2c^2\ln 2}-o(1). \tag{21}
+\]
+For a prime cyclic group all nonidentity terms in (19) are $1+t^{2d}$. Equality in (21) then holds up to $o(1)$. We next show no sequence outside the compact regime can reduce the limiting minimum.
+
+\lead{Bounding the search.} If $d\ge 20t^{-2}\ln(1/t)$, the bound $(\log d)/d\le C/2$ holds for small $t$, since $C\sim t^2/(2\ln2)$. The deficit divided by $t^4$ diverges there. For smaller $d$, (20) gives $\|\sum_{j=1}^{6}t^j P_j\|_2=o(1)$ uniformly, with absent levels zero. This also handles bounded $d$.
+
+For $j=1$ or $3$ with nonzero level let $T=P_j/\|P_j\|_2$. Since $T^2$ has degree at most $12$, only levels through 6 can contribute to $\EE_U(L_t-1)T^2$. The preceding norm bound and $\|T\|_4\le 3^j$ by [6] give $\EE_U (1+L_t)T^2=2+o(1)$. By Cauchy--Schwarz,
+\[
+ t^{2j}\|P_j\|_2^2=\big(\EE_U(L_t-1)T\big)^2
+ \le (2+o(1))\,\EE_U\frac{(L_t-1)^2}{1+L_t}
+ \le (4+o(1))\,I(X;Y)\ln2 .
+\]
+The last step uses $(s-1)^2/(s+1)\le2(s\ln s-s+1)$ for $s\ge0$. At level 1 this forces $I(X;Y)/(dt^4)\to\infty$ when $dt^2\to0$. At level 3 use $\|P_3\|_2^2\ge\binom d3/d$ to obtain divergence when $dt^2\to\infty$.
+
+The minimum in (21) is attained at $c_0=1.5936242600\ldots$ by differentiation and strict concavity of $2(1-e^{-c})-c$. The prime number theorem permits primes $d\sim c_0/t^2$. Thus both $C-B_*$ and $C-\Bstar$ are asymptotic to $\kappa t^4$. Apply (10). \hfill$\square$
+
+\fnote{A second consequence of (14) is that at $z=0$ the lower and upper limiting coefficients for $\wrreg$ are both asymptotic to $\kappa t^4$ as $t\downarrow0$. This takes the $n$ limit bounds before the noise limit.}
+
+\hdr{18}{What to check and what remains open}
+\lead{The unrestricted claim.} The part that uses the structural proof in [2] is (7), hence the converse sides of (8)--(9). Its three points to check are the solvable saving on page 5, uniformity of (5)--(6) at fixed cutoff, and the conversion from row matching to a power of the total blocklength. The direct bound (3) uses a large supply of good arrays, not just one array, and one common permutation group.
+
+\lead{The coefficient.} At $p=0.1$ the first three parameters to compare are
+\[
+ \begin{aligned}
+ C&=0.5310044064\ldots,\\
+ A_*&=0.3770416946\ldots,\qquad
+ B_*=0.3182790912\ldots,\\
+ C-B_*&=0.2127253151\ldots .
+ \end{aligned}
+\]
+For permutations of rows with trivial internal actions, the proof of (14) uses $B_*=0$ and the construction takes $r=0$. Thus the capacity coefficient is $C$. Allowing all regular internal constituents lowers it to $C-B_*$, a factor of about $2.496$ in the negative logarithm of success. This is an asymptotic comparison at capacity. The unrestricted coefficient could be smaller still.
+
+\lead{Outstanding problem.} For arbitrary permutation groups the exact power at fixed subcapacity rate is open here. A key difficulty is that the local tests on page 10 only control the information of bounded constituent actions. The tail bound $(\log d)/d$ relies on regularity and fails for general transitive actions. No equality between the unrestricted orbit-count exponent and the unrestricted capacity coefficient is asserted.
+
+{\small
+\lead{References and scope.}\par
+[1] R.~Ahlswede, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/57.pdf}{\emph{Codes as orbits}}, in \emph{Open Problems in Communication and Computation}, \S 3.11, 1987.\par
+[2] G.~Mergen, \href{\gmpaper}{\emph{Negative Resolution of Ahlswede's Orbital-Codes Question on Every Binary Symmetric Channel}}, preprint, \href{\gmsource}{source revision 99ba513}. See especially Proposition 1, Theorems 2--4, Lemmas 3--4, Corollary 2 and \S VII.3.\par
+[3] G.~Mergen's \href{\gmnotes}{\emph{Agentic Information Theory} project log}, entries of December 2, 7 and 12, 2026. The abelian single-orbit program, its low-noise optima and the permanent method are antecedents. These entries are working notes.\par
+[4] K.~Romashov research project with ChatGPT, \href{\ours}{\emph{Correct decoding for a single permutation orbit}}, and \emph{How fast does correct decoding vanish for one permutation orbit?}, companion draft, December 2026.\par
+[5] K.~Conrad, \href{https://kconrad.math.uconn.edu/blurbs/grouptheory/gpisomlist.pdf}{\emph{Small Groups up to Isomorphism}}, and \href{https://kconrad.math.uconn.edu/blurbs/grouptheory/group12.pdf}{\emph{Groups of Order 12}}.\par
+[6] R.~O'Donnell, \href{https://www.cs.cmu.edu/~odonnell/boolean-analysis/lecture16.pdf}{\emph{The Hypercontractivity Theorem}}, CMU lecture 16. The $2$-to-$4$ inequality and degree bound are used on pages 17--18.\par}
+\end{document}

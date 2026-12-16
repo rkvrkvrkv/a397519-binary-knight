@@ -1,0 +1,706 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=25pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,xcolor,microtype,booktabs,fancyhdr}
+\usepackage[scaled=.92]{helvet}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Sharp fixed-rate power for permutation arrays},pdfauthor={Kirill Romashov research project with OpenAI ChatGPT}}
+\definecolor{ink}{HTML}{182C3E}
+\definecolor{teal}{HTML}{006660}
+\definecolor{slate}{HTML}{40586B}
+\definecolor{pale}{HTML}{ECF6F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}ORBITS\quad / \quad FIXED RATES}
+\fancyhead[R]{\sffamily\small\color{slate}17 December 2026\quad $\cdot$\quad Draft 1}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Kirill Romashov research project\quad $\cdot$\quad For independent review}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.6pt}
+\setlength{\emergencystretch}{1.1em}
+\newcommand{\Pc}{P_{\rm c}}
+\newcommand{\BSC}{\operatorname{BSC}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ur}{\underline{r}}
+\newcommand{\hdr}[2]{\newpage\pdfbookmark[1]{#2}{s#1}{\sffamily\bfseries\fontsize{18.2}{22}\selectfont\textcolor{teal}{#1}\quad #2\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\bfseries\sffamily #1}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\setlength{\parskip}{3.5pt}#1\end{minipage}}\par\endgroup}
+\newcommand{\fnote}[1]{\vfill{\color{slate}\small #1\par}}
+\newcommand{\gmpaper}{https://www.gokhanmergen.com/agentic-information-theory/papers/orbital-codes-bsc-converse.pdf}
+\newcommand{\gmsource}{https://github.com/gokhanmergen/agentic-information-theory/blob/99ba513a5fdb84bf069b0e179283c2cafc145c4f/paper/orbital-codes-bsc-converse/main.tex}
+\newcommand{\ours}{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/308cae591f3af05f6193979848f73b7d4e2cc21d/orbits/Orbit-Success.tex}
+\linespread{1.18}
+\begin{document}
+\color{ink}\raggedbottom
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{Results and scope}{start}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\A}{\mathcal A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ct}{\mathcal T}
+\newcommand{\Reg}{\mathsf{reg}}
+\newcommand{\wrreg}{\mathsf{row}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\cin}{I_{\rm in}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\crp}{\mathfrak c}
+\newcommand{\code}{\mathcal U}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\hint}{h_{\rm in}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\emp}{\widehat V}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\SP}{\mathfrak S}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cc}{\mathrm c}
+\newcommand{\st}{\star}
+{\sffamily\bfseries\color{teal}\small RESEARCH NOTE\quad / \quad A FIXED-RATE CASE OF QUESTION VII.3 IN [1]\par}
+\vspace{7pt}
+{\sffamily\bfseries\fontsize{24}{29}\selectfont Sharp decay powers for permutation arrays with regular inner actions\par}
+\vspace{7pt}
+{\large\color{slate}Fixed-rate decay, reliable thresholds and numerical bounds\par}
+\medskip
+
+Fix a binary symmetric channel with crossover $0<p\le1/8$ and capacity $C$ in nats. Permit all permutations of the rows of an array. Inside each row permit any common group acting independently across rows, provided its faithful image on each orbit of positions is regular. This includes every abelian inner group, with arbitrary coupling across its orbits of positions. Allow products of such arrays and fixed coordinates. Count distinct words, with uniform prior and one guess.
+
+\boxit{\lead{Main claim.} For every fixed $R<C$ sufficiently close to $C$, the optimal success over single orbits of this class with at least $e^{nR}$ words satisfies
+\[
+           \max \Pc=\exp\{-n^{1-\Xi_p(R)+o(1)}\}.
+\]
+The function $\Xi_p(R)$ is given by a fixed eight-shape optimization in Section 2. A random linear space of rotations of five-bit blocks within each row attains the power. The converse allows the entire class above, with no bound on the inner rate.}
+
+Write $\delta=C_{\rm bits}-R_{\rm bits}$ when rates are in bits. At $p=1/10$ the expansion as $\delta\downarrow0$, after the length limit, is
+\[
+ \Xi_p(R)=3.74959950959\ldots\,\delta^2+
+                 18.30287064675\ldots\,\delta^3+O(\delta^4).
+\]
+The shape law induced by fair bits gives a cubic coefficient of $16.79982853\ldots$. A first-order change of shape frequencies strictly improves the decay power.
+
+\lead{Limit of the claim.} The upper bound on the cost applies also to unrestricted groups by inclusion. The matching converse here requires the inner-action hypothesis. We do not claim a sharp logarithmic prefactor or a specified numerical width of the neighborhood of $C$.
+
+\lead{Reliable coding.} Sections 18--26 allow arbitrary inner coordinate images through degree seven and give exact reliable thresholds there at $p=0.1$. Sections 27--28 give numerical bounds for unrestricted groups using the companion reduction [5].
+
+\fnote{Kirill Romashov initiated and directed this project. OpenAI's ChatGPT developed the mathematics, code and text. Draft for independent review. No priority claim or formal verification.}
+
+\hdr{1}{The two levels of permutation}
+Use natural logarithms except where indicated. Put $W=\BSC(p)$,
+$C=\ln2-h(p)$ with $h$ binary entropy, and $L(U)=-\ln\Pc(U)$, where
+\[
+            \Pc(U)=\frac{1}{|U|}\sum_y\max_{x\in U} W^n(y\mid x).
+\]
+A coordinate orbit means an orbit on positions. A word orbit is a set of distinct words. Regular means transitive with trivial point stabilizers in the faithful image. An abelian action is regular on each coordinate orbit after passing to that image. A regular image on $j$ positions is equivalent to translations by a group of order $j$.
+
+A full array has $m$ rows of length $b$. For $H\le S_b$ it is one orbit of $H\wr S_m$, with a separate copy of $H$ acting in each row. Let $\wrreg$ be the class of products of full arrays with all coordinate images of their inner groups regular. The length is the sum of factor lengths, including any fixed coordinates. This is a class of individual permutation orbits. The top action is generally nonabelian. Set
+\[
+ \cost_{\wrreg}(n,R)=\min_{U\in\wrreg,\ \ln|U|\ge nR}L(U).
+\]
+
+\lead{Two comparisons.} ML with uniform tie breaking on a word orbit has the same success at each transmitted word. Restricting to a subgroup orbit can only increase that success, by retaining the rule and reassigning illegal guesses. Costs add on Cartesian products by the formula for $\Pc$.
+
+\lead{Shapes.} For now take $q=5$ and let $\Gamma=C_q$ act by cyclic rotation. Its orbits on $\{0,1\}^q$ are the shapes $\mathcal I$. The two constant words and six other orbits give eight shapes. Choose representatives $x_i$. Put $W_i=W^q(\cdot\mid x_i)$ and
+\[
+ P_i^0=\frac{|\Gamma x_i|}{2^q},\qquad
+ Q_i=\frac1q\sum_{g\in\Gamma}g W_i,\qquad
+ b_i=\frac{H(Q_i)-H(W_i)}q .
+\]
+Here $g$ acts by rotating the output coordinates. Define $B=\sum P_i^0 b_i$ and $\mu=C-B$. Both are strictly positive. Indeed some $W_i$ change under rotation and the output reveals some information about the shape for $p<1/2$. Section 3 describes the comparison with other regular groups.
+
+\hdr{2}{A fixed-dimensional formula}
+Take $P$ on the eight shapes. Let $V_i$ be a distribution on $q$-bit outputs, invariant under the stabilizer of $x_i$. The corresponding channel law at $gx_i$ is $gV_i$. Write $\bar V_i=q^{-1}\sum_g gV_i$. Define per-bit quantities
+\begin{align*}
+ d_P(V)&=q^{-1}\sum_iP_i D(V_i\|W_i),\\
+ I_P(V)&=q^{-1}\left[H\left(\sum_iP_i\bar V_i\right)-\sum_iP_i H(V_i)\right],\\
+ J_P(V)&=q^{-1}\sum_iP_i\left[H(\bar V_i)-H(V_i)\right].
+\end{align*}
+Thus $I$ is the total information under a uniform orientation, and $J$ is the information conditional on shape. For $s\ge0$ put
+\[
+ F(P,s)=\min_{d_P(V)\le s^2}\{I_P(V)+d_P(V)\},\qquad
+ G(P,s)=\min_{d_P(V)\le s^2}J_P(V).
+\]
+Both functions are continuous, including at the boundary, by compactness, interpolation with $W$ and continuity on the active shape support. In these formulas $s$ denotes the square root of an error exponent.
+
+\boxit{\lead{Theorem 1.} For fixed $0<p\le1/8$ there is $d_0(p)>0$ such that, if $0<C-R<d_0(p)$, then
+\[
+ \Xi_p(R)=\max_{P,s\ge0:\ F(P,s)\ge R}
+          \frac{s^2}{R-G(P,s)},\qquad
+ \lim_{n\to\infty}\frac{\ln\cost_{\wrreg}(n,R)}{\ln n}=1-\Xi_p(R).
+ \tag{1}
+\]
+Here $P$ ranges over probability vectors. Every feasible denominator is positive and $0<\Xi_p(R)<1$. The same limit holds if every nontrivial array uses only subgroups of a product of rotations of five-bit blocks.}
+
+The constraint $F\ge R$ concerns mistakes between rows. The internal rate must be at most $G$ to keep errors within one row sufficiently rare. The extra divergence in $F$ reflects the reduced number of rows when an atypical noise pattern is required. Sections 5--9 prove necessity. Sections 10--14 give sufficiency. We give local analytic details next.
+
+
+\hdr{3}{Localization and the finite comparison}
+Set $d=C-R$. Write $\lambda=\ln((1-p)/p)$, $V_0=p(1-p)\lambda^2$ and $A=\sqrt{2V_0}$. For small $s\ge0$ let $p_s\ge p$ be the nearby solution of $D(p_s\|p)=s^2$ (binary divergence). Then
+\[
+ F_0(s):=F(P^0,s)=\ln2-h(p_s)+s^2
+       =C-As+L_2s^2+O(s^3),\quad L_2=2-\lambda(1-2p)/3 .
+ \tag{2}
+\]
+Indeed $I+d$ is convex in the channel for fixed input. At the uniform input one may average over bit translations and coordinate permutations by first relaxing the stabilizer condition and considering all channels on the full cube. The resulting additive noise has entropy at most $q h(v)$ at mean flip fraction $v$, and divergence per bit at least $D(v\|p)$. Replacing by iid noise of parameter $v$ only decreases both the objective and divergence. Near $p$ the scalar objective is decreasing, giving (2) with an admissible minimizer. Expand $p_s=p+\sqrt{2p(1-p)}s+(1-2p)s^2/3+O(s^3)$.
+
+For all $P$, testing with this same channel gives
+\[
+             F(P,s)\le F_0(s)-c\|P-P^0\|^2. \tag{3}
+\]
+The output entropy deficit is its divergence from uniform, and the product BSC matrix is invertible with uniformly bounded inverse here. Apply Pinsker and use the disjoint supports of the input shape distributions. Monotonicity then forces $s=O(d)$, $P=P^0+O(\sqrt d)$ whenever $F\ge R$ and $d$ is small. This also proves the claims concerning the maximum in (1), since $G(P^0,0)=B<C$ and small positive $s$ are feasible at $P^0$.
+
+\lead{Other regular actions.} Define the analogues $P^0_T,Q_{T,i},b_{T,i},B_T$ for any regular image $T$ of degree $j$, using its own translations in place of rotations and dividing by $j$. For $0<p\le1/8$,
+\[
+                 \sup_{T\not\simeq C_5} B_T<B. \tag{4}
+\]
+The exact comparison in Section 17 is included with the source. It uses $B_T\le(\ln j)/j$ to remove $j\ge13$. Nothing in the proof for five-bit blocks alone requires this comparison.
+
+\hdr{4}{The local minimizations are smooth}
+Near $(P^0,0)$ both $F$ and $G$ have smooth one-sided expansions, with smooth extensions through $s=0$. In particular
+\[
+ G(P,s)=\sum_iP_i b_i-H(P)s+O(s^2),\qquad
+ H(P)^2=\frac{2}{q}\sum_iP_i\Var_{W_i}\ln(W_i/Q_i). \tag{5}
+\]
+Here $H(P)$ in (5) denotes a coefficient. We use entropy only on distributions of outputs in these formulas. It is positive near $P^0$. A full-support row with nonconstant orientation has a nonconstant log ratio. The analogous coefficient for $F$ at $P^0$ is $A$.
+
+\lead{Justification.} Use tangent coordinates $V_i=W_i+s u_i$ on the affine spaces of probability vectors fixed by the stabilizers. All $u_i$ are uniformly bounded on the feasible set near $P^0$ by Pinsker. The constraint divided by $s^2$ extends analytically with value
+\[
+              \frac1{2q}\sum_{i,y} P_i u_i(y)^2/W_i(y)\le1
+\]
+at zero. For either objective, subtract its value at $W$ and divide by $s$. At $s=0$ the linear term for $G$ is $q^{-1}\sum_{i,y}P_i u_i(y)\ln(W_i(y)/Q_i(y))$. For $F$ replace $Q_i$ in this expression by $\sum_j P_j Q_j$. This uses the symmetry of the averaged distributions and the zero derivative of divergence at $W$.
+
+Minimizing this nonzero linear functional over the ellipsoid gives (5) by weighted Cauchy--Schwarz. The optimizer is unique, on the boundary and has positive Lagrange multiplier. The bordered Hessian for the multiplier equations is nonsingular, since the constraint normal is nonzero and the Lagrangian Hessian is positive definite on its tangent space. The analytic implicit function theorem supplies the local branch. Compactness and uniqueness at zero force every minimizing sequence onto it. This proves the claimed smoothness and the strict decrease of $F,G$ in $s$ locally. It also proves
+\[
+       \min_{d_P(V)\le s^2}\{J_P(V)+d_P(V)\}=G(P,s)+s^2
+       \tag{6}
+\]
+for small $s$, since $G(P,t)+t^2$ is decreasing on $0\le t\le s$ and the minimizer at $s$ exhausts the constraint.
+
+\fnote{The stabilizer condition matters for constant blocks. In the bound by weighted Cauchy--Schwarz the optimizing direction already respects this condition.}
+
+\hdr{5}{A test for permuted rows}
+In a full array $Q$ let $s_i$ be the sizes of the distinct occurring inner word orbits and $c_i$ their multiplicities. In Sections 5--7 the index $i$ denotes a row label. With $a_i=\ln(ms_i/c_i)$,
+\[
+ |Q|=\frac{m!}{\prod c_i!}\prod_i s_i^{c_i},
+ \qquad \frac{\ln|Q|}{mb}\le\sum_i\frac{c_i}{m}\frac{a_i}{b}.
+ \tag{7}
+\]
+This follows from the row marginal entropies. Fix any full-support $H$-invariant reference output distribution $D$ on a row. Write $W_i$ for the true output law at a representative word of row label $i$. For a fractional test define
+\[
+ f_i(t)=\max_{0\le T\le1,\ DT\le e^{-t}}W_iT
+       =\min_{\tau\ge0}\left\{\sum_y(W_i(y)-\tau D(y))_++\tau e^{-t}\right\}.
+\]
+The equality follows by sorting likelihood ratios with one fractional tie. For any $u>0$ we have
+\[
+         \sum_i(c_i/m)[-\ln f_i(a_i+\ln u)]\le L(Q)/m+u .
+ \tag{8}
+\]
+\lead{Proof.} Decompose each likelihood into a part above $\tau_iD$, of mass $A_i$, and its capped part. Give the decoder the part flags and the input in every above-threshold row. Invariance makes the mass independent of the chosen representative. If $d_i$ rows of class $i$ are hidden, $j=\sum d_i$, there are $j!\prod_i s_i^{d_i}/d_i!$ completions with the same prior before the split. Summing the maximal hidden sublikelihood over hidden outputs gives at most $\prod_i\tau_i^{d_i}$, since the common envelope is a probability law. Revealed outputs contribute $\prod_i A_i^{c_i-d_i}$. There are $\prod_i\binom{c_i}{d_i}$ choices of the hidden positions per transmitted array.
+
+Divide by the number of completions, use $d_i!\le c_i^{d_i}$ and $1/j!\le e^{mu}/(mu)^j$, and sum over counts. This gives
+$\Pc(Q)\le e^{mu}\prod_i(A_i+\tau_i e^{-a_i}/u)^{c_i}$.
+Minimize the thresholds to obtain (8).
+
+\fnote{The argument includes repeated labels. Using an individual reference for each row would invalidate the common-envelope bound. In Section 7 we use one reference for a selected collection and apply it to the whole array.}
+
+
+\hdr{6}{The row length and the relevant labels}
+For a sequence of full arrays assume $N=mb\to\infty$, $\ln|Q|\ge NR$ and $L(Q)\le N^{1-\xi+o(1)}$ for some $0<\xi<1$. We will prove $\xi\le\Xi_p(R)$. Write $x_b=(\ln m)/b$.
+
+\lead{The ratio stays bounded.} If on a subsequence $b=o(\ln m)$, keep one nontrivial inner move per nonsingleton row. Pair off rows of distinct singleton labels greedily until only identical rows remain. If the total number of moves were $o(m)$, all but $o(m)$ of the rows would be one fixed word, giving $\ln|Q|=o(N)$ by choosing the exceptional positions and their bits. Hence there are $\Omega(m)$ disjoint moves. They generate a product of cyclic orbits. Each incurs cost at least $p^{2b}$, by receiving a different codeword exactly. Thus $L(Q)\ge m^{1-o(1)}$, impossible.
+
+\lead{The ratio stays positive.} Uniformly in the regular images $T$,
+$A_*=\sup_{T,i} b_{T,i}<C$. Indeed $b_{T,i}\le\ln(j)/j$ and for any fixed $j$ the averaged input on a single shape has fixed weight and cannot give uniform output by invertibility. Take $R>A_*$. For a row label $i$ compare its channel with the product of the laws $Q_{T,h}$ specified by its constituent shapes $h$. This reference is common to the entire inner word orbit. For each word the log likelihood ratio has mean at most $bA_*$ and bounded differences at most $2\lambda$ per output bit, since the reference is a mixture of BSC laws. A fixed positive excess of $(\ln s_i)/b$ over $A_*$ therefore forces inner success exponentially small in $b$. Indeed for $s_i$ disjoint decoding regions the average success is at most the maximum upper-tail probability at threshold $\ln s_i-t$ plus $e^{-t}$, with $t$ a small positive multiple of $b$. Use bounded differences for that tail.
+
+If $x_b\to0$, then $b\to\infty$ and the mean of $(\ln s_i)/b$ is at least $R-x_b$ by (7). A positive fraction of rows incur such a cost, contradicting $L(Q)=o(N)$ by restriction to the product of inner orbits.
+
+Pass to a subsequence $x_b\to x\in(0,\infty)$. Put $e=\xi x$ and $s=\sqrt e$. Then $L(Q)/m\le\exp[-b(e-o(1))]$.
+
+
+\hdr{7}{Two changes of measure}
+By (7), the rows with $a_i/b\ge R-1/\sqrt b$ have mass at least a constant times $b^{-1/2}$ under weights $c_i/m$. Here $a_i/b\le x_b+\ln2$. By the inner product bound and Markov's inequality we may require inner error $\le\exp[-b(e-o(1))]$ on these rows while retaining at least half the mass. For example allow a factor $b^2$ above the bound for $L(Q)/m$.
+
+For each type $T$ of regular image with $j\le12$ record the empirical histogram of constituent shapes in a row, using a fixed identification with $T$ at each occurrence. There are polynomially many vectors of histograms. Keep a common one of mass $e^{-o(b)}$, passing to limiting histograms $P_T$. The proportions of bits in each $T$ and in the remaining tail $j\ge13$ can also be assumed convergent. These proportions depend only on $H$. Write $w,P$ for the five-bit proportion and histogram. Zero proportions contribute zero and can be assigned arbitrary histograms.
+
+\lead{Outer test.} Choose one full-support reference $D$ as in (8). Suppose each selected row admits an auxiliary output $V$ for which, with probability tending to one uniformly under $V$,
+\[
+  \ln(V/D)\le b(\mathcal I+o(1)),\qquad \ln(V/W_i)\le b(\mathcal D+o(1)).
+\]
+If $\mathcal D< e$, then $R\le\mathcal I+\mathcal D$. Otherwise take $u=e^{-b(\mathcal D+2\eps)}$, with $\eps>0$ small. Each test in (8) accepts with $V$-probability $o(1)$ by its reference budget. Its missed $W_i$ mass is at least $(1-o(1))e^{-b(\mathcal D+\eps)}$. The mass of the selected rows now contradicts (8).
+
+\lead{Inner test.} For each selected label, use a reference common to its inner orbit and allow a separate auxiliary output at each word. With the same two typical bounds uniformly and $\mathcal D<e$, the true inner decoder has auxiliary success tending to one at each word. Indeed its true error is equal at each word by covariance and transferring that error costs at most $e^{b(\mathcal D+o(1))}$ off an exceptional set of vanishing auxiliary probability. Thus $R-x\le\mathcal I$ by the decoding-region bound of Section 6, since $\ln s_i\ge a_i-\ln m$.
+
+
+\hdr{8}{The cost of using other groups}
+Apply the outer test first with uniform reference and independent flips of probability $p_t$, for small $0<t<s$. The two constants are $\ln2-h(p_t)$ and $t^2$. Therefore $R\le F_0(t)$. By (2) we have
+\[
+  0<s\le s_0,\qquad F_0(s_0)=R,\qquad s_0\sim d/A \quad(d\downarrow0).
+\]
+Here and below local constants may depend on $p$. Denote the other finite proportions by $\alpha_T$, the tail by $\alpha_\infty$, and put
+\[
+  a=1-w,\qquad U=\sum_{T\ne C_5,\ j\le12}\alpha_T\|P_T-P_T^0\|^2 .
+\]
+For constants $c,K>0$ the two tests give
+\begin{align}
+ R &\le wF(P,s)+aF_0(s)-cU, \tag{9}\\
+ R-x &\le wG(P,s)+a(B-c)+K U . \tag{10}
+\end{align}
+
+\lead{Details for (9).} On the five-bit blocks use the minimizing channel of $F$, rotating each law to match the actual word. Use reference $\sum P_i\bar V_i$ independently there. On the other small constituents use the BSC with parameter $p_s$ and the corresponding averaged output for input shapes $P_T$ with uniform translations. On the tail use the same BSC and uniform reference. This product reference is $H$-invariant and common to all selected rows. Divergence per bit is at most $s^2$. The sum $\mathcal I+\mathcal D$ for each other small type is at most $F_0(s)-c\|P_T-P_T^0\|^2$ by the entropy deficit in (3). The tail gives $F_0(s)$. All typical upper bounds follow by concentration over bounded independent blocks. To ensure strict divergence and full support, mix each auxiliary channel slightly with the true channel, recompute references, then take the mixing weight to zero after the length limit.
+
+\lead{Details for (10).} For $G$ use $\bar V_i$ as reference at each constituent of shape $i$. Use the actual channel and $Q_{T,i}$ elsewhere. The same concentration applies on the small blocks. On a tail block the log ratio is pointwise at most $\ln j$. Thus the other terms are bounded by $\sum_T\alpha_T P_T\cdot b_T+\alpha_\infty(\ln13)/13$. Apply (4) and $K_1 u\le\eta+K_1^2 u^2/(4\eta)$ with $\eta$ below the strict gap. The strict-divergence approximation works as before.
+
+\hdr{9}{Eliminating mixtures}
+If $s^2/x$ is below $s_0^2/(R-G(P^0,s_0))$, we are done. Otherwise set $z=1-s^2/s_0^2$. The comparison gives $R-x\ge G(P^0,s_0)+c_1 z$, since $R-G(P^0,s_0)\to\mu>0$. By (9), (3) and $F_0(s)-R=O(dz)$,
+\[
+   w\|P-P^0\|^2+U\le K_1 dz .
+\]
+Use $G(P,s)\le P\cdot b$ in (10), and $G(P^0,s_0)=B+O(d)$. Then
+\[
+ c_2(z+a)\le K_2(d+\sqrt{dz}+dz).
+\]
+Absorbing the square root with Young's inequality yields $z+a=O(d)$, $P-P^0=O(d)$, $U=O(d^2)$ and $s\asymp d$. Also $x\to\mu$ as $d\downarrow0$, by the lower and upper bounds on $R-x$. All constants are uniform in these limiting data.
+
+If $a=0$, (9)--(10) give the result. Otherwise take a small constant $\eta>0$. Consider two cases.
+
+\lead{Small deviations, $U\le\eta a$.} Since $G(P,s)=B+O(d)$, (10) gives $R-x\le G(P,s)-c_3a$ after choosing $\eta$ small. From (9), $F(P,s)\ge R-K_3a d^2$. Shrink $s$ to $s'=s(1-Mad)$ with $M$ a sufficiently large fixed constant. By Section 4, $F(P,s')\ge R$, and $R-G(P,s')\le x-c_3a\le x(s'/s)^2$ for all sufficiently small $d$.
+
+\lead{Larger deviations, $U>\eta a$.} Since $F_0(s)-R=O(d^2)$, (9) gives $F(P,s)\ge R+c_4a$, with $c_4>0$ depending on $\eta$. By (10), $R-x\le G(P,s)+K_4a$, using $U=O(a)$. Increase $s$ to $s'=s(1+M'a)$. Choose $M'$ large and fixed, then $d$ sufficiently small. The changes of $F,G$ are at most $O(M'da)$. Hence $F(P,s')\ge R$ and $R-G(P,s')\le x+K_4a+O(M'da)\le x(s'/s)^2$.
+
+Thus in both cases (1) gives $\xi=s^2/x\le\Xi_p(R)$.
+
+\lead{Products.} The maximum in (1) is continuous in $R$ locally by compactness and strict decrease of $F$ in $s$ at optimizers. For any small $\eps>0$, a positive fraction of the length must be in factors of rate at least $R-\eps$ since rates are bounded by $\ln2$. For any small $\eta'>0$ these factors of lengths $N_j$ cost at least $c_{\eps,\eta'} N_j^{1-\Xi_p(R-\eps)-\eta'}$ by the single-array result and positive cost for bounded lengths. Sum by subadditivity of this power and send $\eps,\eta'$ to zero. This proves the lower bound on cost.
+
+
+\hdr{10}{The random array}
+Fix feasible $P,s$ with $s>0$. We may arrange
+\[
+           F(P,s)>R,\qquad 0<r<G(P,s),\qquad x=R-r>0
+\]
+by approaching from smaller $s$ and taking $r$ close to $G(P,s)$. It suffices to attain the cost power $1-s^2/x$ for such choices. We only need $r\to B$ as $d\downarrow0$, so impose $G(P,s)-r<d$. All asymptotics below take length to infinity for fixed such parameters, with $d$ sufficiently small.
+
+Let $b=qk$ be the largest positive multiple of $q$ such that
+\[
+             \ln m\ge bx+K,\qquad m=\lfloor n/b\rfloor,
+\]
+where $K>\ln q+2$ is fixed. Then $\ln m=bx+O(1)$ and $b\sim(\ln n)/x$. Take $\ell=\lfloor br/\ln q\rfloor$ and a random $k\times\ell$ matrix $M$ with independent uniform entries in $\mathbb F_q$. Each $z\in\mathbb F_q^\ell$ specifies the $k$ rotations $Mz$. The same matrix is used in each row, with independent choices of message. Write $D=q^\ell$ for the number of labels, allowing possible collisions until the last step. A nonzero difference maps to independent uniform rotations.
+
+Choose $m$ independent seed rows of length $b$, each uniform on the set $\Omega$ of rows with shape histogram $P_k$ rounding $P$ to counts summing to $k$. Denote this law by $\Pi$. The sequence of shapes is uniform with those counts. Conditional on it, orientations are independent uniform on their respective orbits.
+
+\boxit{\lead{Plan.} Restrict the true channel in each row to a high-probability set. Within one row control competing labels using conditional information. Across rows count cycles of the candidate permutation. A zero sum of rotation messages around a cycle gives a different trace from a nonzero sum. Keeping these two terms separate will allow $r$ to approach $B$, including when $B>C/2$.}
+
+A small number of bad rows will be deleted and the length padded to $n$. We work throughout with labeled competitors until we have certified distinctness of the remaining words.
+
+
+\hdr{11}{Counting simultaneous rotation types}
+For a pair of rows $(u,y)$ with $u\in\Omega$ record, separately for each input shape $i$, the histogram of output blocks after undoing the input rotation, modulo the stabilizer of $x_i$. Spread each such count uniformly on that stabilizer orbit. This gives invariant empirical laws $V_i$. The type $V$ is unchanged by simultaneous rotations in individual blocks and by joint permutations of blocks. Its number of possible values is polynomial in $b$.
+
+Write $h_V=q^{-1}\sum P_{k,i}H(V_i)$ and use $d_V,I_V,J_V$ for $d_{P_k}(V),I_{P_k}(V),J_{P_k}(V)$. For a fixed $u$, each output in the type has probability
+\[
+             W^b(y\mid u)=e^{-b(h_V+d_V)}.
+\]
+There are $\exp(bh_V+O(\ln b))$ such outputs by multinomial counting, including the choices within the stabilizer orbits. Thus the type has probability $\exp(-bd_V+O(\ln b))$, independent of the particular $u$.
+
+\lead{Reverse counts.} For a fixed $y$ and $U\sim\Pi$,
+\begin{align*}
+ \PP\{(U,y)\text{ has type }V\}&\le e^{-b I_V+O(\ln b)},\\
+ \PP\{(U,y)\text{ has type }V\mid\text{ordered input shapes}\}
+                   &\le e^{-b J_V+O(\ln b)}.
+\end{align*}
+For the first inequality, the possible output rows have a prescribed histogram of output shapes, with uniform lifting to words equal to $\sum_i P_{k,i}\bar V_i$. If nonempty they form one orbit under rotations and permutations, of size $\exp(k H(\sum_iP_{k,i}\bar V_i)+O(\ln b))$. The input set is also transitive. Count edges of the type relation from both sides to get the probability by dividing the number of outputs per input by the output orbit size. With fixed ordered input shapes, permute only among equal input shapes. Output histograms are now prescribed separately for each $i$, giving size $\exp(k\sum_iP_{k,i}H(\bar V_i)+O(\ln b))$. This proves the second inequality.
+
+\lead{Restriction.} Retain precisely the types with $d_V\le s^2$, and write $W'_u$ for the conditional row channel. Its normalizer $Z$ is common to all $u\in\Omega$, with $1-Z\le\exp[-b(s^2-o(1))]$. It respects all the joint rotations. The same type estimates hold with an extra factor $1/Z$ for retained probabilities.
+
+
+\hdr{12}{Single rows and the operator norm}
+Transmit the original seed in each row, with the identity permutation and zero messages. Call a row bad internally if a nonzero message has conditional likelihood at least as large as the true one. For each fixed seed, averaged over $M$ and the restricted noise, the probability of this event is at most
+\[
+                       \exp[-b(s^2+\eps_1)]
+                       \tag{11}
+\]
+for some $\eps_1>0$ and all large $b$.
+
+Indeed for fixed $M$ the labeled channel has a transitive message symmetry by simultaneous rotations. Even with repeated words, the probability of a competitor including ties at zero is at most twice the uniform-prior ML error with random tie breaking. Bound that error by using a decoder maximizing the statistic $J_V$. At any transmitted message, undo its rotations. For each other message the relative rotations are uniform independent across blocks under random $M$, independently of the noise after undoing. Thus at true type $V$ the second reverse count, summed over competing types and messages, bounds the averaged error by $\exp[b(r-J_V)+O(\ln b)]$. Summing over true types gives (11) by (6), continuity and $r<G(P,s)$.
+
+\lead{The operator.} Put $L_{uy}=\sqrt{\Pi(u)W'_u(y)}$ and $A_b=LL^\top$, indexed on $\Omega$. This positive semidefinite matrix has trace one and commutes with every rotation of the $k$ blocks independently. We claim
+\[
+                        \|A_b\|\le e^{-b(F(P,s)-o(1))}.
+                        \tag{12}
+\]
+Here the norm is the Euclidean operator norm. Split $L$ into the nonnegative matrices $L_V$ supported on each retained type. Entries on their support equal
+\[
+                   |\Omega|^{-1/2} Z^{-1/2} e^{-b(h_V+d_V)/2}.
+\]
+The row support size is $\exp(bh_V+O(\ln b))$. By reverse counting the column support size is at most $|\Omega|\exp(-b I_V+O(\ln b))$. The product of maximum row sum and maximum column sum bounds $\|L_V\|^2$ by $\exp[-b(I_V+d_V)+O(\ln b)]$. Sum the norms and use continuity of $F$ to obtain (12).
+
+\fnote{The conditional channel operates on one row at a time. The labels in (11) may be highly correlated through $M$. Only the law of each pairwise difference was used.}
+
+
+\hdr{13}{A strict gap for four likelihood factors}
+Let $\mathcal P$ denote averaging over all independent rotations, an orthogonal projection on functions of the ordered shapes. We need some $\gamma>0$, independent of sufficiently small $d$, for which
+\[
+  \tr A_b^2\le e^{-b(C+\gamma)},\qquad
+  \tr(\mathcal P A_b^2)\le e^{-b(C+B+\gamma)}.
+  \tag{13}
+\]
+
+\lead{Lemma.} For a fixed finite full-support channel $K$, positive input law $\nu$, output law $\rho$ and information $I>0$, put $i(x,y)=\ln(K(y\mid x)/\rho(y))$. For length $l$ let $T$ be a nonnegative matrix bounded entrywise by $e^{\epsilon l}\sqrt{\nu^l(x)K^l(y\mid x)}$ and supported where $|i_l(x,y)-l I|\le\epsilon l$, with $i_l$ the sum of the information densities. For some $\epsilon,\gamma_0>0$ depending only on the channel and input, $\tr (TT^\top)^2\le e^{-l(I+\gamma_0)}$.
+
+To prove this, draw a path $Y'\leftarrow X\to Y\to X'$ with $X$ of law $\nu$, $Y,Y'$ conditionally independent and $X'$ sampled from the posterior at $Y$. Expand the trace over $x,y,x',y'$. Dividing the product of four square-root weights by the iid path probability yields
+\[
+ \exp\big[(i_l(x',y')-i_l(x,y)-i_l(x',y)-i_l(x,y'))/2\big]
+ \le e^{l(-I+2\epsilon)}
+\]
+on the support. But $\EE i(X',Y')=I-\EE D(K_X\|K_{X'})<I$. Strictness follows from full support and distinct rows somewhere. Hoeffding bounds the probability of the fourth edge being in the support by $e^{-cl}$ uniformly for small $\epsilon$. Choose $6\epsilon<c$ to include all four entry factors.
+
+\lead{Application.} On the retained types, the empirical information densities per bit for $W$ with fair input, the orientation given shape, and the shape channel $i\mapsto Q_i$ differ from $C,B,\mu$ by $o_d(1)+o_b(1)$. Indeed these are expectations of fixed bounded invariant functions under $(P_k,V)$, with $P\to P^0$ and $d_V\le s^2$. The shape density is the first minus the second. Also $\Pi(u)\le 2^{-b}e^{b(o_d(1)+o_b(1))}$ by the type probability under fair bits. Apply the lemma to $L$.
+
+For the other trace compress $\mathcal P L$ using normalized indicators of ordered shape classes $h$. Its entries are $\sqrt{\Pi_{\rm sh}(h)}\,\EE_{u\mid h}\sqrt{W'_u(y)}$. On retained pairs $W^b(y\mid u)/Q_h(y)\ge e^{b(B-o(1))}$ with $Q_h=\prod_j Q_{h_j}$, where $o(1)$ denotes the same two errors. Since $\EE_{u\mid h} W^b(y\mid u)=Q_h(y)$, the average root is at most $e^{-b(B-o(1))/2}\sqrt{Q_h(y)}$. Apply the lemma at length $k$ to the shape channel with input $P^0$, using $\Pi_{\rm sh}\le(P^0)^k e^{b o(1)}$. This gives $2B+\mu=C+B$ plus a strict gap, since $\mathcal P$ commutes with $A_b$.
+
+\hdr{14}{Counting cycles and deleting rows}
+For $j\ge2$ consider $j$ distinct rows in cyclic order with one incoming message for each. Call the cycle bad if the product of its proposed conditional likelihoods is at least the true one. Bound its probability by the expected square root of the likelihood ratio. Summing over the outputs gives one inner product of square-root laws per edge. Summing over independent seed rows gives
+\[
+           \tr(A_b P_{g_1} A_b P_{g_2}\cdots A_b P_{g_j})
+             =\tr(A_b^j P_{g_1+\cdots+g_j})
+\]
+with $P_g$ the permutation matrix of a rotation (up to a simultaneous sign convention), $g_i=Mz_i$. The trace is an upper bound since the square-root sum includes every possible output. Each seed contributes exactly one factor $\Pi$.
+
+Among $D^j$ ordered message choices exactly $D^{j-1}$ sum to zero. For the others the total shift is uniform when averaged over $M$. Therefore the expected number of bad cycles of all lengths $\ge2$ is at most
+\[
+ \sum_{j\ge2}(mD)^j [D^{-1}\tr A_b^j+\tr(\mathcal P A_b^j)]
+ \le\frac{(mD)^2\,[D^{-1}\tr A_b^2+\tr(\mathcal P A_b^2)]}
+          {1-mD\|A_b\|}.
+\]
+The denominator tends to one by (12). Divide by $m$. The two exponential rates per bit on the right are at most $R-C-\gamma+o(1)$ and $R+r-C-B-\gamma+o(1)$ by (13). Both are below $-s^2$ by a fixed margin when $d$ is small.
+
+Together with (11), with probability at least $1/2$ at most $t=\lceil m e^{-bs^2}\rceil$ bad events occur. Fix seeds and matrix having this conditional-noise probability. Delete one vertex per bad event, enlarging the deletion set to size $t$. Some fixed set works with probability at least $1/(2\binom mt)$. This lower bound holds for the marginal on surviving rows. On this event the truth is the unique labeled ML choice there, since a competitor must have a nontrivial cycle with ratio at least one, or an internal tie or improvement. Thus the group labels are injective on the survivors, by the positive probability of uniqueness and the group action.
+
+For the original channel the same decoder (conditional ML, with uniform tie breaking) has success at least $Z^{m-t}/(2\binom mt)$ by covariance. Hence the cost is at most $m\exp[-b(s^2-o(1))]=n^{1-s^2/x+o(1)}$. Finally $(m-t)!D^{m-t}\ge e^{nR}$ for large $n$ by Stirling, the margin $K$ and $bt=o(m)$. Pad with fixed coordinates. This proves (1).
+
+
+\hdr{15}{The first gain from changing shape frequencies}
+Let $Q$ now denote the matrix with rows $Q_i$, let $\rho$ be uniform on $q$-bit words, and let $\beta=(b_i)_i$ be a column vector. Define
+\[
+  \mathcal J=\tfrac1q Q\,\mathrm{diag}(1/\rho)\,Q^\top,\qquad
+  \mathcal T=\{v:\textstyle\sum_i v_i=0\},\qquad H_0=H(P^0)\ \text{in (5)} .
+\]
+Since $Q$ has independent rows, $\mathcal J$ is positive definite. There is a unique $v_*\in\mathcal T$ such that
+\[
+             2\mu u^\top\mathcal Jv_*=u^\top\beta
+                  \quad(u\in\mathcal T).
+\]
+In particular $E_*=v_*^\top\mathcal Jv_*>0$ since $\beta$ varies across shapes.
+
+\boxit{\lead{Theorem 2.} In nats, as $d=C-R\downarrow0$,
+\[
+ \Xi_p(R)=\frac{d^2}{A^2\mu}
+   \left[1+d\left\{\frac{2L_2}{A^2}+
+        \frac{1-H_0/A}{\mu}+E_*\right\}+O(d^2)\right].
+ \tag{14}
+\]
+For small $d>0$ the maximizing pair is unique, with $P=P^0+dv_*+O(d^2)$. Imposing $P=P^0$ removes precisely $E_*$ from the displayed coefficient.}
+
+\lead{Proof.} By Section 9 with $w=1$, optimizers have $\Delta=P-P^0=O(d)$. For fixed $P$ the ratio is strictly increasing for small positive $s$ by differentiation, as $R-G$ stays bounded below and $G_s$ is bounded. Hence $F(P,s)=R$. At $s=0$, $F$ is the entropy of the output mixture per bit minus $h(p)$, whose Hessian on the tangent space at $P^0$ is $-\mathcal J$. By (3) the first derivative in $P$ vanishes there for every small $s$. Thus
+\[
+ F(P,s)=F_0(s)-\tfrac12\Delta^\top\mathcal J\Delta
+          +O(\|\Delta\|^3+s\|\Delta\|^2).
+\]
+Writing $\Delta=dv$ and solving the equality gives, uniformly on bounded $v$,
+\begin{align*}
+ s&=\frac dA+d^2\left(\frac{L_2}{A^3}-\frac{v^\top\mathcal Jv}{2A}\right)+O(d^3),\\
+ G(P,s)&=B+d(\beta^\top v-H_0/A)+O(d^2).
+\end{align*}
+
+
+\hdr{16}{Interpretation and numerical values}
+Substitution gives the bracket in (14) with $E_*$ replaced by
+\[
+           \beta^\top v/\mu - v^\top\mathcal Jv
+       = E_*-(v-v_*)^\top\mathcal J(v-v_*).
+\]
+The expansion is analytic on any fixed bounded ball for sufficiently small $d$, by Section 4 and $F_s(P^0,0)=-A$. After subtracting the constant and dividing the bracket by $d$ the function extends with negative definite Hessian in $v$ at $d=0$. All optimizers lie in a fixed ball by the localization above. Enlarge it to include $v_*$. Uniform convergence there, followed by the implicit function theorem at $v_*$, gives a unique maximizer $v_*+O(d)$. This proves Theorem 2.
+
+\lead{Example.} At $p=1/10$, write $\delta=d/\ln2$. Then $C/\ln2=0.5310044064\ldots$, $B/\ln2=0.3182790912\ldots$ and $\mu/\ln2=0.21272531516\ldots$. The quadratic and cubic coefficients for $\delta$ in place of $d$ are multiplied by $(\ln2)^2$ and $(\ln2)^3$, respectively. Here are the shape probabilities summed by the smaller of the two bit counts in a block.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Smaller count & Fair input & Derivative in $\delta$ at zero\\
+\midrule
+$0$ & $2/32$ & $-0.52274914$\\
+$1$ & $10/32$ & $+0.33858261$\\
+$2$ & $20/32$ & $+0.18416652$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two constant words lose probability. Under orientation they carry zero information. The gain in internal information is linear in the change of frequencies. At the fair input the loss in total information starts at second order. The optimization balances the two effects and increases the coefficient of $\delta^3$ by $1.5030421165\ldots$.
+
+\boxit{\lead{Order of limits.} First take $n\to\infty$ at a fixed $R$. Only then expand at $C$. The coefficients alone give neither a finite-length performance guarantee nor a numerical range of validity. The comparison with $P^0$ refers to fixing the histogram in (1).}
+
+
+\hdr{17}{A finite certificate and independent checks}
+For a regular action of order $j$ and seed $z$, let $n_a(y)$ be the number of translations, counted with multiplicity, at distance $a$ from $y$. At $p=k/1000$, the group-averaged probability of $y$ is
+\[
+             \frac{\sum_a n_a(y)\,k^a(1000-k)^{j-a}}{j\,1000^j}.
+\]
+Compute its entropy divided by $j$ and subtract the binary noise entropy. Averaging over the $2^j$ seeds gives $B_T$ in bits. Each score is nonincreasing with $p$ by degradation. For $j\ge13$ the analytic bound is $\log_2(13)/13$. For $1\le j\le12$ the numbers of group types are
+\[
+                   1,1,1,2,1,2,1,5,2,2,1,5
+\]
+by the small-group classification [4]. The accompanying program \emph{certify.py} constructs this many regular actions, checks the group laws by closure of permutations, checks regularity and distinguishes the groups by element order counts within each size. It evaluates 27,214 group--seed pairs via 412 distinct spectra within the groups.
+
+On each of the 125 intervals $[(k-1)/1000,k/1000]$, the lower bound for $B_{C_5}$ at the right endpoint exceeds the upper bounds for every other type at the left endpoint and the tail bound by more than $0.000727$ bits. This proves (4). The comparison of maximum seed scores in the same file is separate and unnecessary here.
+
+\lead{Rounding.} Rescale into $[1,2]$. Use $2\sum_{j=0}^{31}z^{2j+1}/(2j+1)$ for $\ln((1+z)/(1-z))$, with $0\le z\le1/3$. In units $2^{-80}$, flooring $z,z^2$ costs less than 1 and 2 units respectively. Successive odd powers lose less than 4 units by induction. Including the 32 divisions and the geometric tail, 512 units above the rounded sum suffice. Ratios with $\ln2$, entropy and means are rounded outward with integers.
+
+\lead{Local numerical cross-check.} The file \emph{expansion.py} solves the linear system of Section 15 at high precision. Separately, \emph{optimize.py} uses the multiplier equations for the two channels and solves the seven outer stationarity equations. At $p=0.1$, extrapolation from five gaps between $0.00002$ and $0.0005$ bits gives $3.74959951$ and $18.30285$ for the first two coefficients. This checks local stationarity and curvature numerically. It does not certify the neighborhood in Theorem 1.
+
+
+\hdr{18}{Removing regularity on small coordinate orbits}
+We first extend Theorem 1, then consider the reliable thresholds. We use Theorem 1 of the companion \emph{A nilpotent reduction for permutation orbit codes} [5]. That finite lemma is independent of the structural results for unbounded groups in [1].
+
+\boxit{\lead{Theorem 3.} Theorems 1 and 2 hold unchanged when each inner coordinate orbit is allowed either a regular image of arbitrary degree or an arbitrary transitive image of degree at most seven.}
+
+\lead{Proof.} Revisit the single-array converse with positive saving $\xi$. The argument of Section 6 is unchanged. For the upper bound on $A_*$ simply include the additional finitely many images, whose fixed-weight input laws still have nonuniform output. Discard rows with inner error greater than $e^{-be/2}$. These form a vanishing fraction by the inner product bound. Dropping $t=o(m)$ rows loses at most $tb\ln2+\ln\binom mt=o(mb)$ nats, by recording positions and values. The remaining array is a subgroup orbit with no worse success. Every remaining inner orbit has minimum distance at least $be/(2\ln(1/p))$ by the single-competitor bound.
+
+Distances need not survive projection. First fix all larger regular constituents above a cutoff $j_0\ge7$ by taking the kernel of their combined action. This costs at most $b(\ln j_0)/j_0$ nats of log index by regularity. On the remaining constituents use the finite lemma [5] with degree bound $j_0$ and the original distance, which is preserved by subgroup restriction. We obtain a common nilpotent subgroup at a further log-size loss $O_{j_0,p,e}(1)$ per seed. The row label arrangement count cannot decrease. Take $j_0$ arbitrarily large after the length limit.
+
+Subgroups of regular actions have regular coordinate images. In degrees $\le7$, a transitive nilpotent image is regular except possibly in degree four, by the Sylow product argument of [5, Section 5]. The exceptional image is the dihedral group of the square. Its binary word orbits coincide with the cyclic orbits on four positions, as seen by separating adjacent from opposite pairs at weight two. Uniform mixtures of the resulting word orbits therefore agree. The tests in Sections 6--8 apply unchanged, using only the actual noise on four-bit constituents and invariant references. This gives the bound at rates arbitrarily close to $R$ from below. Use continuity and Section 9 for products.
+
+\fnote{It would in general be invalid to invoke a distance bound on the projection to the short constituents alone. The kernel step fixes the other positions, so no distance is lost.}
+
+\hdr{19}{Exact reliable rates for blocks up to seven}
+For the rest of the note use \emph{bits} for rates, divergences and information, and $\log=\log_2$. Keep $L=-\ln\Pc$. Let $\mathcal R_7$ consist of products of full array groups with inner coordinate orbits of size at most seven. Arbitrary couplings are allowed in $H$. This includes single arrays with one row and all abelian images on these degrees. Put
+\[
+  A(p)=\max_{T,i} b_{T,i}(p),\qquad B(p)=\max_T B_T(p),
+\]
+now using regular $T$ of degree at most seven and base-two entropies. Write $C_p=1-h_2(p)$. The certificate in Section 17 identifies $A(p)$ with the score of a weight-one triple rotated cyclically and $B(p)$ with the mean score of five-bit rotations for $0<p\le1/8$.
+
+\boxit{\lead{Theorem 4.} Within $\mathcal R_7$ we have
+\begin{align*}
+ C_{\rm orb}(p)&=A(p) &&(0.060\le p\le0.125),\\
+ \mu^*(p)&=C_p-B(p) &&(0.100\le p\le0.125).
+\end{align*}
+Here $C_{\rm orb}$ is the supremum of limiting rates of single orbits with $\Pc\to1$. The exponent $\mu^*$ is the infimum of $\limsup n^{-1}\log M$ for reliable unions at limiting rate $C_p$ of at most $M$ orbits of a common group. At $p=0.1$ the answers are respectively $0.3770416946\ldots$ and $0.21272531516\ldots$ bits.}
+
+The converse for $0.100\le p<0.104$ in the second line uses an additional exchange argument in Sections 23--26. In particular at $p=0.1$ the ordinary cutoff $1-\log(1+2\sqrt{p(1-p)})=0.32192809\ldots$ exceeds $B(p)=0.31827909\ldots$. The simple row test alone falls short of that comparison.
+
+\lead{Connection to unrestricted coding.} Theorem 8 of [5] reduces the two unrestricted optima to a supremum and an infimum over one full array with bounded nilpotent inner coordinate images. Its bound on degree is allowed to grow in the optimization. Theorem 4 gives explicit answers at degrees up to seven. Any further improvement in that reduction requires degree at least eight.
+
+
+\hdr{20}{Attainment and reduction to a single array}
+\lead{One orbit.} With $q=3$, repeat a weight-one triple $k$ times and take the linear rotation group of Section 10 at any rate $r<A(p)$ in bits. Under the true message the log likelihood relative to the product of the rotation averages concentrates above $b(r+\eta)$ for some $\eta>0$. Each nonzero message difference, averaged over the matrix, has likelihood equal to that product. Markov's inequality and a union bound give vanishing error including ties. Thus some fixed matrix works, without duplicates.
+
+\lead{A union.} With $q=5$ use fair independent inputs in the $k$ blocks and $r<B(p)$. The same likelihood test, now averaged over the input and matrix, has mean information per bit $B(p)$ and vanishing error. Fix a matrix with vanishing mean inner error, and retain entire orbits whose inner error is uniformly small. This is possible by covariance and Markov. The retained set has density tending to one, and its orbit sizes are all $5^{\lfloor br/\log 5\rfloor}$ since message collisions would preclude good labeled decoding. Sampling entire orbits as in [5, Section 13] gives $\mu^*\le C_p-r$. Both constructions can be padded to all sufficiently large lengths.
+
+\lead{Converse reduction.} Suppose a reliable sequence has single-orbit rate above $A(p)$ by a fixed amount, or a reliable union at capacity has count exponent below $C_p-B(p)$ by a fixed amount. In the latter case discard whole orbits whose individual errors exceed the square root of the total error, losing a vanishing fraction by revealing the orbit. Thus in both cases every remaining orbit has error uniformly $o(1)$. For uniform $X$ on this code the mean internal rate $n^{-1}\EE\log|XG|$ exceeds the relevant target $A(p)$ or $B(p)$ by a fixed amount, by the entropy chain rule. In the count case $n^{-1}I(X;Y)\to C_p$ by Fano.
+
+All occurring inner row orbits have error uniformly $o(1)$ by restriction, so the minimum of their nonsingleton distances tends to infinity. In each factor replace $H$ simultaneously for all these row orbits by the nilpotent subgroup from [5, Theorem 1]. This loses $o(1)$ in mean internal rate, since all degrees are bounded by seven and the arrangement count can only increase. Keep the whole set of words with the refined group action. In degree four a square image uses the cyclic shape scores by Section 18. All remaining constituent types have regular images.
+
+
+\hdr{21}{A channel interpolation inside the rows}
+Select one full array factor of length $N=mb\to\infty$ with expected orbit rate exceeding the target by a fixed amount, and in the count case information per bit tending to $C_p$. This follows by averaging with length weights as in [5, Section 20]. Bounded-length factors have only singleton orbits eventually, and the weighted mean of the nonnegative information deficits vanishes. All occurring array orbits are reliable uniformly.
+
+Pass to $(\log m)/b\to x$. As in Section 6, $b\to\infty$ and $0\le x<\infty$. Write $r_i=(\log s_i)/b$ for the inner rate of a row label and $r$ for its mean over the rows and the code. Then the expected array orbit rate is at most $x+r+o(1)$ by counting arrangements.
+
+In the count case the mean of any fixed bounded local score on constituent input blocks of degrees $\le7$, weighted by their lengths, differs from its fair-input expectation by $o(1)$. Indeed the entire output divergence from uniform is $NC_p-I(X;Y)=o(N)$. This dominates the sum on disjoint constituent blocks. Apply Pinsker, invert the finitely many BSC matrices and average by Cauchy--Schwarz.
+
+\lead{Inner bound.} Let an equivariant auxiliary channel on each constituent have divergence from the true noise at most $a>0$ per bit for every seed, and per-bit conditional orientation information $j_i'$ on local shape $i$. Use the actual shape score $j_i$ for the true channel. For $0\le x\le a$ we have
+\[
+        r\ \le\ (1-x/a)\,\EE j_i + (x/a)\,\EE j_i' +o(1),
+        \tag{15}
+\]
+interpreted as a limiting upper bound. Expectations weight all blocks, rows and codewords by length.
+
+For $x>0$, all but a vanishing fraction of rows in each array have inner error at most $2^{-b(x-o(1))}$ since their sum is $o(1)$. Mix each local auxiliary channel with the true one in proportion $\theta<x/a$ and use the product of those mixtures. The divergence is at most $\theta a<x$. Apply the inner test of Section 7 to each such row, with the product of the mixed shape averages as reference. Independence and bounded block lengths give concentration uniformly. Information for uniform orientation is convex in the channel by the log-sum inequality. Average and let $\theta\uparrow x/a$. For $x=0$ use the true channel and Fano directly. All auxiliary laws used below have full support.
+
+
+\hdr{22}{The ordinary outer test and its limit}
+Take $v>p$, $a=D_2(v\|p)$ for binary divergence in bits. In (15) the BSC with parameter $v$ gives $j_i'\le C_v$ for every local shape. Thus when $x\le a$ the array orbit rate is bounded in the limit by
+\[
+          (1-x/a)M(p)+(x/a)(a+C_v),
+          \tag{16}
+\]
+where $M(p)=A(p)$ in the single-orbit case and $M(p)=B(p)$ in the count case by Section 21. When $x>a$ the rate is bounded by $a+C_v$ by the outer test of Section 7 applied with uniform reference to each high-rate orbit. Indeed the cost divided by $m$ is $o(1)/m$ and the auxiliary channel has divergence $a<x$. If the expectation violates the bound, choose an orbit above it by a fixed amount and apply the test on the positive fraction of rows whose $a_i/(b\ln2)$ exceeds the bound with a smaller margin.
+
+\lead{Endpoint comparisons.} In the following ranges $a+C_v<M(p)$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Target & $p$ & $v$ & Margin exceeds\\
+\midrule
+$A$ & $[0.060,0.125]$ & $0.20$ & $0.00033$\\
+$B$ & $[0.104,0.125]$ & $0.25$ & $0.00021$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These bounds from \emph{short\_bounds.py} use monotonicity on each grid interval. Bound $M$ below at its right end and $D_2(v\|p)$ above at its left end. The program also checks a stronger two-variable inequality. The endpoint comparison suffices.
+
+\lead{A larger class.} Both endpoint conclusions in this table extend to the class in Theorem 3, including arbitrary regular constituents. First kill all regular actions above a fixed cutoff by the kernel argument of Section 18. The rate or count penalty is at most $(\log j_0)/j_0$ bits per position. For a union, retain the whole code and refine its orbit partition. Apply the finite common subgroup lemma at the fixed cutoff. Every descendant of a regular action stays regular, and the same two target maxima hold by Section 17. The bounded-block argument of Section 21 applies with constants depending on the cutoff. Let the cutoff tend to infinity after taking length limits.
+
+\lead{Remaining count interval for $\mathcal R_7$.} For $0.100\le p\le0.104$ set $a_*=0.248$. There are equivariant auxiliary laws with divergence per bit below $a_*$ for every seed and fair mean $j_i'<0.0651$ for every constituent type. Section 26 gives the certificate. For the square group, average the cyclic witness under reflection, using the identical shape orbits and convexity of divergence and information. Thus (15) excludes $x\le a_*$ since $a_*+0.0651<B(0.104)$. It remains to exclude $x>a_*$ when the rate exceeds $B(p)$. We now prove this last assertion even without a restriction on the inner group.
+
+
+\hdr{23}{A second moment for swapping labels}
+For distinct row labels let $P_i$ be the mixture output from a uniform inner word of label $i$. Use the symmetric matrix
+\[
+  Z_{ij}=\sum_y\sqrt{P_i(y)P_j(y)}\quad (i\ne j),\qquad
+  Z_{ii}=0,\qquad U=\sum_{i<j}Z_{ij}^2 .
+\]
+Consider transmitting a permutation of one copy of each label, together with independent uniform choices inside their orbits. To upper-bound success, ask only for the labels. Conditional on the original order, row outputs are independent with laws $P_i$. Let $N$ count distinct unordered swaps with likelihood at least the truth under the label channel.
+
+\lead{Claim.} There is a constant $c_p>0$ such that
+\[
+       \Pr(N>0)\ \ge\ c_p(b+1)^{-2}\min(U,1).
+       \tag{17}
+\]
+To see this, one swap $ij$ has probability between $c_p Z_{ij}^2/(b+1)$ and $Z_{ij}^2$. The upper bound is the square-root inequality. For the lower bound draw both outputs independently from $\sqrt{P_iP_j}/Z_{ij}$. Under this law their two log likelihood ratios $\ln(P_i/P_j)$ fall in a common unit interval with probability $\ge c_p/(b+1)$ by Cauchy--Schwarz, since each log ratio lies in $[-b\lambda,b\lambda]$. At least half the common-interval probability has ordering favorable to the swap, and there the change back to the original two rows costs at most a factor $e^{1/2}/Z_{ij}^2$.
+
+Disjoint swaps are independent. For swaps $ij,ik$, bounding the joint indicator by the square root of the product of the two ratios gives $Z_{ij}Z_{ik}Z_{jk}$. This follows by cancellation of the two true likelihoods on the common row. The total ordered overlapping contribution is bounded by $\tr Z^3\le(\tr Z^2)^{3/2}$. Therefore
+\[
+ \EE N^2\le U+U^2+(2U)^{3/2}.
+\]
+Use $(\EE N)^2/\EE N^2$ to obtain (17).
+
+If the array contains $c$ copies of every selected label, isolate $c$ disjoint subarrays with one of each and restrict to the product with independent row actions. Label ML with uniform ties has error at least $\Pr(N>0)/2$ by symmetry. Thus the original cost is at least $c\,c_p(b+1)^{-2}\min(U,1)/2$. For the case $U\to\infty$ we will need the sharper observation on the next page.
+
+
+\hdr{24}{Hellinger overlaps and close pairs of words}
+In Section 23 the diagonal contribution to $\EE N^2$ is $\EE N$ and disjoint swaps contribute at most $(\EE N)^2$. Thus $\Var N\le\EE N+(2U)^{3/2}$. If $U$ is exponentially large in $b$, then $\Pr(N>0)\to1$. Together with (17), reliability implies
+\[
+                        cU\le 2^{o(b)}.                  \tag{18}
+\]
+Indeed if $cU$ is exponentially large on a subsequence, either $U$ is exponentially large on a further subsequence, or $c\min(U,1)$ is, and both are impossible.
+
+Consider a reliable sequence with $x>0.248$ and rates at least $R=B(p)$, $0.100\le p\le0.104$. By (7) of Section 5 keep rows with $b^{-1}\log(ms_i/c_i)\ge R-o(1)$ and inner errors $\le 2^{-b(x-o(1))}$, of total weight $2^{-o(b)}$. Here the logarithm is in bits. Bin by integer parts of $\log s_i$ and $\log c_i$, keeping a bin with the same subexponential weight. Pass to limits for the log sizes divided by $b$,
+\[
+  \#\text{labels}=2^{b(y+o(1))},\quad
+  s_i=2^{b(r+o(1))},\quad c=\min c_i=2^{b(x-y+o(1))},
+  \qquad y+r\ge R.
+\]
+Let $\mathcal D$ be the disjoint union of the selected inner orbits. Write $z=2\sqrt{p(1-p)}$, $D_p=-\log z$. Two distinct words within one label have distance $>0.31b$ for large $b$ by the central binomial lower bound on error in [5, Section 10], since $0.31D_p<0.248$.
+
+\lead{Different labels.} For words $u,v$ at distance $h\le0.31b$, under the probability law $\sqrt{W_uW_v}/z^h$ both separate inner ML decoders recover their respective words on the same output with probability $1-o(1)$. Indeed this law uses fair bits on differing positions and actual noise elsewhere, and its log density relative to each true law concentrates at $hD_p$ in bits. The two inner errors are at most $2^{-b(x-o(1))}$ per word by symmetry. Use strict correct decisions, since failing strict correctness has at most twice the uniform-tie error. The strict decision sets for the different pairs between these two labels are disjoint.
+
+
+\hdr{25}{Counting pairs through binary balls}
+Let $n_{ijh}$ count pairs at distance $h$ between labels $i,j$. Section 24 gives
+\[
+ Z_{ij}\ge\frac{1-o(1)}{\sqrt{s_i s_j}}\sum_{h\le0.31b}n_{ijh}z^h .
+\]
+Indeed on each disjoint decision intersection the mixture densities dominate the two word densities divided by their orbit sizes. If $n_{ijh}>0$ then $n_{ijh}\ge\max(s_i,s_j)$ by simultaneous translation. Square, keep diagonal terms and sum to obtain
+\[
+ U\ge 2^{-b(r+o(1))}\!
+        \sum_{\{u,v\}\subset\mathcal D,\ 0<d_H(u,v)\le0.31b}
+                 z^{2d_H(u,v)} .
+        \tag{19}
+\]
+
+Choose $0<\alpha<1/2$ with $1-h_2(\alpha)<R$ and $2\alpha(1-\alpha)<0.31$. Let $M=|\mathcal D|$. Count intersections with all $2^b$ balls of radius $\lfloor\alpha b\rfloor$. The sum of their sizes is $M 2^{b(h_2(\alpha)+o(1))}$. By Cauchy--Schwarz the sum of squared sizes is at least $M^2 2^{b(2h_2(\alpha)-1-o(1))}$. Diagonal terms are exponentially smaller. Within each intersection, independent uniform points have mean distance at most $2\alpha(1-\alpha)b$ by concavity, after translating the center to zero. A fixed positive fraction of the ordered pairs therefore have distance $\le0.31b$.
+
+For a pair of distance $db$ the number of common centers is at most
+\[
+  2^{b g_\alpha(d)},\quad
+  g_\alpha(d)=d+(1-d)h_2\left(\frac{\alpha-d/2}{1-d}\right).
+\]
+On the equal positions there can be at most $(\alpha-d/2)b$ mismatches, by adding the two distances. Bound the other positions by all choices. Thus the sum in (19) is at least $M^2 2^{-b(K+o(1))}$ for any
+\[
+ K\ge 1-2h_2(\alpha)+
+           \max_{0\le d\le0.31}\{g_\alpha(d)+2D_p d\},
+\]
+where the chosen radii below have $2\alpha>0.31$. By (19), $cU\ge2^{b(x+y+r-K-o(1))}$. This contradicts (18) whenever $x+R>K$. The repeats restored $x$ here, even when the number of distinct labels has smaller exponent $y$.
+
+
+\hdr{26}{The numerical overlap at ten percent}
+For the range $x>0.248$, bound $h_2$ in $g_\alpha$ by its tangent at $a$,
+\[
+      h_2(t)\le -\log(1-a)+t\log((1-a)/a).
+\]
+The coefficient of $d$ in the resulting upper bound for $g_\alpha(d)+2D_p d$ is $1+\tfrac12\log(a(1-a))+2D_p$. It is nonpositive when $4a(1-a)\le z^4$. Thus we may use
+\[
+  K=1-2h_2(\alpha)-\alpha\log a-(1-\alpha)\log(1-a).
+\]
+Use the left endpoint for $z$ and the right endpoint for $R=B(p)$ by monotonicity. The inequalities certified by \emph{check\_tilts.py} are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$p$ range & $\alpha$ & $a$ & $1-h_2(\alpha)<$ & $K<$ & $R>$\\
+\midrule
+$[.100,.102]$ & $.182$ & $.033523$ & $.315568$ & $.562939$ & $.315710$\\
+$[.102,.104]$ & $.184$ & $.034768$ & $.311251$ & $.555841$ & $.313140$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both rows $K<0.248+R$. This finishes the large-$x$ argument of Section 25.
+
+\lead{The small-$x$ witnesses.} For each regular group through degree seven and each seed representative the file \emph{tilts.json} gives an array of positive integer weights on the output words. Normalize and average over the seed stabilizer. Check the divergence per bit at $p=0.100$ and $0.104$. Its dependence on $p$ is convex, since the cross entropy is an average of $-\log p$ and $-\log(1-p)$ with fixed weights. All checked divergences are $<0.248$. For each shape, subtract the entropy of its witness from that of the group average, divide by the degree and average with the fair shape probabilities. The largest result is $<0.064420$ bits. The two comparisons in Section 22 follow with room to spare. This completes Theorem 4.
+
+\fnote{The floating-point search in \emph{find\_tilts.py} can be replaced by any other source of witnesses. The pass/fail test uses only integer arithmetic, with the logarithm bounds of Section 17. These computations certify the scalar inequalities. The deductions using those inequalities are mathematical arguments requiring review.}
+
+\hdr{27}{A numerical gap for arbitrary groups}
+There is a further application at $p=1/10$ with no structural restriction on the original group. Rates are still in bits.
+
+\boxit{\lead{Theorem 5.} For arbitrary permutation groups, at $p=0.1$,
+\begin{align*}
+     0.3770416946\ldots\ &\le C_{\rm orb}\le C_p-0.01339<0.517615,\\
+     0.06469\ &\le\mu^*\le C_p-B(p)=0.21272531516\ldots .
+\end{align*}
+The upper bound on the single-orbit capacity and the lower bound on the orbit-count exponent use the general structural reduction of [1] via [5, Theorem 8]. The other bounds already hold with a single layer of cyclic shifts.}
+
+To prove the converse, work with one full array with nilpotent inner group and arbitrary \emph{fixed} bound on the degrees of its coordinate orbits. This suffices by [5, Theorem 8]. The local tests in Sections 20--22 use only bounded degrees and work with the actual uniform translation of each local seed by its transitive image $T$. In particular no regularity assumption is needed in (15). For the count use the actual local $T$ in the fair-input estimate of Section 21. It is enough to bound, uniformly in all degrees $j$, the two normalized output entropies
+\[
+  \max_u \frac{H(Q_{T,u})}{j}\le 0.98661,\qquad
+  \frac1{2^j}\sum_u\frac{H(Q_{T,u})}{j}\le 0.93531 .
+  \tag{20}
+\]
+Here $Q_{T,u}$ is the output for a uniform translate of $u$ under $T$. Subtract $h_2(0.1)$ to obtain the corresponding targets for (16). With $v=1/4$, $C_v+D_2(v\|0.1)=0.32192809\ldots$, smaller than both targets. Thus (16) and the large-$x$ test give Theorem 5.
+
+\lead{Mixed primes.} As in [5, Section 5], a transitive nilpotent action splits as the Cartesian action of its Sylow factors. If it has at least two primes, take one prime-power degree $a\ge2$ (the even one if present), and let the product of the others be $b\ge3$. The log order per bit is at most
+\[
+ \frac{a-1+(\log 3)(b-1)/2}{ab}\le\frac{1+\log3}{6}<0.431.
+\]
+Use the Sylow order formula and $\sum(b_j-1)\le b-1$. Adding the noise entropy proves (20) in this case.
+
+
+\hdr{28}{Certifying all prime powers}
+Enlarge a transitive $q$-group to a Sylow subgroup $W_{q,k}$ of the symmetric group on $q^k$ positions, as in [5, Section 5]. Averaging over the larger group can only increase output entropy for every seed, by concavity and channel covariance. For $q\ge11$ use the log-order bound $(\log q)/(q-1)\le(\log 11)/10$. For $q=5,7$ use the bottom cyclic groups of degree $q$ and charge the upper levels at most $(\log q)/(q(q-1))$ bits per position. With the maximum scores $0.353552,0.351975$ rounded upward from Section 17, these charges and noise entropy give upper bounds $0.93865,0.88782$, respectively. For the mean at $q=5$ use $0.318280$ instead of $0.353552$, giving less than $0.90338$.
+
+For $q=2,3$ use the bottom $h$ levels. The upper levels cost at most $(\log q)/(q^h(q-1))$ per position. This bound applies also when the higher levels permute nonidentical subblocks. Reveal their permutation, then the entropy is the sum of the subblock entropies for independent lower actions. The following table includes this allowance, with different cuts in the binary case.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$q$ & $q^h$ for maximum & Maximum below & $q^h$ for mean & Mean below\\
+\midrule
+2 & 32 & 0.98661 & 16 & 0.935309\\
+3 & 27 & 0.980934 & 27 & 0.933660\\
+\bottomrule
+\end{tabular}
+\end{center}
+For shorter depths directly use the corresponding values without any upper levels. The integer program \emph{unrestricted.py} checks them as well.
+
+\lead{Recursion.} The single-bit matrix of output shape probabilities has integer rows $(9,1),(1,9)$ with denominator ten. A parent shape is a cyclic orbit of $q$ child shapes. Its word count is its cyclic orbit size times the product of the child sizes. Given its ordered child representatives as input, output child shapes are independent before rotating. Sum the products of transition probabilities over distinct rotations of the target tuple. Each output shape of size $m_i$ and probability $p_i$ contributes $p_i\log(m_i/p_i)$ to output entropy.
+
+At the last level, bound each candidate first by its child entropies plus the entire remaining top allowance. Only 41 of 26,796 shapes of length 32 need the full calculation. The weighted means use all 231 shapes of length 16 and all 4,624 shapes of length 27. The ternary maximum uses the same full calculation. This proves (20).
+
+
+\hdr{29}{Scope and proof dependencies}
+\lead{Reading the results separately.} Sections 1--17 give the fixed-rate theorem with a regular inner action. Only the finite classification and numerical comparison in Section 17 are needed to select five-bit blocks out of that class. The passage to small nonregular actions in Sections 18--20 uses the finite lemma of [5]. The numerical bounds in Section 27 use the further unrestricted reduction of [5], which depends on Mergen's structural arguments [1].
+
+\lead{What to try to break.} In the direct argument, check the difference between the two terms in the cycle count in Section 14 and the projection in (13). The challenge in the converse is the simultaneous reference for selected labels in Section 7. For the ten-percent statement, the cancellation of a repeated-label exponent in Section 25 uses the disjoint copies in Sections 23--24. None of the numerical files is a formal proof of these steps.
+
+\lead{Finite checks.} The file \emph{arrays.py} verifies the two reverse counts at the level of constant degrees of the type graphs and sums the trace identity over rotation maps for small examples. It enumerates all permutations and observations for four three-bit labels at four crossover probabilities, checks the overlapping swap bound, tests 10,188 cross-label word pairs and checks 17,980 ball-intersection bounds. The examples stress identities and inequalities at small lengths. They do not measure asymptotic performance.
+
+{\small
+\lead{References and antecedents.}\par
+[1] G.~Mergen, \href{\gmpaper}{\emph{Negative Resolution of Ahlswede's Orbital-Codes Question on Every Binary Symmetric Channel}}, \href{\gmsource}{source revision 99ba513}, especially Section VII. See also the \href{https://www.gokhanmergen.com/agentic-information-theory/problems/orbital-codes-capacity.html}{project log} for the abelian single-orbit program, the three-bit construction and earlier permutation calculations. The row test and five-bit mean comparison appeared in research drafts of this project.\par
+[2] D.~Cullina, P.~Mittal and N.~Kiyavash, \href{https://arxiv.org/abs/1805.03829}{\emph{Fundamental Limits of Database Alignment}}, 2018. Square-root matrices and cycle traces have an established role in alignment.\par
+[3] A.~Tandon, V.~Y.~F.~Tan and L.~R.~Varshney, \href{https://arxiv.org/abs/1905.07868}{\emph{Error Exponent Bounds for the Bee-Identification Problem}}, 2019. See the role of joint permutation decoding and cycle decompositions.\par
+[4] K.~Conrad, \href{https://kconrad.math.uconn.edu/blurbs/grouptheory/gpisomlist.pdf}{\emph{Small Groups up to Isomorphism}}, and \href{https://kconrad.math.uconn.edu/blurbs/grouptheory/group12.pdf}{\emph{Groups of Order 12}}.\par
+[5] K.~Romashov research project with ChatGPT, \emph{A nilpotent reduction for permutation orbit codes}, companion draft, December 2026, Theorems 1 and 8.}
+\end{document}

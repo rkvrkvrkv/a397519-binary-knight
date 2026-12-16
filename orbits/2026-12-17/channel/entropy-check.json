@@ -1,0 +1,21 @@
+[
+  {
+    "arithmetic": "floating-point direct sums. Moment tolerance 2e-12. Local difference tolerance 1e-11. Differential tolerance 1e-6.",
+    "channel_cases": [
+      "BSC",
+      "asymmetric",
+      "rank_deficient",
+      "rare",
+      "three_outputs"
+    ],
+    "orbit_cutoff_cases": 237,
+    "local_differences": 230856,
+    "moment_products": 711,
+    "nonzero_derivative_checks": 2844,
+    "zero_limit_checks": 711,
+    "min_slack_in_moment_bound_at_u_quarter": 3.375077994860476e-14
+  },
+  {
+    "exact_stabilizer_and_uniform_tie_tests": 1364
+  }
+]

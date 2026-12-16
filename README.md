@@ -1,6 +1,6 @@
 # Shannon’s binary knight (OEIS A397519)
 
-Kirill Romashov · Updated 15 December 2026 · Research notes for independent review
+Kirill Romashov · Updated 17 December 2026 · Research notes for independent review
 
 Scott R. Shannon’s binary knight takes the smallest unused nonnegative integer whose right-aligned binary expansion places no two zero cells a chess knight’s move apart. Whether every nonnegative integer appears remains open. [OEIS A397519](https://oeis.org/A397519)
 
@@ -27,6 +27,12 @@ A separate proof bounds the number of solutions of $x=ry$ by $10^{k/4}$ for **an
 - For 16 binary blocks chosen from 10 and 11, two exhaustive programs find 2,147,515,584 distinct products among 2,147,516,416 unordered pairs, including squares. [A padded version](formal/NearTop.lean) has exact uniqueness.
 - Assuming Corollary 6 of the divisor-law manuscript, for each sufficiently large $X$ one can find lengths within $O((\ln X)^3)$ above $X$ approximating every rate in $[1,3/2]$. Page 2 gives the precise quantifiers, the version for progressions and a sharper bound.
 - The [additional formal results](formal/#further-lean-files) include the equivalence reducing one-parity occurrence to recurrence of the free pair 0 and 2, and a finite bound on five-edge matchings with explicit swap assumptions. The recurrence and full divisor law remain outside these checks.
+
+## Overlapping orbits · 17 December 2026
+
+A single word can belong to several permutation orbits. Comparing maximum-likelihood decoding probabilities word by word extends the single-orbit converse to overlapping covers. The reverse construction on the binary symmetric channel allows a different group for each orbit.
+
+[One-page argument](orbits/2026-12-17/overlap/Orbit-Overlap.pdf) · [Two-sided bound](orbits/2026-12-17/overlap/Orbit-Transfer.pdf) · [All follow-up notes](orbits/2026-12-17/) · [Proof dependencies](orbits/2026-12-17/REVIEW.md)
 
 ## Orbit codes · 14 December 2026
 

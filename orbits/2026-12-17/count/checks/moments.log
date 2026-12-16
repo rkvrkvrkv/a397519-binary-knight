@@ -1,0 +1,26 @@
+Z (2,) v 3/8 chi^2 33/64
+Z (3,) v 3/8 chi^2 291/512
+Z (2, 2) v 3/8 chi^2 3561/4096
+Z (4,) v 3/8 chi^2 2985/4096
+BEC (2,) v 2/5 chi^2 14/25
+BEC (3,) v 2/5 chi^2 78/125
+BEC (2, 2) v 2/5 chi^2 606/625
+BEC (4,) v 2/5 chi^2 506/625
+asymmetric (2,) v 11442/37111 chi^2 555543426/1377226321
+asymmetric (3,) v 11442/37111 chi^2 22114751445174/51110245998631
+asymmetric (2, 2) v 11442/37111 chi^2 1198451608810776498/1896752339255195041
+asymmetric (4,) v 11442/37111 chi^2 1018146014781396654/1896752339255195041
+ternary-replacement (2,) v 1/2 chi^2 11/16
+ternary-replacement (3,) v 1/2 chi^2 13/16
+ternary-replacement (2, 2) v 1/2 chi^2 311/256
+ternary-replacement (4,) v 1/2 chi^2 139/128
+ternary-erasure (2,) v 1/2 chi^2 11/16
+ternary-erasure (3,) v 1/2 chi^2 13/16
+ternary-erasure (2, 2) v 1/2 chi^2 311/256
+ternary-erasure (4,) v 1/2 chi^2 139/128
+ternary-asymmetric (2,) v 49/144 chi^2 8881/20736
+ternary-asymmetric (3,) v 49/144 chi^2 1423009/2985984
+ternary-asymmetric (2, 2) v 49/144 chi^2 279395473/429981696
+ternary-asymmetric (4,) v 49/144 chi^2 253164433/429981696
+Exact general-channel moment comparisons: 24
+PASS

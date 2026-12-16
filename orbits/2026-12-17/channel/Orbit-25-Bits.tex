@@ -1,0 +1,77 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=25pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,xcolor,microtype,booktabs,fancyhdr}
+\usepackage[scaled=.92]{helvet}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={An exact 25-bit loss for a prescribed permutation group},pdfauthor={Kirill Romashov research project with OpenAI ChatGPT}}
+\definecolor{ink}{HTML}{182C3E}
+\definecolor{teal}{HTML}{006660}
+\definecolor{slate}{HTML}{40586B}
+\definecolor{pale}{HTML}{ECF6F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}ORBITS\quad / \quad FINITE EXAMPLE}
+\fancyhead[R]{\sffamily\small\color{slate}16 December 2026\quad $\cdot$\quad Draft 1}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Kirill Romashov research project\quad $\cdot$\quad For independent review}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.6pt}
+\setlength{\emergencystretch}{1.1em}
+\newcommand{\Pc}{P_{\rm c}}
+\newcommand{\BSC}{\operatorname{BSC}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ur}{\underline{r}}
+\newcommand{\hdr}[2]{\newpage\pdfbookmark[1]{#2}{s#1}{\sffamily\bfseries\fontsize{18.2}{22}\selectfont\textcolor{teal}{#1}\quad #2\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\bfseries\sffamily #1}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\setlength{\parskip}{3.5pt}#1\end{minipage}}\par\endgroup}
+\newcommand{\fnote}[1]{\vfill{\color{slate}\small #1\par}}
+\newcommand{\gmpaper}{https://www.gokhanmergen.com/agentic-information-theory/papers/orbital-codes-bsc-converse.pdf}
+\newcommand{\gmsource}{https://github.com/gokhanmergen/agentic-information-theory/blob/99ba513a5fdb84bf069b0e179283c2cafc145c4f/paper/orbital-codes-bsc-converse/main.tex}
+\newcommand{\ours}{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/308cae591f3af05f6193979848f73b7d4e2cc21d/orbits/Orbit-Success.tex}
+\linespread{1.085}
+\begin{document}
+\color{ink}\raggedbottom
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{Results and scope}{start}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\A}{\mathcal A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ct}{\mathcal T}
+{\sffamily\bfseries\fontsize{21}{24}\selectfont An exact 25-bit loss for a permutation orbit\par}
+\smallskip
+{\color{slate}A 129-term certificate by averaging over binary matrices\par}
+\boxit{\lead{Claim.} On the $\BSC(1/10)$ there exists a single coordinate-permutation orbit of length $262\,200$ carrying $36\,891$ information bits with success between $10.19\%$ and $10.20\%$. The maximum number of information bits in a subgroup orbit with error at most $4\cdot10^{-9}$ is exactly $36\,866$.}
+
+Start from pairs $01$. A binary vector acts by swapping the indicated pairs. The action is free on the seed and addition composes swaps. A rival differing in $w$ pairs has binary error, with half weight for ties,
+\[
+ b_w=\frac{\binom{2w}{w}9^w+2\sum_{j=w+1}^{2w}\binom{2w}{j}9^{2w-j}}
+              {2\cdot10^{2w}} .
+\]
+In particular $b_0=1/2$. For a uniform binary $36\times128$ matrix $D$ each nonzero $u\in\mathbb F_2^{36}$ gives a uniform $uD$. Thus some matrix has
+\[
+ \sum_{u\ne0}b_{|uD|}\le
+ E=\frac{2^{36}-1}{2^{128}}\sum_{w=0}^{128}\binom{128}{w}b_w
+       <1.511\cdot10^{-12}.
+\]
+Here $|uD|$ is weight. The matrix must have full rank since $E<1/2$. The sum bounds ML error by the union bound with half ties.
+
+Use $m=1024$ blocks of $128$ pairs, acting by $u_jD$, and $28$ more pairs acting by $v$. Require even total parity on the $36m+28$ information coordinates $(u,v)$. This gives $36m+27$ bits. Given the core $u$, the parity-class success on $v$ is
+$P=2(0.9)^{28}-(1-1/81)(0.9)^{56}$.
+Indeed both parity classes attain the same best likelihood if any received pair is $00$ or $11$. Otherwise the losing parity achieves $1/81$ of the winning likelihood. Summing both maxima gives the formula. Revealing $u$ or decoding it first sandwiches success between $(1-mE)P$ and $P$.
+
+\lead{Attainment.} Let $v$ equal the parity of $u$ times the first unit vector plus an arbitrary word of a dimension-two space with generator columns consisting of ten $10$, ten $01$ and eight $11$. Its nonzero weights are $18,18,20$. Decode $u$ first, then undo the parity shift. This subgroup carries $36m+2$ bits with error at most $mE+2b_{18}+b_{20}<3.329\cdot10^{-9}$.
+
+\lead{Converse.} Any subgroup with one more bit has a kernel on the core of dimension at least three. In a three-dimensional subspace the seven nonzero weights sum to at most $4\cdot28$. One is at most $16$. Revealing the coset of its two-element subgroup gives error at least $b_{16}>6.851\cdot10^{-9}$, since fewer observations cannot improve binary testing. \hfill$\square$
+
+\fnote{Kirill Romashov initiated and directed the project. OpenAI's ChatGPT developed the argument. Draft. The bound is specific to this group. All numerical inequalities use rational arithmetic.}
+\end{document}
