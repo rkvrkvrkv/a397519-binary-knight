@@ -1,0 +1,111 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=25pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,xcolor,microtype,booktabs,fancyhdr}
+\usepackage[scaled=.92]{helvet}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={From small decoding probability to reliable decoding},pdfauthor={Kirill Romashov research project with OpenAI ChatGPT}}
+\definecolor{ink}{HTML}{182C3E}
+\definecolor{teal}{HTML}{006660}
+\definecolor{slate}{HTML}{40586B}
+\definecolor{pale}{HTML}{ECF6F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}ORBITS\quad / \quad SHORT NOTE}
+\fancyhead[R]{\sffamily\small\color{slate}16 December 2026\quad $\cdot$\quad Draft 1}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Kirill Romashov research project\quad $\cdot$\quad For independent review}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.6pt}
+\setlength{\emergencystretch}{1.1em}
+\newcommand{\Pc}{P_{\rm c}}
+\newcommand{\BSC}{\operatorname{BSC}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ur}{\underline{r}}
+\newcommand{\hdr}[2]{\newpage\pdfbookmark[1]{#2}{s#1}{\sffamily\bfseries\fontsize{18.2}{22}\selectfont\textcolor{teal}{#1}\quad #2\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\bfseries\sffamily #1}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\setlength{\parskip}{3.5pt}#1\end{minipage}}\par\endgroup}
+\newcommand{\fnote}[1]{\vfill{\color{slate}\small #1\par}}
+\newcommand{\gmpaper}{https://www.gokhanmergen.com/agentic-information-theory/papers/orbital-codes-bsc-converse.pdf}
+\newcommand{\gmsource}{https://github.com/gokhanmergen/agentic-information-theory/blob/99ba513a5fdb84bf069b0e179283c2cafc145c4f/paper/orbital-codes-bsc-converse/main.tex}
+\newcommand{\ours}{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/308cae591f3af05f6193979848f73b7d4e2cc21d/orbits/Orbit-Success.tex}
+\linespread{1.15}
+\begin{document}
+\color{ink}\raggedbottom
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{Results and scope}{start}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\A}{\mathcal A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ct}{\mathcal T}
+\newcommand{\Ent}{\operatorname{Ent}}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont From a small chance of decoding\\to a reliable suborbit\par}
+\vspace{2pt}
+{\large\color{slate}A finite bound by entropy tensorization\par}
+\smallskip
+Let $W$ be a finite memoryless channel with every transition positive. A group $G\le S_n$ permutes coordinates. Choose uniformly among the distinct words of $U=xG$. Write $P=\Pc(U)$ for maximum-likelihood (ML) success with a single guess. All logarithms are natural.
+
+\boxit{\lead{Claim.} If $-\ln P=o(\ln n)$, some subgroup $K\le G$ has $\ln[G:K]=o(n)$ and $\Pc(xK)\to1$ on the same channel.\par
+More precisely, let $M\ge1$ bound all one-letter absolute log likelihood ratios, set $B=4eM^2$ and $a=P^2$. For $D>0$ and $0<u\le1/4$, one may take $K$ to stabilize a partial coloring of at most $e^{MD}/a+2un$ positions, with
+\[
+             1-\Pc(xK)\ \le\ (2/a)\exp\{-u^2D/(9B)\}.
+             \tag{1}
+\]}
+
+\lead{The word and its rivals.} Given the seed $x$, let $Y\sim W^n(\cdot\mid x)$ and $r_z(y)=W^n(y\mid z)/W^n(y\mid x)$. Write $p_x(y)=(\sum_{z\in U} r_z(y))^{-1}$ for its posterior. By symmetry $\EE p_x(Y)$ is the posterior-sampling success. Given the output, the sum of squared posterior entries dominates the square of the largest one. Thus $\EE p_x(Y)\ge a$ by Jensen.
+
+There is an output with $p_x\ge a$. Each rival $z$ at Hamming distance $d_z\le D$ contributes at least $e^{-MD}$ to the likelihood sum there. Mark one differing position for each of these at most $e^{MD}/a$ rivals. Agreement with $x$ on the marks excludes all of them.
+
+\lead{Distant rivals.} For $t\ge0$ define
+\[
+ Z_t(y)=\ln\left(1+\sum_{d_z>D} e^{-td_z}r_z(y)\right).
+\]
+Give the seed weight 1 and each distant rival its summand, then normalize. Let $w_i(y)$ be the resulting weight of words differing from $x$ at $i$. Then $-\partial_t Z_t=\sum_iw_i$. For $y'$ differing only at $i$, Jensen applied to the normalized sum gives
+\[
+             Z_t(y)-Z_t(y')\le 2M w_i(y). \tag{2}
+\]
+
+
+Indeed, take the ratio of the two sums inside the logarithms. The quotient $e^{Z_t(y')}/e^{Z_t(y)}$ is a weighted average of the individual likelihood-ratio changes, with weights at $y$. Only terms differing from $x$ at $i$ can change, and their log-ratios have magnitude at most $2M$.
+
+\fnote{Kirill Romashov initiated and directed the project. OpenAI's ChatGPT developed this proof and text. Draft for independent review.}
+
+\newpage\pdfbookmark[1]{The moment estimate and the subgroup}{moment}
+{\sffamily\bfseries\fontsize{18.2}{22}\selectfont\textcolor{teal}{The moment estimate and the subgroup}\par}\vspace{2pt}
+For a positive variable $F$ put $\Ent F=\EE F\ln F-\EE F\ln\EE F$. Let $Z=Z_t(Y)$ and $Z^{(i)}$ denote its value after resampling coordinate $i$ independently. For $|s|\le 1/(2M)$,
+\begin{align*}
+ \Ent e^{sZ}
+ &\le \tfrac12\sum_i\EE\big[(e^{sZ}-e^{sZ^{(i)}})s(Z-Z^{(i)})\big]\\
+ &\le 4e M^2s^2\,\EE\big[e^{sZ}\sum_iw_i^2\big]
+ \le -B s^2\,\EE[e^{sZ}\partial_t Z_t].
+\end{align*}
+The first line is the product entropy inequality followed by conditional Jensen for $\ln$. For completeness, tensorization follows by applying the relative entropy chain rule to the product law tilted by $F/\EE F$. Conditioning each coordinate on all others instead of just the past increases its expected divergence from its original marginal. In the second line use exchangeability to retain only $Z>Z^{(i)}$, canceling the half. By (2) the difference is at most $2Mw_i$, so the exponential derivative costs at most $|s|e^{sZ}e$ for \emph{either} sign of $s$.
+
+Put $H(s,t)=s^{-1}\ln\EE e^{sZ_t}$, extended continuously at zero. For $s\ne0$,
+\[
+ H_s=\frac{\Ent(e^{sZ_t})}{s^2\EE e^{sZ_t}},\qquad
+ H_t=\frac{\EE[e^{sZ_t}\partial_t Z_t]}{\EE e^{sZ_t}} .
+\]
+Therefore $H_s+B H_t\le0$, also at zero by smoothness. Integrating from $(-s,0)$ to $(s,2Bs)$ for $0<s\le1/(2M)$ yields
+\[
+ \EE e^{sZ_{2Bs}}\le(\EE e^{-sZ_0})^{-1}\le 1/a,
+\]
+since $e^{-sZ_0}\ge p_x$. Now set $s=u/(3B)$. Independently mark each position with probability $1-e^{-u}$. Given $Y$, the chance over these marks that any distant rival agrees on the marks and ties or beats $x$ is at most
+\[
+ \min\left(1,\sum_{d_z>D}e^{-ud_z}r_z(Y)\right)
+       \le e^{-Bs^2 D}e^{sZ_{2Bs}(Y)} .
+\]
+Here $u=3Bs$, and $\min(1,v)\le v^s$ for $v\ge0$. Average and restrict to at most $2un$ new marks, an event of probability at least $1/2$ by Markov. Some fixed choice gives (1).
+
+Color every marked position by its symbol in $x$, and the rest blank. Its stabilizer $K$ inside $G$ has index at most $\binom{n}{k}|\X|^k$ for $k$ marked positions. Every word of $xK$ agrees with $x$ on these marks. Uniform-tie ML on $xK$ has the same success at every word by equivariance. This proves (1). Take $D=\ln n/(4M)$ and $u=[(1+\ln(1/a))/D]^{1/4}$. Eventually $u\le1/4$, the error tends to zero and $k=o(n)$. Thus $\ln|xK|\ge\ln|U|-o(n)$.\nobreak\hfill$\square$
+\boxit{\lead{Consequence.} Let $C_{\rm orb}$ be the supremum of reliable limiting rates over arbitrary length subsequences. At each fixed $R>C_{\rm orb}$ some $c_R>0$ satisfies $\Pc(xG)\le n^{-c_R}$ for every sufficiently long orbit of rate at least $R$. Otherwise choose a subsequence with $-\ln P=o(\ln n)$ and converging rate and apply the claim.}
+\end{document}

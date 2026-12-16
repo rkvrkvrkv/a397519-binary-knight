@@ -1,0 +1,300 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=25pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,xcolor,microtype,booktabs,fancyhdr}
+\usepackage[scaled=.92]{helvet}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Amplifying one permutation orbit},pdfauthor={Kirill Romashov research project with OpenAI ChatGPT}}
+\definecolor{ink}{HTML}{182C3E}
+\definecolor{teal}{HTML}{006660}
+\definecolor{slate}{HTML}{40586B}
+\definecolor{pale}{HTML}{ECF6F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}ORBITS\quad / \quad RELIABILITY}
+\fancyhead[R]{\sffamily\small\color{slate}16 December 2026\quad $\cdot$\quad Draft 1}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Kirill Romashov research project\quad $\cdot$\quad For independent review}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.6pt}
+\setlength{\emergencystretch}{1.1em}
+\newcommand{\Pc}{P_{\rm c}}
+\newcommand{\BSC}{\operatorname{BSC}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ur}{\underline{r}}
+\newcommand{\hdr}[2]{\newpage\pdfbookmark[1]{#2}{s#1}{\sffamily\bfseries\fontsize{18.2}{22}\selectfont\textcolor{teal}{#1}\quad #2\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\bfseries\sffamily #1}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\setlength{\parskip}{3.5pt}#1\end{minipage}}\par\endgroup}
+\newcommand{\fnote}[1]{\vfill{\color{slate}\small #1\par}}
+\newcommand{\gmpaper}{https://www.gokhanmergen.com/agentic-information-theory/papers/orbital-codes-bsc-converse.pdf}
+\newcommand{\gmsource}{https://github.com/gokhanmergen/agentic-information-theory/blob/99ba513a5fdb84bf069b0e179283c2cafc145c4f/paper/orbital-codes-bsc-converse/main.tex}
+\newcommand{\ours}{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/308cae591f3af05f6193979848f73b7d4e2cc21d/orbits/Orbit-Success.tex}
+\linespread{1.18}
+\begin{document}
+\color{ink}\raggedbottom
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{Results and scope}{start}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\A}{\mathcal A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ct}{\mathcal T}
+\newcommand{\tal}{https://math.hse.ru/data/2016/11/24/1113029206/Concentration\%20inequalities.pdf}
+{\sffamily\bfseries\color{teal}\small RESEARCH NOTE\quad / \quad AHLSWEDE'S TWO ORBITAL-CODE QUESTIONS\par}
+\vspace{7pt}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont Amplifying a single orbit\\without changing the channel\par}
+\vspace{5pt}
+{\large\color{slate}A small-index subgroup, a characterization of the orbit count and a bound at the Shannon boundary\par}
+\vspace{5pt}
+Let $W$ be a fixed finite memoryless channel with strictly positive transition probabilities. Let $G\le S_n$ permute coordinates, and let $\Pc$ denote maximum-likelihood success on distinct equiprobable words. Use natural logarithms except in the final binary formulas.
+
+\boxit{\lead{Theorem 1.} If $U=vG$ and $-\ln\Pc(U)=o(\ln n)$, there is a subgroup $K\le G$ such that
+\[
+           \ln[G:K]=o(n),\qquad \Pc(vK)\longrightarrow1.
+\]
+In particular $\ln|vK|\ge\ln|vG|-o(n)$. This includes constant success as well as success $1/\ln n$.}
+
+The proof occupies the next two pages. A separate two-page note proves a finite bound by entropy tensorization. It invokes only Talagrand's convex distance inequality and elementary estimates. A sparse partial coloring selects the subgroup. Its index is controlled by counting colorings. A posterior likelihood calculation proves that the coloring removes almost all the ambiguity.
+
+\lead{Consequences.} The single-orbit capacity is unchanged if reliable decoding is weakened to $n^{-o(1)}$ success. The same holds for the minimum exponent $\mu$ of the number of orbits of one common group needed at capacity. Section 4 characterizes $\mu$ by inner orbit ensembles and Sections 5--6 by an array with all permutations of its rows. For the binary symmetric channel we obtain, in bits,
+\[
+ \liminf_n\frac{\log_2 n}{n}
+ \left(-\log_2\max_{|vG|\ge 2^{nC_{\rm bits}}}\Pc(vG)\right)
+             \ \ge\ \mu_{\rm bits}.
+\]
+The last comparison uses the structural and row bounds in the companion note. Equality for general groups is open here.
+
+\fnote{Kirill Romashov initiated and directed this project. OpenAI's ChatGPT developed the arguments, code and text. Draft for independent review. No formal verification or priority claim.}
+
+\hdr{1}{A likelihood estimate for a fixed word}
+Take any finite code $U$, word $x\in U$ and output $Y\sim W^n(\cdot\mid x)$. Write
+\[
+ r_z(y)=\frac{W^n(y\mid z)}{W^n(y\mid x)},\qquad
+ p_x(y)=\left(1+\sum_{z\in U\setminus\{x\}}r_z(y)\right)^{-1}.
+\]
+Suppose $\EE p_x(Y)\ge a$ where $0<a\le1$. Then $E=\{p_x\ge a/2\}$ has probability at least $a/2$ and $\sum_{z\ne x}r_z(y)\le2/a$ on $E$. Fix $M\ge1$ bounding the absolute log ratio of any two one-letter likelihoods. Since $r_z\ge e^{-M d(x,z)}$, at most $(2/a)e^{MD}$ competitors have Hamming distance $\le D$. Choose one differing coordinate for each. Requiring agreement with $x$ on this set removes every such competitor.
+
+\lead{The remaining competitors.} For $u>0$ put
+\[
+ B_u(y)=\sum_{d(x,z)>D} e^{-u d(x,z)}r_z(y).
+\]
+We claim for every $T>0$, except on a set of probability at most $(2/a)e^{-T^2/4}$, that
+\[
+ B_u(Y)\le (2/a)\exp\left(-uD/2+2M^2T^2/u\right). \tag{1}
+\]
+If the sum is empty this is immediate. Otherwise set weights $\nu_z$ proportional to its terms at the observed $y$. Write $\bar d=\sum_z\nu_z d(x,z)$ and $w_i=\sum_z\nu_z\mathbf1_{\{z_i\ne x_i\}}$, so $\sum_i w_i^2\le\bar d$.
+
+Talagrand's convex distance inequality [1] gives, off the stated exceptional set, some $y'\in E$ with $\sum_{i:y_i\ne y_i'}w_i\le T\sqrt{\bar d}$. The bound holds for weights chosen after observing $y$, since convex distance takes a supremum over nonnegative unit vectors \emph{inside} the probability. Now Jensen's inequality gives
+\[
+ \ln B_u(y)\le \ln\sum_{z\ne x}r_z(y')
+     +\sum_z\nu_z\ln\frac{r_z(y)}{r_z(y')}-u\bar d
+ \le\ln(2/a)+2MT\sqrt{\bar d}-u\bar d .
+\]
+Each varying coordinate contributes only for words differing from $x$ there. Completing the square gives (1).
+
+\hdr{2}{From a partial coloring to a subgroup}
+Assume $\ln(1/a)=o(\ln n)$. Set $D=\lfloor\ln n/(4M)\rfloor$,
+$A=1+\ln(2/a)+\ln\ln n$, $T^2=8A$ and $u=(A/D)^{1/4}$. For large $n$ we have $A=o(D)$, $u\to0$, $u^2D/A\to\infty$. The exceptional probability and the right side of (1) tend to zero. The initial set hitting the close competitors has size $n^{1/4+o(1)}$ or less.
+
+Independently mark each coordinate with probability $1-e^{-u}$. Together with the initial set, these marks specify positions where competitors must agree with $x$. A remaining word at distance $d$ survives the random marks with probability $e^{-ud}$. Given $y$, the probability over the marks of any surviving competitor with likelihood at least the truth is bounded by $\min(1,B_u(y))$. Its expectation is $o(1)$ by (1). The expected marked fraction also tends to zero. Thus some fixed set of $o(n)$ positions, including the initial set, gives conditional error $o(1)$ for $x$, counting any tie as failure. The bounds are uniform over all words satisfying the hypothesis.
+
+Color each selected position by its symbol in $x$, all others by a blank. Let $K$ be the stabilizer of this coloring in $G$. Then
+\[
+ xK\subseteq\{z\in U:z\text{ agrees with }x\text{ at all marks}\},\qquad
+ [G:K]\le\binom{n}{s}|\X|^s=e^{o(n)}
+\]
+for $s=o(n)$ marks when $U$ is invariant under $G$. The stabilizer may permute positions of the same color. No revealed symbols or extra observations are needed during transmission.
+
+\lead{Proof of Theorem 1.} For a single orbit $\EE p_x(Y)$ is the same at every word by symmetry. Its average is the success probability of posterior sampling, at least $\Pc(U)^2$ by Jensen applied to the largest posterior entry. Use $a=\Pc(U)^2$ and $x=v$. On the restricted orbit the ML rule with uniform tie breaking is equivariant, so its success at every word is the same as at $v$. This proves the theorem. \hfill$\square$
+
+\fnote{The construction chooses the marks before transmission. The channel law is fixed throughout. The likelihood ratios on the preceding page explain why this proof is stated only for full support.}
+
+
+\hdr{3}{Reliable unions and two thresholds}
+\lead{Common-group unions.} If $U$ is a union of $m$ orbits of one $G$ with $\Pc(U)=n^{-o(1)}$, there is a subcode which is a union of at most $me^{o(n)}$ orbits of one $K\le G$ with log-size loss $o(n)$ and success tending to one. Indeed at least a fraction $\Pc(U)^2/2$ of the words have $\EE p_x(Y)\ge \Pc(U)^2/2$. Apply Sections 1--2 to each of those words, using the posterior in the entire $U$. The number of possible sparse colorings is $e^{o(n)}$. Select the largest set with the same coloring, and keep the union of their $K$-orbits. All retained words match the same marks, and each orbit has a representative whose error against this entire subcode tends uniformly to zero. Equivariance transfers this to all its words. Each original orbit splits into at most $[G:K]$ orbits.
+
+\lead{Definitions.} Take any increasing sequences of lengths tending to infinity. Write $C_{\rm orb}$ for the supremum of limiting rates of reliable single orbits. Write $\mu$ for the infimum of $\limsup n^{-1}\ln m$ over reliable unions of $m$ orbits of one group at rate tending to $C$. Here reliability means $\Pc\to1$. Groups may vary with length. Both Theorem 1 and the preceding union statement preserve the given lengths, so the two reliability requirements can be weakened to $n^{-o(1)}$ success. In particular for every fixed $R>C_{\rm orb}$ there exists $a_R>0$ with
+\[
+             \max_{|vG|\ge e^{nR}}\Pc(vG)\le n^{-a_R}
+\]
+for all sufficiently large $n$ whenever such orbits exist. Otherwise pass to a subsequence with cost $o(\ln n)$ and converging rate and apply Theorem 1. This covers the full range above the actual reliable threshold. The stronger stretched-exponential bound of [2] applies in its own interval near $C$.
+
+\lead{A quantitative reading.} With a sufficiently small fixed $\epsilon>0$, one may instead take $u=\epsilon$, $T^2=8\ln n\cdot c_W\epsilon^2$ in (1). For sufficiently small $c_W>0$ depending only on $W$, success $\ge n^{-c_W\epsilon^2/2}$ still allows amplification. Indeed $a\ge n^{-c_W\epsilon^2}$ for a single orbit, the two errors in (1) vanish and the initial marks are sublinear. A binomial tail bounds the random marks by $2\epsilon n$. The rate loss is at most $h(2\epsilon)+2\epsilon\ln|\X|+o(1)$, where $h$ is binary entropy in nats.
+
+\hdr{4}{An ensemble characterization of the count}
+Let $C>0$ and let $q$ denote the capacity output law. Consider $H\le S_b$ and an $H$-invariant input law on $\X^b$. Write $O=XH$ for the random inner orbit. Suppose that along some sequence $b\to\infty$,
+\[
+ I(X;Y)=bC-o(b),\qquad \EE[-\ln\Pc(O)]=O(1).
+ \tag{2}
+\]
+Define $B$ as the supremum of $\limsup b^{-1}\EE\ln|O|$ over such sequences. The trivial group and iid optimal inputs are admissible.
+
+\boxit{\lead{Theorem 2.} In the above sequence convention, $\mu=C-B$. In particular, if (2) holds and the mean internal rate tends to $r$, then $\mu\le C-r$.}
+
+\lead{First direction.} For a reliable union at capacity take its uniform law. Fano gives the first condition of (2). Remove the orbits whose inner success is below $1/2$. Their total word fraction tends to zero since revealing the orbit only improves success. The remaining uniform code is still reliable at capacity, and satisfies (2). Since $H(X)=H(O)+\EE\ln|O|$ and $H(O)\le\ln m$, we have $B\ge C-\mu$ by approximation.
+
+\lead{Second direction.} Take a subsequence attaining an internal mean rate limit $r$ in (2). For any fixed $\eta>0$ a positive fraction of the probability lies in classes with $\ln|O|/b\ge r-\eta$ and success at least a positive constant. Use boundedness of the rates then Markov for the costs. Condition on these classes. The output divergence from $q^b$ and total expected capacity slack $\sum_j(C-D(W_{X_j}\|q))$ are still $o(b)$, by the divergence identity in [2, Section 1] and the chain rule, since the conditioning event has positive mass bounded away from zero.
+
+For every word $x$ use Theorem 1 within its own orbit to choose a sparse coloring and a reliable suborbit. A coloring fixes the same subgroup $K$ for every word using it. To retain invariance, first draw $X$ as above, choose its coloring, then replace $X$ by a uniformly shifted word in the chosen $K$-orbit. The next page justifies the entropy cost of this operation.
+
+\hdr{5}{Sampling entire orbits}
+Condition before shifting on the coloring and the integer part of the log-size of the chosen $K$-orbit. These indices have entropy $o(b)$ in total, so the average conditional output divergence to $q^b$ is still $o(b)$. Randomization over the common $K$ within each bin cannot increase it by invariance of $q^b$ and convexity. Slack is preserved by shifts. Thus there is a bin where their sum is $o(b)$. Its shifted law is a mixture of uniform $K$-orbits, each reliable with uniform error $o(1)$ and size in $[s,es)$, where $\ln s\ge b(r-\eta)-o(b)$. By Fano on one such orbit, $\ln s\le bC+o(b)$.
+
+Let $P_Y$ be the mixture output. For $(X,Y)$ drawn from this law and channel,
+\[
+           \ln(W^b(Y\mid X)/P_Y(Y))\ge b(C-o(1))
+\]
+with probability $1-o(1)$. Use the slack bound, bounded summands relative to $q^b$, and $D(P_Y\|q^b)=o(b)$ (the expected negative part of a log density is bounded by one). Choose $\xi_b\downarrow0$ slowly so the lower threshold $b(C-\xi_b)$ works and $b\xi_b\to\infty$.
+
+Draw $M=\max(1,\lfloor e^{b(C-2\xi_b)}/s\rfloor)$ independent orbit labels from the bin law. Send a uniform index and uniform word within it. Any other sampled orbit contains a competitor with likelihood at least the truth with conditional probability at most $es\,P_Y(Y)/W^b(Y\mid X)$, by summing likelihoods over its words and averaging the other label. Thus outside competition is negligible. Inside its own orbit the error including ties is at most twice the uniform-tie ML error. Some sample has average error including ties $o(1)$. Duplicate labels affect only an $o(1)$ fraction of indices, so remove all such indices. Sizes vary by at most a factor $e$, hence the uniform union is reliable as well. If $M=1$, simply use the one orbit. This gives rate tending to $C$ with exponent at most $C-r+\eta$. Let $\eta\downarrow0$. \hfill$\square$
+
+\lead{An equivalent description.} When $\mu>0$, $\mu$ is the infimum of $\limsup(\ln m)/b$ over full arrays $Q=v(H\wr S_m)$ with $b,m\to\infty$, rate tending to $C$ and cost $O(m)$. The infimum is unchanged if the rows must have distinct inner labels and the cost must be $o(m)$. The proof follows.
+
+\hdr{6}{One array and the cost of reaching capacity}
+\lead{From arrays to counts.} Take the row marginal of a uniform array $Q$ as above. Its mean inner cost is $O(1)$ by restriction to the product. Its mean inner rate is at least $C-(\ln m)/b-o(1)$. To apply Theorem 2, we need $I(X;Y)=bC-o(b)$ for a single row.
+
+Suppose along a subsequence the deficit is at least $c b$. Smooth the one-row output law by independently refreshing each coordinate from $q$ with a sufficiently small fixed probability, obtaining $P^\lambda$ as in [2, Section 7]. Use $(P^\lambda)^m$ as the auxiliary reference for the entire array. The expected log likelihood ratio is at most $mb(C-c/2)$ by the smoothing bound, the same given any transmitted word by invariance. Bounded differences and the ordinary likelihood test force cost $\Omega(mb)$, a contradiction. Thus (2) holds. Theorem 2 implies
+\[
+                      \liminf (\ln m)/b\ge\mu. \tag{3}
+\]
+
+\lead{From counts to arrays.} Choose by diagonalization reliable common-group unions of rate tending to $C$ and orbit-count exponent tending to $\mu$. Delete orbits whose inner errors exceed the square root of the mean inner error, keeping all when the mean is zero. Only a vanishing fraction of words is lost. Bin the remaining orbits by integer part of log-size. A bin of largest word count still has log-size $bC+o(b)$ and uniform inner error $o(1)$. Its union has small outer error as well if we first delete, by the same rule, orbits with high error under the full union decoder. This costs a vanishing fraction and makes error uniform by equivariance.
+
+Let $m$ be its number of orbits. Then $(\ln m)/b\to\mu$ by the definition of $\mu$ and the original upper bound. In particular $m\to\infty$. Put one seed of each class in an array, apply inner actions independently and permute the rows. Its log-size differs from $m$ times the log-size of the selected union by $O(m)$ by Stirling and the within-bin size ratio. Decode the rows separately using the union decoder. This succeeds with probability at least $(1-o(1))^m$, giving cost $o(m)$ and proving the equivalent description.
+
+\fnote{The number $m$ in (3) counts rows. It is not the size of the full array orbit. This distinction is essential in using (3) as a lower bound.}
+
+
+\hdr{7}{The normal window for arbitrary groups}
+For $W=\BSC(p)$, $0<p<1/2$, put $C=\ln2-h(p)$,
+$V=p(1-p)\ln^2((1-p)/p)$, $L=\ln n$, and let $\cost_n(R)$ be the minimum cost of a single orbit of rate at least $R$. Write $\Phi$ for the standard normal cdf, $f(t)=-\ln\Phi(-t/\sqrt V)$ and $\Psi_z(y)=y f(-z/\sqrt y)$. Here $\mu>0$ by [3] or [2].
+
+\boxit{\lead{Theorem 3.} For each fixed $z\ge0$,
+\[
+ \liminf_n (L/n)\cost_n(C-z/\sqrt L)\ \ge\ \Psi_z(\mu). \tag{4}
+\]
+At $z=0$ the lower bound is $\mu\ln 2$ in these units. Converting both logarithms on the left to bits gives the title-page formula.}
+
+\lead{The row estimate.} Use the notation of [2, Sections 10 and 15]. For the BSC and uniform reference the row test cost $D_b(a)$ is independent of the word. With $J$ the information density, the fractional likelihood test gives
+\[
+ \PP(J\ge a+h)\le e^{-D_b(a)}\le \PP(J\ge a-h)+e^{-h}
+ \quad(h>0).
+\]
+Here $J=bC-\ln((1-p)/p)(K-bp)$ with $K\sim{\rm Bin}(b,p)$. Thus $D_b(bC+t\sqrt b)\to f(t)$ locally uniformly by the CLT using $h=b^{1/4}$. For $t>0$ take $h=t\sqrt b/2$ and use Hoeffding, giving the lower bound $c\min(t^2,t\sqrt b)-\ln2$. Since $f$ is increasing and convex by Gaussian log-concavity, every fixed tangent is a global lower bound on $D_b(bC+t\sqrt b)$ up to $o(1)$ as $b\to\infty$, using the two tails.
+
+\lead{Structural reduction.} Let $T$ be the tangent at $-z$ to $t\mapsto\mu f(t/\sqrt\mu)$. Use [2, (13)] with its fixed sufficiently large cutoff. For each isolated factor of length $N=mb$, charged rate $\rho$, restricted cost $L_j$ and full array $Q$, write $\ell=\ln m$ and $t=(\rho-C)\sqrt L$. We show uniformly
+\[
+                              L L_j/N\ge T(t)-o(1). \tag{5}
+\]
+
+\hdr{8}{How the count enters the normal window}
+For $t\to-\infty$ the tangent is negative. For $t\to+\infty$ and $\rho-C\le 1/\sqrt\ell$, [2, (27)] gives $L L_j/N\ge c L/\ell\ge c t^2$. At larger excess use [2, (28)] and absorb the index and charge by the cutoff to get the same quadratic estimate. For bounded $t$, consider a subsequence with bounded left side. Then $\ell\to\infty$, since fixed factor sizes of positive charged rate near $C$ have cost bounded below by [2, (27)].
+
+Widths $b>K_0\ell$ with $K_0$ as in [2, Section 21] are impossible. The two passes of [2, Section 22] give per-coordinate cost much larger than $1/\ell$ since $\rho=C+O(1/\sqrt\ell)$. In detail the first range there gives $c b^{\alpha-1}$, the second $c/(\ln b)^6$, using (29) of [2] since the inner rate deficit is $O(\ell^{-1/2}+\ell^{-\alpha/2})$. For $b\le K_0\ell$, we have $L(Q)=O(m)$, and $b\to\infty$ by the disjoint moves argument for bounded widths. If $b=o(L)$ then $b^{1/2}(C-R_Q)_+\to0$, so the positive-dispersion row bound in [2, Sections 17--18] gives cost at least $c m$, impossible. Thus $b=\Theta(L)$.
+
+Take limits of $y=L/b$ and $t$. By (3), $y\ge\mu$ in the limit since $L\ge\ell$ and $R_Q\to C$. Apply the preceding row tangent at the limiting $t/\sqrt y$ in [2, (19)] with $u=1/b$. Its mean argument is at least $t/\sqrt y-o(1)$, by the entropy bound on row sizes, the $O(\ell^{-3})$ charge and $\ln b=o(\sqrt b)$. The index loss is negligible. Hence the lower limit in (5) is at least $y f(t/\sqrt y)$. For $t\le0$ this is increasing in $y$. For $t\ge0$ its tangent at zero has intercept $y f(0)$ and slope $\sqrt y f'(0)$, both increasing in $y$. In either case it dominates $T(t)$.
+
+The terminal factor satisfies (5) up to an additive $O(L)$ in scaled total cost by [2, (11)] when its charged rate is near or above $C$. Below this range the tangent is negative. Sum by length and use $\bar t\ge-z$ for the weighted mean of charged rates. This gives (4). \hfill$\square$
+
+\hdr{9}{Moderate deviations below capacity}
+\boxit{\lead{Theorem 4.} If $d_n\downarrow0$, $w_n=L d_n^2\to\infty$, then
+\[
+ \limsup_n\frac{1}{w_n}\ln\frac{n/L}{\cost_n(C-d_n)}
+             \ \le\ \frac{1}{2V\mu}. \tag{6}
+\]}
+Here $\mu$ and $V$ are in nats and squared nats. Write $d=d_n$, $w=w_n$. For $e\to0$, $be^2\to\infty$ the row test satisfies
+\[
+           \ln D_b(b(C-e))=-(1+o(1))be^2/(2V).
+\]
+Use the two likelihood bounds of Section 7 with $h=Kbe^2$ for a large fixed $K$. For the binomial tail tilt the parameter to $p+e/\ln((1-p)/p)+O(e^2)+2/\sqrt b$, choosing the $O(e^2)$ term to account for the threshold shift. A window of radius $\sqrt b$ about the tilted mean has probability bounded below and lies beyond the required threshold. Its change-of-measure cost is $be^2/(2V)+O(be^3+\sqrt b\, e+1)$ by Taylor expansion. The reverse bound follows by Chernoff. The $e^{-h}$ term is negligible and the missed mass is asymptotic to the test cost.
+
+Fix $\epsilon>0$, $e=(1+\epsilon)d$ and $A>(1+\epsilon)^2/(2V\mu)$. For every isolated factor with $\rho\ge C-e$ we claim $L L_j/N\ge e^{-Aw}$ eventually. Otherwise pass to a violating sequence. Then $\ell\to\infty$ and $R_Q\to C$ by the ordinary excess bound. For $b>K_0\ell$ the first pass of [2, Section 22] gives cost per coordinate at least $c/\ell^4$, excluding $w\gg\ln L$. If $w=O(\ln L)$ the second pass also works, since $d=O(\sqrt{\ln L/L})=o(1/\ln b)$. This excludes wide rows as in Section 8.
+
+Thus $b\le K_0\ell$, $L(Q)=O(m)$ and $b\to\infty$. By (3), $b\le L/(\mu-o(1))$. If $be^2$ is bounded, a fixed tangent at a lower bound for the mean normalized argument in the row test with $u=1/b$ gives $L(Q)\ge c m$, impossible. Otherwise pass to $be^2\to\infty$.
+
+\hdr{10}{Completing the moderate-deviation bound}
+Use [2, (19)] with $u=\exp(-Kbe^2)$, $K$ large. Put $v_i=(a_i+\ln u)/b-C$ and weight by the row class proportions. Then $\bar v\ge-(1+o(1))e$. For fixed small $\tau>0$ put $B=D_b(b(C-(1+\tau)e))$. The following lower bound holds for every $v$:
+\[
+      D_b(b(C+v))\ \ge\
+      B\,\frac{v+(1+\tau)e}{2(1+\tau)e}.
+\]
+It is trivial up to $v=-(1+\tau)e$, and holds by monotonicity until $v=(1+\tau)e$. Beyond there use the quadratic tail of Section 7, since $be^2\to\infty$ and $B\le1$ eventually. Averaging gives $L(Q)/m\ge c_\tau B-u$. Choose $\tau$ small so $(1+\tau)^2(1+\epsilon)^2/(2V\mu)<A$, and $K$ large so $u=o(B)$. The row asymptotic on the preceding page contradicts the alleged violation. The index loss is negligible since $B=e^{-o(b)}$, $b=O(\ell)$.
+
+\lead{Aggregation without losing a small fraction.} For every isolated factor we can now use
+\[
+ \frac{L L_j}{N}\ \ge\ \tfrac12 e^{-Aw}
+                       \left(1+\frac{\rho-C}{e}\right).
+\]
+Below $C-e$ this is vacuous and up to $C+e$ it follows from the claim. Above $C+e$ use [2, (27)] giving $c\sqrt{L}(\rho-C)$, since $e\sqrt L\to\infty$. The terminal factor again costs at most an additive $O(L)$ in the scaled total comparison. Average by length. The mean parenthesis is at least $\epsilon/(1+\epsilon)$, and $L/n=o(e^{-Aw})$. Let $A$ decrease and then $\epsilon\downarrow0$. This proves (6). \hfill$\square$
+
+{\small
+\lead{References and limits.} [1] S.~Boucheron, G.~Lugosi and P.~Massart, \href{\tal}{\emph{Concentration Inequalities}}, Theorem 7.9 (Talagrand's convex distance inequality). [2] K.~Romashov research project with ChatGPT, \emph{Single permutation orbits on finite channels}, companion draft, 16 December 2026. [3] G.~Mergen, \href{\gmpaper}{\emph{Negative Resolution of Ahlswede's Orbital-Codes Question on Every Binary Symmetric Channel}}, \href{\gmsource}{source revision 99ba513}. The structural bounds from [3] enter through [2]. The sharp unrestricted fixed-rate exponent is not determined here.}
+
+\hdr{11}{A finite example with a parity constraint}
+On the $\BSC(1/10)$, start from $01$ repeated in pairs. A binary vector specifies exactly which pairs to swap. Addition corresponds to composition, so every binary linear subspace acting this way is a coordinate-permutation group with a free seed orbit.
+
+\boxit{\lead{Finite certificate.} At length $262\,200$, an explicit orbit of $2^{36\,891}$ messages and a subgroup orbit of $2^{36\,863}$ messages satisfy
+\begin{align*}
+ 0.1019644129 &< \Pc(\text{original}) < 0.1019644131,\\
+              &\hspace{-6pt}\Pc(\text{suborbit}) > 0.99999999848 .
+\end{align*}
+This retains more than $99.924\%$ of the message bits. It is an illustration with a deliberately vulnerable set of positions.}
+
+Use $m=1024$ blocks of $128$ pairs and $r=28$ additional pairs. In block $j$ the swaps are $u_j D$ for $u_j\in\mathbb F_2^{36}$ and the fixed full-rank $36\times128$ binary matrix $D$ in the accompanying certificate. The last $r$ swaps form $v\in\mathbb F_2^r$. Require the total parity of the information vectors $u_j$ and $v$ to be even. This is one linear constraint. The subgroup takes $v=0$, leaving the even-parity condition on the $u_j$. Its index is $2^{28}$.
+
+Let $A_w$ count the words of weight $w$ generated by $D$. A competitor at weight $w$ changes $2w$ transmitted bits. With $K_w\sim{\rm Bin}(2w,1/10)$ the error in one unconstrained block is at most
+\[
+  \epsilon=\sum_{w>0} A_w\left(\PP(K_w>w)+\tfrac12\PP(K_w=w)\right)
+           <1.477\cdot10^{-12}.
+\]
+Indeed half the number of tied rivals bounds the error from ties with no strictly better rival. The actual rational sum gives $m\epsilon<1.512\cdot10^{-9}$. Decode the blocks independently and ignore their parity constraint for the lower bound. This proves the claimed suborbit success, with reassignment of any illegal guesses.
+
+\fnote{The archived enumerator contains all 36 rows of $D$, as 128-bit hexadecimal strings. The leftmost displayed bit is the first position. Reversing all columns gives the same certificate by coordinate equivalence.}
+
+\hdr{12}{Checking the original orbit}
+If the block information is known, the last $r$ swaps are uniform on a parity class. Both parity classes have the same success by symmetry. Put $p=1/10$. The success on either class is exactly
+\[
+ P_r=2(1-p)^r-\left[1-\left(\frac{p}{1-p}\right)^2\right](1-p)^{2r}.
+\]
+To see this, for an output $y$ let $M(y)$ be the maximum likelihood over all unrestricted $r$ swaps. The sum of $M(y)$ divided by $2^r$ equals $(1-p)^r$ because the one-pair decoder succeeds with probability $1-p$. If some pair is $00$ or $11$, each parity class has a maximizer of that same likelihood. Otherwise exactly one parity class contains the unique maximizer and the other has maximum $(p/(1-p))^2 M(y)$. The contribution of these latter outputs to the unrestricted success equals $(1-p)^{2r}$. Adding the two parity maxima and dividing by $2^r$ gives the formula.
+
+Revealing the blocks gives the upper bound. Decoding the blocks first and then using their parity on the remaining pairs gives the lower bound
+\[
+               (1-m\epsilon)P_r\ \le\ \Pc(\text{original})\ \le\ P_r .
+\]
+The two channel noise sets are independent. Uniform tie breaking in each block makes its error independent of the block message.
+
+\lead{Reproducibility.} The C++ program enumerates $2^{36}=68\,719\,476\,736$ words of one constituent, including zero. The minimum nonzero weight is $27$. The Python check computes the rank again, checks all MacWilliams coefficients for nonnegative integrality and checks the first three dual weights directly against the columns. It uses rational arithmetic for the displayed probability bounds and checks the parity formula by direct ML summation at two crossover probabilities for $1\le r\le5$.
+
+\lead{What the example measures.} The overall rate decreases from approximately $0.140698$ to $0.140591$ bits per use, well below capacity. A loss of 28 information bits divides the \emph{number of messages} by $2^{28}$. The success increase is specific to this construction. The general amplification statement is asymptotic and makes no promise of these finite constants.
+
+\fnote{For a first reading, Sections 1--2 suffice to check the amplification theorem. The finite example can be verified independently of all asymptotic claims.}
+
+\hdr{13}{An exact optimum within the finite orbit}
+\boxit{\lead{Proposition.} For the original group of Section 11, the largest number of information bits in a subgroup orbit with error at most $4\cdot10^{-9}$ is exactly $36\,866$. Thus 25 discarded bits suffice and 24 do not. The chosen tolerance lies strictly between the constructive bound and the converse below.}
+
+\lead{A larger subgroup.} Write $\pi(u)$ for the parity of all $36\,864$ unrestricted block information bits together. Put $e_1=(1,0,\ldots,0)\in\mathbb F_2^{28}$. Let $D_2$ be spanned by two rows whose paired columns consist of ten copies of $(1,0)$, ten of $(0,1)$ and eight of $(1,1)$. Its three nonzero weights are $18,18,20$. Take
+\[
+                  v=\pi(u)e_1+w,\qquad w\in D_2 .
+\]
+This is a linear subgroup satisfying the original parity check. Its dimension is $36\,864+2$, and the seed orbit is free. Decode the core, undo the parity shift on the last 28 pairs and decode $w$. With $b_j$ the pairwise error including half the ties at physical distance $2j$ as in Section 11, the total error is at most
+\[
+             m\epsilon+2b_{18}+b_{20}<3.294\cdot10^{-9}.
+\]
+
+\lead{Why one more bit is impossible.} Every subgroup is a binary subspace in these swap coordinates. A subgroup of dimension at least $36\,867$ projects onto at most $36\,864$ core dimensions. Its kernel on the core contains a three-dimensional subspace supported on the 28 additional pairs. Each coordinate of that subspace is zero or takes the value one exactly four times. Hence the sum of the seven nonzero weights is at most $28\cdot4=112$, and one weight is at most $16$. Restrict to the subgroup generated by this vector. Its two-word error is at least
+\[
+              b_{16}=6.851203073978794635808\cdot10^{-9}.
+\]
+Indeed pairwise error cannot increase with distance, since the decoder may discard extra independent observations. Restriction to a subgroup only improves success. This proves the upper bound on dimension, and the same optimum holds throughout $[3.294,6.851]\cdot10^{-9}$. \hfill$\square$
+
+\fnote{This is a bound over all subgroups of the explicitly specified swap group. It does not bound arbitrary codes or other permutation groups at the same length. The smaller subgroup of Section 11 meets a stricter error bound.}
+\end{document}

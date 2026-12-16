@@ -1,0 +1,104 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=25pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,xcolor,microtype,booktabs,fancyhdr}
+\usepackage[scaled=.92]{helvet}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={One nilpotent subgroup for an entire family of word orbits},pdfauthor={Kirill Romashov research project with OpenAI ChatGPT}}
+\definecolor{ink}{HTML}{182C3E}
+\definecolor{teal}{HTML}{006660}
+\definecolor{slate}{HTML}{40586B}
+\definecolor{pale}{HTML}{ECF6F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}ORBITS\quad / \quad GROUP LEMMA}
+\fancyhead[R]{\sffamily\small\color{slate}17 December 2026\quad $\cdot$\quad Short note}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Kirill Romashov research project\quad $\cdot$\quad For independent review}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.6pt}
+\setlength{\emergencystretch}{1.1em}
+\newcommand{\Pc}{P_{\rm c}}
+\newcommand{\BSC}{\operatorname{BSC}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ur}{\underline{r}}
+\newcommand{\hdr}[2]{\newpage\pdfbookmark[1]{#2}{s#1}{\sffamily\bfseries\fontsize{18.2}{22}\selectfont\textcolor{teal}{#1}\quad #2\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\bfseries\sffamily #1}\enspace}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\setlength{\parskip}{3.5pt}#1\end{minipage}}\par\endgroup}
+\newcommand{\fnote}[1]{\vfill{\color{slate}\small #1\par}}
+\newcommand{\gmpaper}{https://www.gokhanmergen.com/agentic-information-theory/papers/orbital-codes-bsc-converse.pdf}
+\newcommand{\gmsource}{https://github.com/gokhanmergen/agentic-information-theory/blob/99ba513a5fdb84bf069b0e179283c2cafc145c4f/paper/orbital-codes-bsc-converse/main.tex}
+\newcommand{\ours}{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/308cae591f3af05f6193979848f73b7d4e2cc21d/orbits/Orbit-Success.tex}
+\linespread{1.18}
+\begin{document}
+\color{ink}\raggedbottom
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{Results and scope}{start}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\A}{\mathcal A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ct}{\mathcal T}
+\newcommand{\Reg}{\mathsf{reg}}
+\newcommand{\wrreg}{\mathsf{row}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\cin}{I_{\rm in}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\crp}{\mathfrak c}
+\newcommand{\code}{\mathcal U}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\hint}{h_{\rm in}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\emp}{\widehat V}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\SP}{\mathfrak S}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cc}{\mathrm c}
+\newcommand{\st}{\star}
+
+\newcommand{\lgp}{\log_2}
+{\sffamily\bfseries\color{teal}\small A FINITE LEMMA\quad / \quad NO CHANNEL HYPOTHESIS\par}
+\vspace{7pt}
+{\sffamily\bfseries\fontsize{23}{28}\selectfont One nilpotent subgroup for an entire family of word orbits\par}
+\vspace{6pt}
+\boxit{\lead{Claim.} Let $G\le S_n$ permute coordinates, with each orbit of positions of size at most $s$. Take any family of $G$-orbits of words over a finite alphabet. Assume distance at least $d>0$ between distinct words of each orbit separately. Then some nilpotent subgroup $K\le G$ splits \emph{each} specified orbit into at most $(s!)^{n/d}$ orbits. For every word $v$ in the family,
+\[
+   \lgp |vK|\ge\lgp|vG|-\frac nd\lgp(s!).
+\]}
+At fixed $s$ and $d\to\infty$ the loss per position tends to zero. The same subgroup works even if the family contains exponentially many orbits. The proof uses kernels of actions on chief factors, including abelian factors. It builds on the bounded-coordinate argument in G\"okhan Mergen's \href{\gmpaper}{orbital-codes preprint}, \href{\gmsource}{source revision 99ba513}.
+
+\lead{Effective action.} On each coordinate orbit $O_i$ let $F_i$ be the group induced by $G$ on restrictions of the specified words to $O_i$. Write $F$ for the image of $G$ in $\prod_i F_i$. It projects onto each factor. Assign weight $w_i=|O_i|$. Every nonidentity element of $F$ moves some specified word, so the total weight of its nonidentity projections is at least $d$.
+
+\lead{Local action kernels.} Fix a chief series of each $F_i$, a descending chain of normal subgroups with no intermediate normal subgroup at any step. Let $\mathcal K_i$ be the set of distinct proper kernels in $F$ of the conjugation actions on successive factors, via the projection. For $J\in\bigcup_i\mathcal K_i$ put $S_J=\{i:J\in\mathcal K_i\}$. Then
+\[
+                        \sum_{i\in S_J}w_i\ge d.                       \tag{1}
+\]
+To see why, if a set of projections is jointly faithful, intersect $F$ in turn with the inverse images of their descending local series, keeping the previous intersections. Each successive quotient embeds equivariantly as an invariant normal subgroup of a local chief factor, hence is either trivial or the full factor. Joint faithfulness gives terminal group $1$. Drop repetitions to obtain a chief series of $F$.
+
+\fnote{Kirill Romashov initiated and directed this project. OpenAI's ChatGPT developed the proof and wrote the note. For independent review. This argument uses no asymptotic coding result.}
+\hdr{2}{Why a kernel must recur}
+Every local chief factor pulls back to a chief section $A/B$ of $F$ by surjectivity. In the descending series $(F_j)$ just constructed, the groups $B(A\cap F_j)$ drop from $A$ to $B$ at a single step $j\to j+1$. Then $A\cap F_j$ maps onto $A/B$ and $A\cap F_{j+1}\le B$. Its nontrivial image in $F_j/F_{j+1}$ is the whole factor. Hence $F_j/F_{j+1}$ surjects equivariantly onto $A/B$, and is isomorphic by chief minimality. The kernel of the action is identical.
+
+If the projections outside $S_J$ were jointly faithful, their series would therefore have to contain the same action kernel $J$, a contradiction. So a nonidentity element is supported in $S_J$. This proves (1).
+
+\lead{Entropy.} Let $N$ be the intersection of all the kernels, or $F$ if there are none. It acts trivially on every factor of the constructed chief series. Intersecting that series with $N$ gives a central series of $N$, proving nilpotence.
+
+Take $f$ uniform on $F$ and $X_J=fJ$. The joint entropy in bits of all these variables is $\lgp[F:N]$. Fix an ordering of the distinct kernels. By the chain rule, the entropy of the subtuple indexed by $\mathcal K_i$ is at least the sum over its indices of conditional entropies given \emph{all} preceding variables. It is at most $\lgp|F_i|$ because the projection to $F_i$ determines this whole subtuple. Multiply by $w_i$ and sum. Each conditional entropy is counted with weight at least $d$ by (1), giving
+\[
+           d\lgp[F:N]\le\sum_i w_i\lgp|F_i|\le n\lgp(s!).
+\]
+\lead{Lifting.} Choose an inclusion-minimal subgroup $K$ mapping onto $N$ in its preimage in $G$. Its kernel lies in every maximal subgroup of $K$, since otherwise a proper subgroup would already map onto $N$. Every maximal subgroup is therefore normal, as in the finite nilpotent quotient. This implies nilpotence. Indeed if a Sylow subgroup $P$ were not normal, its normalizer would lie in a maximal subgroup $M$. By normality of $M$ and Sylow conjugacy inside $M$, $K=M N_K(P)=M$, impossible.
+
+The $K$-orbits are the $N$-orbits on the specified words. The index $[F:N]$ bounds both the number of parts of each orbit and the size ratio for every word. This proves the claim. The physical index $[G:K]$ may be larger.
+
+\fnote{\lead{Review point.} The recurrence concerns the kernel of an action. A given abelian section need not be visible in each projection along one preassigned global series. The same argument applies to unequal weights whenever every nonidentity element has support of weight at least $d$.}
+\end{document}

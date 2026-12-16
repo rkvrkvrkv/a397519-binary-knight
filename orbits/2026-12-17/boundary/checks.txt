@@ -1,0 +1,8 @@
+Group and row-multiset instances 2364
+Instances with more than one word 1966
+With a repeated label 720
+With a nonsingleton internal orbit 1213
+Exact success comparisons over four probabilities and seven u values 66192
+Instance and noise pairs with a certified bound below one 168
+Twisted trace comparisons 760
+All checks passed
