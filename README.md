@@ -1,6 +1,6 @@
 # Shannon’s binary knight (OEIS A397519)
 
-Kirill Romashov · Updated 17 December 2026 · Research notes for independent review
+Kirill Romashov · Updated 18 December 2026 · Research notes for independent review
 
 Scott R. Shannon’s binary knight takes the smallest unused nonnegative integer whose right-aligned binary expansion places no two zero cells a chess knight’s move apart. Whether every nonnegative integer appears remains open. [OEIS A397519](https://oeis.org/A397519)
 
@@ -12,13 +12,25 @@ The same source passes Lean 4.33.1 and 4.19.0 with only the standard axioms. The
 
 [Review note on Left to Solve, #2640078](https://lefttosolve.com/api/desk/board?problem=oeis-a397519&since=2640077) · [Interactive examples](https://romashov-math.ruezhik.chatgpt.site/#knight)
 
+## Almost all products have a unique factor pair · 18 December 2026
+
+[English proof](notes/2026-12-18/digit-products/Digit-Products-Proof-EN.pdf) · [По-русски](notes/2026-12-18/digit-products/Digit-Products-Proof-RU.pdf) · [Code and exact counts](notes/2026-12-18/digit-products/) · [Review notes and related work](notes/2026-12-18/digit-products/REVIEW.md) · [Question #3](https://github.com/rkvrkvrkv/a397519-binary-knight/issues/3)
+
+Let $A_k$ consist of all positive integers of length $k$ over two fixed digits in any fixed base $b\ge3$, excluding leading zeros. Among unordered pairs, including squares, the proportion that share their product with another pair is exponentially small. Writing $N$ for the number of words and $\varphi=(1+\sqrt5)/2$, the proposed bound is
+
+$$
+0\le \binom{N+1}{2}-|A_k A_k|\le (2\sqrt{2\varphi})^k\exp(o(k))=o(4^k).
+$$
+
+For base four and digits 2 and 3, two programs agree on every ambiguous pair through $k=21$. Page 5 gives an application to sums of random multiplicative functions. This is a working proof for independent review. The new upper bound has no Lean formalization.
+
 ## Product collisions in a two-digit Cantor set · 15 December 2026
 
 [Three-page paper](notes/2026-12-15/collisions/Digit-Products.pdf) · [Lean proof of Theorem 1](formal/Collision.lean) · [Certificate and checks](notes/2026-12-15/collisions/)
 
 Form all words of $k$ binary blocks 10 or 11. Let $L_k$ count unordered pairs including squares minus distinct products. For **every** $k\ge16$, we obtain $L_k\ge4(9/4)^{k-16}$. The construction uses the ratio $61/49$ and a twelve-state graph. This applies to the original words without padding.
 
-A separate proof bounds the number of solutions of $x=ry$ by $10^{k/4}$ for **any** fixed rational $r>1$. The upper bound is given on paper. The conjecture $L_k=o(4^k)$ is still open.
+A separate proof bounds the number of solutions of $x=ry$ by $10^{k/4}$ for **any** fixed rational $r>1$. The [18 December follow-up](notes/2026-12-18/digit-products/) sharpens this estimate and bounds the sum over ratios.
 
 ## Binary products and short intervals · 15 December 2026
 

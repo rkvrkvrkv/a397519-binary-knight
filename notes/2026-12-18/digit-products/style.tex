@@ -1,0 +1,33 @@
+\usepackage[a4paper,left=23mm,right=23mm,top=23mm,bottom=22mm,headheight=16pt,headsep=13pt,footskip=27pt]{geometry}
+\usepackage{amsmath,unicode-math,booktabs,xcolor,fancyhdr,hyperref}
+\setmainfont{Noto Serif}[Scale=0.93]
+\setsansfont{Noto Sans}[Scale=0.94]
+\setmathfont{Latin Modern Math}
+\definecolor{sea}{HTML}{006B5F}
+\definecolor{ink}{HTML}{132F40}
+\definecolor{slate}{HTML}{43586C}
+\definecolor{foam}{HTML}{E8F4F0}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdfauthor={Kirill Romashov research project with OpenAI ChatGPT}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea}\headname}
+\fancyhead[R]{\sffamily\small\color{slate}\headtime}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}\footname}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage\quad/\quad\npages}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}\fontsize{19}{23}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\large\bfseries\color{sea}#1\par}\nopagebreak}
+\newcommand{\term}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{foam}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength{\parskip}{3pt}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\phiG}{\varphi}
+\newcommand{\old}[1]{\href{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/a1df6c01159fd6c3221b3ee85ec3b4c15e172a3b/notes/2026-12-15/collisions/Digit-Products.pdf}{#1}}
+\newcommand{\iss}[1]{\href{https://github.com/rkvrkvrkv/a397519-binary-knight/issues/3}{#1}}
+\newcommand{\abl}[1]{\href{https://arxiv.org/abs/1508.05967}{#1}}
+\newcommand{\ok}{\hfill\(\mdlgwhtsquare\)}
+\AtBeginDocument{\raggedbottom\color{ink}}
+
+\newcommand{\sx}[1]{\href{https://arxiv.org/abs/2212.06098v2}{#1}}
+\newcommand{\mast}[1]{\href{https://arxiv.org/abs/2005.04663}{#1}}
