@@ -1,0 +1,160 @@
+\documentclass[12pt,a4paper]{article}
+\input{style}
+\newcommand{\headname}{KIRILL ROMASHOV RESEARCH PROJECT}
+\newcommand{\headtime}{18 December 2026}
+\newcommand{\footname}{Multiplication tables \quad / \quad Working paper for independent review \quad / \quad v2}
+\newcommand{\npages}{5}
+\hypersetup{pdftitle={Almost all products have a unique factor pair in a two-digit alphabet}}
+\begin{document}
+\hd{Almost all products have a unique factor pair}
+{\large\itshape A multiplication table with two allowed digits in any base above two}
+
+Fix an integer base \(b\ge3\) and two digits \(0\le d<e<b\). Write \(A_k\) for the positive integers with \emph{exactly} \(k\) base-\(b\) digits, all in \(\{d,e\}\). A leading zero is forbidden. Thus \(N=|A_k|\) is \(2^k\) if \(d>0\), and \(2^{k-1}\) if \(d=0\). Throughout, \(k\ge1\).
+
+Count unordered pairs, allowing squares. Let \(r(z)\) be the number of these pairs with product \(z\), and let \(D_k=|A_k A_k|\). We measure repetition by
+\[
+ L_k=\binom{N+1}{2}-D_k=\sum_{z:r(z)>0}(r(z)-1),
+ \qquad C_k=\sum_z\binom{r(z)}2 .
+\]
+\panel{\term{Theorem.} Write \(\phiG=(1+\sqrt5)/2\) and \(B=2\sqrt{2\phiG}=3.597814879\ldots\).
+For fixed \(b\), as \(k\to\infty\),
+\[
+ 0\le L_k\le C_k\le B^k\exp(o(k))=o(4^k).
+\]
+In particular \(D_k\sim N^2/2\). The proportion of pairs whose product has another representation tends to zero, since their number is at most \(2C_k\).}
+
+This answers \iss{the project's base-four question} for digits 2 and 3. The argument has two parts. A repetition admits a small reduced ratio. For each such ratio, a choice at one digit forces a later digit on at least one branch. Page 5 gives an application to random multiplicative functions.
+
+\sub{1. Two ways to read a repeated product}
+For coprime \(p>q\ge1\), put \(M(p,q)=\#\{(x,y)\in A_k^2:qx=py\}\). We claim
+\[
+ C_k\le\sum_{\substack{p>q\ge1,\ (p,q)=1\\ p<b^{k/2}}}\binom{M(p,q)}2 . \tag{1}
+\]
+Given distinct pairs with the same product, order them as \(XW=UV\) with \(X>U\ge V>W\). If the two pairs shared an entry, cancellation would make them identical. Reduce \(X/U=V/W=p/q\). Then
+\[
+ (X,U,V,W)=(pa,qa,pc,qc), \qquad a>c .
+\]
+The two solutions \((X,U),(V,W)\) have ratio \(p/q\). The solutions \((X,V),(U,W)\) have ratio \(a/c\), whose reduced numerator is at most \(a\). As \(pa=X<b^k\), at least one numerator is below \(b^{k/2}\). Conversely, a pair of solutions \((x,y),(u,v)\) determines just one collision by \(xv=uy\). If \(U=V\), the two witnesses coincide. In all cases this proves (1).
+
+\smallskip
+{\small\color{slate}\term{Example.} \(16058\cdot11194=15022\cdot11966\). The two reduced ratios are \(31/29\) and \(259/193\). The first numerator is below \(2^7\).}
+\newpage
+\hd{A choice fixes a later digit}
+\sub{2. Removing powers of the base}
+Only ratios with \(M(p,q)\ge2\) contribute to (1). Express every solution as \(x=pa,\ y=qa\). For any two different words in \(A_k\), their difference has the form
+\[
+ (e-d)b^i u,\qquad u\equiv\pm1\pmod b ,
+\]
+where \(i\) is the first position of disagreement, counted from the units digit. For different solutions, form \( (x-x')/(y-y')=p/q\). The digit gap cancels, leaving \(p/q=b^{i-j}u/v\) for two units \(u,v\) modulo \(b\). Consequently
+\[
+ p=b^\alpha P,\quad q=b^\beta Q,\qquad
+ \min(\alpha,\beta)=0,\quad \gcd(PQ,b)=1,\quad P\equiv\sigma Q\pmod b
+\]
+for a unique sign \(\sigma\in\{1,-1\}\). Indeed, cancelling the common factors of \(u,v\) divides both by a unit. Also \(P\ne Q\), since \(1<p/q<b\). If \(d>0\) then \(\alpha=\beta=0\), because no word ends in a zero digit.
+
+Put \(t=\lfloor\log_b p\rfloor\), \(m=k-t\), and let \(s\) be the largest integer with \(b^s\mid P-\sigma Q\). We have \(1\le s\le t+1\) since \(0<|P-\sigma Q|<2b^{t+1}\). For each solution take
+\[
+ X=x/b^\alpha=Pa,\qquad Y=y/b^\beta=Qa .
+\]
+Their \(k\)-digit strings still use \(d,e\). When \(d=0\), pad on the left with zeros to length \(k\).
+
+\sub{3. First disagreement moves by exactly \(s\) places}
+Write \(X_i=d+(e-d)u_i,\ Y_i=d+(e-d)v_i\) for the digits, with \(u_i,v_i\in\{0,1\}\). Set \(w_i=u_i-\sigma v_i\). These coefficients lie in \(\{-1,0,1\}\) or \(\{0,1,2\}\). For any two solutions, subtract the identities \(Q(X-\sigma Y)=(P-\sigma Q)Y\) and cancel the digit gap. With \(\Delta\) denoting the difference, this gives
+\[
+ Q\sum_i \Delta w_i b^i=(P-\sigma Q)\sum_i\Delta v_i b^i. \tag{2}
+\]
+If the first differing \(v\) is at \(i\), the right-hand side is divisible by \(b^{i+s}\) but not \(b^{i+s+1}\). After removing \(b^i\), the second sum is a unit modulo \(b\). On the left \(Q\) is a unit and a nonzero \(\Delta w_j\) has magnitude 1 or 2, strictly below \(b\). Thus the first differing \(w\) is at \(i+s\), also for composite \(b\).
+
+\panel{\term{Consequence.} Read the \(v\)'s from low to high. At a split at \(i\), the two children have distinct fixed values of \(w_{i+s}\), by (2) within each child and across children. Only the middle of the three possible values permits both choices of \(v_{i+s}\). Thus at least one child forces that later digit. A split with \(i+s\ge k\) is impossible.}
+{\small\color{slate}\term{Example.} For \(31/29\), \(\sigma=-1\) and \(s=1\). The two \(Y\)'s on page 1 are \(3222232_4\) and \(2232322_4\). They first differ at \(i=1\). At \(i+1=2\), the respective digit sums \(X_2+Y_2\) are 5 and 6. The sum 6 forces both digits to be 3.}
+\newpage
+\hd{Counting the restricted choices}
+\sub{4. A bound for one reduced ratio}
+The first \(m=k-t\) low digits of \(Y\) determine a solution. Agreement there forces \(b^m\mid a-a'\) because \(Q\) is a unit. Distinct \(x\)'s would then differ by at least \(pb^m\ge b^k\).
+
+In the tree of extendible prefixes of these \(m\) digits, label a sole outgoing edge 0. At a split, label one edge that forces the digit \(s\) places later by 1, and the other by 0. The label at each node identifies the chosen edge, so the encoding is injective. A 1 at \(i\) rules out a 1 at \(i+s\) whenever this position is encoded, since the latter node has just one child.
+
+Separate positions by their residue modulo \(s\). A nonempty chain of length \(\ell\) allows \(F_{\ell+2}\le2\phiG^{\ell-1}\) binary labels without consecutive ones, where \(F_0=0,F_1=1\). This follows by the Fibonacci recurrence. Multiplying over \(\min(m,s)\) chains gives
+\[
+ M(p,q)\le 2^s\phiG^{m-s}. \tag{3}
+\]
+Here \(2/\phiG>1\), so the formula is valid even for \(s>m\). Encoding all \(k\) digits instead forces the final bit of each chain to be zero. Thus also \(M(p,q)\le F_{k+1}\), using \(F_{a+1}F_{c+1}\le F_{a+c+1}\). The latter bound holds trivially for \(M\le1\).
+
+\sub{5. Counting the denominators that can occur}
+Fix the larger word \(x\) of a solution and a divisor \(p\mid x\), \(p<b^{k/2}\). Then \(a=x/p>b^{k-t-2}\). Fix also \(\beta,\sigma,s\). The condition \(Q\equiv\sigma P\bmod b^s\) puts \(q=b^\beta Q\) in a single residue class modulo \(b^{s+\beta}\). Distinct possible \(y=aq\) therefore differ by more than \(b^{k-t-2+s}\).
+
+The first \(t+2-s\) \emph{high} digits of \(y\) now determine \(q\), as a common prefix of that length makes the difference smaller than \(b^{k-t-2+s}\). Indeed \(1\le s\le t+1\) and \(t<k/2\), so \(1\le t+2-s\le k\). Hence for fixed \(x,p,\beta,\sigma,s\), there are at most \(2^{t+2-s}\) possible denominators.
+\panel{\term{Cancellation.} Multiplying the number of denominators by (3) gives
+\[
+  2^{t+2-s}\,2^s\phiG^{k-t-s}=4\cdot 2^t\phiG^{k-t}\phiG^{-s}.
+\]
+Thus a large delay \(s\), which weakens the bound on a single ratio, also reduces the number of ratios to sum.}
+\sub{The sum to be bounded}
+Write \(\mathcal Q(x,p)\) for all \(q\) counted above, requiring \(M(p,q)\ge2\) and \(xq/p\in A_k\). Expanding one copy of \(M\) gives the finite identity
+\[
+ \sum_{\substack{p<b^{k/2},\, q<p,\,(p,q)=1\\M(p,q)\ge2}} M(p,q)^2
+ = \sum_{x\in A_k}\ \sum_{\substack{p\mid x\\p<b^{k/2}}}\ \sum_{q\in\mathcal Q(x,p)} M(p,q).
+\]
+\newpage
+\hd{Summing the collisions}
+\sub{6. Proof of the theorem}
+Let \(T_k=\max_{n<b^k,\ n\ge1}\tau(n)\), where \(\tau\) counts positive divisors. In (1), bound \(\binom M2\le M^2/2\) only for \(M\ge2\). Use the identity on page 3 and bound its remaining factor \(M\) by (3). There are at most \(2^k\) choices for \(x\), at most \(T_k\) for \(p\), at most \(k\) for \(\beta\) and two signs. Using \(\sum_{s\ge1}\phiG^{-s}=\phiG\) gives
+\[
+ \begin{aligned}
+ C_k&\le 4\phiG\, k\,2^k T_k \max_{t\in\mathbb Z,\,0\le t<k/2}2^t\phiG^{k-t}\\
+ &\le 4\phiG\, k T_k\,\big(2\sqrt{2\phiG}\big)^k .
+ \end{aligned}
+\]
+The last step uses \(2>\phiG\). Since \(\beta\le t<k\), the count above covers all choices of \(\beta\). For two nonzero digits, the factor \(k\) can be omitted.
+
+For completeness, \(\tau(n)\le C_\epsilon n^\epsilon\) for every fixed \(\epsilon>0\). For each prime \(\ell\ge2^{1/\epsilon}\) and exponent \(j\ge0\), \(j+1\le2^j\le\ell^{\epsilon j}\). For each of the finitely many smaller primes the ratios \((j+1)/\ell^{\epsilon j}\) have a finite supremum. Multiply over prime powers. Thus \(T_k=\exp(o(k))\) for fixed \(b\), proving the claim. \ok
+
+\sub{7. Finite checks and scope}
+For \(b=4,\{d,e\}=\{2,3\}\), the accompanying program lists the pairs of solutions in (1), then deduplicates the representations by product. The witness count can exceed \(C_k\) when both ratios are small. Direct multiplication checks the full list through \(k=11\). The results agree with the \old{earlier computations} through \(k=16\).
+\begin{center}\small
+\begin{tabular}{r r r r r}
+\toprule
+\(k\) & Unordered pairs & \(L_k\) & \(C_k\) & Witnesses in (1)\\
+\midrule
+16 & 2,147,516,416 & 832 & 832 & 868\\
+17 & 8,590,000,128 & 763 & 763 & 796\\
+18 & 34,359,869,440 & 2,216 & 2,216 & 2,343\\
+19 & 137,439,215,616 & 2,818 & 2,818 & 2,940\\
+20 & 549,756,338,176 & 9,267 & 9,267 & 9,455\\
+21 & 2,199,024,304,128 & 14,621 & 14,621 & 14,945\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\color{slate}The proof uses no computation. A second implementation groups words by large common divisors. Both programs return the same factor pairs through length 21. Whether three distinct pairs ever give the same product for these digits remains open here.
+
+\term{Further checks.} Full tables for every pair of digits with \(3\le b\le 12\) and \(1\le k\le8\) cover 2,280 cases. They include a repeated square and a fourfold product, both in base three.
+
+\term{Provenance.} Kirill Romashov initiated and directed the project. OpenAI's ChatGPT developed the proof, code and text. This draft has no independent review or formal verification. No priority claim is made.}
+\newpage
+\hd{A consequence for random multiplicative functions}
+\sub{8. Counting ordered solutions}
+The multiplicative energy \(E_\times(A_k)\) counts ordered quadruples \((x,y,u,v)\in A_k^4\) satisfying \(xy=uv\). Equal unordered pairs contribute exactly \(2N^2-N\). A pair of different representations contributes at most eight ordered quadruples, allowing two orders on each side and a swap of sides. Hence
+\[
+ 0\le E_\times(A_k)-(2N^2-N)\le 8C_k=o(N^2).
+\]
+\panel{\term{Corollary.} Let \(f\) be completely multiplicative with independent values at the primes, each uniform on the complex unit circle. Then, as \(k\to\infty\),
+\[
+   \frac{1}{\sqrt{N}}\sum_{n\in A_k}f(n)\ \xrightarrow{\ \mathrm{law}\ }\ Z,
+\]
+where \(\Re Z\) and \(\Im Z\) are independent centered normal variables of variance \(1/2\).}
+\term{Proof.} Apply \sx{Soundararajan and Xu, Corollary 3.2}, with \(S=A=A_k\), so there are no omitted words. We take \(k\ge 2\). The energy estimate bounds their non-diagonal solutions. It remains to show that no single prime is the largest prime factor \(P^+(n)\) of a positive fraction of the words, uniformly in the prime.
+
+For a prime \(p\le\sqrt{k}\), every such \(n\) has only prime factors at most \(\sqrt{k}\). Each exponent is at most \(k\log_2 b\). Thus there are at most \((1+k\log_2 b)^{\sqrt{k}}=\exp(o(k))=o(N)\) possibilities.
+
+For \(p>\sqrt{k}\), put \(h=\lfloor\log_b\sqrt{k}\rfloor\). Each prefix of length \(k-h\) gives an interval of \(b^h\le\sqrt{k}<p\) consecutive integers, containing at most one multiple of \(p\). There are \(N/2^h=o(N)\) prefixes. This also covers a digit alphabet containing zero.
+
+Taking \(\epsilon^4\) to be the larger of \(8C_k/N^2\) and \(\max_p\#\{n\in A_k:P^+(n)=p\}/N\) verifies all three conditions for large \(k\) with \(\epsilon\to0\). The characteristic functions therefore converge to those of \(Z\). \ok
+
+\sub{Related results and scope}
+{\small\raggedright
+\term{Digit restrictions.} W. C. Abram, A. Bolshakov and J. C. Lagarias, \abl{arXiv:1508.05967}, proof of Theorem 6.2, use a related encoding for 3-adic Cantor sets and a fixed integer multiplier. Here (3) retains the numerator size and delay for finite rational ratios. Section 5 controls their combined contribution.
+
+\term{Random sets.} D. Mastrostefano, \mast{arXiv:2005.04663}, gives a threshold for asymptotically maximal product sets under independent random sampling. The digit sets here are deterministic.
+
+\term{Energy and the normal limit.} K. Soundararajan and M. W. Xu, \sx{arXiv:2212.06098v2}, Lemma 3.4 and Corollary 3.2. The former gives the standard parametrization used on page 1. The latter is the external input for this page only.\par}
+\end{document}

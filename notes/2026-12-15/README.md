@@ -6,7 +6,7 @@ Kirill Romashov research project · 15 December 2026 · Working notes for indepe
 
 ## Follow-up on the original words
 
-[Product collisions in a two-digit Cantor set](collisions/) gives an exponential lower bound on the loss for every $k\ge16$, proved in Lean, and an upper bound for any fixed ratio, proved on paper. Both results apply to the unpadded words. The limiting proportion remains open.
+[Product collisions in a two-digit Cantor set](collisions/) gives an exponential lower bound on the loss for every $k\ge16$, proved in Lean, and an upper bound for any fixed ratio, proved on paper. Both results apply to the unpadded words. The [18 December follow-up](../2026-12-18/digit-products/) gives a proof of the limiting proportion for independent review.
 
 ## A product question
 

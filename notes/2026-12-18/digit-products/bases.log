@@ -1,0 +1,2 @@
+All bases 3..12, all digit pairs, k=1..8 {'cases': 2280, 'pairs': 10386150, 'collisions': 20908, 'repeated_ratios': 16575, 'shifted_ratios': 12510, 'square_collisions': 1, 'max_multiplicity': 4}
+Of these, one digit zero {'cases': 520, 'pairs': 718250, 'collisions': 19906, 'repeated_ratios': 15372, 'shifted_ratios': 12510, 'square_collisions': 0, 'max_multiplicity': 4}

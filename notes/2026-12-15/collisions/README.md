@@ -16,7 +16,7 @@ In particular the absolute loss eventually exceeds any fixed multiple of the num
 
 **Theorem 2.** For any rational $r>1$, let $M_k(r)$ count solutions of $x=ry$ in the digit set. Then $M_k(r)^4\le 10^k$. Page 3 gives a proof by two weighted counts and Hölder’s inequality. For example, all reduced ratios with numerator at most $c^k$ together can account for only $o(4^k)$ equalities when $1<c<2/10^{1/4}$. This second theorem has a human-readable proof only.
 
-**Open question.** Is $L_k=o(4^k)$? Theorem 1 leaves room for this. Theorem 2 leaves a sum over many large ratios to control. Neither estimate settles the limit.
+**Follow-up to the question of 15 December.** The [18 December working paper](../../2026-12-18/digit-products/) gives a proof of $L_k=o(4^k)$ for independent review. It controls the aggregate contribution of rational ratios and extends the argument to any two digits in a fixed base of at least three.
 
 ## Review and reproduction
 
