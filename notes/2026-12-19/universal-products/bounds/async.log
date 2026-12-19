@@ -1,0 +1,4 @@
+different times: 3240 inequalities, peak 200/41 <= 200/41
+same time: 360 inequalities, peak 200/41 <= 200/41
+Combined factors in n and s are below 0.986 and 0.998.
+Short numerator rate < 3.101; overall bound R in (3.158283, 3.158284).

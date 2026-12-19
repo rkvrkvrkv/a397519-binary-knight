@@ -1,0 +1,7 @@
+b=3 1200 inequalities, peak 18503/3347
+ordinary 21450 inequalities, peak 200/41
+ordinary terminal 19305 inequalities, peak 293527/62500
+zero product 450 inequalities, peak 1000/207
+zero product terminal 405 inequalities, peak 2121/500
+Ternary bound < 3.325127. Mixed short numerator rate < 3.138.
+The two mixed boundary comparisons and divisor savings hold.

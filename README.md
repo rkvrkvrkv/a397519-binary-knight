@@ -4,11 +4,19 @@ Kirill Romashov · Updated 19 December 2026 · Research notes for independent re
 
 Scott R. Shannon’s binary knight takes the smallest unused nonnegative integer whose right-aligned binary expansion places no two zero cells a chess knight’s move apart. Whether every nonnegative integer appears remains open. [OEIS A397519](https://oeis.org/A397519)
 
+## Product collisions across bases · 19 December 2026
+
+[Digit products IV (PDF)](notes/2026-12-19/universal-products/Digit-Products-IV.pdf) · [Results and sources](notes/2026-12-19/universal-products/) · [Lean 4](notes/2026-12-19/universal-products/formal/UMain.lean) · [Kernel replay](notes/2026-12-19/universal-products/formal/check.log) · [По-русски](notes/2026-12-19/universal-products/README-RU.md)
+
+**All two-digit alphabets.** For every fixed base $b\ge3$, almost every unordered pair of equal-length words is uniquely determined by its product. Lean proves $C_k\le12T_k(2\sqrt3)^k$ for the count of pairs of distinct representations, with $T_k$ the maximum divisor count below $b^k$. For the full binary alphabet the root limit of $C_k$ is 4.
+
+**Base four, digits 2 and 3.** Lean certifies the exact root limit $2.2684446852\ldots$ for the collisions supported by $61/49$. A [written calculation](notes/2026-12-19/universal-products/validation/Dilation.md) gives the leading constant for an infinite family including $4081/3841$. For the unrestricted count the lower root limit is at least $2.2684446852$ and the upper root limit is below $3.152609$ by a [written bound with finite certificates](notes/2026-12-19/universal-products/bounds/Boundary.md). The true rate and existence of a limit remain open.
+
 ## Counting two digits at once · 19 December 2026
 
 [Article (PDF)](notes/2026-12-19/joint-products/Digit-Products-III.pdf) · [Proof and code](notes/2026-12-19/joint-products/) · [Lean 4](notes/2026-12-19/joint-products/formal/Main.lean) · [Kernel replay](notes/2026-12-19/joint-products/formal/check.log) · [Пять историй по-русски](https://romashov-math.ruezhik.chatgpt.site/kirusha/)
 
-**Base four, digits 2 and 3.** Almost every unordered pair is uniquely determined by its product, including squares. The formal proof answers [question #3](https://github.com/rkvrkvrkv/a397519-binary-knight/issues/3) and gives $\limsup C_k^{1/k}\le 2\sqrt3$ for the number of collisions. Counting two digits together removes at least one of the four possible choices at each joint step. The general-base rate is a written argument for independent review. An [addendum](notes/2026-12-19/joint-products/Addendum.md) gives an explicit uniform bound.
+**Base four, digits 2 and 3.** Almost every unordered pair is uniquely determined by its product, including squares. The formal proof answers [question #3](https://github.com/rkvrkvrkv/a397519-binary-knight/issues/3) and gives $\limsup C_k^{1/k}\le 2\sqrt3$ for the number of collisions. Counting two digits together removes at least one of the four possible choices at each joint step. Digit products IV above formalizes the general-base theorem. An [addendum](notes/2026-12-19/joint-products/Addendum.md) gives an explicit uniform bound.
 
 **All two-digit alphabets in bases at least three.** The [classification in Lean](notes/2026-12-19/joint-products/formal/ZeroAlpha.lean) shows that three different words of the same length can form a geometric progression only for ternary digits 1 and 2. That exception occurs at [every positive multiple of length eight](notes/2026-12-19/joint-products/formal/Ternary.lean).
 

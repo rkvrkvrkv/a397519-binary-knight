@@ -1,0 +1,323 @@
+% Product collisions across bases and a family of exact growth rates
+% Digit products IV | Kirill Romashov research project | 19 December 2026
+% Build with a standard TeX Live installation. Run this command twice.
+% pdflatex -halt-on-error -interaction=nonstopmode Digit-Products-IV.tex
+% This source is standalone. It needs no external images or data files.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{array,booktabs}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{172F46}
+\definecolor{ink}{HTML}{15212C}
+\definecolor{accent}{HTML}{006660}
+\definecolor{mist}{HTML}{E8F4F1}
+\definecolor{muted}{HTML}{485F73}
+\definecolor{rulegray}{HTML}{BACCD1}
+\definecolor{warm}{HTML}{8B3B19}
+\definecolor{pale}{HTML}{FAF0E7}
+\hypersetup{
+  pdftitle={Product collisions across bases and a family of exact growth rates},
+  pdfauthor={Kirill Romashov research project},
+  pdfsubject={Digit products IV. A working note for independent review},
+  pdfkeywords={restricted digits, multiplicative energy, multiplicative Sidon sets, Lean},
+  colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,
+  pdfdisplaydoctitle=true,pdfstartview=FitH}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.4pt plus 0.6pt minus 0.8pt}
+\setlength{\emergencystretch}{14pt}
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+\newcommand{\running}{}
+\newcommand{\folio}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{muted}#1}}
+\newcommand{\strap}[1]{{\sffamily\fontsize{9.5}{12}\selectfont\color{accent}\bfseries #1}}
+\newcommand{\hairline}{\noindent\textcolor{rulegray}{\rule{\linewidth}{0.55pt}}\par}
+\newcommand{\footerleft}{\folio{Kirill Romashov research project\quad/\quad 19 December 2026}}
+\newcommand{\footerright}{\folio{\textbf{\thepage}\;\,/\;\,\pageref*{endpage}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\hyperlink{front}{\strap{DIGIT PRODUCTS\enspace/\enspace IV}}}
+\fancyhead[R]{\folio{\running}}
+\fancyfoot[L]{\footerleft}
+\fancyfoot[R]{\footerright}
+\renewcommand{\headrule}{\color{rulegray}\hrule height 0.55pt width\headwidth}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\newcommand{\readsize}{\fontsize{11.55}{15.45}\selectfont}
+\newcommand{\compactsize}{\fontsize{11}{14.25}\selectfont\setlength{\parskip}{5.3pt}}
+\newcommand{\beginpage}[1]{\clearpage\renewcommand{\running}{#1}\readsize}
+\newcommand{\topictitle}[3]{%
+  \par\hypertarget{#1}{}\pdfbookmark[1]{#2 #3}{bm.#1}%
+  {\sffamily\bfseries\fontsize{17.2}{20.8}\selectfont
+    \color{accent}#2\hspace{0.6em}\color{navy}#3\par}\vspace{3pt}}
+\newcommand{\subtopic}[1]{\par\vspace{5pt}%
+  {\sffamily\bfseries\fontsize{13.4}{16}\selectfont\color{navy}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textcolor{navy}{\textbf{#1}}}
+\newcommand{\band}[1]{%
+  \par\begingroup\setlength{\fboxsep}{10pt}%
+  \noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+  \centering\color{accent}\large $\displaystyle #1$}}\par\endgroup}
+\newcommand{\digits}[3]{\texttt{#1\textcolor{accent}{\textbf{#2}}#3}}
+\newcommand{\celltitle}[1]{\textcolor{navy}{\sffamily\bfseries#1}}
+
+\begin{document}
+\newcommand{\lam}{\lambda}
+\newcommand{\ph}{\varphi}
+\newcommand{\noteurl}{https://github.com/rkvrkvrkv/a397519-binary-knight/tree/main/notes/2026-12-19/universal-products}
+\newcommand{\filelink}[2]{\href{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/main/notes/2026-12-19/universal-products/#1}{#2}}
+\newcommand{\proofmap}[1]{\par\vfill\hairline{\small\color{muted}#1\par}}
+\color{ink}\thispagestyle{start}\readsize
+\hypertarget{front}{}\pdfbookmark[0]{Digit products IV}{bm.front}
+\strap{DIGIT PRODUCTS\enspace/\enspace IV}\hfill\folio{Research note for independent review}
+\par\vspace{7pt}
+{\fontsize{27}{31.5}\selectfont\bfseries\color{navy}
+Product collisions across bases\\and a family with exact growth\par}
+\vspace{3pt}
+{\sffamily\fontsize{11}{14}\selectfont\color{muted}Kirill Romashov research project\enspace / \enspace 19 December 2026\par}
+\hairline
+\subtopic{How much does a product forget?}
+Choose two $k$-digit integers, both written with the same two allowed digits. Could someone given only the product recover the original unordered pair? For example, in base four with digits 2 and 3, four seven-digit words give the equality
+\[
+  (3322322)_4\,(2232322)_4=(3222232)_4\,(2322332)_4 .
+\]
+This is one collision. In general a product with $r$ representations contributes $\binom r2$ to the collision count $C_k$. We include squares and exclude leading zeros.
+
+\subtopic{A theorem for every two-digit alphabet}
+For every $b\ge3$, $0\le d<e<b$ and $k\ge1$, let $T_k$ be the maximum number of positive divisors of an integer $1\le x<b^k$. Our Lean 4 proof gives
+\band{C_k\le 12\,T_k\,(2\sqrt3)^k.}
+For each fixed $b$, the fraction of ambiguous pairs tends to zero uniformly in $d,e$. In base two the only alphabet gives $\lim C_k^{1/k}=4$ and a positive fraction of ambiguous pairs. Both conclusions are formalized.
+
+\subtopic{The original alphabet in base four}
+Let $\lambda=1.50613567955\ldots$ be the root greater than one of $t^6-t^5-t^3-t+1$. For the full count our results give
+\band{\lambda^2=2.2684446852\ldots\le\liminf C_k^{1/k}
+       \le\limsup C_k^{1/k}<3.152609.}
+The lower bound follows from a formalized exact rate at $61/49$. The upper endpoint uses a written proof with integer checks. We also obtain a leading constant for an infinite family of ratios. The full root limit is open.
+\proofmap{Kirill Romashov posed and directed this project. OpenAI's ChatGPT developed the arguments, code and exposition. No priority claim is made. \href{\noteurl}{Project files and checks}.}
+
+\beginpage{Statement and counting conventions}
+\topictitle{counts}{01}{Three ways to count coincidences}
+Let $A_k$ consist of the integers $b^{k-1}\le x<b^k$ with digits in $\{d,e\}$. Write $N=|A_k|$, equal to $2^k$ if $d>0$ and $2^{k-1}$ otherwise. The table contains $B=N(N+1)/2$ unordered pairs. If $r(z)$ counts representations, write
+\[
+ C_k=\sum_z\binom{r(z)}2,\quad L_k=B-|A_kA_k|,\quad
+ M_k=\sum_{r(z)>1}r(z).
+\]
+Here $L_k$ counts the entries lost when equal products are collapsed. The probability of ambiguity for a uniform pair is $M_k/B$. For one product of multiplicity three the three contributions are respectively $3,2,3$.
+
+\subtopic{Why the exponential questions coincide}
+For fixed $z$ each representation is determined by its larger factor. Thus $r(z)\le T_{2k}$. Comparing the three contributions product by product gives
+\[
+ L_k\le C_k\le T_{2k}L_k,\qquad L_k\le M_k\le 2L_k .
+\]
+For each $\epsilon>0$, $j+1\le p^{\epsilon j}$ when $p\ge2^{1/\epsilon}$. For the finitely many smaller primes the ratios $(j+1)p^{-\epsilon j}$ are bounded. Multiplying gives $\tau(x)\ll_\epsilon x^\epsilon$. Hence $T_{2k}=\exp(o(k))$ for fixed $b$. The upper root limits of all three counts coincide, and so do the lower root limits. This includes subsequences on which some counts vanish.
+
+\subtopic{A sharp distinction at base two}
+For $k=5+n$ put $t=2^n$. The allowed interval is $[16t,32t)$. Choose $x=9t+i$ and $y=8t+j$ with $0\le i,j<t$. The pairs
+\[
+ (3x,2y),\qquad (3y,2x)
+\]
+have equal products. Each is in descending order and has both entries in the interval. The first entry lies on opposite sides of the threshold $27t$, so the unordered pairs determine which form they have and recover $i,j$. These $t^2$ disjoint matches imply $4^n\le L_{5+n}\le B\le136\cdot4^n$. Therefore $M_k/B\ge1/136$ for $k\ge5$, and all three root limits equal four.
+\proofmap{\filelink{formal/UCount.lean}{UCount} implements the table count.
+\filelink{formal/URateCuts.lean}{URateCuts} proves the transfer of upper and lower bounds.
+\filelink{formal/UBinary.lean}{UBinary} proves the binary exception.}
+
+\beginpage{The general Lean argument}
+\topictitle{prefix}{02}{A prefix that determines a ratio}
+\compactsize
+For $b\ge3$ orient a collision as $XW=UV$, $X>U,V>W$. If a digit is zero, divide words by $e$ and remove trailing zeros, keeping the lengths by left padding for the count. The remaining factors are 1 modulo $b$, so the total powers removed on the two sides agree. Restoring each word to length $k$ is unique. Resort the four words. Equivalently one can keep the scale $e$ after trimming, as in Lean.
+
+Choose the ordering of $U,V$ minimizing the reduced numerator of $X/U$. Write
+\[
+ X=pa,\quad U=qa,\quad V=pc,\quad W=qc,\qquad (p,q)=1 .
+\]
+Indeed $p\mid V$. Then $p\le a/\gcd(a,c)$, so $p^2\le X$. Choose $n$ by $b^{n-1}\le p<b^n$, giving $2n\le k+1$. In this count fix $X$ and its divisor $p$.
+
+\subtopic{Composite bases and a noninvertible digit gap}
+Let $g=e-d$ in the working alphabet. The difference of two words first differing at position $i$ from the right is $gb^i u$ with $u\equiv\pm1\bmod b$. In each quotient
+\[
+ \frac qp=\frac{U-W}{X-V},\qquad
+ \frac ca=\frac{V-W}{X-U},
+\]
+the powers $b^i$ must agree. A leftover full factor $b$ would divide a trimmed word. Thus reduced numerators and denominators are coprime to $b$, and each quotient is $\pm1\bmod b$. Fix a sign $\sigma$ and the largest $s$ with $b^s\mid q-\sigma p$. We have $1\le s\le n$.
+
+Take the least $h$ such that $a\mid gb^h u$ for some $u$ coprime to $b$. Existence follows from $X-U$. Every $V$ agrees with $X$ in its low $h$ digits because the reduced denominator of $c/a$ is a unit. Two $U$'s in the class agree for $h+s$ places. Indeed $a(q-q')$ has a factor $b^s$, and after removing it the first differing index must still be at least $h$ by minimality. Here $0<g<b$ ensures the index was at least $s$.
+
+Reading through position $h+n-1$ of $U$ determines $q$. For two candidates with that prefix, $gb^{h+n}\mid a(q-q')$. Multiplying by the witness $u$ and cancelling gives $b^n\mid q-q'$. If the prefix is longer than the word, the whole word suffices.
+\proofmap{\filelink{formal/UTrim.lean}{UTrim} handles the zero alphabet.
+\filelink{formal/UUnits.lean}{UUnits} proves the unit property.
+\filelink{formal/UOffset.lean}{UOffset} constructs the common offset $h$.}
+
+\beginpage{Counting and summation}
+\topictitle{bound}{03}{Why the constant is twelve}
+\compactsize
+Read $n$ places of $U,V$ together, starting at offset $h$. Positions beyond the word are fixed. The first $s$ places have at most two choices each. The rest have at most three. To see the second assertion, compare two continuations of a common prefix of length $i$. With primes marking the second continuation,
+\[
+ W-W'=(c/a)(U-U')+(q'/p)(V-V').
+\]
+Divide by $gb^i$ before reducing modulo $b$. Both coefficients are units. A change of either bit alone must change the output bit. If all four input combinations occurred, the two neighbours of one corner would have to give the same opposite bit. The fourth corner would continue by the same increment once more, impossible with two digits modulo $b\ge3$. The code therefore costs at most $2^s3^{n-s}$ and determines $q$ and the low $n$ digits of $V$.
+
+\subtopic{A delayed restriction}
+Put $\ell=k+1-n$. Since $c<b^\ell$ and $p$ is invertible modulo $b^\ell$, the low $\ell$ digits of $V$ recover $c$. The $m=\ell-n$ extra bits are constrained. For binary labels $v_i,w_i$ set $a_i=w_i-\sigma v_i$. Differences between two completions satisfy
+\[
+ p\sum_i(a_i-a'_i)b^i=(q-\sigma p)\sum_i(v_i-v'_i)b^i .
+\]
+The first difference of $v$ at $i$ forces the first difference of $a$ at $i+s$ since the differences of $a$ have magnitude at most $2<b$. At each split one child therefore fixes the later bit. Label that child 1, its sibling 0, and a sole child 0. Beyond the range label splits arbitrarily. No two 1s can occur $s$ apart. Pair adjacent positions along each residue chain modulo $s$. Each pair costs three choices, each leftover at most two. The square of the cost is at most $3^m(4/3)^s$.
+
+\subtopic{The geometric series}
+For one sign and delay the squared count is at most $3^{k+1}(16/27)^s$. The sum of $(4/\sqrt{27})^s$ for $s\ge1$ is less than $\sqrt{12}$. Two signs, at most $2^k$ choices of $X$ and $T_k$ choices of $p$ give $C_k\le 12T_k(\sqrt{12})^k$. As $B\ge4^k/8$, the fraction $M_k/B$ is at most $(\sqrt3/2)^k\exp(o(k))$.
+\proofmap{\filelink{formal/UJoint.lean}{UJoint}, \filelink{formal/UPrefix.lean}{UPrefix},
+\filelink{formal/UTail.lean}{UTail}, \filelink{formal/USum.lean}{USum} and
+\filelink{formal/UBound.lean}{UBound} establish the finite estimate.
+\filelink{formal/UMain.lean}{UMain} absorbs the divisor factor.}
+
+\beginpage{Fixed and slowly growing families of ratios}
+\topictitle{fixed}{04}{When the golden ratio is sharp}
+\compactsize
+For a reduced $p/q>1$ let $N_{p,q}(k)$ count $x,y\in A_k$ with $qx=py$. A collision $XW=UV$ with $X$ largest is supported by this ratio when either $X/U=p/q$ or $X/V=p/q$. Its slice has exactly
+\[
+ \binom{N_{p,q}(k)}{2}
+\]
+members. Two distinct solutions can be crossed to give equal products. Conversely the largest word and the specified ratio determine its partner, leaving the other solution. A collision may belong to two slices.
+
+\subtopic{An upper bound with a price for the numerator}
+For a finite set $R$ of reduced fractions, let $C_k(R)$ count the union of the corresponding slices. Put $\ph=(1+\sqrt5)/2$. The delayed restriction of page 4 gives a Fibonacci count if one keeps each whole chain. On $j$ positions the number of binary strings without consecutive 1s is $F_{j+2}\le(2/\ph)\ph^j$, with $F_0=0,F_1=1$. The formal result, including the treatment of trailing zeros in the two words, implies
+\band{N_{p,q}(k)\le(p+q)\ph^k,\qquad
+ C_k(R)\le\ph^{2k}\sum_{p/q\in R}(p+q)^2.}
+
+\subtopic{A matching construction when zero is allowed}
+For digits $\{0,e\}$ start with $e$ and append blocks $0$ or $0e$ of total length $n$. There are $F_{n+1}$ such words $z$. No two nonzero digits are adjacent. Therefore $bz$ and $(b+1)z$ are both admissible words of length $n+2$. Addition superimposes two disjoint supports. This supplies $F_{n+1}$ solutions for the ratio $(b+1)/b$.
+
+More generally let $R_k$ eventually contain that ratio and suppose that the sum of $(p+q)^2$ over $R_k$ has upper root limit at most one. Then
+\[
+ \lim_{k\to\infty} C_k(R_k)^{1/k}=\ph^2=2.6180339887\ldots .
+\]
+This covers any fixed finite family containing the ratio and even all reduced ratios of subexponential height, with a cutoff tending to infinity. For the unrestricted count the construction gives a lower bound. The cost of the missing ratios still matters.
+\proofmap{\filelink{formal/URatioPairs.lean}{URatioPairs} proves the slice formula.
+\filelink{formal/UFixedFamily.lean}{UFixedFamily} and \filelink{formal/UVarying.lean}{UVarying} treat the union.
+\filelink{formal/UZeroRate.lean}{UZeroRate} supplies the Fibonacci construction.}
+
+\beginpage{A twelve-state calculation}
+\topictitle{exact}{05}{The ratio 61/49 in base four}
+\compactsize
+Let $x,y$ have digits 2 and 3. Reading one digit pair $(a,c)$ from the left sends a state $u$ to $4u+49a-61c$. Starting at 0, the state at the end is $49x-61y$. Any state that can reach zero is in $[-8,28]$ by summing the remaining digit contributions, between $-85$ and $25$, divided by successive powers of four.
+
+Keep only states reachable from 0 and able to return there. The table gives each state's outgoing neighbours and a positive weight.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{rll@{\hspace{25pt}}rll}
+\toprule
+\celltitle{State}&\celltitle{Next}&\celltitle{Weight}&\celltitle{State}&\celltitle{Next}&\celltitle{Weight}\\
+\midrule
+$-5$&5&$\lambda$&11&20, 8&$\lambda^4$\\
+$-4$&9&$\lambda^3$&12&24, 12&$\lambda^3/(\lambda-1)$\\
+0&25&1&15&24&$\lambda^2$\\
+5&$-4$&$\lambda^2$&20&$-5$&1\\
+8&$8,-4$&$\lambda^3/(\lambda-1)$&24&11&$\lambda^3$\\
+9&12, 0&$\lambda^4$&25&15&$\lambda$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the outgoing adjacency matrix $A$, substitution gives $Av=\lambda v$ when
+\[
+ \lambda^6-\lambda^5-\lambda^3-\lambda+1=0.
+\]
+Division by $\lambda^3$ reduces the equation to $z^3-z^2-3z+1=0$ at $z=\lambda+1/\lambda$. The cubic increases on $[2,\infty)$ and changes sign. There is exactly one $\lambda>1$.
+
+\subtopic{An exact rate without floating point}
+Lean counts the same graph by incoming edges. At every mesh size $1/(2q)$ it brackets the root by consecutive grid points $a,a'$ of opposite polynomial signs. For $N(k)=N_{61,49}(k)$ it proves $a^j\le N(13+j)$ and $N(j)\le(a')^j$ for every $j\ge0$, with $N(0)=1$. Letting the mesh tend to zero gives
+\[
+ \lambda^{k-13}\le N(k)\le\lambda^k\qquad (k\ge13).
+\]
+The corresponding collision slice has exact root limit $\lambda^2$. The lower certificate gives $C_k\ge\lambda^{2(k-15)}$ for every $k\ge15$, improving the previous base $9/4$. The same lower root bound holds for loss and ambiguity.
+\proofmap{\filelink{formal/U61Graph.lean}{U61Graph} proves completeness.
+\filelink{formal/UUpper61.lean}{UUpper61} and \filelink{formal/U61SliceRate.lean}{U61SliceRate} give the two rational brackets.
+\filelink{validation/dilation.py}{This independent computation} uses the outgoing matrix.}
+
+\beginpage{An infinite family · written proof}
+\topictitle{dilate}{06}{An exact factorization across positions}
+\compactsize
+The exceptional fractions $61/49$ and $4081/3841$ suggested a family. For $s\ge1$ put $T=4^s$ and
+\[
+ p_s=T^3-T+1,\qquad q_s=T^3-T^2+1,\qquad N_s(k)=N_{p_s,q_s}(k).
+\]
+These fractions are reduced since $p_s$ is 1 modulo both $T$ and $T-1$ and their product is $p_s-q_s$. If $k<3s$ then $p_s>4^k$ and $N_s(k)=0$.
+
+For $k\ge3s$ subtract 2 from every digit of $x,y$ to form binary coefficient polynomials $B,C$ in increasing order from the low bit. Put
+\[
+ E(z)=-2z^s-\sum_{i=s+1}^{2s-1}z^i+z^{2s}.
+\]
+As $E(4)=2\sum_{i=s}^{2s-1}4^i$, the equation $q_s x=p_s y$ says that the polynomial below vanishes at four.
+\[
+ (z^{3s}-z^{2s}+1)B-(z^{3s}-z^s+1)C+E(z)(1-z^k).
+\]
+In fact it vanishes identically. Before correction, coefficient $i$ is $B_i-C_i+C_{i-s}-B_{i-2s}+B_{i-3s}-C_{i-3s}$, with bits outside the word set to zero. This is in $[-3,3]$. On $[s,2s)$ and $[k+s,k+2s)$ the ranges shrink to $[-1,2]$ and $[-2,1]$. At $2s$ and $k+2s$ they are $[-2,2]$ and $[-1,1]$. The correction keeps all coefficients in $[-3,3]$. A first nonzero coefficient would survive reduction modulo four.
+
+\subtopic{Read one residue class at a time}
+For $0\le j<s$ let $m_j$ count positions $i<k$ with $i\equiv j\bmod s$, and set $j'=(j-k)\bmod s$. Extract those coefficients, replace $z^s$ by $t$ and renumber from zero. The correction becomes $E_j(t)-t^{m_j}E_{j'}(t)$, with $E_0=-2t+t^2$ and $E_j=-t$ otherwise. Evaluating at $t=4$ and restoring 2 to each bit gives $49x_j-61y_j=h_j-4^{m_j}h_{j'}$ where $h_j=8-E_j(4)$ is 0 for $j=0$ and 12 otherwise. The coefficient bound also proves the converse. Interleaving the independent choices gives
+\band{N_s(k)=\prod_{j=0}^{s-1}(A^{m_j})_{h_{j'},h_j}.}
+\proofmap{Written result. \filelink{validation/Dilation.md}{Complete proof and checks}. For $s=2$, $k=16$ the counts are 1 and 8, giving eight ratio pairs and 28 collisions in the slice.}
+
+\beginpage{The leading constant · written proof}
+\topictitle{constant}{07}{What the whole family contributes}
+\compactsize
+Let $D_k$ count the union of all slices $p_s/q_s$ from page 7. Normalize the matrix by $P_{ac}=A_{ac}v_c/(\lambda v_a)$. Its rows sum to one. The weights cancel in the product on page 7, because $j\mapsto j'$ permutes the indices. Thus
+\[
+ N_s(k)/\lambda^k=\prod_j(P^{m_j})_{h_{j'},h_j}.
+\]
+Every entry of $P^{13}$ is positive. For each column of $P^m$ the minimum increases weakly, the maximum decreases weakly and the gap contracts every 13 steps by a factor at most $1-2\min_{a,c}(P^{13})_{ac}<1$. The column converges geometrically to a constant $\pi_c$. Substitution in $\pi P=\pi$ gives
+\[
+ \pi_0=\left(6+4\lambda^5+\frac{2\lambda^4}{(\lambda-1)^2}\right)^{-1},
+ \qquad \pi_{12}=\frac{\pi_0\lambda^4}{(\lambda-1)^2}.
+\]
+For fixed $s$ its limit is $\pi_0\pi_{12}^{s-1}$. The graph gives $\theta=\max_{a,\ c\in\{0,12\}}(P^3)_{ac}<1$. Each nonempty case has $m_j\ge3$, so $N_s(k)\le\theta^s\lambda^k$.
+
+\subtopic{Overlaps cost exponentially less}
+Two different supporting ratios and the largest factor determine the whole collision. Hence at most $k^2 2^k$ entries are overcounted when summing the slices. Since $\lambda^2>2$ this error is negligible. Summing the geometric majorant, or first truncating at $s=\lfloor\sqrt{k}\rfloor$ and using the contraction on shorter indices, gives for some $\delta>0$
+\band{\frac{D_k}{\lambda^{2k}}=\frac{\pi_0^2}{2(1-\pi_{12}^2)}
+             +O\!\left(e^{-\delta\sqrt{k}}\right).}
+The leading constant is $0.00009004729643\ldots$. The family increases it by about $7.3\%$ over the single ratio $61/49$.
+
+\subtopic{A finite exclusion}
+An integer certificate covers all 5,100,019 reduced ratios with numerator at most 4096. Except for the first two dilations, every one has $N_{p,q}(k)\le (3/2)^k$. Adding all these slices changes neither the constant nor the stated error.
+\proofmap{\filelink{validation/Dilation.md}{Summation and error term} \quad
+\filelink{validation/Ratios.md}{Proof of the finite comparison} \quad
+\filelink{validation/ratios.py}{Rebuild the certificates}.}
+
+\beginpage{Upper bounds and the remaining problem}
+\topictitle{open}{08}{The gap that remains}
+\compactsize
+The general Lean bound costs $2\sqrt3$ per position. A written argument for all $b\ge4$ reduces this cost to $3.1526087212\ldots$. We give the mechanism for the original alphabet here. The linked appendices contain the full derivation and integer verifiers.
+
+\subtopic{Reveal four digits at different times}
+Write $\sigma U/X=1+P$ and $\eta V/X=1+Q$, choosing signs for congruence to 1 modulo four. Let $s,t$ be the exact powers of four dividing $P,Q$ and $\alpha,\beta$ their first nonzero residues after division. Set $F=PX$, $G=QX$ and $Z=PQX$. For two rows the elementary identity
+\[
+ \Delta Z=Q\Delta F+P'\Delta G-QP'\Delta X
+\]
+links four streams. Complement the bits of $U,V,W$ when their respective signs $\sigma,\eta,\sigma\eta$ are negative. In terms of the resulting bits define $f=u-x$, $g=v-x$, $z=w-u-v+x$ in each column. Translations cancel between rows. With earlier entries fixed, the next entries obey
+\[
+ z_j-\alpha g_{j-s}-\beta f_{j-t}+\alpha\beta x_{j-s-t}
+ \equiv r\pmod4
+\]
+for a residue $r$ determined by the history. A finite weighted count costs at most $\gamma=200/41$ per such step. Columns that cannot reach the next disclosure before the prefix ends have a smaller cost, at most $47/10$.
+
+\subtopic{Recover the ratio or finish the largest word}
+One bound finishes $X$ and chooses its divisor $p$. A second uses the spacing of candidate ratios after a longer prefix has been read. Combining these bounds according to the length of $p$ gives, for $b\ge4$,
+\[
+ C_k\ll_b(k+1)^3 T_k^{727/747}
+ \left((2\ph)^{727}(\gamma/4)^{20}\right)^{k/747}.
+\]
+For ternary alphabets a different local estimate gives the upper rate $\sqrt{37006/3347}<3.325127$.
+
+\subtopic{A precise next question for base four}
+Let $E_k$ count the collisions left when the dilations and ratios of reduced numerator at most 4096 are removed. A bound $\limsup E_k^{1/k}\le\lambda^2$ would establish the full root limit $\lambda^2$. A bound $E_k=o(\lambda^{2k})$ would also transfer the leading constant. Neither conclusion follows from the present estimates.
+\proofmap{\filelink{bounds/Staggered.md}{Staggered disclosures} \quad
+\filelink{bounds/Boundary.md}{Terminal weights} \quad
+\filelink{bounds/AllBases.md}{Composite bases} \quad
+\filelink{bounds/AllBasesBoundary.md}{Interpolation} \quad
+\filelink{formal/check.log}{Lean log}.}
+\label{endpage}
+\end{document}

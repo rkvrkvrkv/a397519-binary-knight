@@ -1,0 +1,104 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+PASS Base
+PASS Ratio
+PASS Tree
+PASS UBase
+PASS Divisors
+PASS Encode
+PASS UDigits
+PASS UPairs
+PASS Asymptotic
+PASS USum
+PASS UTrim
+PASS UDiff
+PASS UJoint
+PASS UShift
+PASS ULoss
+PASS UTau
+PASS UUnits
+PASS UOffset
+PASS UTail
+PASS UCount
+PASS UPrefix
+PASS UFibonacci
+PASS UCarry
+PASS UEquiv
+PASS URatioPairs
+PASS UBound
+PASS U61Graph
+Interrupted process, retrying -o
+Interrupted process, retrying -o
+PASS URate
+PASS URateCuts
+PASS U61Pairs
+PASS UUpper61
+PASS UBinary
+PASS UBridge
+PASS UFixed
+PASS UMain
+PASS UZeroRate
+PASS U61SliceRate
+PASS UFixedFamily
+PASS UFixedRate
+PASS UVarying
+'DP.Gen.mem_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.words_length' depends on axioms: [propext, Quot.sound]
+'DP.Gen.mem_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.pairs_length' depends on axioms: [propext, Quot.sound]
+'DP.Gen.four_le_eight_table' depends on axioms: [propext, Quot.sound]
+'DP.Gen.mem_collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.collisions_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.loss_le_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.ambiguous_le_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.comparison_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Comparison.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.same_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.growth_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.ZeroRate.golden_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.ZeroRate.square_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.ZeroRate.collision_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Rate.numerical_all_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Rate.beyond_nine_fourths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.collision_rate_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.collision_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.collision_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.little_o' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.almost_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.loss_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Rate.collision_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.untrim_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.joint_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Offset.resolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.tail_codes_fib' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Binary.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Binary.positive_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Binary.loss_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Fixed.collisions_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Fixed.pairs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Fixed.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Fixed.varying_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Fixed.varying_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Fixed.singleton_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.RatioPairs.eq_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Rate.ratioCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Rate.ratio_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Rate.ratio_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Rate.ratio_numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Rate.ratioCollisions_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Rate.ratioCount_le_collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Rate.slice_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Rate.slice_numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Gen.Rate.slice_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 48 dependency checks
+PASS: negative control rejected 0 = 1 by rfl
+replayed DP.Gen.collision_rate_uniform
+replayed DP.Gen.collision_finite
+replayed DP.Gen.almost_all
+replayed DP.Gen.growth_cuts
+replayed DP.Gen.Rate.numerical_all_three
+replayed DP.Gen.ZeroRate.golden_lower
+replayed DP.Gen.Rate.slice_bracket
+replayed DP.Gen.Fixed.sharp
+replayed DP.Gen.Fixed.varying_sharp
+replayed DP.Gen.Binary.rate
+OK: 1321 safe declarations in 40 modules over Init

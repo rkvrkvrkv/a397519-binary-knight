@@ -1,0 +1,14 @@
+b=3..24 all local tests: 4873 coefficient pairs, 91639 weighted branches, 330 carry transitions
+alphabets and lengths: 2280
+carry: 678
+negative ratio sign: 1773
+nodes: 129653
+nontrivial digit-gap gcd: 13224
+nontrivial node comparisons: 188823
+nonunit top: 13860
+one nonzero derivative: 41232
+ordered middle choices: 41815
+products: 10386150
+steps: 318476
+tested delayed steps: 267037
+two nonzero derivatives: 583

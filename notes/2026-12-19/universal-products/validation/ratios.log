@@ -1,0 +1,14 @@
+Reduced ratios p/q with 1 <= q < p <= 4096
+reduced ratios: 5100019
+outside open digit interval: 3400015
+even numerator or denominator: 1133521
+graphs tested: 566483
+positive certificates: 15516
+certified states: 547456
+largest certified graph: 632
+maximum certificate entry: 48
+maximum iterations: 157
+no positive-length return: 550965
+exceptional graphs: 2
+61/49: 12 states, lower certificate 1506/1000
+4081/3841: 144 states, labelled interleaving isomorphism verified
