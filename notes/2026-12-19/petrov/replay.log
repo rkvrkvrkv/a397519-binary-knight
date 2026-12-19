@@ -1,0 +1,9 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Petrov.simultaneous_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Python 3.12.16
+upstream example 10 x 15: 64 disjoint swaps, 22 fixed slots, every owner verified
+n=3 k=0..8: 24310 multisets, 5938 unit imbalance, matching sizes {0: 1048, 1: 4890}, 10828 matching/subset tests
+n=4 k=0..7: 245157 multisets, 51955 unit imbalance, matching sizes {0: 4063, 1: 35172, 2: 12720}, 176167 matching/subset tests
+10 x 15 bottleneck: 32768 orientations, 18024 different changes, 3840 pairing/subset tests. All 120 pass singles, 84 pass all subsets.
+Bad pairing i -> i+5 cannot switch {0,1}. Good matching [(0, 7), (1, 8), (2, 5), (3, 6), (4, 9)]
+Cut tests and subset-sum results agree on every tested pairing. OK

@@ -1,0 +1,37 @@
+Checked 273 product equalities. 51 disjoint grids force at least 107 deletions.
+Complete enumeration agrees. Removing the listed 107 words suffices.
+Maximum multiplicative Sidon size at length 15 = 32661.
+fixtures: 12 ternary square collisions and base-four obstruction k=16..18
+fixtures: 3 children attained, extra precision needed for U in base 6
+grid b=3..12, k=1..8, all two-digit alphabets
+{'alphabets and lengths': 2280, 'ambiguous q prefixes': 0, 'buckets': 7079, 'collisions': 20908, 'nonunit rows': 504, 'products with repetition': 10386150, 'square conflicts': 1, 'tail splits': 11197, 'three-child nodes': 0}
+b=3, digits=0,1, k=8: C=225, max r=4
+b=3, digits=1,2, k=8: C=84, max r=2
+b=4, digits=2,3, k=7: C=1, max r=2
+b=4, digits=2,3, k=10: C=19, max r=2
+b=6, digits=2,3, k=8: C=78, max r=4
+checks passed
+{
+  "cases": 2280,
+  "unordered_pairs": 10386150,
+  "loss": 18748,
+  "collisions": 20908,
+  "square_collisions": 1,
+  "small_ratio_witnesses": 24728,
+  "ratios_checked": 16575,
+  "solutions": 40296,
+  "comparisons": 41815,
+  "splits": 23721,
+  "stripped_ratios": 12510,
+  "denominator_checks": 14559
+}
+k words collisions components max_edges deleted max_Sidon
+7 128 1 1 1 1 127
+8 256 3 2 2 2 254
+9 512 4 2 3 3 509
+10 1024 19 7 9 13 1011
+11 2048 21 7 8 12 2036
+12 4096 58 10 42 29 4067
+13 8192 68 14 16 30 8162
+14 16384 239 26 89 79 16305
+15 32768 273 45 68 107 32661

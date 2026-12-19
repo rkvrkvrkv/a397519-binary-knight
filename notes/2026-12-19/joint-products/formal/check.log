@@ -1,0 +1,60 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+PASS Base
+PASS Ratio
+PASS Divisors
+PASS Asymptotic
+PASS Conditions
+PASS Digits
+PASS Units
+PASS Row
+PASS Tree
+PASS Shift
+PASS Encode
+PASS Prefix
+PASS Tail
+PASS Joint
+PASS Reduction
+PASS Bound
+PASS Pairs
+PASS Loss
+PASS CollisionCount
+PASS Main
+PASS NoSquare
+PASS Square
+PASS ZeroAlpha
+PASS Ternary
+'DP.collision_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.loss_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.little_o' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.almost_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.mem_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.mem_collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.pairs_length' depends on axioms: [propext, Quot.sound]
+'DP.mem_distinctProducts' depends on axioms: [propext, Quot.sound]
+'DP.hasAlternative_iff' depends on axioms: [propext, Quot.sound]
+'DP.ambiguous_le_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.loss_le_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Digital.gap_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Digital.no_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Digital.allowed_iff_word' depends on axioms: [propext, Quot.sound]
+'DP.Digital.base_three_example' depends on axioms: [propext, Quot.sound]
+'DP.collision_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.squareCount_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.fourCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Digital.square_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.Digital.ternary_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.pairs_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.collisions_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DP.distinctProducts_nodup' depends on axioms: [propext, Quot.sound]
+'DP.collision_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 24 dependency checks
+PASS: negative control rejected 0 = 1 by rfl
+replayed DP.collision_rate
+replayed DP.loss_rate
+replayed DP.almost_all
+replayed DP.little_o
+replayed DP.Digital.no_square
+replayed DP.squareCount_zero
+replayed DP.Digital.square_classification
+replayed DP.Digital.ternary_family
+OK: 539 safe declarations in 24 modules over Init

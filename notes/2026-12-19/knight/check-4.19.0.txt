@@ -1,0 +1,26 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+SingleZero.lean: OK
+Building SingleZero.lean
+'Knight.shannon_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knight.from_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knight.unique' depends on axioms: [propext, Quot.sound]
+'Knight.exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knight.single_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knight.shannon_single_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Shield.lean
+'Knight.Shield.geometry' depends on axioms: [propext, Quot.sound]
+'Knight.Shield.first_iff_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knight.Shield.index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knight.Shield.windows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knight.Shield.witnesses_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Neighbours.lean
+'Knight.Shield.neighbours' depends on axioms: [propext, Quot.sound]
+'Knight.Shield.shannon_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Packing.lean
+'Knight.Shield.packed_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knight.Shield.power_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knight.Shield.shannon_power_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knight.Shield.predecessor_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knight.Shield.power_predecessors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Negative control passed. Lean rejected the false equality.
+Clean build and dependency checks passed.

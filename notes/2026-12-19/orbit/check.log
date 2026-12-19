@@ -1,0 +1,17 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Overlap.share_restrict' depends on axioms: [propext, Quot.sound]
+'Overlap.rho_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.rho_constant' depends on axioms: [propext, Quot.sound]
+'Overlap.gap_identity' depends on axioms: [propext, Quot.sound]
+'Overlap.corrected_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.fractional_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.cutoff_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Examples.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Examples.union_success' depends on axioms: [propext]
+'Overlap.Examples.pair_success' depends on axioms: [propext]
+'Overlap.Examples.bad_cover' does not depend on any axioms
+'Overlap.Examples.corrected_tight' does not depend on any axioms
+'Overlap.Examples.coefficient_sharp' depends on axioms: [propext, Quot.sound]
+14 dependency checks passed.
+The deliberately false ML score 2521 was rejected.

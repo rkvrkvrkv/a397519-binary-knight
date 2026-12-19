@@ -1,8 +1,18 @@
 # Shannon’s binary knight (OEIS A397519)
 
-Kirill Romashov · Updated 18 December 2026 · Research notes for independent review
+Kirill Romashov · Updated 19 December 2026 · Research notes for independent review
 
 Scott R. Shannon’s binary knight takes the smallest unused nonnegative integer whose right-aligned binary expansion places no two zero cells a chess knight’s move apart. Whether every nonnegative integer appears remains open. [OEIS A397519](https://oeis.org/A397519)
+
+## Counting two digits at once · 19 December 2026
+
+[Article (PDF)](notes/2026-12-19/joint-products/Digit-Products-III.pdf) · [Proof and code](notes/2026-12-19/joint-products/) · [Lean 4](notes/2026-12-19/joint-products/formal/Main.lean) · [Kernel replay](notes/2026-12-19/joint-products/formal/check.log) · [Пять историй по-русски](https://romashov-math.ruezhik.chatgpt.site/kirusha/)
+
+**Base four, digits 2 and 3.** Almost every unordered pair is uniquely determined by its product, including squares. The formal proof answers [question #3](https://github.com/rkvrkvrkv/a397519-binary-knight/issues/3) and gives $\limsup C_k^{1/k}\le 2\sqrt3$ for the number of collisions. Counting two digits together removes at least one of the four possible choices at each joint step. The general-base rate is a written argument for independent review. An [addendum](notes/2026-12-19/joint-products/Addendum.md) gives an explicit uniform bound.
+
+**All two-digit alphabets in bases at least three.** The [classification in Lean](notes/2026-12-19/joint-products/formal/ZeroAlpha.lean) shows that three different words of the same length can form a geometric progression only for ternary digits 1 and 2. That exception occurs at [every positive multiple of length eight](notes/2026-12-19/joint-products/formal/Ternary.lean).
+
+An [integer certificate](notes/2026-12-19/joint-products/certify.py) proves the exact maximum multiplicative Sidon size 32,661 for the original alphabet at length 15. Companion Lean notes cover [powers of two in A397519](notes/2026-12-19/knight/), [fractional covers of codes](notes/2026-12-19/orbit/) and [simultaneous switches](notes/2026-12-19/petrov/). The full permutation and balls conjectures remain open.
 
 ## A Lean 4 proof for 2ʳ − 3 · 15 December 2026
 
@@ -22,7 +32,7 @@ $$
 0\le \binom{N+1}{2}-|A_k A_k|\le (2\sqrt{2\varphi})^k\exp(o(k))=o(4^k).
 $$
 
-For base four and digits 2 and 3, two programs agree on every ambiguous pair through $k=21$. Page 5 gives an application to sums of random multiplicative functions. This is a working proof for independent review. The new upper bound has no Lean formalization.
+For base four and digits 2 and 3, two programs agree on every ambiguous pair through $k=21$. Page 5 gives an application to sums of random multiplicative functions. This is a working proof for independent review. The 19 December note improves the bound and supplies a formal proof for the original alphabet.
 
 ## Product collisions in a two-digit Cantor set · 15 December 2026
 

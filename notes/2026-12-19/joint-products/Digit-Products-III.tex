@@ -1,0 +1,494 @@
+% Counting two digits at once in a multiplication table
+% Digit products III | Kirill Romashov research project | 19 December 2026
+% Build with a standard TeX Live installation. Run this command twice.
+% pdflatex -halt-on-error -interaction=nonstopmode Digit-Products-III.tex
+% This source is standalone. It needs no external images or data files.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{array,booktabs}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{172F46}
+\definecolor{ink}{HTML}{15212C}
+\definecolor{accent}{HTML}{006660}
+\definecolor{mist}{HTML}{E8F4F1}
+\definecolor{muted}{HTML}{485F73}
+\definecolor{rulegray}{HTML}{BACCD1}
+\definecolor{warm}{HTML}{8B3B19}
+\definecolor{pale}{HTML}{FAF0E7}
+\hypersetup{
+  pdftitle={Counting two digits at once in a multiplication table},
+  pdfauthor={Kirill Romashov research project},
+  pdfsubject={Digit products III. A working note for independent review},
+  pdfkeywords={restricted digits, multiplicative energy, multiplicative Sidon sets, Lean},
+  colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,
+  pdfdisplaydoctitle=true,pdfstartview=FitH}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.4pt plus 0.6pt minus 0.8pt}
+\setlength{\emergencystretch}{14pt}
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+\newcommand{\running}{}
+\newcommand{\folio}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{muted}#1}}
+\newcommand{\strap}[1]{{\sffamily\fontsize{9.5}{12}\selectfont\color{accent}\bfseries #1}}
+\newcommand{\hairline}{\noindent\textcolor{rulegray}{\rule{\linewidth}{0.55pt}}\par}
+\newcommand{\footerleft}{\folio{Kirill Romashov research project\quad/\quad 19 December 2026}}
+\newcommand{\footerright}{\folio{\textbf{\thepage}\;\,/\;\,\pageref*{endpage}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\hyperlink{front}{\strap{DIGIT PRODUCTS\enspace/\enspace III}}}
+\fancyhead[R]{\folio{\running}}
+\fancyfoot[L]{\footerleft}
+\fancyfoot[R]{\footerright}
+\renewcommand{\headrule}{\color{rulegray}\hrule height 0.55pt width\headwidth}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\newcommand{\readsize}{\fontsize{11.55}{15.45}\selectfont}
+\newcommand{\compactsize}{\fontsize{11}{14.25}\selectfont\setlength{\parskip}{5.3pt}}
+\newcommand{\beginpage}[1]{\clearpage\renewcommand{\running}{#1}\readsize}
+\newcommand{\topictitle}[3]{%
+  \par\hypertarget{#1}{}\pdfbookmark[1]{#2 #3}{bm.#1}%
+  {\sffamily\bfseries\fontsize{17.2}{20.8}\selectfont
+    \color{accent}#2\hspace{0.6em}\color{navy}#3\par}\vspace{3pt}}
+\newcommand{\subtopic}[1]{\par\vspace{5pt}%
+  {\sffamily\bfseries\fontsize{13.4}{16}\selectfont\color{navy}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textcolor{navy}{\textbf{#1}}}
+\newcommand{\band}[1]{%
+  \par\begingroup\setlength{\fboxsep}{10pt}%
+  \noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+  \centering\color{accent}\large $\displaystyle #1$}}\par\endgroup}
+\newcommand{\digits}[3]{\texttt{#1\textcolor{accent}{\textbf{#2}}#3}}
+\newcommand{\celltitle}[1]{\textcolor{navy}{\sffamily\bfseries#1}}
+
+\begin{document}
+\color{ink}\thispagestyle{start}\readsize
+\hypertarget{front}{}\pdfbookmark[0]{Digit products III}{bm.front}
+\strap{DIGIT PRODUCTS\enspace/\enspace III}\hfill\folio{Working note for independent review}
+\par\vspace{5pt}
+{\fontsize{28}{31.5}\selectfont\bfseries\color{navy}
+Counting two digits at once\\in a multiplication table\par}
+\vspace{2pt}
+{\sffamily\fontsize{11}{14}\selectfont\color{muted}Kirill Romashov research project\enspace / \enspace 19 December 2026\par}
+\hairline
+\pdfbookmark[1]{Result}{bm.result}
+\subtopic{Result}
+
+Fix an integer \(k\ge1\), a base \(b\ge 3\) and two digits \(0\le d<e<b\). Let \(A_k\) consist of positive integers with exactly \(k\) base-\(b\) digits drawn from \(\{d,e\}\), with no leading zero. Write \(N=|A_k|\), either \(2^k\) or \(2^{k-1}\). Let \(r(z)\) count \lead{unordered} pairs with product \(z\), including squares. Put
+
+\[
+C_k=\sum_z\binom{r(z)}2,\qquad T_k=\max_{1\le x<b^k}\tau(x),
+\]
+
+where \(\tau\) counts the positive divisors. We obtain the following bound.
+
+\band{C_k \ll_b T_k\,\tau(b^k)\,(2\sqrt 3)^k=(2\sqrt 3)^k\exp(o(k)).}
+
+The implied constant depends only on the base. This reduces the earlier exponential base \(2\sqrt{2\varphi}=3.59781\ldots\), with \(\varphi=(1+\sqrt5)/2\), to \(2\sqrt 3=3.46410\ldots\). The proportion of pairs with a second representation is at most \((\sqrt3/2)^k\exp(o(k))\). Indeed, at most \(2C_k\) pairs have this property. Also \(0\le\binom{N+1}{2}-|A_kA_k|\le C_k\).
+
+The key is to count two choices together. After grouping by the largest word and two signs, two free digits offer four combinations. The product identity allows at most \lead{three}. A separate delayed constraint controls the positions left over when one word has already been determined.
+
+The \hyperlink{addendum}{written addendum on page 10} sharpens the bound to
+\(C_k<33\,T_k(2\sqrt3)^k\) for every \(k\ge1\) and gives a certificate for the exact deletion count at length 15.
+\vfill
+\subtopic{Scope of the formal proof}
+{\fontsize{10.7}{14}\selectfont
+In base four with digits \(2,3\), the companion Lean 4 proof gives
+\(\limsup_{k\to\infty} C_k^{1/k}\le 2\sqrt3\) in rational form
+(\texttt{DP.collision\_rate}). It proves that the loss of distinct products is
+\(o(4^k)\) and that the proportion of unordered pairs with a second
+representation tends to zero (\texttt{DP.little\_o}, \texttt{DP.almost\_all}).
+For Section~6, Lean proves both the classification of alphabets admitting a square collision and the infinite ternary family
+(\texttt{DP.Digital.square\_classification}, \texttt{DP.Digital.ternary\_family}). The collision bound for all bases is a written argument independent of the finite checks.\par}
+\hairline
+{\fontsize{10.3}{13.5}\selectfont\color{muted}
+Kirill Romashov posed and directed the project. OpenAI's ChatGPT developed the arguments, code and exposition. This note extends the
+\href{https://github.com/rkvrkvrkv/a397519-binary-knight/tree/c6a2a42abbf491c2f10ffb29160d2461326106a2/notes/2026-12-18/digit-products}{18 December manuscript}. No priority claim is made.\par}
+\vspace{4pt}
+{\small\sffamily
+\hyperlink{orientation}{Proof, pp.\ 2--5}\hfill
+\hyperlink{square}{Squares, p.\ 6}\hfill
+\hyperlink{sidon}{Sidon sets, pp.\ 7--8}\hfill
+\hyperlink{reproduce}{Checks and sources, p.\ 9}\par}
+
+\beginpage{Proof of the collision bound}
+\topictitle{orientation}{1}{Normalization and orientation}
+
+For \(d>0\) leave the words unchanged. If \(d=0\), divide each word by \(e\) and remove its trailing base-\(b\) zeros. The resulting word uses digits \(0,1\) and ends in 1. Knowing \(k\) and the new length recovers the original. In an equality of two products, the total number of stripped zeros on both sides agrees since the trimmed factors are units modulo \(b\). Thus every original collision maps injectively to a collision among the new words.
+
+Let \(\ell\le k\) be the length of the largest resulting word, and pad the other words on the left with zeros when trimming was necessary. We now have four length-\(\ell\) strings in the same alphabet \(\{d_0,d_0+g\}\), with \(d_0=d,g=e-d\) for \(d>0\) and \(d_0=0,g=1\) in the trimmed case. None is divisible by \(b\).
+
+Write the equality as \(XW=UV\), where \(X\) is largest. Distinct representations cannot share a factor, so \(X>\max(U,V)\ge\min(U,V)>W\). The middle words can be equal. Orient them to minimize the reduced numerator of \(X/U\), breaking ties deterministically. Write
+
+\[
+X=pa,\qquad U=qa,\qquad V=pc,\qquad W=qc,\qquad (p,q)=1.
+\]
+
+Here \(p>q\) and \(a>c\). The other numerator is \(a/\gcd(a,c)\), so \(p\le a\) and \(p^2\le X<b^\ell\). Let \(n\) be the number of digits of \(p\) and set \(m=\ell+1-n\). Then \(1\le n\le m\).
+
+Two different words differ by \(g b^i u\) with \(u\equiv\pm1\pmod b\), where \(i\) is the first differing position from the right, numbered from zero. Use this fact in
+
+\[
+\frac{q}{p}=\frac{U-W}{X-V},\qquad \frac ca=\frac{V-W}{X-U}.
+\]
+
+In either fraction a nonzero difference between the two powers of \(b\) would make the reduced numerator or denominator divisible by \(b\), which is impossible since it divides a word. The remaining factors are units modulo \(b\). Consequently \(p,q\) and both terms of the \lead{reduced} fraction \(c/a\) are units modulo \(b\). Their ratios satisfy \(q/p\equiv\sigma\) and \(c/a\equiv\tau_0\pmod b\) with \(\sigma,\tau_0\in\{-1,1\}\). This argument works for composite bases.
+
+Fix \(X,p,\sigma,\tau_0\) and the largest \(s\) with \(b^s\mid q-\sigma p\). We have \(1\le s\le n\), since \(0<|q-\sigma p|<2b^n\). We count the remaining choices in this group.
+
+\vfill
+\subtopic{The three counts for a fixed group}
+\begingroup\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+\celltitle{Step} & \celltitle{What is determined} & \celltitle{Upper bound}\\
+\midrule
+\hyperlink{children}{Section 2} & First \(n\) digits of \(U,V\) from the right & \(2^s 3^{n-s}\)\\
+\hyperlink{nonunit}{Section 3} & Reduced numerator \(q\) of \(U/X\) & \(2^h\)\\
+\hyperlink{remaining}{Section 4} & Remaining \(m-n\) digits for \(V\bmod b^m\) &
+\((\sqrt3)^{m-n}(2/\sqrt3)^s\)\\
+\bottomrule
+\end{tabular*}
+\par\endgroup
+{\small\color{muted}Here \(h\) measures the additional precision needed when \(X\) is a nonunit modulo \(b\). Section 3 defines \(h\) and bounds its cost after summation.\par}
+
+\beginpage{Proof of the collision bound}
+\topictitle{children}{2}{At most three children}
+
+Read the bottom \(n\) positions of \(U,V\) together. Their first \(s\) positions give at most \(2^s\) possibilities since \(U\equiv\sigma X\pmod{b^s}\). At any position \(i\), compare two continuations of a common lower prefix, using primes for the second continuation. The exact identity is
+
+\[
+W-W'=(V/X)(U-U')+(U'/X)(V-V').
+\]
+
+Both fractional coefficients have denominators coprime to \(b\) after reduction. Divide by \(g\) and clear these denominators. This shows that \((W-W')/g\) is divisible by \(b^i\), so the lower \(i\) digits of \(W,W'\) agree. For a word \(Y\) write \(y_i\) for its digit normalized to 0 or 1 by subtracting \(d_0\) and dividing by \(g\). Reducing the divided identity one position further gives
+
+\[
+w_i-w_i'\equiv\tau_0(u_i-u_i')+\sigma(v_i-v_i')\pmod b.
+\]
+
+Thus \(w_i\) is an affine function modulo \(b\) of the two new bits. On the full binary square the right side, up to translation, assumes three distinct residues since \(b\ge3\). Only two residues are available for \(w_i\). Hence at most three children occur. There are at most \(2^s3^{n-s}\) joint prefixes.
+
+\subtopic{A sharp local example}
+In the trimmed alphabet \(\{0,1\}\) with \(b=4\), set \(p=257\), \(a=65537\), \(q\in\{5,21\}\), \(c\in\{1,17\}\). The first two low positions of \(U,V\) are fixed. At position 2 three combinations work. The fourth gives \(W=21\cdot17=357\), whose digit at position 2 is 2. Padding the \emph{right} of each trimmed word to length 13 recovers valid original equalities for all three choices.
+
+Here \(a\equiv p\equiv1\pmod{4^3}\), so the three low digits of \(U=aq\) and \(V=pc\) are those of \(q\) and \(c\), respectively. The two choices of \(q\) toggle \(u_2\), and the two choices of \(c\) toggle \(v_2\). Explicitly,
+\[
+q=5+16u_2,\qquad c=1+16v_2,\qquad
+qc\equiv5+16(u_2+v_2)\pmod{64}.
+\]
+\vfill
+\subtopic{Four candidate values of \(W=qc\)}
+The table shows \(W\) in decimal and in base four. The base-four strings are padded on the left to expose the digit at position 2 in each cell.
+\begingroup
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.6}
+\begin{center}
+\begin{tabular}{@{}r>{\centering\arraybackslash}m{42mm}>{\centering\arraybackslash}m{42mm}}
+\toprule
+ & \(c=1\) & \(c=17\)\\
+\midrule
+\(q=5\) &
+\cellcolor{mist}\(5=(\digits{00}{0}{11})_4\)&
+\cellcolor{mist}\(85=(\digits{01}{1}{11})_4\)\\
+\(q=21\) &
+\cellcolor{mist}\(21=(\digits{00}{1}{11})_4\)&
+\cellcolor{pale}\(357=(\texttt{11\textcolor{warm}{\textbf{2}}11})_4\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\endgroup
+{\small\color{muted}In order by rows the highlighted digits are \(0,1,1,2\). The alphabet rules out the lower-right entry. Thus the local bound of three is attained.\par}
+
+\beginpage{Proof of the collision bound}
+\topictitle{nonunit}{3}{The possible cost of a nonunit}
+
+Set \(D=\gcd(X,b^\ell)\) and let \(h\) be least with \(D\mid b^h\), so \(0\le h\le \ell\). For one joint prefix there are at most \(2^h\) choices of \(q\). In fact, a further \(h\) digits of \(U\) determine it. If \(n+h\le \ell\) and two such longer prefixes agree, then \(b^{n+h}\mid X(q-q')\) because \(pU=Xq\). As \(\gcd(X,b^{n+h})\mid D\mid b^h\), we get \(b^n\mid q-q'\) and hence \(q=q'\). When \(n+h>\ell\), reading the entire word suffices.
+
+\subtopic{Summing over the common divisor}
+This cost cancels on summing over \(X\). Choose \(J=0\) if \(g=1\), and \(J=g\) otherwise. For any fixed \(D\), two distinct possible \(X\) first differing at \(i\) satisfy \(D\mid g b^i\), by the difference property and \(D\mid b^\ell\). Now \(\gcd(D,g)\mid b^J\) since all its prime factors divide \(b\) and each exponent is at most \(g\). To make the cancellation explicit, write \(D_0=\gcd(D,g)\). Then
+\[
+  \frac{D}{D_0}\mid b^i,\qquad D_0\mid b^J
+  \quad\Longrightarrow\quad D\mid b^{i+J}
+  \quad\Longrightarrow\quad i\ge h-J.
+\]
+Thus all the words in one class share the bottom \(\max(0,h-J)\) digits. Each of the remaining positions has at most two choices. Consequently
+
+\[
+\sum_{X:\gcd(X,b^\ell)=D} 2^h\le 2^{\ell-\max(0,h-J)}\,2^h\le 2^{\ell+J}.
+\]
+
+There are at most \(\tau(b^\ell)\) choices of \(D\). For base four with digits 2 and 3 only \(D=1,2\) occur.
+
+\subtopic{Why the correction matters}
+Take base six, digits 1 and 3, \(X=992205\), \(p=85\), \(a=11673\). Both \(q=29\) and \(q=77\) give valid words \(U=aq\) with identical bottom three digits. Here \(D=9\) and \(h=2\). Five digits distinguish them. This tests the prefix implication in isolation, without requiring the existence of \(V,W\).
+
+\vfill
+\subtopic{How much of the word must we read?}
+The numerator \(p=85=(221)_6\) has \(n=3\) digits. For the two candidate values of \(q\) the resulting words are as follows.
+\begingroup
+\renewcommand{\arraystretch}{1.45}
+\begin{center}
+\begin{tabular*}{0.92\linewidth}{@{\extracolsep{\fill}}rrcrr@{}}
+\toprule
+\(q\) & \(U=aq\) & \celltitle{Base-six word} & \celltitle{Last 3 digits} & \celltitle{Last 5 digits}\\
+\midrule
+29 & \(338{,}517\) & \digits{111}{31}{113} & \texttt{113} & \digits{}{31}{113}\\
+77 & \(898{,}821\) & \digits{311}{33}{113} & \texttt{113} & \digits{}{33}{113}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\endgroup
+{\small\color{muted}The highlighted two positions are the additional \(h\) digits covered by the bound. Here the fourth digit from the right already separates the two candidates. The bound gives sufficient precision and need not be minimal for each pair.\par}
+
+\beginpage{Proof of the collision bound}
+\fontsize{11.2}{14.8}\selectfont
+\topictitle{remaining}{4}{The remaining digits}
+
+Fix a joint prefix and one \(q\). The bottom \(m\) digits of \(V\) determine \(c\), since \(p\) is a unit modulo \(b\) and \(0<c<b^{\ell+1-n}=b^m\). We only have to encode \(r=m-n\) more positions.
+
+Put \(z_j=w_j-\sigma v_j\). For any two different continuations,
+
+\[
+p\sum_j(z_j-z_j') b^j=(q-\sigma p)\sum_j(v_j-v_j')b^j .
+\]
+
+If the first difference of \(v\) is at \(i\), the first difference of \(z\) is exactly at \(i+s\). Indeed, after removing \(b^i\) the last sum is a unit modulo \(b\), and each nonzero coefficient difference on the left has magnitude at most 2, strictly below \(b\).
+
+Consider the tree of extendible prefixes of these \(r\) digits. At a split at \(i\), two continuations within a child first differ later than \(i\), if at all. Thus each child has a fixed value of \(z_{i+s}\), and comparing across children shows that these two values differ. Only the middle of the three possible values permits both digits \(v_{i+s}\). Choose a child which forces the later digit and assign that edge label 1. Assign the other edge label 0. Label any sole child 0. These labels reconstruct a path and no two 1s can be \(s\) apart.
+
+Within each residue class modulo \(s\), pair consecutive positions disjointly from the beginning. There are \(j\le s\) unmatched positions in total. Each pair allows at most three patterns. Thus the tail has at most
+
+\[
+3^{(r-j)/2}2^j\le (\sqrt3)^r(2/\sqrt3)^s
+\]
+
+possibilities. This deliberately uses only disjoint pairs of constraints, avoiding any asymptotic estimate for Fibonacci numbers.
+
+\vspace{7pt}
+\topictitle{summation}{5}{Summation}
+
+For fixed \(X,p,\sigma,\tau_0,s\) the preceding three counts multiply to at most
+
+\[
+2^s3^{n-s}\,2^h\,(\sqrt3)^{m-n}(2/\sqrt3)^s
+=2^h(\sqrt3)^{\ell+1}\left(\frac{4}{3\sqrt3}\right)^s.
+\]
+
+The delay weights sum to a constant since
+\[
+\sum_{s=1}^{\infty}\left(\frac{4}{3\sqrt3}\right)^s=\frac{4}{3\sqrt3-4}.
+\] There are four sign choices and at most \(T_k\) divisors \(p\) of \(X\). By Section 3, the contribution for each \(\ell\) is bounded by
+
+\[
+4\sqrt3\cdot 2^J\cdot\frac{4}{3\sqrt3-4}
+\;T_k\,\tau(b^\ell)\,(2\sqrt3)^\ell.
+\]
+
+Sum the geometric series over \(1\le \ell\le k\) and use \(\tau(b^\ell)\le\tau(b^k)\). Finally \(\tau(b^k)\) grows at most polynomially in \(k\) for fixed \(b\), and \(T_k=\exp(o(k))\). For the latter, for any \(\epsilon>0\) and prime \(P\ge2^{1/\epsilon}\) we have \(j+1\le P^{\epsilon j}\). The finitely many smaller primes contribute a bounded product of suprema of \((j+1)/P^{\epsilon j}\). This gives \(\tau(x)\ll_\epsilon x^\epsilon\) and completes the proof.
+
+\beginpage{Geometric progressions and multiplicative energy}
+\fontsize{11.35}{15.15}\selectfont
+\topictitle{square}{6}{Which alphabets admit a square collision?}
+
+\lead{Proposition.} Among all bases \(b\ge3\) and two-digit alphabets, only base three with digits 1 and 2 admits a nonconstant geometric progression of three words of the same length. In that alphabet such progressions occur for infinitely many lengths.
+
+\lead{Bases at least four.} Suppose \(X>Y>Z\) belong to the original \(A_k\) and \(XZ=Y^2\). The ratio of their gaps is
+
+\[
+\frac{X-Y}{Y-Z}=\frac YZ=\sqrt{X/Z}>1.
+\]
+
+This time use the \lead{highest} differing position. For a difference of two words with highest differing position \(t\), its absolute value \(\Delta\) satisfies
+
+\[
+\frac{(e-d)(b-2)b^t}{b-1}<\Delta<\frac{(e-d)b^{t+1}}{b-1}.
+\]
+
+Indeed the leading contribution is \((e-d)b^t\) and the remaining digits contribute at most \((e-d)(b^t-1)/(b-1)\) in absolute value. Let \(t\) be this position for \(X,Y\) and \(u\) for \(Y,Z\). They cannot coincide, as the same digit of \(Y\) would have to be \(d\) in \(X>Y\) and \(e\) in \(Y>Z\). The bounds and \(X-Y>Y-Z\) therefore imply \(t>u\). Dividing the lower bound for \(X-Y\) by the upper bound for \(Y-Z\) gives a ratio strictly greater than \((b-2)b^{t-u-1}\ge b-2\). But \(X/Z<b\) by equal length, and \(\sqrt b\le b-2\) for \(b\ge4\). This is a contradiction.
+
+\lead{Any alphabet containing zero.} Apply Section~1 to \(XZ=Y^2\). The three trimmed factors, still distinct, use bits 0 and 1 and are all 1 modulo \(b\). Retain the names \(X,Y,Z\) for them. Let \(i\) be the lowest position where their bits are not all equal, padding on the left if necessary. Divide \(Z(X-Y)=Y(Y-Z)\) by \(b^i\) and reduce modulo \(b\). This gives \(x_i+z_i\equiv 2y_i\pmod b\). Since these are binary digits and \(b\ge3\), the equality is exact and all three bits agree. This is impossible.
+
+\lead{The exception.} In base three,
+
+\[
+\begin{aligned}
+(11121121)_3\,(21111211)_3 &= (12212222)_3^2,\\
+3364\cdot5476 &=4292^2=18{,}421{,}264.
+\end{aligned}
+\]
+
+Repeating each eight-digit block \(j\) times multiplies each factor by the same \(\sum_{a=0}^{j-1}3^{8a}\). This gives a collision at every length \(8j\) for \(j\ge1\).
+
+\lead{Energy identity.} Let \(C^{(3)}\) count collisions using three distinct words and \(C^{(4)}\) those using four, so \(C_k=C^{(3)}+C^{(4)}\). The ordered count \(E_\times=\#\{(x,y,u,v)\in A_k^4:xy=uv\}\) satisfies
+
+\[
+E_\times=2N^2-N+8C_k-4C^{(3)}.
+\]
+
+Equal unordered pairs contribute \(2N^2-N\). Two different representations give eight ordered comparisons, or four if one representation is a square. Thus outside the exceptional alphabet we have the exact identity \(E_\times=2N^2-N+8C_k\).
+
+\beginpage{Multiplicative Sidon sets}
+\topictitle{sidon}{7}{Extracting a large multiplicative Sidon subset}
+
+A multiplicative Sidon set has distinct products for all unordered pairs, including squares. Select each word independently with probability \(\theta\). A collision uses four different words unless one pair is a square. We have \(C^{(3)}\le N T_{2k}\), by fixing the squared word and counting possible divisors of its square. Delete a word from each surviving conflict, as necessary. The expected number left is at least
+
+\[
+N\theta-C^{(3)}\theta^3-C^{(4)}\theta^4.
+\]
+
+Ignoring zero denominators, take
+\[
+\theta=\min\left(1,\left(\frac{N}{4C^{(3)}}\right)^{1/2},
+                      \left(\frac{N}{4C^{(4)}}\right)^{1/3}\right).
+\]
+ At least one choice leaves \(N\theta/2\) or more words. Outside the exceptional alphabet one can omit the square term and use \(N\theta-C_k\theta^4\ge 3N\theta/4\). In particular for these alphabets the maximum size \(S_k\) satisfies
+
+\[
+S_k\ge \frac{3N}{4}\min\left(1,\left(\frac{N}{4C_k}\right)^{1/3}\right)
+\qquad (C_k>0),
+\]
+
+and \(S_k=N\) when \(C_k=0\). In \lead{every} alphabet we have \(N^{1/k}\to2\), \(T_{2k}^{1/k}\to1\), and \(\limsup C_k^{1/k}\le 2\sqrt3\). The general deletion bound reads
+\[
+S_k\ \ge\ \frac{1}{2}\min\left(N,\frac{N^{3/2}}{(4C^{(3)})^{1/2}},
+\frac{N^{4/3}}{(4C^{(4)})^{1/3}}\right).
+\]
+The first term has \(k\)-th root tending to \(2\). The second has lower limit at least \(2\) after taking roots, by \(C^{(3)}\le N T_{2k}\). For the third, \(C^{(4)}\le C_k\) gives the final bound
+
+\band{\liminf_{k\to\infty} S_k^{1/k}\ \ge\ (8/\sqrt3)^{1/3}=1.66536\ldots .}
+
+This is a consequence of a standard random deletion argument. It does not assert that a positive fraction of the full alphabet survives.
+
+\subtopic{A complementary obstruction for digits 2 and 3 in base four}
+The \href{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/c6a2a42abbf491c2f10ffb29160d2461326106a2/formal/Collision.lean\#L351-L365}{15 December construction} supplies at least \(5(3/2)^{k-16}\) distinct pairs \((x_i,y_i)\) with \mbox{\(49x_i=61y_i\)} for \(k\ge16\). 
+
+The pairs share no words. Indeed the largest to smallest word ratio is \(3/2<(61/49)^2\), so an upper endpoint can never be a lower endpoint. If two whole pairs survive, then \(x_i y_j=x_j y_i\) contradicts the Sidon property. Hence
+
+\[
+2^k-S_k\ge 5(3/2)^{k-16}-1.
+\]
+
+\beginpage{Multiplicative Sidon sets}
+\topictitle{finite}{7.1}{Exact finite example}
+
+For the base-four digits 2 and 3, form one hyperedge from the distinct words involved in each collision. A deletion set must meet every hyperedge, and that condition is sufficient. Split the hypergraph into connected components, which admit independent optima. In a component, choose one edge and branch on which of its words is removed. If one word meets all the remaining edges met by another, the former can replace the latter. The recursion ends with cost zero when no edges remain.
+
+\subtopic{Exact deletion counts in base four}
+If \(\mathcal E\) is the family of remaining edges and \(F\in\mathcal E\) is the edge chosen for branching, the recurrence for the minimum number of deletions is
+\[
+  H(\varnothing)=0,\qquad
+  H(\mathcal E)=1+\min_{x\in F}H\bigl(\{E\in\mathcal E:x\notin E\}\bigr).
+\]
+\begingroup\renewcommand{\arraystretch}{1.35}
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+\celltitle{Length} & \celltitle{Words} & \celltitle{Collisions}
+& \celltitle{\shortstack[r]{Nonempty\\components}}
+& \celltitle{\shortstack[r]{Minimum\\deletions}}
+& \celltitle{\shortstack[r]{Maximum\\Sidon size}}\\
+\midrule
+7 & 128 & 1 & 1 & 1 & 127 \\
+8 & 256 & 3 & 2 & 2 & 254 \\
+9 & 512 & 4 & 2 & 3 & 509 \\
+\textcolor{accent}{\textbf{10}} & 1,024 & \textcolor{accent}{\textbf{19}} & 7 & \textcolor{accent}{\textbf{13}} & 1,011 \\
+\textcolor{accent}{\textbf{11}} & 2,048 & \textcolor{accent}{\textbf{21}} & 7 & \textcolor{accent}{\textbf{12}} & 2,036 \\
+12 & 4,096 & 58 & 10 & 29 & 4,067 \\
+13 & 8,192 & 68 & 14 & 30 & 8,162 \\
+14 & 16,384 & 239 & 26 & 79 & 16,305 \\
+15 & 32,768 & 273 & 45 & 107 & 32,661 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\endgroup
+
+\subtopic{One collision, one deletion}
+At length 7 the two representations of \(179{,}753{,}252\) are
+\[
+16{,}058\cdot 11{,}194=15{,}022\cdot 11{,}966.
+\]
+In base four they are \((3322322)_4\,(2232322)_4=(3222232)_4\,(2322332)_4\).
+Removing any one of these four words leaves \(127\) words with distinct unordered products.
+
+\subtopic{What survives the transfer from computational optimization?}
+Counting conflicts alone can mislead. At length 11 there are two more collisions than at length 10, yet one fewer deletion suffices. The common technique in both parts of this note is to group dependent choices before counting, then certify what each group can achieve. Kirill's experiments with constrained optimization during ICPC 2026 motivated this transfer. All examples here are standalone arithmetic examples.
+
+\beginpage{Verification and references}
+\compactsize
+\topictitle{reproduce}{A}{Reproduction and limits}
+
+Run these commands from the companion \texttt{joint-products} directory using Python 3.10 or later. No third-party packages are required.
+
+\begingroup\small\color{accent}\begin{verbatim}
+python3 check.py
+python3 check.py --extended
+python3 sidon.py --stop 15
+python3 sidon.py --stop 10 --list
+\end{verbatim}
+\endgroup
+
+The extended grid covers 2,280 choices of base, alphabet and length for \(3\le b\le12\) and \(1\le k\le8\). It enumerates 10,386,150 pairs with repetition, finds 20,908 collisions and compares the \emph{sets} of collisions against an independent enumeration by equal ratios. It also checks the prefix and tail claims, the square restriction, and the ordered energy identity. Separate fixtures exercise the three-child example and the composite-base correction, neither of which is triggered by the small grid. Each reported collision counts two different unordered representations of one product, even when the same product gives several collisions.
+
+For the Sidon table, the sparse enumeration uses the small numerator argument from Section~1. It is checked against full multiplication tables through length 10. For every component involving at most 15 words the minimum deletion count is independently checked by enumerating subsets. Larger components use the exact recursion above. A separate numerical check, \mbox{\texttt{python3 sidon.py -{}-stop 15 -{}-milp}}, needs SciPy with HiGHS. It uses the same collision list and solves a single integer program at each length. Its objective and dual bound agree with the exact recursion through length 15. Finite tests leave open the optimal exponential base for \(C_k\), the true order of \(S_k\), and whether one product ever has three representations in the specific base-four alphabet.
+
+\vfill
+\topictitle{sources}{B}{Background and attribution}
+\fontsize{10.2}{13.1}\selectfont
+
+\begin{enumerate}[label={\sffamily\bfseries\color{accent}[\arabic*]},leftmargin=2em,itemsep=3pt,topsep=2pt,parsep=0pt]
+\item
+  \href{https://github.com/rkvrkvrkv/a397519-binary-knight/blob/c6a2a42abbf491c2f10ffb29160d2461326106a2/notes/2026-12-18/digit-products/Digit-Products-Proof-EN.pdf}{Romashov project, 18 December draft}, §§1--6. Supplies the earlier bound and the fixed-ratio delay argument. This note combines joint prefix counting, a divisor-class correction for nonunits, and a disjoint pairing of tail constraints.
+\item
+  W. C. Abram, A. Bolshakov and J. C. Lagarias, \href{https://arxiv.org/abs/1508.05967}{Intersections of multiplicative translates of 3-adic Cantor sets II}, proof of Theorem 6.2. A related binary encoding is used for a fixed multiplier in a 3-adic setting.
+\item
+  K. Soundararajan and M. W. Xu, \href{https://arxiv.org/abs/2212.06098}{Central limit theorems for random multiplicative functions}, Lemma 3.4. The parametrization of an equality of products by reduced ratios is classical.
+\item
+  Y. Jing and A. Mudgal, \href{https://doi.org/10.1007/s00208-024-02932-7}{Finding large additive and multiplicative Sidon sets in sets of integers}, §6. Related random deletion methods. We count only nontrivial conflicts and charge repeated factors separately.
+\item
+  N. McNew, \href{https://arxiv.org/abs/1310.2277}{On sets of integers which contain no three terms in geometric progression}, studies density questions for integer sets. K. Cui, W. Ma and K. Jiang, \href{https://doi.org/10.1016/j.chaos.2022.112567}{Geometric progressions meet Cantor sets}, study intersections of progressions with Cantor sets. Section 6 concerns equal-length words in a fixed alphabet.
+\item
+  H. Liu and P. P. Pach, \href{https://arxiv.org/abs/1808.06182}{The number of multiplicative Sidon sets of integers}. Background for the unrestricted interval problem. The restriction here to fixed-length two-digit words is essential to the proof.
+\end{enumerate}
+\beginpage{Written addendum for independent review}
+\fontsize{11.35}{15.15}\selectfont
+\topictitle{addendum}{C}{A uniform bound and a finite certificate}
+\subtopic{Charging the forced digits}
+For every allowed alphabet and every \(k\ge1\), the argument of Sections 1--5 yields
+\[
+  C_k\ \le\ \frac{96\, T_k(2\sqrt3)^k}{(3\sqrt3-4)(2\sqrt3-1)}
+  \ <\ 33\, T_k(2\sqrt3)^k.
+\]
+This written refinement removes \(\tau(b^k)\) while preserving the exponential rate for fixed \(b\). It is separate from the formal proof for base four.
+
+\lead{Normalize.} If both digits are positive, divide them and every word by their greatest common divisor. Product equalities are preserved in both directions. If one digit is zero, use the trimming of Section~1. In either case \(\gcd(d_0,g)=1\). For \(D=\gcd(X,b^\ell)\) we have \(\gcd(D,g)=1\), since a prime dividing both \(b\) and \(g\) divides neither possible low digit.
+
+\lead{A common prefix from the right.} By Section~1 and \(W/X=(U/X)(V/X)\), the ratios \(U/X,V/X,W/X\) have reduced denominators coprime to \(b\). Thus \(D\) divides all four words. If two first differ at \(i\), their difference is \(g b^i u\) with \(u\) coprime to \(b\). Hence \(D\mid b^i\). For the least \(h\) with \(D\mid b^h\), the bottom \(h\) digits of all four words are fixed by \(X\).
+
+\lead{Recovering \(q\).} Set \(L=\min(n,h)\). The first \(L\) levels of the joint tree now have one choice each. Each previously cost at least two in the bound of Section~2, saving a factor \(2^L\). By Section~3, reading \(U\) to length \(\min(\ell,n+h)\) determines \(q\). We know \(\max(n,h)\) digits, so at most \(n+h-\max(n,h)=L\) more are needed. Their cost cancels the saving for each \(X\).
+
+\lead{Summation.} There are at most \(2^\ell\) choices for \(X\) and \(T_k\) for \(p\) per \(X\). The four sign pairs, the delay series and the sum over lengths give the constant
+\[
+4\sqrt3\cdot\frac4{3\sqrt3-4}\cdot\frac{2\sqrt3}{2\sqrt3-1}
+=\frac{96}{(3\sqrt3-4)(2\sqrt3-1)}<33.
+\]
+
+\subtopic{A certificate for 107 deletions at length 15}
+For base four and digits \(2,3\), \texttt{sidon15.json} gives 51 disjoint grids on 315 words. Every rectangle has equal diagonal products. In an \(r\times n\) grid each row pair can therefore survive together in at most one column of a Sidon subset. A column keeping \(u\) entries uses \(\binom u2\ge u-1\) row pairs. At most \(n+\binom r2\) entries survive, forcing \(rn-n-\binom r2\) deletions.
+
+\vspace{3pt}\begingroup\small\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+\celltitle{Grid} & \(2{\times}2\)&\(2{\times}3\)&\(2{\times}4\)&\(2{\times}5\)&\(2{\times}6\)&\(2{\times}7\)&\(2{\times}9\)&\(3{\times}5\)&\celltitle{Total}\\
+\midrule
+Grids &31&7&6&1&1&2&2&1&51\\
+Forced deletions &31&14&18&4&5&12&16&7&\textbf{107}\\
+\bottomrule
+\end{tabular*}\par\endgroup\vspace{3pt}
+
+Run \texttt{python3 certify.py} in \texttt{joint-products} to verify this lower bound. The command \mbox{\texttt{python3 certify.py -{}-full}} also enumerates all 273 conflicts and checks that the listed 107 deletions meet every one. Thus \(S_{15}=32{,}768-107=32{,}661\).
+\label{endpage}
+\end{document}
