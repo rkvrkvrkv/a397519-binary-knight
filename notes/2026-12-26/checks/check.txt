@@ -1,0 +1,5 @@
+First absent integer 132617
+All initial intervals through X = 2241418 have coverage >= 3/4
+Hits at that endpoint 1681064
+First endpoint below 3/4 2241419
+Total below 2^22 2793165

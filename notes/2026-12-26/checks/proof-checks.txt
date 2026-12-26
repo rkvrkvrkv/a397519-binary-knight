@@ -1,0 +1,101 @@
+python3 -B verify.py --full
+Checking h26/check_profile.py
+PASS нижняя граница по разрезу 6985
+Checking h26/check_rate.py
+PASS граница расстояния 600
+Checking h26/check_tensor.py
+PASS OK
+Checking o26/profile_review.py
+PASS Проверки пройдены.
+Checking o26/islands_plain.py
+PASS OK
+Checking o26/one_attack.py
+PASS OK
+Checking o26/affinity.py
+PASS OK
+Checking o26/islands_ratio.py
+PASS Upper bound: 11/62 of precursor pairs, 11/124 of W
+Checking t26/review_profile.py
+PASS OK
+Checking t26/wrong_point.py
+PASS Gap triples checked 1035
+Checking t26/conditional_markers.py
+PASS Local inclusions verified for x<40 and all motions up to x=300
+Checking t26/frequent_levels.py
+PASS Number of cut choices 131073 growth reserve 16.0001220703125
+Checking t26/levels_time.py
+PASS Pinned starts and adaptive finite path counts verified
+Checking t26/linear_selection.py
+PASS Child selection, final shifts and block bounds checked
+Checking t26/fair_edge.py
+PASS Third edge information coefficient > 1.073
+Checking t26/three_power.py
+PASS The strict contradiction also holds at K <= 4000 Delta.
+Checking t26/islands.py
+PASS Local patterns of W checked: 4
+Checking t26/many_distances.py
+PASS OK
+Checking t26/anchored_distances.py
+PASS OK
+Checking t26/odd_choices.py
+PASS OK
+Checking n26/entropy/check_terminal.py
+PASS Combined asymptotic coefficient < 0.977 (finite endpoint costs are O(1)).
+Checking n26/entropy/coin17.py
+PASS 1636 steps verified, empty clause obtained
+Checking n26/entropy/check_residues.py
+PASS Entropy cutoff and exact inequalities passed.
+Checking n26/scale/check_travel.py
+PASS random extended traces 4000 OK
+Checking n26/scale/check_scale.py
+PASS finite dyadic sums and binomial weights OK
+Checking n26/odd/check_wings.py
+PASS b=2..14  cases=98305  terminal=115  shrink=81858  next-shrink=16332
+Checking n26/proofs/check_sharp.py
+PASS group sizes and constants OK
+Checking n26/height/check_height.py
+PASS exact upper < 39623/10000
+Checking n26/motifs/extremes_local.py
+PASS 8 histories x 2 tests x 8 source triples, both tests on every nonempty subset of 11 sites passed
+Checking t26/check_coin.py
+PASS Verified by direct scans: 1636
+Checking n26/motifs/verify_motifs.py
+PASS direct enumeration for all 32 normalized nonempty subsets of [0,6) OK
+Checking n26/motifs/extremes.py
+PASS ALL INEQUALITIES PASSED
+Checking n26/anch/check_gaps.py
+PASS Independent direct scan histogram through 2048 OK
+Checking t26/tiling.py
+PASS Scores (0, 2, 6, 10, 12, 16, 20, 22, 26, 30, 32) 8005/2097152 4057/1048576 copies through 7
+Checking t26/dense_deletion.py
+PASS R 420 p0 lower bound 0.00021884560551421896
+Checking o26/anchors.py
+PASS OK
+36 of 36 Python checks passed.
+
+Independent geometry check (same inputs, separate execution)
+1 13 100 81118907
+2 13 130 80924594
+3 12 170 39663487
+4 12 240 39685700
+5 12 300 40273513
+6 13 400 80403002
+7 13 550 80709306
+8 12 700 40241996
+9 11 1000 19173847
+10 11 1500 18813989
+11 11 2500 18780025
+12 11 4000 19047155
+13 11 5400 19278598
+verified coverage for order 0
+14 13 100 80673706
+15 13 130 79683394
+16 12 170 38868096
+17 11 250 18758362
+18 11 400 18423744
+19 11 800 17811176
+20 11 1600 18197540
+21 11 3200 18847154
+22 11 5400 19445484
+verified coverage for order 1
+All 22 bounds reproduced with absolute potentials and 64-bit arithmetic.

@@ -1,8 +1,18 @@
 # Shannon’s binary knight (OEIS A397519)
 
-Kirill Romashov · Updated 19 December 2026 · Research notes for independent review
+Kirill Romashov · Updated 26 December 2026 · Research notes for independent review
 
 Scott R. Shannon’s binary knight takes the smallest unused nonnegative integer whose right-aligned binary expansion places no two zero cells a chess knight’s move apart. Whether every nonnegative integer appears remains open. [OEIS A397519](https://oeis.org/A397519)
+
+## Beyond the square-root scale · 26 December 2026
+
+[Four-page proof guide (EN)](notes/2026-12-26/greedy/Beyond-Square-Root.pdf) · [Full manuscripts and checks](notes/2026-12-26/) · [По-русски](notes/2026-12-26/README-RU.md) · [BibTeX](notes/2026-12-26/papers.bib)
+
+**Greedy range.** Let $D(X)$ count the attained integers below $X$. Our new working manuscript gives a proposed proof that $D(X)/\sqrt X$ is unbounded, with a gain of $(\log\log X)^\sigma$ for some $\sigma>0$ along an unbounded sequence of cutoffs. The proof uses pairs of zeros whose positions can move. A positive density and the permutation conjecture remain open. The [Lean development](notes/2026-12-26/formal/) checks separate recurrence lemmas.
+
+**Distinct rows.** A [four-page coding paper (EN)](notes/2026-12-26/capacity/Distinct-Rows.pdf) gives a variational formula for the growth rate of the longest legal list in any order. Imposing cyclic compatibility preserves the rate. For the knight, [integer certificates](notes/2026-12-26/capacity/) give $0.8039<h\le 0.860102$. This rate measures the length of a list at a given width. [Finite coverage data](notes/2026-12-26/checks/) are reported separately.
+
+Both papers are unrefereed. Kirill Romashov initiated and directed this project. OpenAI’s ChatGPT developed the mathematics, software and exposition.
 
 ## Product collisions across bases · 19 December 2026
 

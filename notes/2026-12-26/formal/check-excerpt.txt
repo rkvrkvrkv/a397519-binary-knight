@@ -1,0 +1,21 @@
+KnightExtension.exact_at {a : Nat → Nat} (g : Greedy a) {A : Nat → Prop} (r : Rec a A) (k n : Nat) :
+  ∃ s, n ≤ s ∧ ∀ (i : Nat), ZeroAt (a s) i ↔ i < k ∧ A i
+KnightExtension.diagonal (P : Pool) (V : Nat → Nat → Prop) :
+  ∃ B, ∀ (k n : Nat), ∃ t, n ≤ t ∧ P.val t ∧ ∀ (i : Nat), i < k → (V t i ↔ B i)
+KnightExtension.dense_extension {a : Nat → Nat} (g : Greedy a) (e : NoJoint a) (r : Rec a fun i => i = 1 ∨ i = 4) :
+  ∃ B, Rec a B ∧ Hits B
+KnightExtension.dual {a : Nat → Nat} (g : Greedy a) {D : Nat → Prop} (r : Rec a D) :
+  ∃ Y, Rec a Y ∧ (∀ (i : Nat), D i → Miss 2 Y i) ∧ Rec a (NextTwo D Y)
+KnightExtension.maximal_dual {a : Nat → Nat} (g : Greedy a) {D : Nat → Prop} (r : Rec a D) (ind : Independent D)
+  (mx : Maximal a D) : ∃ Y, Rec a Y ∧ ∀ (i : Nat), D i ↔ NextTwo D Y i
+Maximal.lean:467:15: warning: unused variable `hc`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+KnightExtension.maximal_exists {a : Nat → Nat} {A : Nat → Prop} (good : Good a A) :
+  ∃ D, Inc A D ∧ Good a D ∧ Maximal a D
+KnightExtension.seven {D Y : Nat → Prop} (eq : ∀ (i : Nat), D i ↔ NextTwo D Y i) {c : Nat} (hc : 3 ≤ c)
+  (hole : ∀ (i : Nat), i ≤ c + 3 → c ≤ i + 3 → ¬D i) : Double Y c
+KnightExtension.alternative {a : Nat → Nat} (g : Greedy a) {A : Nat → Prop} (r : Rec a A) (ind : Independent A) :
+  ∃ D Y, Inc A D ∧ Good a D ∧ Rec a Y ∧ ∀ (c : Nat), 3 ≤ c → (∀ (i : Nat), i ≤ c + 3 → c ≤ i + 3 → ¬D i) → Double Y c
+[DEBUG:N] Reporting complete, hasErrors = false
+[DEBUG:K] runFrontend completed, env? = true
