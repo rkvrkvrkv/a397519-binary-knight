@@ -1,0 +1,6 @@
+FAIL missing roots: 1
+FAIL unknown or duplicate root at 68
+FAIL truncated proof
+FAIL joint constraints still allow a pairing assignment at 3
+FAIL shared column
+negative controls=5 PASS

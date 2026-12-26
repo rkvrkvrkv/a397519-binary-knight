@@ -1,0 +1,16 @@
+row events=340 rejected masks=1012 conditional controls=5 PASS
+brute canonical=720 brute symmetry=336 brute constraints=1500 PASS
+n=10 d=3 final=176 canonical=100 symmetric=27 roots=15
+moves=52 serial_bijections=220 PASS
+n=11 d=3 final=390 canonical=220 symmetric=51 roots=67
+joint=67 clauses=2665 domains=1485 pairings=7054 visits=67 arity_1=2132 arity_2=533
+moves=67 serial_bijections=0 PASS
+n=11 d=4 final=4026 canonical=2300 symmetric=171 roots=1635
+joint=1688 clauses=125292 domains=42643 pairings=501610 visits=2012 arity_1=92257 arity_2=33035
+moves=1688 serial_bijections=0 PASS
+n=11 d=5 final=16697 canonical=9475 symmetric=195 roots=8259
+joint=8970 clauses=762930 domains=227441 pairings=2864546 visits=31333 arity_1=513915 arity_2=215598 arity_3=18328 arity_4=15089 conditional=3071 exits=11925
+moves=11170 serial_bijections=26242 PASS
+n=12 d=4 final=17239 canonical=9869 symmetric=458 roots=8117
+joint=8138 clauses=748535 domains=243997 pairings=2987186 visits=16923 arity_1=509280 arity_2=184594 arity_3=14603 arity_4=40058 conditional=4899 exits=22073
+moves=8529 serial_bijections=4028 PASS

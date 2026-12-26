@@ -1,0 +1,171 @@
+PASS n = 6 nodes = 283 metric leaves = 211
+PASS n = 7 nodes = 1178 metric leaves = 949
+PASS n = 7 nodes = 13203 metric leaves = 11836
+PASS n = 8 nodes = 14606 metric leaves = 13205
+PASS shortened metric proof rejected
+PASS metric
+tri5 regenerated, comparison passed
+PASS profiles [(0, 1), (1, 49), (2, 24), (3, 22)] nodes [(0, 5393736), (1, 372529), (2, 270789), (3, 34126)]
+OK exceptions 85 minimum_count_on_exceptions 80
+nodes 1 15 1298 97977 4160503 40210382 36644403 6077188 369691 15822 1834 671 85
+tri70 regenerated, comparison passed
+OK 85 witnesses checked
+minimum count on exceptions 80
+paired regenerated, comparison passed
+PASS rows=9 columns=5 profiles=4 nodes=6922
+PASS rows=9 columns=6 profiles=22 nodes=34834
+PASS rows=10 columns=5 profiles=1 nodes=10144
+PASS rows=10 columns=6 profiles=41 nodes=12025399
+PASS rows=10 columns=7 profiles=61 nodes=405047
+PASS rows=11 columns=8 profiles=110 nodes=140448602
+core regenerated, comparison passed
+PASS rows=8 columns=5 profiles=17 nodes=4967
+PASS rows=9 columns=5 profiles=8 nodes=106959
+PASS rows=9 columns=6 profiles=60 nodes=171523
+PASS rows=10 columns=5 profiles=3 nodes=481126
+PASS rows=10 columns=6 profiles=40 nodes=17150002
+PASS rows=10 columns=7 profiles=144 nodes=29524182
+L=8 m=4 profiles=0 visits=0 failures=0
+L=8 m=5 profiles=17 visits=67 failures=0
+L=9 m=4 profiles=0 visits=0 failures=0
+L=9 m=5 profiles=8 visits=2652 failures=0
+L=9 m=6 profiles=60 visits=12088 failures=0
+L=10 m=4 profiles=0 visits=0 failures=0
+L=10 m=5 profiles=3 visits=410731 failures=0
+L=10 m=6 profiles=40 visits=4630903 failures=0
+L=10 m=7 profiles=144 visits=4988910 failures=0
+PASS light
+4 nodes 283 leaves 211 depth 7 min gap 4
+Rejected zeroed, truncated and extended proofs
+5 nodes 1178 leaves 949 depth 8 min gap 2
+6 nodes 13203 leaves 11836 depth 9 min gap 1
+8 nodes 14606 leaves 13205 depth 9 min gap 1
+PASS
+h = 5
+w,t = 2 2 j:(a,b) = {1: (4, 6)} m <= 10
+w,t = 2 3 j:(a,b) = {1: (4, 1)} m <= 5
+w,t = 3 3 j:(a,b) = {1: (9, 6), 2: (4, 13)} m <= 17
+w,t = 3 4 j:(a,b) = {1: (9, 1), 2: (4, 8)} m <= 12
+w,t = 3 5 j:(a,b) = {2: (4, 3)} m <= 7
+h = 7
+w,t = 2 2 j:(a,b) = {1: (6, 4)} m <= 10
+w,t = 2 3 j:(a,b) = {2: (1, 4)} m <= 5
+w,t = 3 3 j:(a,b) = {1: (13, 4), 2: (6, 9)} m <= 17
+w,t = 3 4 j:(a,b) = {2: (8, 4), 3: (1, 9)} m <= 12
+w,t = 3 5 j:(a,b) = {3: (3, 4)} m <= 7
+Lemma 3 s = 0 j:(a,b) = {0: (16, 2), 1: (9, 7), 2: (2, 12)} m pair <= 18 m single >= 19
+Lemma 3 s = 1 j:(a,b) = {1: (11, 2), 2: (4, 7)} m pair <= 13 m single >= 14
+Lemma 3 s = 2 j:(a,b) = {2: (6, 2)} m pair <= 8 m single >= 9
+Lemma 3 s = 3 j:(a,b) = {3: (1, 2)} m pair <= 3 m single >= 4
+Sharp example H = 3, s = 0, f(P) = 12, m(P) = 18
+6 5 4 4 0 0 0 0 0 0
+5 6 1 1 5 1 0 0 0 0
+0 0 2 2 4 2 2 2 3 2
+1 1 0 0 0 1 1 1 1 1
+0 0 2 0 0 1 1 1 1 1
+0 0 2 0 0 1 1 1 1 1
+0 0 1 1 0 1 1 1 1 1
+0 0 0 2 0 1 1 1 1 1
+0 0 0 2 0 1 1 1 1 1
+0 0 0 0 2 1 1 1 1 1
+0 0 0 0 1 1 2 1 1 1
+0 0 0 0 0 1 1 2 1 2
+paired.cert profiles 239 nodes 152930948
+9 5 4 6922
+9 6 22 34834
+10 5 1 10144
+10 6 41 12025399
+10 7 61 405047
+11 8 110 140448602
+core.cert profiles 272 nodes 47438759
+8 5 17 4967
+9 5 8 106959
+9 6 60 171523
+10 5 3 481126
+10 6 40 17150002
+10 7 144 29524182
+paired_alt.log profiles 239 nodes 1381868
+9 5 4 5515
+9 6 22 32683
+10 5 1 7244
+10 6 41 353011
+10 7 61 133108
+11 8 110 850307
+PASS
+1, 15, 1361, 111480, 4857188, 33716611, 7934603, 1194760, 55722, 3911, 1244, 241, 57
+PASS nodes=47877194 exceptions=57 minimum_count=80
+tri70_alt.cert orbits 10 histogram [(80, 4), (88, 1), (92, 1), (96, 1), (104, 2), (160, 1)]
+tri70.cert orbits 10 histogram [(80, 4), (88, 1), (92, 1), (96, 1), (104, 2), (160, 1)]
+PASS
+239 profiles, 9560 tables, 398929 useful and 65911 useless pairs, 1549098 prefix tests. PASS
+PASS audit
+PASS states=925 symmetric=113 moves=812
+n=12 d=5 final=5072 canonical=4938 symmetric=77 roots=4218
+joint=4219 clauses=516415 domains=113877 pairings=1659444 visits=31741 arity_1=134144 arity_2=129414 arity_3=65001 arity_4=187191 arity_5=597 arity_6=68 conditional=17221 exits=77326
+double=3308
+moves=4221 serial_bijections=4 verified=4218 unresolved=0 PASS
+PASS shortened proof of terminal roots rejected
+PASS roots
+PASS games, moves, pairings 18 113 550
+row events=340 rejected masks=1012 conditional controls=5 PASS
+brute canonical=720 brute symmetry=336 brute constraints=1500 PASS
+n=10 d=3 final=176 canonical=100 symmetric=27 roots=15
+moves=52 serial_bijections=220 PASS
+n=10 d=4 final=966 canonical=570 symmetric=83 roots=309
+joint=309 clauses=21167 domains=6924 pairings=77428 visits=521 arity_1=15715 arity_2=5452
+moves=315 serial_bijections=90 PASS
+n=10 d=5 final=1881 canonical=1079 symmetric=61 roots=771
+joint=809 clauses=82385 domains=20334 pairings=438500 visits=2954 arity_1=44644 arity_2=35506 arity_3=2235 conditional=813 exits=3178
+moves=809 serial_bijections=0 PASS
+n=11 d=3 final=390 canonical=220 symmetric=51 roots=67
+joint=67 clauses=2665 domains=1485 pairings=7054 visits=67 arity_1=2132 arity_2=533
+moves=67 serial_bijections=0 PASS
+n=11 d=4 final=4026 canonical=2300 symmetric=171 roots=1635
+joint=1688 clauses=125292 domains=42643 pairings=501610 visits=2012 arity_1=92257 arity_2=33035
+moves=1688 serial_bijections=0 PASS
+n=11 d=5 final=16697 canonical=9475 symmetric=195 roots=8259
+joint=8970 clauses=762930 domains=227441 pairings=2864546 visits=31333 arity_1=513915 arity_2=215598 arity_3=18328 arity_4=15089 conditional=3071 exits=11925
+moves=11170 serial_bijections=26242 PASS
+n=12 d=4 final=17239 canonical=9869 symmetric=458 roots=8117
+joint=8138 clauses=748535 domains=243997 pairings=2987186 visits=16923 arity_1=509280 arity_2=184594 arity_3=14603 arity_4=40058 conditional=4899 exits=22073
+moves=8529 serial_bijections=4028 PASS
+n=8 d=4 final=63 canonical=42 symmetric=17 roots=10
+joint=10 clauses=540 domains=144 pairings=1174 visits=14 arity_1=337 arity_2=203
+moves=12 serial_bijections=30 PASS
+n=9 d=4 final=235 canonical=138 symmetric=30 roots=44
+joint=44 clauses=2321 domains=811 pairings=8066 visits=44 arity_1=1887 arity_2=434
+moves=44 serial_bijections=0 PASS
+FAIL missing roots: 1
+FAIL unknown or duplicate root at 68
+FAIL truncated proof
+FAIL joint constraints still allow a pairing assignment at 3
+FAIL shared column
+negative controls=5 PASS
+PASS previous
+PASS 407 graphs, 2 excluded by partial exact cover
+PASS 407 graphs, 2 excluded by partial exact cover
+n=12 d=6 prefixes 1 1 1 2 19 285 5285 40511 130601 177703 124318 42510 34618 full=42510 canonical=36281 symmetric=174
+r=2 roots=28668 t1=28668
+r=3 roots=5738 t1=1483 t2=4255
+r=4 roots=208 t1=11 t2=49 t3=148
+r=5 roots=4 t1=0 t2=0 t3=1 t4=3
+CPU=53.1984
+graphs=36101 bad=0
+cartesian=8 clauses=1300 matchings=2016 nodes=8
+graphs=56 response-sets=8276
+exits=8 branches=254 core-calculations=3580
+PASS
+id=33750 graphs=99 classes=880 direct=607 seeds=1
+id=33788 graphs=99 classes=880 direct=407 seeds=1
+id=33789 graphs=208 classes=5785 direct=2938 seeds=1
+id=33791 graphs=65 classes=1101 direct=697 seeds=1
+id=33887 graphs=624 classes=6342 direct=544 seeds=1
+id=34021 graphs=65 classes=1101 direct=146 seeds=8
+id=34078 graphs=53 classes=400 direct=116 seeds=2
+total=34618 structural=33883 excluded=735 remaining=0 anchored=7 direct=0 alternative=224 joint=743 clauses=83889 matchings=322080 nodes=86067
+r=3 t=1 excluded=721 left=0
+r=4 t=1 excluded=11 left=0
+r=5 t=3 excluded=1 left=0
+r=5 t=4 excluded=2 left=0
+PASS half
+PASS all

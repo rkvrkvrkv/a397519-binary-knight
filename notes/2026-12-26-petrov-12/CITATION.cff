@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Petrov’s balls conjecture for up to twelve participants — proof verification software"
+message: "For the mathematical results and supporting code, please cite the working paper below."
+authors:
+  - name: "Kirill Romashov research project"
+version: "1.0"
+date-released: 2026-12-26
+url: https://romashov-math.ruezhik.chatgpt.site/petrov/12/v1/
+preferred-citation:
+  type: report
+  title: "Petrov’s balls conjecture for up to twelve participants"
+  authors:
+    - name: "Kirill Romashov research project"
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: https://romashov-math.ruezhik.chatgpt.site/petrov/12/v1/
+  notes: "Working paper. Kirill Romashov initiated and directed the project. OpenAI’s ChatGPT developed the arguments, code and text."

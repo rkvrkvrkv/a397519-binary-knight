@@ -1,0 +1,28 @@
+n=12 d=5 prefixes 1 1 1 2 18 242 2490 15236 48662 63828 37909 3540 0 full=3540 canonical=1691 symmetric=5
+r=2 roots=1553 static=459 survive=0
+r=3 roots=3 static=0 survive=0
+CPU=25.9264
+PASS
+n=12 d=6 prefixes 1 1 1 2 14 180 2782 20257 63702 69714 24219 4808 0 full=4808 canonical=3660 symmetric=0
+r=2 roots=3501 static=165 survive=0
+r=3 roots=130 static=1 survive=0
+r=4 roots=0 static=0 survive=0
+CPU=25.3421
+PASS
+d=5 r=2 roots=459 balanced_markings=1948 survivors=0
+d=6 r=2 roots=165 balanced_markings=1234 survivors=0
+d=6 r=3 roots=1 balanced_markings=8 survivors=0
+Baseline runs: 5 0, 6 2, 6 3, 6 4
+n=12 d=5 prefixes 1 1 1 2 28 483 4939 31995 100610 143898 100603 35419 24720 full=35419 canonical=25687 symmetric=62
+r=2 roots=22861
+r=3 roots=1859
+CPU=73.631
+n=12 d=6 prefixes 1 1 1 2 23 335 4907 35285 115930 164713 112422 36821 26228 full=36821 canonical=27038 symmetric=95
+r=2 roots=26228
+CPU=96.9271
+n=12 d=6 prefixes 1 1 1 1 2 20 339 2582 8242 11024 7393 2337 2205 full=2337 canonical=2334 symmetric=15
+r=3 roots=2205
+CPU=6.55219
+n=12 d=6 prefixes 1 1 1 1 1 1 10 50 183 219 156 53 53 full=53 canonical=53 symmetric=0
+r=4 roots=53
+CPU=0.545417

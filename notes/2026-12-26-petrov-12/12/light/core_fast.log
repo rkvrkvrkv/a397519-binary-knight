@@ -1,0 +1,9 @@
+L=8 m=4 profiles=0 visits=0 failures=0
+L=8 m=5 profiles=17 visits=67 failures=0
+L=9 m=4 profiles=0 visits=0 failures=0
+L=9 m=5 profiles=8 visits=2652 failures=0
+L=9 m=6 profiles=60 visits=12088 failures=0
+L=10 m=4 profiles=0 visits=0 failures=0
+L=10 m=5 profiles=3 visits=410731 failures=0
+L=10 m=6 profiles=40 visits=4630903 failures=0
+L=10 m=7 profiles=144 visits=4988910 failures=0
