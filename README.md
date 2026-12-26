@@ -14,6 +14,16 @@ Scott R. Shannon’s binary knight takes the smallest unused nonnegative integer
 
 Both papers are unrefereed. Kirill Romashov initiated and directed this project. OpenAI’s ChatGPT developed the mathematics, software and exposition.
 
+## Disjoint swaps, digit products and transitive codes · 26 December 2026
+
+Three working papers with proofs, source files and reproducible checks. Kirill Romashov directed the project. ChatGPT developed the proofs, code and exposition. The papers have not been peer reviewed.
+
+- [Disjoint swaps in Petrov's problem](notes/2026-12-26-combinatorics/petrov/) · [PDF](notes/2026-12-26-combinatorics/petrov/Petrov-Three.pdf). A five-state reduction proves the one-round result for $k\equiv\pm3\pmod n$ and the transposed cases.
+- [Many factorizations with base-four digits 2 and 3](notes/2026-12-26-combinatorics/products/) · [PDF](notes/2026-12-26-combinatorics/products/Digit-Products-V.pdf). For all sufficiently large $k$, the maximum unordered multiplicity is at least $k^{\rho-o(1)}$, where $\zeta(\rho)=2$.
+- [Infinite seeds for transitive matching codes](notes/2026-12-26-combinatorics/orbits/) · [PDF](notes/2026-12-26-combinatorics/orbits/Orbit-Seeds.pdf). An exact algorithm finds the smallest prefix list in class G′ when the group can depend on length.
+
+[Reproduction guide and verification records](notes/2026-12-26-combinatorics/) · [Overview and calculator](https://romashov-math.ruezhik.chatgpt.site/combinatorics/) · [Обзор по-русски](https://romashov-math.ruezhik.chatgpt.site/ru/combinatorics/)
+
 ## Product collisions across bases · 19 December 2026
 
 [Digit products IV (PDF)](notes/2026-12-19/universal-products/Digit-Products-IV.pdf) · [Results and sources](notes/2026-12-19/universal-products/) · [Lean 4](notes/2026-12-19/universal-products/formal/UMain.lean) · [Kernel replay](notes/2026-12-19/universal-products/formal/check.log) · [По-русски](notes/2026-12-19/universal-products/README-RU.md)
