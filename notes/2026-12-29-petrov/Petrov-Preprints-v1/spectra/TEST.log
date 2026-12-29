@@ -1,0 +1,73 @@
+20 strict forms and 6 coordinates imply all 306 inequalities
+validated 306 distinct weights and 120 states
+all 14374080 labelled cases checked, exactly 56 surviving sets
+24 contradictions, 32 pairs of necessary inequalities verified
+17 [('-36', 6), ('-63', 11), ('346', 9), ('436', 2), ('243', 51), ('247', 40), ('27-', 11), ('75-', 4), ('57-', 2), ('157', 44), ('175', 1), ('156', 50), ('165', 1), ('136', 6), ('3-6', 15), ('6-3', 2)]
+41 [('-36', 16), ('-63', 25), ('346', 23), ('436', 4), ('243', 117), ('423', 2), ('432', 2), ('234', 2), ('247', 96), ('27-', 27), ('75-', 9), ('57-', 5), ('157', 108), ('751', 1), ('156', 118), ('516', 2), ('561', 1), ('165', 2), ('136', 14), ('3-6', 31), ('6-3', 10)]
+direct construction verified on all 65 test vectors
+sharp positive family through m=1000 verified
+eight configurations passed
+1 period 3 fixed order [[0, 4, 7], [0, 5, 7], [1, 5, 7], [2, 5, 7], [2, 5, 8], [3, 5, 8], [3, 6, 8], [3, 6, 9], [4, 6, 9], [4, 7, 9]] free witness ['167', '712', '312', '423', '345', '456', '756']
+10 period 4 fixed order [[0, 5, 7], [0, 7, 9], [4, 7, 9], [4, 6, 9], [4, 6, 8], [3, 6, 8], [3, 5, 8], [3, 5, 7], [1, 5, 7], [2, 5, 7]] free witness ['716', '721', '312', '432', '354', '654', '675']
+37 period 4 fixed order [[0, 5, 7], [0, 7, 9], [4, 7, 9], [4, 6, 9], [4, 6, 8], [2, 6, 8], [3, 6, 8], [3, 5, 8], [3, 5, 7], [1, 5, 7]] free witness ['761', '721', '321', '324', '435', '645', '657']
+fixed template family tested through 30
+1190 vertices 42483 simple edges 119 slots
+2870 vertices 247107 simple edges 287 slots
+17 copies (6069, 2957, 155)
+all random tests passed 180 cycle mergers 1033
+all exceptional pairs and 11 modular witnesses verified
+class 0 extra 72
+class 1 extra 60
+class 2 extra 12
+class 10 extra 186
+class 11 extra 326
+class 16 extra 2
+class 28 extra 64
+class 29 extra 50
+class 37 extra 343
+class 38 extra 184
+class 51 extra 93
+class 58 extra 4
+class 59 extra 5
+class 60 extra 4
+class 61 extra 4
+class 62 extra 4
+class 76 extra 32
+class 77 extra 74
+class 83 extra 5
+class 84 extra 4
+Counter({2: 97, 4: 2, 6: 1}) Counter({2: 1497, 3: 20, 4: 11})
+class 1 contained in class 0, checked via 498 certificates
+reduced 10 28 16 48
+reduced 10 29 16 48
+reduced 10 71 18 72
+reduced 10 72 18 72
+reduced 10 73 18 72
+reduced 10 74 18 72
+reduced 10 100 16 48
+reduced 10 101 16 48
+reduced 37 16 17 48
+reduced 37 36 17 48
+reduced 37 37 17 48
+covered 28 23 Counter({76: 8, 0: 8, 28: 4, 38: 3})
+covered 71 46 Counter({0: 26, 28: 13, 76: 3, 11: 2, 29: 1, 77: 1})
+0 48 49
+2 26 27
+10 54 55
+11 50 51
+16 2 3
+28 48 49
+29 39 39
+37 52 53
+38 52 53
+51 33 33
+58 24 25
+59 24 25
+60 27 27
+61 27 27
+62 22 23
+76 45 45
+77 33 33
+83 22 23
+84 27 27
+global 55

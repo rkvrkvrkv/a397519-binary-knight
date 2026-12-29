@@ -1,0 +1,3 @@
+n=13 d=4 final=15034 canonical=13111 symmetric=529 roots=10762
+joint=10757 clauses=1047071 domains=337454 pairings=4222770 visits=196548 arity_1=565204 arity_2=331594 arity_3=68222 arity_4=61518 arity_5=15200 arity_6=5333 conditional=5778 exits=25623 double=8837
+moves=10786 serial_bijections=204 PASS

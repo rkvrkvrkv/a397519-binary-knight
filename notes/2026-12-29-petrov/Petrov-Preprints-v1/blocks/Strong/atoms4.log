@@ -1,0 +1,20 @@
+4  nodes=1  max_prefix=0  atoms=1  max_length=1
+counts by length 1
+31  nodes=8  max_prefix=3  atoms=4  max_length=4
+counts by length 1 1 1 1
+22  nodes=7  max_prefix=2  atoms=5  max_length=3
+counts by length 1 2 2
+211  nodes=527  max_prefix=11  atoms=196  max_length=12
+counts by length 1 4 11 25 36 43 30 20 14 6 2 4
+1111  nodes=2262780  max_prefix=35  atoms=256524  max_length=36
+counts by length 1 9 60 350 1500 5384 14244 27696 37876 40440 34800 27852 20892 14964 9912 7032 4464 3192 1740 1308 960 576 312 336 144 120 120 72 24 48 24 24 24 0 0 24
+4  nodes=1  max_prefix=0  atoms=1  max_length=1
+counts by length 1
+31  nodes=8  max_prefix=3  atoms=4  max_length=4
+counts by length 1 1 1 1
+22  nodes=7  max_prefix=2  atoms=5  max_length=3
+counts by length 1 2 2
+211  nodes=677  max_prefix=11  atoms=196  max_length=12
+counts by length 1 4 11 25 36 43 30 20 14 6 2 4
+1111  nodes=2371172  max_prefix=35  atoms=256524  max_length=36
+counts by length 1 9 60 350 1500 5384 14244 27696 37876 40440 34800 27852 20892 14964 9912 7032 4464 3192 1740 1308 960 576 312 336 144 120 120 72 24 48 24 24 24 0 0 24

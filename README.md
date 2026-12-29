@@ -1,8 +1,14 @@
 # Shannon’s binary knight (OEIS A397519)
 
-Kirill Romashov · Updated 26 December 2026 · Research notes for independent review
+Kirill Romashov · Updated 29 December 2026 · Research notes for independent review
 
 Scott R. Shannon’s binary knight takes the smallest unused nonnegative integer whose right-aligned binary expansion places no two zero cells a chess knight’s move apart. Whether every nonnegative integer appears remains open. [OEIS A397519](https://oeis.org/A397519)
+
+## One-round ball exchanges and cyclic intervals · 29 December 2026
+
+[Six research notes and verification files](notes/2026-12-29-petrov/) · [Interactive example](https://romashov-math.ruezhik.chatgpt.site/petrov/atlas/en/) · [По-русски](https://romashov-math.ruezhik.chatgpt.site/petrov/atlas/)
+
+A single exchange can change which multiplicities admit a cyclic interval schedule. We give three neighbouring deals with identical support and explicit solutions to the original exchange problem. The collection includes a doubling criterion for 7 × 3 matrices and further certified cases for 13 owners. The general ball-swap conjecture remains open here.
 
 ## Beyond the square-root scale · 26 December 2026
 

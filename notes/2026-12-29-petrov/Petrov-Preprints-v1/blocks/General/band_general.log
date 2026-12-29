@@ -1,0 +1,14 @@
+d=2 types=3 crossing=0 T=[2] D=[0] offsets=[-1,1]
+d=3 types=10 crossing=1 T=[3, 6] D=[1, 1] offsets=[-7,9]
+d=4 types=35 crossing=8 T=[4, 6, 12] D=[7, 8, 7] offsets=[-34,40]
+d=5 types=126 crossing=43 T=[5, 7, 10, 20] D=[36, 44, 44, 36] offsets=[-182,195]
+d=6 types=462 crossing=199 T=[6, 8, 10, 15, 30] D=[165, 210, 222, 210, 165] offsets=[-1006,1031]
+d=7 types=1716 crossing=859 T=[7, 9, 11, 14, 21, 42] D=[715, 935, 1021, 1021, 935, 715] offsets=[-5391,5432]
+d=8 types=6435 crossing=3576 T=[8, 10, 12, 14, 19, 28, 56] D=[3003, 4004, 4468, 4608, 4468, 4004, 3003] offsets=[-27625,27686]
+d=9 types=24310 crossing=14587 T=[9, 11, 12, 15, 18, 24, 36, 72] D=[12376, 16744, 18978, 19970, 19970, 18978, 16744, 12376] offsets=[-136223,136309]
+d=10 types=92378 crossing=58787 T=[10, 12, 13, 15, 18, 23, 30, 45, 90] D=[50388, 68952, 79079, 84410, 86090, 84410, 79079, 68952, 50388] offsets=[-651858,651974]
+rounding d=4 steps=2000 scaled_updates=14
+rounding d=5 steps=2000 scaled_updates=43
+rounding d=6 steps=2000 scaled_updates=68
+rounding d=7 steps=2000 scaled_updates=87
+PASS 50 joint averaging tests

@@ -1,0 +1,7 @@
+PASS n,k,good,cross,components 252 256 247 5 3
+PASS n,k,good,cross,components 264 268 259 5 3
+PASS n,k,good,cross,components 276 280 271 5 3
+PASS n,k,good,cross,components 360 364 355 5 3
+PASS n,k,good,cross,components 600 604 595 5 3
+PASS n,k,good,cross,components 1200 1204 1195 5 3
+PASS n,k,good,cross,components 2400 2404 2395 5 3

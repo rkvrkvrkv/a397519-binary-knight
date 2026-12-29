@@ -1,0 +1,13 @@
+set -eu
+export OPENBLAS_NUM_THREADS=1
+python3 Certificate.py
+python3 direct.py
+python3 sharp.py
+python3 analytic1.py
+python3 Patterns.py
+python3 Lift.py
+python3 Swaps.py
+python3 OddCheck.py
+python3 saturation.py
+python3 CheckDouble.py
+python3 OddLimit.py
