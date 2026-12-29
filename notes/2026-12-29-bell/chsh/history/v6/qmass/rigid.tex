@@ -1,0 +1,528 @@
+\section{Extending the endpoint equalities}
+\label{sec:rigid-price}
+Here we relate the auxiliary displacement problem to both slopes
+of the unrestricted curve. We use $T_*=2\sqrt2$, $R=1/\sqrt2$,
+$c_0=1-R$, $D=T_*I-W$ and $u$ for the displacement budget.
+Write
+\[
+ k(u)=k(1)+\kappa(1-u),\qquad
+ k(1)=\frac{1}{2(T_*-2)},\qquad
+ \kappa=\frac{c_0}{4(T_*-2)}=\frac1{8\sqrt2}.
+\]
+In this section $K$ includes the spin average. This preserves all
+displacement costs and is implemented by a common random bit.
+Let $u_c$ be the last budget with $G_u(v)=1-k(u)(T_*-v)$
+throughout the score interval.
+
+\paragraph{Audit of the endpoint calculation.}
+We keep the symbols $t_*,t_1$ for the improved values of
+Section~\ref{sec:quaternion}. The original bound used
+$t_*=.34349684148858\ldots$ and gave a shortfall below
+$4.95\,10^{-7}$, with the same proof.
+The randomization on page 3 of the quaternion note uses the
+\emph{same} mixing weights at every angle. Its interpolation
+loss is bounded by $\kappa(T_*-2)(u_1-u_*)=c_0(u_1-u_*)/4$.
+For the deterministic formula one has
+$0\le w\le1$, because $2x^3-x^4\ge0$, and
+$h=[2u'/(1+(u')^2)][2w/(1+w^2)]$ with $0\le u'\le r$.
+The diagonal entries in the Choi blocks are nonnegative since
+$1\pm sd\ge0$ and the two determinant identities hold.
+Folding flips both one-body terms together, so their signs do
+not affect the determinant, but omitting their squares would
+test a different randomized strategy.
+
+Let $\xi$ denote the uniform four-block corner test of page 2.
+For one pair $X$ let $b_X=(D_A+D_B)/2$ be the mean square shift
+over its four endpoint labels. With the notation of page 7 put
+\[
+ J_X=R+c_0 b_X-(4 F_X(\xi)-1).
+\]
+Expansion gives
+\begin{align*}
+ J_X={}&\tfrac12(V_A+V_B+|\bar d_A-O\bar d_B|^2)
+     +\tfrac R2(s_A+s_B)
+     +\tfrac R4\|S_A-O S_B L_2\|_{\rm F}^2\ge0 .
+\end{align*}
+In particular the cross term from the last square is
+$-R\tr(S_A^{\mathsf T}O S_B L_2)/2$, exactly $-\Gamma(S_A,S_B)$.
+Thus $4(1/2-F_X(\xi))=c_0(1-b_X)+J_X$.
+For an all-angle probability certificate of slope $\lambda>0$
+at $z$, define its maximum label cost $b$ as the supremum
+over individual labels of the expected squared shift. If
+$S_\xi=\mathbb E F_X(\xi)-1/2+\lambda(z-2)$, then
+\begin{equation}\label{eq:pricebalance}
+ c_0\left[b-1+\frac{4\lambda(z-2)}{c_0}\right]
+ = c_0(b-\mathbb E b_X)+\mathbb E J_X+4 S_\xi .
+\end{equation}
+All terms on the right are nonnegative. The other estimate on
+page 3 follows independently from
+$4F_X(\xi)-1\le R+c_0\sqrt{D_A D_B}$, where
+$\sqrt{(1-D_A)(1-D_B)}\le1-\sqrt{D_A D_B}$.
+The claimed resource obstruction follows with the indicated
+normalization. Neither calculation gives an upper bound on $b$
+for an arbitrary threshold certificate.
+
+\subsection{An exact extension problem with fixed boundary data}
+Write $E=(e_0,e_1)$, $L_2=E^{\mathsf T}OE$.
+Consider products having identity center channels and the following
+endpoint data, parametrized by $x\in[0,1]$ and $U\in O(3)$:
+\begin{equation}\label{eq:boundaryseed}
+ d_{Aj}=O d_{Bj}=\sqrt{1-x^2}\,Ue_y,\qquad
+ S_A=x U E,\qquad O S_B=x U E L_2 .
+\end{equation}
+Discard the two unused input columns at each endpoint. Equivalently
+measure the marked axis and prepare the two indicated pure outputs.
+All other labels can use arbitrary channels. Denote this class by
+$\mathcal R$. The frame need not be proper.
+
+For a budget $u$ the exact line is possible if and only if there
+is a probability law on $\mathcal R$ with
+\begin{align}
+ \mathbb E x^2 &= 1-u,\label{eq:rigidmoment}\\
+ \mathbb E\big(K_X-I+[k(1)+\kappa x^2]D\big)&\succeq0
+                            &&\text{at every angle pair},\label{eq:rigidmat}\\
+ \mathbb E(1-x^2-|d_i|^2)&\ge0
+                            &&\text{at every local label}.\label{eq:rigidcost}
+\end{align}
+Indeed on any finite grid containing centers and endpoints,
+the set of averaged effects and costs is compact convex.
+Restricting its costs to $\le u$ retains compactness and
+nonemptiness. If the asserted curve holds, the affine lower
+bound holds for every state, including scores below two.
+For the last assertion one can mix any such violating state
+with a flagged ideal block to bring its score to two. Restricting
+a randomized list to either flag respects the budget, giving a
+contradiction. Thus finite-dimensional minimax gives one ensemble
+valid on every block of that grid. To use spin averages, test
+spin-averaged states.
+
+The ideal pair now forces perfect matched center rotations, which
+can be gauged to identities as in Theorem~\ref{thm:terminal}.
+On $\xi$, $4(1/2-\mathbb E F_X(\xi))\le c_0(1-u)$.
+The square identity forces $J_X=0$ almost surely and
+$\mathbb E b_X=u$. Its equality conditions give precisely
+\eqref{eq:boundaryseed} on the used columns. The translations are
+equal in the common frame and perpendicular to both principal
+columns by testing the two signs. Equal lengths of the transformed
+columns give orthogonality. A zero shift or zero column permits
+an arbitrary orthogonal completion.
+If the shift is nonzero, each endpoint channel already kills
+input coherences between the marked eigenstates: an isometry
+takes the two eigenstates to pure output vectors tensored with
+environment vectors. The output vectors have nonzero overlap,
+so the environments are orthogonal. For zero shift one can
+precompose with endpoint dephasing, which preserves $W$ and
+the displacement and preserves the residual by positivity.
+This proves the asserted reduction on finite lists.
+
+For the continuum take weak limits of the laws on nested dense
+grids, keeping $x,U$ and the four endpoint responses as coordinates.
+Then extend both fields successively as in Section~\ref{sec:finite}.
+The extra inequalities are weakly closed because
+$\int |d|^2$ is weakly lower semicontinuous. The original fields
+can be retained at all the original labels. This also proves
+closure in $u$, by taking convergent budgets in the same argument.
+Conversely \eqref{eq:rigidmoment}--\eqref{eq:rigidcost} yield the
+desired bound immediately. Thus the supremum $u_c$ is attained.
+Mixing with the zero-budget construction proves downward closure.
+Convexity of $G_u$ follows by flagged mixing, so equality at any
+one interior score suffices.
+
+\paragraph{Finite obstructions with no unknown budget.}
+Let $Y$ range over finite arrays of positive matrices on angle
+pairs, and $p_i\ge0$ over finitely supported local label prices
+on both sides. Put
+\[
+ A_X=K_X-I+[k(1)+\kappa x^2]D.
+\]
+Then
+\begin{equation}\label{eq:rigidprice}
+ 1-u_c=\sup_{Y,p}\ \min_{X\in\mathcal R}
+ \left[x^2-\langle A_X,Y\rangle+
+     \sum_i p_i(|d_i|^2+x^2-1)\right].
+\end{equation}
+The inner minimization uses only the finitely many indicated
+coordinates and the single boundary frame. At fixed algebraic
+angle coordinates and algebraic data this is a compact
+semialgebraic minimization. No bound on the prices is imposed.
+In particular, any strict obstruction to a proposed budget has
+a witness on \emph{finitely many} angles, with finite prices.
+One can take algebraic data for a strict obstruction, by
+continuity on a fixed pattern of distinct interior labels,
+keeping the endpoints and center fixed.
+
+To verify \eqref{eq:rigidprice}, minimize $\mathbb E x^2$ subject
+to \eqref{eq:rigidmat}--\eqref{eq:rigidcost} on a finite grid.
+Every test gives a lower bound. Conversely if a proposed upper
+limit on $\mathbb E x^2$ is strictly below that minimum, separate
+the compact convex moment set from the closed constraint set.
+The separating coefficient of $x^2$ as objective must be
+strictly positive, since a feasible law exists without that
+upper limit. Normalize it to one. This gives the stated
+positive prices and matrices with a strict gap. Passing through
+nested dense grids proves the identity by the extension argument.
+Corner blocks can be dropped from $Y$ after dephasing, since
+there $A_X\succeq0$ individually: on the score-two space it
+vanishes, and on the score-minus-two space positivity follows
+from $k(1)(T_*+2)>1$. The central pair can also be dropped.
+
+\subsection{Two distinct obstructions at the unrestricted optimum}
+Define $k_e=\mathcal F'_-(T_*)$, $k_z=1/[2(T_*-z)]$,
+$k_i=1/\mathfrak m=\mathcal F'_+(z)$ and
+\[
+ u_e=1-(k_e-k(1))/\kappa,\quad
+ u_z=1-(k_z-k(1))/\kappa,\quad
+ u_i=1-4k_i(z-2)/c_0.
+\]
+Write $b_{\rm thr}$ for the least maximum label cost among all
+probability certificates at $z$ with any positive slope, and
+$b_{\rm end}$ for the corresponding minimum for the terminal
+line of slope $k_e$. Both minima exist. For the terminal one
+this follows from Theorem~\ref{thm:terminal}, restriction to
+dense grids and weak extension preserving cost bounds. For
+the threshold, a certificate exists by Theorem~\ref{main}.
+If the infimum is below one, \eqref{eq:pricebalance} bounds the
+slopes of a minimizing sequence away from zero. They are bounded
+above by $k_i$. Pass to the limit by the same extension argument.
+If the infimum equals one it is already attained.
+
+\begin{thm}\label{thm:budgetchain}
+One has
+\[
+ u_c\le u_e\le u_z\le u_i\le b_{\rm thr},
+ \qquad u_e\le b_{\rm end}.
+\]
+The following two conditions together are necessary and sufficient
+for $z=T_*-1/[2k(u_c)]$.
+\begin{enumerate}
+\item Every finite test in \eqref{eq:rigidprice} has value at
+most $1-u_e$.
+\item Some maximizing measure $\nu$ of Theorem~\ref{thm:defgame},
+spin-invariant and of mass $n$, satisfies
+$n\le 2k_e$ and $A(\nu)\le 2k_e-n$ in
+Theorem~\ref{thm:terminalpiece}.
+\end{enumerate}
+The first condition alone is equivalent to $b_{\rm end}=u_e$.
+The two together are also equivalent to $b_{\rm thr}=u_c$.
+\end{thm}
+\begin{proof}
+The extension at $u_c$ is an unrestricted terminal line, so
+$k(u_c)\ge k_e$. Convexity gives $k_e\ge k_z\ge k_i$.
+Use $u_z=1-4k_z(z-2)/c_0$ and \eqref{eq:pricebalance}.
+The terminal line itself requires $b_{\rm end}\ge u_e$
+by the corner test, with equality precisely when it realizes the
+budget line at $u_e$. By \eqref{eq:rigidprice} this is the first
+condition. The second is equivalent to $k_e=k_z$ by the terminal
+reconstruction theorem. The conjunction says exactly $u_c=u_z$.
+In that case the rigid law is also a threshold certificate, and
+the chain forces $b_{\rm thr}=u_c$. The converse follows from
+the same chain.
+\end{proof}
+
+This separates failure of the boundary extension from failure of
+the straight-line reconstruction. For example, write $P$ for any
+optimal law in \eqref{eq:rigidmoment}--\eqref{eq:rigidcost} and
+$\bar A=\mathbb E_P A_X$. Every spin-invariant terminal optimizer
+$\nu$ of normalized deficit one and mass $n$ satisfies
+\begin{equation}\label{eq:budgetgap}
+ \kappa(u_e-u_c)
+  =\mathbb E_P[n-k_e-F_X(\nu)]+\langle\bar A,\nu\rangle .
+\end{equation}
+Both terms are nonnegative, the first because all centers are
+fixed. At equality almost every rigid draw in every optimal
+law therefore attains $n-k_e$. A uniform shortfall $\eta$
+on all rigid lists forces $u_e-u_c\ge\eta/\kappa$. For every threshold
+maximizer $\rho$ the related identity is
+\[
+ (T_*-z)\kappa(u_z-u_c)
+ =\mathbb E_P[1/2-F_X(\rho)]+\langle\bar A,\rho\rangle .
+\]
+The two identities use the full common law on all labels.
+
+\subsection{Quantitative stability against a finite obstruction}
+A strict finite obstruction to rigidity can also test certificates
+with a nonzero slack budget. Denote the inner minimum in
+\eqref{eq:rigidprice} by $V(Y,p)$.
+\begin{prop}\label{prop:budgetstab}
+For every finite test and $e=b_{\rm end}-u_e$,
+\[
+ V(Y,p)\le 1-u_e+e\sum_i p_i
+       +\tr(Y)\,[2T_*\kappa e+11(c_0e)^{1/4}].
+\]
+Here $\tr(Y)$ sums all block traces. More generally, for a
+probability certificate of slope $\lambda>0$ at $z$ with
+maximum cost $b$, put
+\[
+ u_\lambda=1-4\lambda(z-2)/c_0,\quad
+ e=b-u_\lambda,\qquad f=1/2-\lambda(T_*-z).
+\]
+Then
+\begin{align*}
+ V(Y,p)\le{}&1-u_\lambda+e\sum_i p_i\\
+ &+\tr(Y)\,[f+2T_*\kappa e+11(c_0e)^{1/4}+4\sqrt f].
+\end{align*}
+\end{prop}
+\begin{proof}
+Precompose the endpoint responses with input dephasing.
+The full certificate persists, with the same costs and $J_X$.
+We first bound the distance of one draw to a rigid boundary at
+$x^2=1-b_X$. Write $J=J_X$.
+At each endpoint the Euclidean norm of the change of its Bloch
+data can be kept below $12 J^{1/4}$, allowing equality at zero.
+
+Here are details for $J\le1$. Put $r=\sqrt J$, $a=\bar d_A$
+and use Bob's translations in the common frame. We have
+\[
+ V_i\le2r^2,\quad s_i\le 2r^2/R,\quad
+ |a-O\bar d_B|\le\sqrt2 r,\quad
+ \|S_A-O S_B L_2\|_{\rm F}\le 2r/\sqrt R .
+\]
+Each individual shift differs from its side's mean by at most
+$\sqrt2 r$. Also $|D_i-b_X|\le(\sqrt2+1)r$ by subtracting
+$D_A,D_B$ using their squared means and variances.
+The individual squared shift differs from $D_i$ by at most
+$2\sqrt2 r$. For each column $s$ of either side, with its
+own shift $d$, the antipodal inequalities give
+$2|s\cdot d|\le1-|d|^2-|s|^2\le2s_i$.
+Thus $||s|^2-x^2|\le11r$ and for Alice's columns
+$|a\cdot s|\le4.25r$. The scalar product between her two
+columns is half the difference of the squared lengths of the
+columns of $S_A L_2$. Comparing to $O S_B$ bounds it by
+$[11+2(1+\sqrt2)/\sqrt R]r<17r$.
+Also $||a|^2-b_X|\le4.42r$.
+
+Form $B=(S_A,a)$ and $P_0=\operatorname{diag}(x,x,\sqrt{b_X})$.
+The entry bounds give $\|B^{\mathsf T}B-P_0^2\|_{\rm F}\le32r$.
+An orthogonal polar factor $U$ therefore satisfies
+\[
+ \|B-UP_0\|_{\rm F}^2\le\sqrt3\,32r .
+\]
+Indeed in eigenbases of two positive matrices the squared
+Frobenius distance between their square roots is the weighted
+sum of $(\sqrt{a_i}-\sqrt{b_j})^2\le |a_i-b_j|$, with weights
+given by squared transition entries. Cauchy--Schwarz gives
+the factor $\sqrt3$. To pass from $B$ to any single Bob label
+use the indicated orthogonal column transform and add errors at
+most $2r/\sqrt R$ on its column and $2\sqrt2 r$ on its shift,
+in orthogonal coordinates. Alice has only the smaller shift
+error. The total per label is at most
+$(\sqrt{32\sqrt3}+\sqrt{4/R+8})J^{1/4}<12J^{1/4}$.
+For $J>1$ the estimate follows from the unit bound on the
+norm of each dephased endpoint channel.
+
+At the center the ideal loss $q_X$ of
+Theorem~\ref{thm:terminal} has mean at most $f$. Replace the
+two center channels by matched rotations. The random common
+rotation with mean $(A+B)/2$ used there has expected squared
+distance at most $8q_X$ from each center channel. Indeed for
+Alice it is $|d_A|^2+3-\tr(A^{\mathsf T}B)
+=4q_X+|d_A|^2+d_A\cdot d_B\le8q_X$, and likewise for Bob.
+Some common rotation therefore changes each center by at most
+$4\sqrt{q_X}$. A common output change then gives identity
+centers and retains rigid data in rotated frames. All these
+choices admit Borel selections on compact fibers, or one may
+first use finite convex reduction on the test labels.
+
+By the Bloch pairing, changing a single response has operator
+cost at most $\sqrt3/4$ times its Euclidean change. Since
+$\mathbb E J_X\le c_0 e$, the total expected error on a block
+is at most $11(c_0 e)^{1/4}+4\sqrt f$. The new mean $x^2$
+is at most $1-u_\lambda$, and every new cost constraint has
+violation at most $e$, by \eqref{eq:pricebalance}.
+The new slope is at least
+\[
+ k(1)+\kappa(1-u_\lambda-e)
+    =\lambda+f/(T_*-2)-\kappa e .
+\]
+Thus even before the change of channels the residual at this
+slope can lose at most $f+2T_*\kappa e$, since
+$0\preceq D\preceq2T_*I$. Substitution of this test law into
+the minimum proves the general estimate.
+For the terminal line use its own crossing
+$T_*-1/(2k_e)$ in place of $z$, so $f=0$.
+\end{proof}
+
+\subsection{Smaller search domains for the extension test}
+\paragraph{Only a narrow range of endpoint frames contributes.}
+At a feasible budget $u$ write $q=1-u$ and $m=1-c_0q$.
+Testing an endpoint with the opposite center on the two
+score-two product eigenstates gives
+$\mathbb E[x(Ue_j)\cdot e_j]\ge m$ for $j=0,1$.
+In fact the two sign average is
+$(1+\mathbb E[x(Ue_j)\cdot e_j])/4$ because the center is
+the identity. Thus
+\begin{align*}
+ \mathbb E x\ge m,\qquad
+ \tfrac12\mathbb E\|xUE-mE\|_{\rm F}^2&\le q-m^2,\\
+ \mathbb E\big[x\|UE-E\|_{\rm F}^2\big]&\le4(\sqrt q-m).
+\end{align*}
+For $u\ge.342$ the one-sided variance inequality gives
+\[
+ \Pr(x=1)\le\frac{q-m^2}{q-m^2+(1-m)^2}.
+\]
+Indeed the variance is at most $q-m^2$ but the distance from
+the mean to one could also shrink. Use the exact variance formula
+first: the ratio $(q-y^2)/(1+q-2y)$ for $y=\mathbb E x$ is
+decreasing on $[m,\sqrt q]$ when $m\ge q$.
+This holds throughout $u\ge.342$. In particular for
+$u\ge.34349$ the preceding probability is below $.101$ and
+$q-m^2<.00412$. The ratio at $m$ increases with $q$ in this
+range by direct differentiation. The probability controls the
+draws on which coherent endpoint columns could survive before
+dephasing.
+
+\paragraph{Interior prices can be omitted.}
+In \eqref{eq:rigidprice} it suffices to use prices only at angles
+$|a-\pi/4|>.508$, besides omitting the endpoint prices themselves.
+This does not remove any matrix tests involving interior angles.
+
+To prove it, every qubit channel $(d,M)$ satisfies
+\[
+ |d|^2\le C(3-\tr M),\qquad
+ C=\max_{0\le r\le1}\frac{(1-r)(1+r)^2}{3+r}<.361 .
+\]
+For an extreme channel of singular values $s,t,st$ use
+$st\le1-|d|$ and
+$(s+t)^2=(1+st)^2-|d|^2\le4(1-|d|)$.
+Thus $\tr M\le2r+r^2$ with $r=\sqrt{1-|d|}$.
+The scalar ratio is maximal at $r=\sqrt5-2$.
+Extend by convexity of $|d|^2$ and affinity of the right side.
+Testing the ideal Bell vector at $(a,\pi/4)$ in the rigid program
+now gives
+\[
+ \mathbb E|d_a|^2
+ \le4C k(u)T_*[1-\cos(a-\pi/4)] .
+\]
+The same estimate holds on Bob's side. At any potential improvement
+over the known budget $.342$, the right side is below $.342$ for
+$|a-\pi/4|\le.508$, using $k(.342)<.662$ and the alternating
+cosine series. Thus dropping these prices leaves the optimum
+unchanged, including on every finite grid containing the center
+and endpoints. The comparison applies at any improving optimizer
+of the relaxed program, with $u=1-\mathbb E x^2$.
+
+\subsection{A second test with bounded total price}
+The previous price formula restricts every candidate list to a
+rigid boundary. There is a complementary formulation using only
+the fixed centers. Unlike \eqref{eq:rigidprice} its total label
+price is uniformly bounded. For a positive finite block array
+$Y$ with $\langle D,Y\rangle=1$ and no central pair define
+\[
+ H(Y,p)=\min_{X:\,X_A(\pi/4)=X_B(\pi/4)=\mathrm{id}}
+ \left[\langle I-K_X,Y\rangle+\sum_i p_i|d_i|^2\right],
+ \qquad P=\sum_i p_i .
+\]
+All prices are nonnegative. As before, grids and price supports
+are arbitrary finite sets. Then
+\begin{equation}\label{eq:bounded-price}
+ \boxed{\displaystyle
+ u_c=\inf_{Y,p:\,P<\kappa}\frac{k(0)-H(Y,p)}{\kappa-P}.}
+\end{equation}
+The subproblem at zero prices has infimum $u_e$.
+It follows in particular that
+\[
+ \kappa(u_e-u_c)
+ =\sup_{Y,p:\,P<\kappa}
+     \frac{H(Y,p)-k_e-u_e P}{1-P/\kappa}.
+\]
+Thus a genuine extension gap can be witnessed by a positive
+price of total size less than $1/(8\sqrt2)$ and a state with
+unit CHSH deficit. A test with ratio at most $u<u_e$ must have
+$P\ge\kappa(u_e-u)/(1-u)$ by $H(Y,p)\le k_e+P$.
+
+
+Indeed, at a given budget $u$ take the convex hull of the
+fixed-center lists, recording the effects and label costs.
+Simultaneous feasibility of the affine line and the budget is
+equivalent, by separation on every finite grid, to
+\[
+               H(Y,p)\le k(u)+uP
+\]
+for all the tests just specified. To see that no tests are
+lost, the central pair always satisfies the residual because
+$k(u)T_*>1$, and can be omitted from a separating combination.
+A separator using costs alone is impossible since all unital
+lists meet them. On the remaining blocks $D$ is positive
+definite, so a nonzero positive matrix test has positive
+deficit and both it and the prices can be divided by that
+deficit. Extension to the full square proceeds as above.
+At budget zero the known line gives $H(Y,p)\le k(0)$ for
+all prices. Thus $P\ge\kappa$ never obstructs, and solving
+the remaining affine inequalities gives
+\eqref{eq:bounded-price}. The zero-price statement follows
+from Theorem~\ref{thm:terminal} by normalization. Only labels
+outside the central strip described above need to be priced,
+by applying the same proof with the other budget constraints
+absent at $u\ge.342$ and $u\le u_e$. The zero-price tests
+already exclude larger budgets.
+
+\paragraph{Attainment for fixed total price.}
+In fact for each $0\le P\le\kappa$ the supremum
+$\Phi(P)=\sup_{Y,p:\,\sum p_i=P} H(Y,p)$ has the following
+stronger description:
+\[
+ \Phi(P)=\min_{\mu}\{k_\mu+P b_\mu\},\qquad
+ \Phi(0)=k_e,\qquad \Phi(\kappa)=k(0),\qquad
+ \Phi'_-(\kappa)=u_c .
+\]
+Here $\mu$ has identity centers, $k_\mu$ is its least terminal
+slope and $b_\mu$ its maximum label cost. The function is
+concave. Moreover the supremum defining $\Phi(P)$ is attained
+in the Borel measure model by a state of normalized deficit one,
+without a central pair, of trace at most $28/T_*$, and two
+positive label price measures of combined mass $P$.
+
+For the minimum formula use minimax on finite grids with the
+central pair omitted from $Y$. The maximization over states
+gives the least slope on those pairs, and the maximization over
+prices gives the maximum cost times $P$. One can include the
+central pair's slope requirement $1/T_*$ by taking a maximum
+with it: on grids containing the four endpoint pairs the least
+slope already exceeds this by the corner test. Use nested dense
+grids and the weak extension argument, taking limits of both
+scalar bounds. They are bounded by the zero-budget comparison
+and $b\le1$. This proves the minimum formula. At $P=\kappa$
+the test $Y=\xi/(T_*-2)$ with price $\kappa/4$ at each endpoint
+label has minimum $k(0)$ by the square identity, with equality
+for every rigid list. Concavity and \eqref{eq:bounded-price}
+give the derivative formula. In particular $u_c=u_e$ exactly
+when $\Phi$ is affine on the full price interval. One interior
+price with $\Phi(P)>k_e+Pu_e$ suffices to prove strict failure
+of the boundary extension at the optimal terminal slope.
+
+Here are the modifications needed in the proof of
+Theorem~\ref{thm:defgame} for attainment. Add two positive price
+measures of combined mass $P$ to the compact maximizing problem,
+and add the integrals of $|d_i|^2$ against these measures to each
+continuous test. The maximum is at least $\Phi(P)$ by the
+finite tests. For a minimizing ensemble in the preceding formula
+write $k'=k_\mu$, $b'=b_\mu$. The identity cutoff near the
+center can only decrease costs. Include the price measures in
+the $L^1$ approximation of the cutoff responses, which already
+equal the identity in a neighborhood of the center. Thus the
+upper bound from that proof is
+$k'(1-\gamma)+\gamma/T_*+P b'$.
+Since $k'\ge k_e>1/T_*$, a maximizer has $\gamma=0$.
+Both estimates must be tight, including the unpriced matrix
+bound, so the same sector contacts hold for a symmetrized
+minimizing ensemble. Symmetry averaging cannot increase either
+scalar bound. When pulling the ensemble back to changed rows
+or columns its mean cost at every label remains at most $b'$,
+since input Pauli changes preserve shifts. The modified objective
+is at most $k'(1-\Delta)+P b'$, yielding the same zero conditional
+derivatives. Finally the sector proof with $u=k'T_*$ works
+unchanged for all $u>1.866$: the two factors used there depend
+only on $u/(u-1)$ and $\sqrt u/(u-1)$, both decreasing.
+Hence the same $28/T_*$ trace bound holds. With that bound,
+ordinary marginal approximation including the prices extends
+the infimum to Borel lists as before. This proves attainment.
+No assertion about finite support or attainment of the infimum
+over $P<\kappa$ is needed.
+
+\paragraph{Scope.}
+The finite obstruction formula and the reconstruction criterion
+give tests for equality with the constrained crossing. They do
+not certify either equality or strict separation at the unknown
+optimal budget. In particular the numerical cost of an explicit
+quaternion construction is not imposed as a budget on an
+unrestricted optimum.

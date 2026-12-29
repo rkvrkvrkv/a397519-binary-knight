@@ -1,0 +1,108 @@
+\section{Finite lists of algebraic candidates from one marginal}
+\label{sec:critical}
+Write $A=(u_1,\ldots,u_m)$ for any Alice angle list in unit-circle
+coordinates $u_i=(\cos a_i,\sin a_i)$ in the first quadrant.
+Call $(A,c)$ \emph{certified with $s$ terms} if there are $t_j\ge0$
+and Alice lists $X^j$ of qubit channels, $1\le j\le s$, such that
+for every Bob angle $b$ there are qubit channels $Y^j$ satisfying
+\[
+ c I-W(a_i,b)+\sum_{j=1}^s t_j H(X_i^j,Y^j)\succeq0
+                  \qquad(1\le i\le m).
+\]
+The $Y^j$ may depend on $b$. This predicate, denoted by
+$P_s(A,c)$, is real first-order over the algebraic numbers.
+One can use semialgebraic Bob responses by choosing the unique
+minimum squared norm tuple of Choi matrices in each compact
+convex fiber. Thus $c$ bounds every feasible measure on these
+Alice labels and arbitrary Bob angles.
+
+\begin{thm}\label{alg-critical}
+For each $m,s$, the following set of scalars is finite,
+real algebraic and effectively specified by quantifier elimination:
+\[
+ \mathcal Z_{m,s}=\left\{c:\ \exists A\quad P_s(A,c),\quad
+ \forall\,A',c'\quad P_s(A',c')\ \Longrightarrow\
+            c'\ge c-\sqrt2\|A'-A\|^2\right\}.
+\]
+If an optimum at $z$ has a finite Alice list $A$ of length $m$
+and $P_s(A,z)$, then $z\in\mathcal Z_{m,s}$, even if $A$ is
+transcendental, the Bob marginal is nonatomic and the global dual
+is diffuse. In particular this conclusion holds for some $s$ if
+the amplified zero set of Section~7 has only finitely many orbits
+under common output rotations.
+\end{thm}
+\begin{proof}
+First consider the semialgebraic set of pairs $(A,c)$ satisfying
+both predicates in the braces. Between any two of its points,
+\[
+                   |c'-c|\le\sqrt2\|A'-A\|^2 .
+\]
+Hence $c$ is constant on each semialgebraic path component.
+Indeed piecewise $C^1$ paths have zero scalar derivative on each
+smooth piece, by this estimate. Semialgebraic cell decomposition
+gives finitely many such components. Thus the projection to the
+scalar axis is finite and semialgebraic over the real algebraic
+numbers, which proves the first assertion.
+
+Fix an optimal measure on the stated Alice list. Let $w_i$ be its
+total CHSH contribution from label $i$. Local optimality of the
+angle, allowing both coordinate signs by input Pauli conjugations,
+means that changing $u_i$ to $u'_i$ with the block states fixed
+changes this contribution to $w_i u_i\cdot u'_i$. In particular
+$0\le w_i\le2\sqrt2$ and $\sum_i w_i=z$. Changing all angles
+preserves feasibility, even when coincident labels are merged.
+Therefore every certified scalar $c'$ at $A'$ satisfies
+\[
+ c'\ge\sum_i w_i u_i\cdot u'_i
+       =z-\tfrac12\sum_i w_i\|u'_i-u_i\|^2
+       \ge z-\sqrt2\|A'-A\|^2 .
+\]
+Together with $P_s(A,z)$ this proves the claim. For a smaller
+candidate set one may impose the stronger displayed inequality
+with the $w_i$ as existential variables, their stated bounds
+and sum $c$.
+
+For the last assertion we record how to obtain the restricted
+certificate. On nested finite Bob grids with dense union, use
+the scalar $z$ and the asymmetric bound of Section~7 to obtain
+dual ensembles with total mass at most $1064mz$ on the compact
+set $\mathcal K$ of amplified Alice lists. Pass to a weak limit
+$\nu$ of the Alice marginals of these ensembles. For each tuple
+$S=(S_i)_{i=1}^m$ of positive two-qubit blocks with traces summing
+to one define
+\[
+ f_S(X)=\max_Y\sum_i\tr[S_i H(X_i,Y)],\qquad
+ w_S(b)=\sum_i\tr[S_i W(a_i,b)].
+\]
+Since $f_S$ is continuous, testing the grid inequalities and
+then using density gives
+\[
+               z+\int f_S\,d\nu\ge w_S(b)
+                          \qquad\text{for every }S,b .
+\]
+Insert the optimal conditional blocks $S_i=\rho_i(b)$ and
+integrate against the Bob marginal. The score is $z$ and $F\le0$,
+so $\int F\,d\nu=0$. Thus $\nu$ is supported on the amplified
+zero set. Each $f_S$ is constant on a common output rotation orbit.
+If there are finitely many such orbits, replace each by a single
+representative carrying its total mass. The inequalities for all
+$S,b$ persist. For each $b$ separately, finite-dimensional minimax
+between $S$ and the tuple of Bob channels gives precisely the
+operator inequalities defining $P_s(A,z)$, with at most one term
+per orbit.
+\end{proof}
+
+\paragraph{Implications for a hypothetical infinite support.}
+The orbit hypothesis imposes no curvature or differentiability.
+It also suffices that a measure $\nu$ as above use finitely many
+orbits, even if the entire zero set is larger. With finite such
+support, the conditional Bob directions tested as in Section~6
+form a semialgebraic set. If no finite primal optimum exists,
+this set must contain an arc, since otherwise the zero-score
+labels could be merged and the other angles confined to a finite
+set. If $z$ were transcendental, no finite-Alice optimum
+could admit even a restricted exact dual with finitely many terms.
+In that case, for every such optimum every $\nu$ constructed above
+must use infinitely many inequivalent Alice lists.
+The finite candidate sets alone provide no bound on the
+required integers $m,s$.

@@ -1,0 +1,47 @@
+\subsection{Continuity at the central anchor, including unused nearby labels}
+Let $\rho$ now be a symmetry-averaged threshold optimizer. Let
+$\mu$ be a finite all-angle law attaining the supporting inequality
+at $z$. No input angle other than the center needs to be an atom.
+Write $X_A(a)$ for the random channel as a function of the label.
+\begin{cor}\label{cor:strong9}
+For either party and every $1\le p<\infty$,
+\[
+ \lim_{a\to c}\int\|X_A(a)-X_A(c)\|^p\,d\mu(X)=0 .
+\]
+The mean effect therefore converges in operator norm when the
+first angle tends to the center, uniformly in the second angle.
+The first assertion also holds at marginal-almost every label whose
+conditional rank-one directions rule out the disk in
+Corollary~\ref{up9:disk}.
+\end{cor}
+\begin{proof}
+For each draw, condition on an occupied Alice label $a_0$. With
+Bob fixed, let $f_X(P)$ be the conditional spin-averaged overlap
+at channel $P$. Write $w(a)$ for the conditional expected CHSH
+score with the original states and Bob angles, changing only
+Alice's angle to $a$. By contact, the all-angle inequality and
+conditional optimality,
+\[
+ 0\le \int [f_X(X_A(a_0))-f_X(X_A(a))]\,d\mu
+ \le w(a_0)-w(a).
+\]
+There is no exceptional set depending on the new angle. Indeed
+the comparison inequality before conditioning holds for every
+label pair, and the original contact and best response have a
+single full-measure set by Fubini. At the center, reflection or
+stationarity gives $w(c)-w(a)=w(c)(1-\cos(a-c))$. At any other
+eligible label continuity already suffices.
+For any $\epsilon>0$ the regret separated by channel distance
+at least $\epsilon$ has positive minimum for almost every
+draw by uniqueness and compactness (use $+\infty$ for an
+empty set). For $\delta>0$ the measure of the separated event
+is at most the measure where this minimum is below $\delta$
+plus $[w(a_0)-w(a)]/\delta$. First send $a\to a_0$, then
+$\delta\downarrow0$. Boundedness gives all stated $L^p$ limits.
+Bilinearity and the common channel bound give uniform convergence
+of the mean effect.
+\end{proof}
+This rules out a fixed jump in a finite optimal supporting law
+at the center. A differentiable parametrization is not obtained.
+In particular, uniqueness at a fixed opposite response need not
+supply a uniform quadratic lower bound on local regret.

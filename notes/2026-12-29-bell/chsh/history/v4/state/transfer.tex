@@ -1,0 +1,397 @@
+\section{A stronger obstruction by using the flag directions}
+\label{sec:transfer}
+This section replaces the parameters and proof estimates of the technical
+audit (A). The model is unchanged. The proof uses the qubit reduction in
+Sections 1--2 of the rotations paper (R) and the reference estimate
+of pp.\ 3--4 of A. We give the changes in full, including a direct test
+of the radical near the ideal channel. All parameters in this section
+are local. Put $Q=\sqrt2$, $R_0=1/Q$, $c=1-R_0$.
+
+\begin{thm}
+There is a strategy in local dimension 14 with $\mathcal E=1/2$ and
+\[
+ 2.0726056894482426849846 < \beta < 2.0726056894482426849847.
+\]
+\end{thm}
+
+\subsection{State and notation}
+In axis order $e_0,e_1,e_y=X,Z,Y$ write $h_{jk}=(-1)^{jk}$,
+$L_0=(R_0h_{jk})_{j,k=0,1}$ and $O=L_0\oplus1$.
+Let $T$ denote the maximally entangled projector with correlation
+matrix $O$. Take the following integers divided by $10^{12}$ in the
+order $(p,b,m_1,m_2,r_1,r_2,\tan(w_1/2),\tan(w_2/2),
+\tan(a_1/2),\tan(a_2/2),n_1,n_2)$:
+\begin{gather*}
+628543848602,\ 91036560783,\ 52286213141,\ 32227718246,\ 110088692252,\ 102187292402,\\
+87701937467,\ 202444682311,\ 110146763954,\ 227521334835,\ 45955395052,\ 0.
+\end{gather*}
+Write $n=n_1$, $M=m_1+m_2$, $E=\sum_i m_i r_i$, $g=m_1n$,
+$q=1-p-E-M-g$. Each party has four flags $(k,\epsilon)$ with
+outputs $\epsilon h_{kj}$ on input $j$, a central qubit and two pairs
+of intermediate qubits $(i,j)$, $i=1,2$ and $j=0,1$. Use angles
+$\pi/4$ at the center, $a_i,\pi/2-a_i$ in each pair, with observables
+$\cos a X\pm\sin a Z$. Divide the following weights by $1+b$.
+Use uniform independent indices and signs, and uniform orders for
+different types. Put $\bar j=1-j$.
+\begin{itemize}
+\item $b$ gives $T$ at both centers. Weight $p$ gives flags
+$(k,\epsilon),(j,\epsilon h_{kj})$.
+\item $q$ gives a flag $(k,\epsilon)$ with the central Bloch vector
+$\epsilon Oe_k$.
+\item $m_i$ gives the same flag with qubit $(i,j)$ of Bloch vector
+$\epsilon(h_{kj}\cos w_i\,e_j+h_{k\bar j}\sin w_i\,e_{\bar j})$.
+Weight $m_i r_i$ gives $T$ on the qubit and the opposite center.
+\item $g$ gives qubits $(1,j),(1,k)$ with zero means and correlations
+$h_{jk}e_je_k^{\mathsf T}-h_{\bar j\bar k}e_{\bar j}e_{\bar k}^{\mathsf T}
+-e_ye_y^{\mathsf T}$. These are maximally entangled by orthogonality and determinant $-1$.
+\end{itemize}
+Direct substitution gives
+\[
+ \beta=\frac2{1+b}\left[Qb+p+q+\sum_i m_i
+ \left(\cos(a_i-w_i)+r_i(\cos a_i+\sin a_i)+n_i\cos(2a_i)\right)\right].
+\]
+The remaining claim is the upper bound zero on the excess
+$(1+b)(4F-2)$ under all pairs of local channels. Constant preparation
+attains zero.
+
+\paragraph{Orders.}
+We take the mean of two order estimates. In each, use the intermediate
+channels $N_j$ (linear parts, suppressing the row index $i$) and
+central channel $M_A$ of one side and the flag vectors
+$b_k+\epsilon v_k$ of the other. Reverse the roles in the other order.
+Below $M_A$ designates the current center, $M_B$ the opposite one and
+$P=OM_BO$. Write $U=u^2=1-|d_c|$ for the current central translation
+$d_c$. On plane column arrays the inner product is half the Frobenius
+inner product. Write the corresponding norm as $\|\cdot\|_p$.
+Put $V=[v_0,v_1]$, $x=\|V\|_p$, $G(x)=\sqrt{1-x^2}$ and,
+for $x>0$, $J=OVL_0/x$. Thus $\|J\|_p=1$. Let $S_j=N_je_j$,
+$T_j=N_je_{\bar j}$, $Y_j=N_je_y$ and form arrays $S,T'$ with
+columns $S_j$ at $j$, $T_j$ at $\bar j$, respectively.
+By expanding the flag averages, the central contrast contribution
+is $qx\langle J,M_A\rangle_p$ and the intermediate one is
+$m_i x\langle J,C_i S+D_i T'\rangle_p$, where
+$C_i=R_0\cos w_i$, $D_i=R_0\sin w_i$. In plane expressions use the
+first two columns of a three-column matrix.
+
+As in R, it suffices by separate linearity to use extreme qubit maps.
+Their linear parts have proper singular frames with values
+$\sigma,\tau,\sigma\tau$, $1\ge\sigma\ge\tau\ge0$, and translation
+length $\sqrt{(1-\sigma^2)(1-\tau^2)}$. Pad $|S_j|,|T_j|$ to
+$s,t\le\sigma$ with $s^2+t^2=\sigma^2+\tau^2$. Then $st\ge\sigma\tau$,
+the translation length is at most $\sqrt{(1-s^2)(1-t^2)}$, and the
+trace norm is at most $s+t+st$. Define
+$L_s=s^2-|S_j|^2,L_t=t^2-|T_j|^2$.
+The central estimate uses
+$\delta_A=2U+U^2-\|M_A\|_{\rm F}^2\ge0$
+from $\sigma^2+\tau^2\le2U$ and $\sigma\tau\le U$ at the center.
+Completing squares for the center and flags bounds their respective
+excesses by the means of $2bU^2$ and $-pcx^2$, less the following
+subtractions \emph{outside} the order average:
+\[
+ \frac p2\{R_0(\Delta x)^2+(\Delta G)^2\}
+ +\frac b2\{\|M_A-P\|_{\rm F}^2+\delta_A+\delta_B\}.
+ \tag{1}
+\]
+Here $\Delta$ is the difference of the two order variables.
+For flags, the mean bias norm is bounded by $G(x)$ and the contrast
+pairing by $R_0 x_Ax_B$. The central trace identity gives the other
+two subtractions.
+
+\subsection{An order with a small variable}
+Take $x_0=.476$, $u_0=.865$, $d=.456$. If some order has
+$x\le x_0$ or $u\le u_0$, use the crude estimate for the joint term
+from R in both orders, namely $g R_0(s^2+t^2)$ in the order and
+label average in row one. Define
+\[
+ L=2b+(d-1)E,\quad B=2b-2dE,\quad
+ a_i'=\tfrac12(1-r_i-r_i/d)-R_0 n_i,
+\]
+\[
+ A=pc-\sum_i\frac{m_i}{8a_i'},\qquad
+ A'=pc+\frac M2-\sum_i\frac{m_i}{8a_i'-2x_0^2}.
+\]
+For the center--intermediate term use R's bound
+$-U'+v(s+t+st)$ with opposite central variable $U'$ and
+$v=\min(1,\sqrt{2U'})$. Use $v^2\le3U'-2(U')^2$ and
+\[
+ v S_* \le d v^2+G_d(S_*),\quad
+ G_d(S_*)=S_*-d+[2d-S_*]_+^2/(4d),\qquad S_*=s+t+st .
+\]
+Exchange the isolated opposite terms between orders. This gives
+$LU-BU(1-U)$ for the central terms.
+For $u\le u_0$ use contrast bounded by $ux$ and
+$G_d(S_*)\le(1+1/d)(s^2+t^2)/2$ as in R. Completing squares in
+$s,t$ gives
+\[
+ -[A+q(1-U)/2]x^2+qux-[q-L+B(1-U)]u^2 .
+\]
+For $u>u_0,x\le x_0$ use contrast at most $x$. Dependence on $U$
+is convex and the upper endpoint dominates by
+$L+B u_0^2>q$. At $U=1$ the estimate is
+$L+q(x-1)-A'x^2$, using
+$G(x)\sqrt{(1-s^2)(1-t^2)}\le(1-x^2/2)(1-(s^2+t^2)/2)$.
+As $2(q-L)>qx_0$, both small cases are bounded by $-\gamma x^2$, where
+\[
+ \gamma=\min\left\{A+\frac{q(1-u_0^2)}2-
+ \frac{q^2}{4(q-L+B(1-u_0^2))},
+ A'+\frac{q(1-x_0)-L}{x_0^2}\right\}.
+\]
+In a large order paired with a small one, use the contrast
+$(y+z)/2$ from R, where $y=x|J_j|,z=x|J_{\bar j}|$ and $J_j$
+denotes a column. The derivative in $U$ is positive by
+$L-B+2Bu_0^2>qG(x_0)$. The scalar tests below bound this order
+by $g(2+2R_0)$. Indeed this is the maximum cost of replacing
+$-g(cs^2+(1+R_0)t^2)$ by the crude joint term.
+Minimizing the sum of $\gamma x_{\rm small}^2$ and
+$pR_0(\Delta x)^2$ gives at least
+$\gamma x_0^2pR_0/(pR_0+\gamma)>g(2+2R_0)$.
+This resolves the mixed case including the factor $1/2$ in (1).
+
+
+\subsection{Two large orders and a transfer of the flag term}
+Retain $r_i(\langle N_j,P\rangle_{\rm F}-U')$ as an upper bound
+per unit $m_i$ on center--intermediate excess. This follows by
+bounding the pairing of the translations by $1-U'$. Exchange only
+the isolated $U'$ between the two orders. The joint term contributes
+at most the mean over orders and labels of
+\[
+ -g\{cs^2+(1+R_0)t^2+(1+R_0)L_s+cL_t\}
+\]
+plus, outside that mean,
+\[
+ \frac g2\left\{ R_0\|T'_A-OT'_B L_0\|_p^2+
+   \tfrac14\sum_{j,k}|Y_{A,j}-O Y_{B,k}|^2\right\}.
+\]
+Indeed the principal and transverse terms have factors $R_0,-R_0$
+after the orthogonal change of column indices. Bound the principal
+term by mean squares and expand both negative pairings exactly.
+Use $|Y_j|^2=(\sigma\tau)^2+L_s+L_t$ and squared translation
+$1-s^2-t^2+(\sigma\tau)^2$.
+
+\paragraph{References.}
+Interpolate the columns $(x,s_{01},s_{02},t_{01},t_{02},H_1,H_2)$
+of \texttt{gain611.json} linearly after dividing by $10^{12}$.
+Use $\hat s,\hat t$ equal to $s_{01},t_{01}$ up to $.866$,
+then linear from their values there to $(1,1)$ at $\chi=.944$,
+and constant thereafter. Set $\hat y=\hat s\hat t$.
+Compare the transverse array to $\hat t P$ on the plane and
+the last column to $\hat y Pe_y$. Split the difference of the
+two errors from the difference of references by Young's inequality,
+with $\epsilon_T=.041,\epsilon_Y=.034$, respectively.
+The squared difference of errors is at most twice the sum of
+squares. Thus in the order and label mean we must add
+\[
+ m_1\{2n(1+\epsilon_T)R_0|T_j-\hat t Pe_{\bar j}|^2+
+        \mu_Y|Y_j-\hat y Pe_y|^2\},\qquad \mu_Y=2n(1+\epsilon_Y).
+\]
+Write $a_l=1+1/\epsilon_l$ for $l=T,Y$. The reference terms use
+the vector inequality proved in the audit review above. The scalar
+cost $g(R_0a_T(\Delta\hat t)^2+a_Y(\Delta\hat y)^2)/2$ is paid
+by the flag part of (1). Indeed on clipping at $\chi$, the squared
+Lipschitz constant of the weighted vector with respect to $G$ is at
+most
+\[
+ \Lambda=\sup_{x_0<x<\chi}\frac{1-x^2}{x^2}
+ (R_0a_T(\hat t')^2+a_Y(\hat y')^2)<281.908,
+ \qquad
+ g\Lambda <p(1+R_0(1-\chi^2)/\chi^2).
+\]
+Derivatives are taken on open pieces. The checker uses the left
+endpoint for the prefactor and the two ends for the affine derivative
+of the product. Clipping decreases the two flag differences in absolute
+value and $|dx/dG|\ge G(\chi)/\chi$ on the clipped range.
+
+Put $C_T=gR_0a_T/2,\ C_Y=ga_Y$. Write $D_{\rm pl}=2-\|M_{A,\rm pl}\|_{\rm F}^2$
+and $D_y=1-|M_A e_y|^2$, and use corresponding notation on B.
+The matrix difference costs are $C_T/2,C_Y/2$ times the squared
+Frobenius differences in (1) on the plane and last column respectively.
+The deficit cost is the \emph{sum} over sides of
+$(C_T D_{\rm pl}+C_Y D_y)/8$.
+Since $D_{\rm pl}+D_y=(1-U)(3+U)+\delta_A$ and
+$D_y\le1-U^2+\delta_A$ by the plane norm bound, this sum is at most
+the \emph{mean} of
+$(C_T+C_Y)(1-U)/2+C_Y\delta_A/4$.
+Here $C_Y>C_T$. Reserve $b_b=.069$ of the plane coefficient $b$.
+The tests
+\[
+ b>C_Y,\quad b>C_T+b_b,\qquad
+ 2b(1+u_0^2)-E-qG(x_0)>(C_T+C_Y)/2
+\]
+settle these costs by (1) and the secant to $U=1$ of
+$2bU^2-EU+q(1-U)G(x)$.
+
+\paragraph{Changing the comparison direction.}
+Take $q_t=.157$, $\ell=.12308<D_1$.
+For this portion of the central contrast, use the identity
+\[
+ q_t x\langle J,M_A\rangle_p
+ =q_t x\{1-(\|J-M_A\|_p^2+1-\|M_A\|_p^2)/2\}.
+\]
+Transfer $m_1 x\ell$ of the transverse pairing by writing
+\[
+ \langle J,T'\rangle_p=\langle P,T'\rangle_p+
+ \langle J-P,T'-\hat t P\rangle_p+\hat t\langle J-P,P\rangle_p .
+\]
+The last summand is at most $(1-\|P\|_p^2)/2$ and is covered
+by the opposite order since $q_t x_0>m_1\ell$. Split
+$J-P=(J-M_A)+(M_A-P)$ in the middle term. Completing squares
+against $q_t x\|J-M_A\|_p^2/2$ and $b_b\|M_A-P\|_p^2$
+(the reserved part of (1) in the mean) increases the row-one
+transverse error coefficient to at most
+\[
+ \mu_T=2n(1+\epsilon_T)R_0+
+ \frac{m_1\ell^2}2\left(\frac1{q_t}+\frac1{2b_b}\right).
+\]
+We used $x,x^2\le1$. The first summand in the transfer identity
+is now paired with the same $P$ as the center--intermediate term.
+
+
+\subsection{Signed trace bound and the remaining contrast}
+In row one let $z_S,z_T,z_Y$ be the column pairings of $N_j,P$
+in local order. For an extreme central map, $P$ lies in the convex
+hull of proper rotations. Indeed the diagonal of singular values
+is the mean of $(a,b',ab')$ for independent signs with means equal
+to the leading two singular values, and conjugation by $O$ preserves
+proper rotations. Therefore
+\[
+ z_S+z_T-z_Y\le\sigma+\tau-\sigma\tau
+ \le s+t-st+st(st-\sigma\tau).
+\]
+For the first inequality reverse the last column of a proper
+rotation. In proper singular frames the resulting orthogonal matrix
+has trace at most one. Its weighted diagonal deficit is at least
+$2\sigma\tau$. For the second, the difference from $s+t-st$ is
+$(st-\sigma\tau)(1-2/(s+t+\sigma+\tau))$ when the denominator
+is positive. The factor in parentheses is at most $st$, since
+$\sigma+\tau\le s+t$ and $s+t-1\le st$.
+
+The expression
+\[
+ r\langle N_j,P\rangle_{\rm F}+x\ell z_T+
+ \mu_T|T_j-\hat t Pe_{\bar j}|^2+\mu_Y|Y_j-\hat y Pe_y|^2
+\]
+has linear coefficients $r,B'=r+x\ell-2\mu_T\hat t$ and
+$C'=r-2\mu_Y\hat y$ on the three pairings. We check
+$r,B'\ge |C'|$ and $\mu_Y\ge-C'$. For $C'\ge0$ use
+$z_S+z_T+z_Y\le s+t+st$ with coefficient $C'$.
+For $C'<0$ use the signed inequality with coefficient $|C'|$.
+The excess $|C'|st(st-\sigma\tau)$ is then paid by
+$\mu_Y((st)^2-(\sigma\tau)^2)$. In both cases use
+$z_S\le a=|S_j|,\ z_T\le b'=|T_j|$ on the remaining terms.
+By $|Y_j|^2=(\sigma\tau)^2+L_s+L_t$, the resulting bound is
+\begin{align*}
+ &r(s+t+st)+x\ell t+\mu_T(t-\hat t)^2+
+ \mu_Y(st-\hat y)^2+\mu_Y L_s+(\mu_Y-\mu_T)L_t\\
+ &\hspace{12mm}-(r-|C'|)(s-a)-(B'-|C'|)(t-b').
+\end{align*}
+
+For two large orders put $q'=q-q_t$ and use $D'=D-\ell$
+in row one, $D'=D$ in row two. Use $(s_*,t_*)=(\hat s,\hat t)$
+in row one and $(s_{02},t_{02})$ in row two.
+For the mixed case instead use $q'=q,D'=D$ and the original
+references $(s_{0i},t_{0i})$ in both rows.
+Allocate $q'm_i/M$ of the remaining central contrast to row $i$.
+After dividing by $m_i$, subtract $(Cs_*-D't_*)(y-z)/2$ whose
+mean over $j$ is zero. The adjusted terms are bounded by
+\[
+ \frac{y+z}2 A_1+\frac{y-z}2 A_2
+ \le x\sqrt{A_1^2+A_2^2}\le xA_1+\frac{xM}{2q'}A_2^2,
+\]
+\[
+ A_1=q'/M+Ca+D'b',\quad A_2=C(a-s_*)-D'(b'-t_*).
+\]
+Here $y,z$ have root mean square $x$. Padding $a,b'$ up to $s,t$
+in the last expression releases at least
+$x(1-M/q')[C(s-a)+D'(t-b')]$ by differentiation, as
+$|A_2|\le C+D'\le1$. In row one with two large orders consider the tests
+\begin{align*}
+ x(1-M/q')C+r-|C'|&\ge2(\mu_Y-(1+R_0)n),\\
+ x(1-M/q')D'+B'-|C'|&\ge2(\mu_Y-\mu_T-cn)
+\end{align*}
+The first holds everywhere, the second is required only below
+$x=.86$. Where both hold, the residual column losses are covered by
+$L_s\le2(s-a)$ and $L_t\le2(t-b')$. At and above the cutoff define
+\[
+ \omega=\left[\mu_Y-\mu_T-cn-
+  \tfrac12\{x(1-M/q')D'+B'-|C'|\}\right]_+ .
+\]
+The term in braces is nonnegative. Thus the remaining cost is at most
+$\omega L_t$. In fact
+\[
+ L_t\le L_t+L_s=|Y_j|^2-(\sigma\tau)^2
+ \le 1-\sigma^2\tau^2\le2-s^2-t^2.
+\]
+We retain $\omega(2-s^2-t^2)$ in the scalar program, using a constant
+upper bound on $\omega$ in each cell. It vanishes at the ideal pair
+even if the second test fails. In row two there are no such costs.
+
+\subsection{Reproducible scalar certificate}
+For each $x$ the base expression is $2b-pcx^2+q(x-1)+\sum_i m_i f_i$ with
+\[
+ f_i=x(Cs+Dt)+r(s+t+st-1)-1-n_i(cs^2+(1+R_0)t^2)
+      +G(x)\sqrt{(1-s^2)(1-t^2)} .
+\]
+Add to each $f_i$ the cost
+$xM[C(s-s_*)-D'(t-t_*)]^2/(2q')$.
+For the mixed test add $r[2d-S_*]_+^2/(4d)$ per row,
+reserving the separate crude joint correction already discussed.
+For two large orders add $\mu_T(t-\hat t)^2+\mu_Y(st-\hat y)^2$
+in row one only, together with $\omega(2-s^2-t^2)$ for $x\ge.86$
+in that row. We must prove strict negativity for $x_0\le x\le1$
+and all row variables in $[0,1]$.
+
+\paragraph{Quadratic check.}
+Replace the radical including $G$ by
+$[H(1-s^2)+K(1-t^2)]/2$, using the tabulated $H=H_i$ and
+\[
+ K=\max\{(1-x^2)/H,\ Dx+2r-2(1+R_0)n_i\}.
+\]
+The negative Hessian after adding the contrast cost is
+\[
+ \begin{pmatrix} H+2cn_i&-r\\-r&K+2(1+R_0)n_i\end{pmatrix}
+ -\frac{xM}{q'}\binom C{-D'}(C,-D').
+\]
+Expand at $(s_{0i},t_{0i})$. For mixed orders subtract $(r/d)I$
+from this matrix and add $r e$ to the constant,
+where $e=[2d-s_{0i}-t_{0i}]_+$. Indeed $S_*\ge s+t$, and
+$[2d-z]_+^2$ is $4d$-Lipschitz for $z\ge0$. At $z=s+t+e$ it is
+at most $2((s-s_{0i})^2+(t-t_{0i})^2)$, proving the correction.
+For two large orders in row one
+below $.86$ the delayed and original references coincide.
+Use $|st-s_*t_*|\le t_*|s-s_*|+|t-t_*|$, subtract
+$2\mu_Y t_*^2,2(\mu_T+\mu_Y)$ from the two diagonals, and
+increase the absolute off-diagonal bound by $2\mu_Y t_*$.
+With lower diagonal bounds $a,d'$ and upper off-diagonal magnitude
+$u$ we check $a,d',ad'-u^2>0$. For upper absolute gradient
+bounds $v,w$ of the base at the expansion point, add
+\[
+ (d'v^2+2uvw+aw^2)/(2(ad'-u^2))
+\]
+by completing squares. Test the four possible base branches in $K$
+after clearing the positive $H_1H_2$, retaining interval bounds on
+the actual maxima for the gradient and matrix. Use the same
+Bernstein degree for numerator and denominator.
+
+\paragraph{Direct radical check.}
+For two large orders and $x\ge.86$, row two has reference $(1,1)$
+and uses the preceding correction. Keep the radical in row one.
+Let $Z$ be the negative of the full polynomial part including
+row two's upper bound, divided by $m_1$. Replace $G$ by its upper
+tangent $(1-hx)/G(h)$ at an interior midpoint $h$. Expand $Z$
+and the tangent in a common Bernstein basis in $x$ over the cell.
+For each index take a coefficientwise lower power polynomial $Z_j$
+in $s,t$ and an upper tangent coefficient $g_j\ge0$. Check
+\[
+ Z_j>0,\qquad Z_j^2-g_j^2(1-s^2)(1-t^2)>0
+ \qquad(0\le s,t\le1).
+\]
+The power monomials are nonnegative, so lowering precedes squaring.
+These two signs imply the desired inequality by nonnegativity of
+the basis in $x$. Both signs use integer Bernstein subdivision in
+$s,t$ with alternating axes. Outward interval operations elsewhere
+use a $10^{-36}$ lattice. The script \texttt{state/strongest.py} with
+\texttt{arith.py} and the stated data passes on
+389 final cells, at maximum outer depth 7. The reference flag
+margin exceeds $.00546$, the mixed margin $4.47\cdot10^{-6}$. This finishes
+the lower certificate.\hfill$\square$
+

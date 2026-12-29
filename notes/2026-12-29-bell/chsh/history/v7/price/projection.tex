@@ -1,0 +1,78 @@
+\subsection{Quadratic remainder by randomizing the frame}
+\label{sec:price-projection}
+The singularity of the polar projection at $x=0$ can be avoided
+entirely in an averaged test. The following argument applies even
+to asymmetric dephased measures.
+
+\begin{thm}\label{thm:price-projection}
+If $V$ is dephased at every endpoint input, put
+$d_*=\inf_{X\in\mathcal R} B_X(V,q)$ and
+$C=512(1+2w+\kappa m+\tr V)$ in the notation of
+\eqref{ray7}. Then for $\eps m\le1/2$ along that ray,
+\[
+ 0\le k_0+\eps d_*-H(Y_\eps,p_\eps)\le2\Delta C^2\eps^2 .
+\]
+\end{thm}
+\begin{proof}
+For a draw put $r=\sqrt{J_X}$. Work in the common output
+frame with $O$ absorbed into Bob's data and abbreviate $L=L_2$.
+We replace the endpoint responses by a finite distribution on
+rigid responses, keeping every other response fixed.
+The expected effect changes by at most $512r$ in operator norm
+\emph{after} endpoint input dephasing, and every squared shift
+changes in expectation by at most $512r$. For $r\ge1/512$ any
+rigid replacement has both properties. Suppose $r<1/512$.
+Let $a$ be Alice's mean endpoint shift, $S=S_A$ and
+$x^2=1-b_X$, $g^2=1-x^2$. The estimates used for stability
+in v6, Section 19, give
+\[
+ |d_{ij}-a|\le3r,\quad \|S_B-SL\|_{\rm F}\le3r,\qquad
+ \left\|(S,a)^{\mathsf T}(S,a)-
+           \operatorname{diag}(x^2,x^2,g^2)\right\|_{\rm F}
+ \le32r .
+\]
+The two bits at an endpoint use only their own marked columns.
+
+If $x\le1/2$, set $n=a/|a|$ and $Z=(I-nn^{\mathsf T})S$.
+Since $|a|\ge\sqrt{3/4-32r}>.82$,
+\[
+ \|Z-S\|_{\rm F}\le40r,\qquad
+ \|Z^{\mathsf T}Z-x^2 I\|_{\rm op}\le32r+1600r^2\le36r .
+\]
+Take $x'=\|Z\|_{\rm op}$ and $g'=\sqrt{1-(x')^2}$.
+Then $|(x')^2-x^2|\le36r$, $g'>.82$ and
+$|g'n-a|\le42r$. A contraction from the two-dimensional input
+plane to $n^\perp$ is a convex combination of isometries.
+Indeed use its singular frames and choose independent signs
+with the two singular values as means. Thus $Z=x'\mathbb E J$
+for such a random isometry $J$, including the case $x'=0$.
+Use the rigid columns $x'J$ and $x'JL$ and common shift $g'n$.
+
+If $x>1/2$, the least singular value of $S$ exceeds $.43$.
+Its polar frame $J$ satisfies
+$\|S-xJ\|_{\rm F}\le35r$ and $|J^{\mathsf T}a|\le75r$.
+Use the new shift $a'=(I-JJ^{\mathsf T})a$ and put
+$(x')^2=1-|a'|^2$. Then
+$|(x')^2-x^2|\le32r+75^2r^2\le44r$ and
+$|x'-x|\le50r$, since $x'+x>.9$. The same two rigid column
+arrays now use this deterministic frame.
+
+In both cases the mean shifts and mean individual marked columns
+change by at most $120r$ in Euclidean norm. This suffices on
+all pairs with just one endpoint by the spin-averaged Bloch
+pairing. In detail the shift pairing changes by at most $120r$
+and the marked column is paired with an opposite response on
+a correlation vector of norm at most one. On the four corners
+the product of the new column arrays is $(x')^2 L$ on every
+draw, and
+\[
+ \|S^{\mathsf T}S_B-(x')^2L\|_{\rm op}
+ \le(3\sqrt2+32+44)r .
+\]
+The new shift is deterministic in both cases. This proves the
+claimed bounds on dephased effects and costs. In particular
+$d_*\le B_X(V,q)+C\sqrt{J_X}$, where the term $\kappa m$
+accounts for the changed squared contrast. Apply \eqref{eq:basic7}
+and minimize $r^2/(8\Delta)-\eps Cr$.
+\end{proof}
+

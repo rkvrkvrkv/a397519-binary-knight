@@ -1,0 +1,97 @@
+\section{The complete test with only one exterior field}
+We give a form of v7, Theorem 15, with no Bob field left,
+including for large dissipative deviations. The characterization
+is exact. It is not a finite-support assertion.
+
+Let $k=k_c$ or $k=k_e$. Seek a symmetric terminal optimizer
+$\nu$ with $n=\tr\nu$ and use $d=2k-n$. We can impose every
+support restriction proved above. Set $\rho=\nu+d\tau$,
+without dividing by $2k$. For an Alice exterior field $Y$
+and central channel $P$, write $P_a=Y(a)$ off the center,
+$P_c=P$. Disintegrate $\rho$ against the Bob trace measure
+$\pi_B$ (including the central atom). Let $C_{ab}$ be the
+conditional correlation matrix in common coordinates and define
+$S_b(P)$ to be the normalized Choi matrix of the channel with
+translation and linear part
+\[
+  \mathbb E[d_{P_a}\mid b],\qquad
+  \mathbb E[M_{P_a} C_{ab}\mid b].
+\]
+This is a channel by the convex hull argument in the proof of
+Theorem~\ref{thm:polar8}. Use the ordinary computational Choi basis,
+input tensor output, in the next formula:
+\[
+ H(S)=\min_{z\in\mathbb R^3,\ |z|\le1}
+ \lambda_{\max}\big(S-(z\cdot\sigma)\otimes I\big).
+\]
+Here $\sigma$ is the vector of Pauli matrices. Define
+\begin{align*}
+ A(Y)&=k-\int_{b\ne c} H(S_b(I))\,d\pi_B
+               -\pi_B(\{c\})\tr(S_c(I)J_I),\\
+ E(Y,P)&=\int_{b\ne c}\big(H(S_b(P))-H(S_b(I))\big)\,d\pi_B\\
+ &\hspace{15mm}+\pi_B(\{c\})\big(H(S_c(P))-\tr(S_c(I)J_I)\big).
+\end{align*}
+$I$ in channel arguments means the identity channel.
+
+\begin{thm}\label{thm:single8}
+For $k=k_c$, the joint equality of v7, Theorem 15 holds
+if and only if there exists such a $\nu$ for which
+\begin{equation}\label{eq:side8}
+                     E(Y,P)\le A(Y)\quad\text{for all }Y,P .
+\end{equation}
+For $k=k_e$ the same assertion is equivalent to the chord
+alone. In either version $A(Y)\ge0$. It suffices to test
+extreme exterior channels on Alice and just five scalar
+parameters at her center. The latter can be taken as
+$1\ge a\ge b\ge0$ and $V\in SO(3)$, with
+\[
+             P=\left((0,0,\sqrt{(1-a^2)(1-b^2)})^{\mathsf T},
+                  \operatorname{diag}(a,b,ab)V\right).
+\]
+\end{thm}
+\begin{proof}
+For a density $S$, the maximum of $\tr(SJ)$ over $J\succeq0$
+with $\tr_{\rm out}J=I/2$ has dual
+$\min\{\tr L/2:L\otimes I\succeq S\}$. Both sides are strictly
+feasible. Write $L=lI+z\cdot\sigma$ and eliminate $l$.
+The eigenvalue being minimized is at least $|z|$ as $S\succeq0$,
+and the value at zero is at most one. This proves the formula for
+$H$. The normalized Choi inner product gives exactly the payoff
+against that Bob response. Measurable maximization follows by
+taking the first member of a countable dense set with error
+below any fixed positive tolerance, so the optimized integral
+has no relaxation gap.
+
+Consequently $A$ is the shortfall below $k$ with both centers
+fixed, after optimizing Bob's exterior. It is nonnegative by
+$k\ge k_e$. The left side of \eqref{eq:side8} is the change on
+allowing $P$ and optimizing all of Bob. Their difference $E-A$
+is precisely the unrestricted excess above $k$ with Alice given.
+To test its sign we can take extreme channels on Alice by fixing
+a nearly optimal Bob field first. A common output rotation leaves
+the free value invariant and removes Alice's output frame at
+the center, acting on $Y$ as well. This gives the five parameters
+by the extreme form used in v6 (zero singular values by closure).
+
+If the test holds, $\rho/(2k)$ has score $t-1/(2k)$ and best
+overlap at most $1/2$. Hence $k\le k_z\le k_e\le k_c$.
+Conversely when the relevant equality holds, the reconstructing
+terminal measure of v6, Section 16 exists. Symmetrize it, and
+apply the same optimization. This proves both versions.
+\end{proof}
+
+\paragraph{What remains.}
+The above test uses one and the same input for all deviations.
+The polar theorem cannot simply be continued to the proposed chord.
+Indeed v7, Corollary 10 gives $m>2(2k_e-n)$ at a terminal
+optimizer. At the chord one would need $d=2k_e-n<m/2$, while
+the symmetric sufficient condition in Theorem~\ref{thm:polar8}
+is $d\ge5m/8$. The two regimes do not overlap. The illustrative
+state of Theorem~\ref{positive8} satisfies the measurement
+optimality conditions but has not passed the terminal saddle
+conditions. The signed derivative may cancel even on a connected
+support. Neither a proof of cancellation nor a universal lower
+bound on the surviving gradient component is available here.
+The common test \eqref{eq:side8} has not been decided, and even
+a positive answer at $k_c$ would require evaluating $u_c$ to
+give an explicit threshold.

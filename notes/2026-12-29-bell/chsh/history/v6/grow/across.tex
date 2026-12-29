@@ -1,0 +1,75 @@
+\subsection{The spread survives exchange of the parties}
+The preceding test has a stronger, exchange-invariant consequence.
+Write $\bar a=(a_A+a_B)/2$, $\bar x=(x_A+x_B)/2$ on each draw.
+\begin{thm}\label{thm:between}
+With probability proportional to $\bar a^2\,d\mu$ the ratio
+$\bar x/\bar a$ has variance greater than $.00128$.
+In particular its essential range has diameter greater than
+$.0715$. A threshold certificate supported on the symmetry
+orbit of just one pair of lists is impossible, even after adjoining
+pure constant preparations. Here the orbit may use the discrete
+projection of Section~\ref{upper-tilt}, simultaneous spin flip,
+common target-preserving output changes and exchange of the parties.
+\end{thm}
+\begin{proof}
+Delete the draws with $\bar a=0$ for the following tests only.
+Both centers on those draws are pure preparations. Hence their
+payoff in excess of $1/2$ is nonpositive on the ideal block,
+the flag comparisons, and the whole intermediate row, since the
+only entangled inputs used there involve at least one center.
+This deletion leaves the new reweighted probability unchanged.
+Use $A,X_2$ for the remaining integrals and write
+$\Delta a=a_A-a_B,\ \Delta x=x_A-x_B$.
+Two inequalities with the previously discarded errors are
+\[
+ \int(\Delta a)^2\,d\mu\le A-A_0,\qquad
+ \int(\Delta x)^2\,d\mu\le .829(X_0-X_2).
+\]
+For the first, the pointwise deficit
+$a_A^2+a_B^2-(4F_X(T)-2)$ is at least
+\[
+ 2(\Delta a)^2+
+ a_A a_B\left(4-a_Aa_B-\sqrt{(2+a_A^2)(2+a_B^2)}\right)
+ \ge2(\Delta a)^2
+\]
+by retaining the Frobenius bounds. For the second, bound the
+endpoint correlation by $R x_Ax_B$ and the shift pairing
+by $(D_A+D_B)/2$. The loss includes $R(\Delta x)^2/2$
+and $2c/R<.829$.
+
+Set $\delta_a=A-A_0$, $\delta_x=X_0-X_2$.
+The difference of the same-side and opposite-side integrals is
+$\tfrac12\int\Delta a\,\Delta x\,d\mu$. Using
+\eqref{eq:major6} and the opposite-side test yields
+\[
+ (1-P)\delta_a+C\delta_x
+   -\tfrac12\sqrt{.829\delta_a\delta_x}
+ \le PA_0+CX_0-\gamma H_0-A_0+d<.001685.
+\]
+The left side is at least $.413(\delta_a+\delta_x)$.
+Thus $\delta_a+\delta_x<.0041$.
+For any real $m$, the previous variance argument yields
+$\int_*(x_i-ma_i)^2>.002297 A$. Indeed the proof applies after
+the stated deletion, and the terms with $a_i=0$ only increase
+the square integral. The minimizing $m$ in
+$\int(\bar x-m\bar a)^2\,d\mu$ satisfies
+\[
+ 0\le m\le\sqrt{X_0/A_0}<.811
+\]
+because $\int\bar a^2\,d\mu=A-\tfrac14\int(\Delta a)^2\,d\mu
+\ge A_0$. The within-draw part of the square integral is
+\[
+ \tfrac14\int(\Delta x-m\Delta a)^2\,d\mu
+ \le\tfrac14(.829+m^2)(\delta_x+\delta_a).
+\]
+Subtract it and divide by $\int\bar a^2\,d\mu\le1.518$ to
+obtain the asserted variance. The listed transformations preserve
+the ratio. Constant pure preparations have weight zero.
+\end{proof}
+For a terminal law with $k\le k_U$ this says directly that
+$(x_A+x_B)/2$ varies among draws. If the boundary is rigid
+then $x_A=x_B$ and the stronger $.002297$ bound applies to
+that common contrast. At the actual threshold the draws in the
+support must also be optimal responses on every fixed maximizing
+state, up to a null set depending on the state, by Section~10.
+Hence the different ratios are required among contact responses.

@@ -1,0 +1,255 @@
+\section{Angle localization and equality on the state side}
+\label{sec:qstates}
+Use the budget model of the quaternion note. Put $Q=\sqrt2$,
+$R=1/Q$, $c=1-R$, $T_*=2Q$, and write $u_c$ for the last
+budget with exact randomized line $B_u(v)=1-k(u)(T_*-v)$.
+Denote the best randomized overlap on a \emph{fixed} labelled
+state by $G_u[\rho]$. We allow an arbitrary joint probability
+on standard Borel labels, with Borel angles and conditional
+qubit densities. Repeated angles need not be identified.
+The cost constraint holds at every label. The all-angle tests
+apply by integration, including the exact line on $[0,u_c]$.
+Equivalently the latter lower bound for any such state follows
+by finite angle rounding, pulling each finite response back to
+the original labels at identical cost and taking the mesh to zero.
+
+\subsection{Two complementary angle inequalities}
+With folded coordinates $x,y$ as in Theorem~\ref{bands}, put
+\[
+ g(x)=\frac{2x}{1+x^2},\qquad
+ \Phi(x,y)=x^2(1-y)^2+y^2(1-x)^2,\qquad
+ P_\rho=\int\Phi\,d\Pr .
+\]
+The zero set of $\Phi$ consists of the commuting corner and the
+ideal corner in folded coordinates.
+\begin{thm}\label{qangle}
+For every such state of score $\beta$,
+\begin{align}
+ G_0[\rho]&\ge B_0(\beta)+\tfrac c4 P_\rho,\label{qangA}\\
+ \beta&\le2+4(Q-1)(\mathcal E(\rho)-1/2)+2P_\rho .\label{qangB}
+\end{align}
+The coefficient $c/4$ in \eqref{qangA} is sharp.
+For $0\le u\le u_c$ one also has
+\[
+ G_u[\rho]\ge B_u(\beta)+(1-u/u_c)\,\tfrac c4 P_\rho .
+\]
+In particular every maximizing measure for the unrestricted threshold
+satisfies $P_\rho\ge(z-2)/2>.036306$. At every budget strictly below
+$u_c$ such a state is separated from the minimizing line of the
+budget problem, even if it has no atoms.
+\end{thm}
+
+\begin{proof}
+For \eqref{qangA} use unital dephasing with diagonal
+$(1,g(x),g(x))$ in main, secondary, $Y$ order and similarly
+on Bob. For \eqref{qangB} use the normal form
+\[
+ M=\operatorname{diag}(g(x),g(x),g(x)^2),\qquad
+ d=(1-g(x)^2)e_y
+\]
+and the analogous map for Bob, with a common random translation
+sign. The Choi determinants are zero in the latter case and
+the diagonal entries are nonnegative. Denote the pullbacks by
+$K_0,K_1$, including the sign average in $K_1$.
+The two operator tests are
+\[
+ 4[K_0-I+k(0)(T_*I-W)]-c\Phi I\succeq0,\qquad
+ (2+2\Phi)I-W+(Q-1)(4K_1-2I)\succeq0 .
+\]
+A mean over product lists cannot beat the unrestricted supremum.
+
+Here are details of the short integer check. Set $g=g(x)$,
+$h=g(y)$, $C_\ell=\cos(a-\ell b)$, $S_\ell=\sin(a+\ell b)$
+for folded angles $a,b$ and $\ell=\pm1$. In the $YY=\ell I$
+sector write the triples in order $I,XX,ZX$.
+For the first test, with $k=k(0)$, the triple is
+\[
+ \big(8Qk-3+\ell gh-c\Phi,\;
+ R(1+\ell gh)-8kC_\ell,\;
+ R(g+\ell h)-8kS_\ell\big).
+\]
+For the second test put $r=(Q-1)R(1+\ell)gh$. Its triple is
+\[
+ \big(2+2\Phi+(Q-1)[(1+\ell)g^2h^2-g^2-h^2],\;
+                     r-2C_\ell,\; r-2S_\ell\big).
+\]
+Reflection is valid for both maps by the same Pauli axis changes
+as in the quaternion note, with a common sign average for the
+second. In \texttt{qsupport/angular.py}, clear the half-angle
+denominators by multiplying the respective triples by $2LB$
+and $2L^2B$, where
+\[
+ L=(1+x^2)(1+y^2),\qquad
+ B=(1+(Q-1)^2x^2)(1+(Q-1)^2y^2).
+\]
+For each resulting triple $(H,Z,X)$, $H$ and
+$H^2-Z^2-X^2$ are symmetric in $x,y$. Substitute $y=xv$ and
+use the tensor Bernstein basis of the quaternion note, at equal
+degrees on both axes. The first test uses degrees $12,24$ and
+the second $16,64$ respectively. All coefficients are nonnegative
+in $\mathbb Z[\sqrt2]$ without subdivision. This proves both tests.
+
+For sharpness take a single endpoint against a central angle with
+pure product input giving score two. Its optimum unital overlap is
+$1/2$ and $\Phi=1$. Finally mixing any zero-cost strategy with
+a budget-$u_c$ strategy in proportions $1-u/u_c,u/u_c$ gives
+the last inequality since the line is affine in the budget.
+\end{proof}
+
+\subsection{All minimizing states strictly below the last budget}
+At $0<u<u_c$ there is a characterization even with arbitrary
+duplication of labels. In what follows use the conditional
+probability law on the endpoint part whenever this part is nonempty.
+Write $A,B$ for the actual local labels, $j(A),l(B)\in\{0,1\}$
+for their endpoint bits and $s=(-1)^{j(A)l(B)}$.
+
+\begin{thm}\label{qstates}
+Let $2\le v\le T_*$ and $0<u<u_c$. A labelled state of
+score at least $v$ satisfies $G_u[\rho]=B_u(v)$ if and only if
+the following hold.
+\begin{enumerate}
+\item With probability $(v-2)/(T_*-2)$ both angles are central
+and the conditional state is the ideal projector $T$.
+In all remaining blocks both labels are endpoints.
+\item Conditional on the endpoint labels the state is a
+classical mixture of the two joint eigenstates of the marked
+local Pauli axes with signs $U,V\in\{-1,1\}$ satisfying $UV=s$.
+\item For all bounded real Borel functions $f(A,U),h(B,V)$
+write $f=f_0(A)+Uf_1(A)$ and $h=h_0(B)+Vh_1(B)$. Then
+\begin{equation}\label{qdirichlet}
+        \mathbb E (f-h)^2\ \ge\
+        c\,\mathbb E\big(f_1(A)^2+h_1(B)^2\big).
+\end{equation}
+\end{enumerate}
+After merging all repeated angles, the unique minimizing
+matrix measure is precisely the mixture in the upper-envelope
+construction of the quaternion note, with uniform masses on
+the four endpoint pairs and unbiased signs. Every state in the
+characterization in fact achieves $G_w[\rho]=B_w(v)$ for
+\emph{all} $0\le w\le1$, even where this particular state need
+not minimize over strategies.
+\end{thm}
+
+\begin{proof}
+Strict score monotonicity of $B_u$ and Theorem~\ref{qangle}
+force $\beta=v$ and $P_\rho=0$. Moreover the mixing argument
+forces $G_0[\rho]=B_0(v)$. At two centers the first operator
+test has kernel precisely $T$, since the dephasings are
+identities and the remaining CHSH eigenvalues are nonpositive.
+At two endpoints the kernel is the score-two eigenspace,
+as is seen by substituting $g=h=0$. Thus the masses and the
+two-dimensional endpoint subspaces are as stated.
+
+\paragraph{Eliminating endpoint coherence.}
+The center and endpoint tests may be optimized separately since
+both parties can distinguish the two parts. On the endpoint part
+choose unit output directions $p_0,p_1,q_0,q_1$ with
+$p_j\cdot q_l=(-1)^{jl}R$, taking $p_0,p_1$ orthonormal and
+$q_l=(p_0+(-1)^l p_1)/Q$. Here and below absorb the orthogonal
+Bell correlation into Bob's output vectors. Dephase the marked
+axes onto these directions. The value of four times the
+endpoint overlap minus one is $R$ on every edge.
+Within a fixed pair of endpoint bits, replace the dephasing on
+arbitrary Borel subsets of their labels by unitaries sending
+the marked axes to the same directions. Only the crossing
+rectangle of these subsets can change value, since a density
+on the parity subspace has no mixed longitudinal-transverse
+correlations.
+
+For clarity, its off-diagonal entry $z'$ in the two parity
+eigenvectors contributes a transverse $2\times2$ correlation
+matrix with Frobenius norm $2\sqrt2\,|z'|$, by direct Pauli
+multiplication. The output transverse overlap matrix between
+the planes perpendicular to $p_j,q_l$ has singular values
+$1,R$. Rotating the two transverse frames independently
+therefore detects every nonzero integrated correlation matrix.
+Indeed the linear span of the left and right planar rotation
+orbit of $\operatorname{diag}(1,\pm R)$ is all real $2\times2$
+matrices, by taking rotations through zero and $\pi/2$.
+A half turn reverses the sign of the contribution. No strict
+improvement at zero budget is possible, so the integrated
+matrix vanishes on every rectangle. Uniqueness of finite signed
+measures gives vanishing almost everywhere. This proves item 2.
+
+\paragraph{A necessary quadratic inequality.}
+For any deterministic endpoint list let $d_A,d_B$ be the
+Bloch translations in the common frame. Write $F$ for the
+endpoint overlap. We claim
+\begin{equation}\label{qpriced}
+ 4F-1\ \le\ R+\tfrac c2\,
+                 \mathbb E(|d_A|^2+|d_B|^2).
+\end{equation}
+To see this, take a unit vector $e$ perpendicular to the four
+planar directions. For any two local scalar fields $a(A),b(B)$
+in $[0,1]$ use the measure-and-prepare outputs
+\[
+       \sqrt a\,e+U\sqrt{1-a}\,p_j,\qquad
+       \sqrt b\,e+V\sqrt{1-b}\,q_l .
+\]
+Their squared shifts are $a,b$ and their pointwise dot product
+is $\sqrt{ab}+R\sqrt{(1-a)(1-b)}$. At $a=b=u$ each partial
+derivative equals $c/2$. Mix the arbitrary list with small
+probability $\epsilon$ into this construction, taking
+$a=(u-\epsilon|d_A|^2)/(1-\epsilon)$ and the corresponding $b$
+in the other branch. All label budgets are exactly $u$ and
+the fields stay uniformly inside $(0,1)$ for small $\epsilon$.
+The right derivative of the mean cannot be positive since the
+constant choice $a=b=u$ attains the minimizing value. This is
+exactly \eqref{qpriced}. No compactness of a space of Borel
+lists or countable support assumption is needed.
+
+Now have the two parties measure the signs and output pure planar
+directions of angles $\epsilon f,\epsilon h$ in the common frame.
+Their dot product is $\cos(\epsilon(f-h))$ and the two squared
+translation lengths are $\cos^2(\epsilon f_1)$ and
+$\cos^2(\epsilon h_1)$. Expanding \eqref{qpriced} at zero gives
+\eqref{qdirichlet}.
+
+\paragraph{Consequences and sufficiency.}
+The vector functions $Up_j,Vq_l$ attain equality in
+\eqref{qdirichlet} summed over their coordinates. Polarizing
+this nonnegative quadratic form against a perturbation of Alice
+alone, first independent of $U$ and then proportional to $U$,
+gives
+\[
+ \mathbb E[Up_j-Vq_l\mid A]=0,\qquad
+ \mathbb E[p_j-sq_l\mid A]=c\,p_j .
+\]
+Taking the first scalar product with $p_j$ yields
+$\mathbb E[U\mid A]=0$. The second identity gives
+$\Pr(l=0\mid A)=\Pr(l=1\mid A)=1/2$ by resolving in the
+perpendicular planar direction. The full first identity then
+implies $\mathbb E[U\mathbf1_{l=i}\mid A]=0$ for each $i$.
+Exchanging parties gives the corresponding conclusions on Bob.
+Together these prove uniformity and absence of bias after merging.
+
+Conversely any channel sends the two signed inputs to Bloch
+vectors of the form $f_0+Uf_1$ with lengths at most one.
+Thus $|f_0|^2+|f_1|^2\le1$, and similarly for Bob.
+By conditional unbiasedness and \eqref{qdirichlet} applied
+componentwise,
+\[
+  4F-1\le\tfrac12\,\mathbb E
+    \big(|f_0|^2+R|f_1|^2+|h_0|^2+R|h_1|^2\big)
+   \le R+\tfrac c2\mathbb E(|f_0|^2+|h_0|^2).
+\]
+Since $f_0,h_0$ are exactly the translations, averaging proves
+the budget upper bound for every $w$. The displayed
+measure-and-prepare strategy with $a=b=w$ attains it, together
+with identity on the centers. This proves the theorem.
+\end{proof}
+
+\paragraph{The zero-budget endpoint.}
+At $u=0$ the first two items remain necessary by the same
+argument. Replace item 3 by
+\[
+       |\mathbb E[s\,f(A)h(B)]|
+       \le R\sqrt{\mathbb E f(A)^2\,\mathbb E h(B)^2}.
+\]
+This is necessary by tilting $p_j,q_l$ through angles
+$\epsilon f(A),\epsilon h(B)$ toward the common perpendicular
+$e$, evaluating the quadratic term and scaling the two test
+functions independently. Sufficiency follows componentwise
+since the translations vanish. Polarization at $p_j,q_l$
+still gives the same uniform endpoint masses. Local sign biases
+are invisible at zero budget after coherence has been excluded.

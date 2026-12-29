@@ -1,0 +1,100 @@
+\section{Simultaneous constraints and limits of the result}
+\paragraph{One common distribution.}
+In Theorem~\ref{main} one may restore the compact normal forms at
+every angle. Decompose each response into at most 13 terms by
+convex reduction in the twelve Bloch coordinates. Select the weights
+and components measurably using their compact closed graph and
+the finite-cover procedure above. Use one extra uniform seed for
+each party, independent of the other, reused across that party's
+angles. Separate affinity preserves all the pairwise operators.
+
+For each fixed maximizing primal measure the residual annihilates
+its density almost everywhere, and almost every pair of lists in
+the dual attains exactly $1/2$ on the primal, for both simultaneous
+flip choices. Indeed integrate against the state. Positivity on
+the one hand and feasibility on the other force equality in both
+terms. Boundedness and finite mass justify the exchanges of integrals.
+The exceptional set may depend on the primal optimizer.
+
+This retains the stronger displacement statement of A4, page 9.
+For $h=\tan(a/2)$ and $\mathcal D_h$ as in V, Section 5,
+restrict to $\max(U_{\rm center},V_{\rm center})\ge1/2$.
+The mass $M_*$ of the restriction is at most $8z$ by the trace
+at the central pair. For each of the five probes of V, its overlap
+inequality, applied to both flips, gives
+\[
+  8(1+b)(\beta_\tau-z)\le
+       \int_{\rm restriction}(g\mathcal D_h-\eta)\,d\mu .
+\]
+The right side is strictly positive by the endpoint tests and
+concavity of the probe score. The same probability obtained by
+normalizing this restriction therefore satisfies
+\[
+  \mathbb E\mathcal D_h\ge\eta/g+(1+b)(\beta_\tau-z)/(zg)
+   >\begin{cases}
+     .015104&.085\le h\le .1112,\\
+     .005044&h\in[.0787,.1172]\setminus[.085,.1112].
+    \end{cases}
+\]
+The normalized full measure has the operator guarantee. The
+restriction is used for the displacement guarantee.
+
+\paragraph{A conditional continuity estimate on the primal support.}
+For almost every occupied Alice angle, let $v(a)$ be its conditional
+score. The conditional score at any replacement angle $a'$ is
+$v(a)\cos(a'-a)$ by optimality and the two independent Pauli signs.
+The argument of \eqref{regret}, now without prices, yields for
+every replacement angle
+\[
+  \int R_{a,a'}\,d\mu\le v(a)(1-\cos(a'-a)).
+\]
+For each such $a$ let $G_a$ be the subset of generators satisfying
+the hypotheses of Lemma~\ref{lem:regular} in the conditional
+problem at $a$. Conditional optimality holds almost surely, by the
+countable dense tests used in Section~\ref{sec:criteria}. Consequently
+\[
+ \int_{G_a}\|X_a-X_{a'}\|^2\,d\mu
+ \le 100\sqrt2\, |a-a'|^2 .
+\]
+The restriction depends only on the first angle. This supplies
+a check on putative accumulating contacts. It gives no continuity
+claim on the complementary generators.
+
+\paragraph{The current witness cannot be exact.}
+The strict two-large and mixed tests in the lower proof, and the
+small-order estimate with positive margin, force $U_A=U_B=0$
+at equality for any product of normal-form lists on that state.
+Indeed both orders must be small, with both contrasts zero.
+The fourth probe of V also gives a direct perturbation test. On the
+fixed lists the finite dual must contain a high-center contact by
+V's fourth probe, since $.109707509007$ lies inside its interval
+and the probe score exceeds the universal upper bound. This
+contradicts equality of the witness score with the fixed-list
+optimum. Equivalently a sufficiently small admixture of the probe
+improves the score without increasing extractability. The compact
+high-center set has strict slack, and the probe has nonpositive
+gain on the low set. Thus the present witness is strictly
+suboptimal even on its own lists.
+
+\paragraph{Required joint sector.}
+Combining the new lower bound with R's sector certificate as in V,
+write $J$ for both angles outside $\{0,\pi/4,\pi/2\}$,
+$P_-=(I-YY)/2$, $f(a)=|\sin(4a)|$. A feasible state reaching $L_*$
+must have
+\[
+ \langle JP_-\rangle>.001230112,\qquad
+ \langle P_- f(a)f(b)\rangle>.000391743 .
+\]
+These estimates use the earlier bound
+$2.072561100143+\langle P_-\min\{.0414J,.13 f(a)f(b)\}\rangle$.
+
+\paragraph{Outstanding questions.}
+A finite mass is compatible with infinitely many atoms or a
+nonatomic measure. A finite primal list, a finite dual ensemble,
+and a certificate extendible from that list to all angles are
+different requirements. The tests in Sections~\ref{v5graphs}--\ref{finite-other}
+give ways to reject or reduce candidates. None establishes a finite
+optimum. A matching primal and dual pair at a common scalar remains
+to be found. The numeric endpoints in this supplement require the
+analytic reductions in the accompanying drafts as well as the
+finite checks. The following sections add further necessary conditions and test the possibility of equality.

@@ -1,0 +1,160 @@
+\section{An exact transition for arbitrary channels on a network of rows}
+\label{sec:cofactor9}
+There is a different instability even when \emph{all} unital
+perturbations have been excluded. We give an exact transition,
+with no assumption of a channel ansatz on the variable labels.
+
+\subsection{The geometric identity}
+Use primary, secondary, normal coordinates on input and output.
+Write a channel as $(d,M)$ with $M=(S,T',Y)$, define
+\[
+ V=1-|S|^2,\quad W'=1-|T'|^2,\quad E=Y-S\times T',
+ \qquad d_3=d\cdot e_3 .
+\]
+The cross product uses this same coordinate order on both sides.
+\begin{lem}\label{lem:cof9}
+For an extreme qubit channel,
+\[
+       VW'=|d|^2+|E|^2+(S\cdot T')^2,\qquad d\cdot E=0 .
+\]
+In particular
+\begin{align}
+  |E_3|+|d_3|&\le\sqrt{VW'},\label{eq:cof9}\\
+  |E_\perp|^2+|d_\perp|^2&\le VW'-d_3^2 .\notag
+\end{align}
+\end{lem}
+\begin{proof}
+Put $N=I-M^{\mathsf T}M$ and use the cofactor matrix with
+$\operatorname{cof}(M)e_3=S\times T'$. In proper singular frames
+$M$ has entries $s,t,st$, and $|d|^2=(1-s^2)(1-t^2)$
+with translation along the third output axis. Thus
+\[
+ \operatorname{cof}(N)=|d|^2 I+
+ (M-\operatorname{cof}M)^{\mathsf T}(M-\operatorname{cof}M),
+ \quad (M-\operatorname{cof}M)^{\mathsf T}d=0 .
+\]
+Indeed the difference in parentheses is diagonal with entries
+$s(1-t^2),t(1-s^2),0$ in those frames. Both equalities are
+covariant and include singular matrices. Take the third diagonal
+entry of the first identity. Since $d\perp E$, the vector
+$d\pm E$ has length at most $\sqrt{VW'}$, proving the first
+bound by choosing its sign.
+\end{proof}
+
+\subsection{Row data and criterion}
+The first-row test is a special case. Allow any finite set of rows
+with two reflected labels per side as in Section~\ref{lo9:section}.
+Use the same flag contrast $x$ on the two sides, identity centers,
+row masses $m_i>0$ to flags and $m_i r_i$ to centers, each split
+equally over orders. Put a symmetric nonnegative matrix of
+masses $g_{ij}$ on row $i$ of Alice and row $j$ of Bob, with the
+same signed Bell table as the first-row joint term, independently
+uniform in the two bits. Put $n_i=\sum_j g_{ij}/m_i$. Only rows
+with $n_i>0$ enter this test. Any isolated rows can be frozen at
+arbitrary responses. Edges not incident to the variable rows
+give a constant. This is a restricted topology and boundary
+condition, not an assumed structure of the general optimum.
+
+Use $C_i=R\cos w_i,D_i=R\sin w_i$. In the following test suppress
+the row index and form at every row
+\[
+ a=A-2+2R,\qquad b=B-2-2R,\qquad
+ \eta=(r/n-2)_+,\qquad g=\sqrt{1-x^2}/n,
+\]
+with $A,B$ as in Section~\ref{sec:allrot9}.
+\begin{thm}\label{th:cof9}
+A necessary condition for the identities to maximize the
+joint gain over all the variable channels is
+\begin{equation}\label{eq:necess9}
+           a,b\ge0,\qquad ab\ge g^2
+             \qquad\text{at every row}.
+\end{equation}
+It is also sufficient if at every row $a,b>2R+\eta$,
+$g_0=\sqrt{ab}>\eta$ and
+\begin{equation}\label{eq:region9}
+ \frac1{a-2R-\eta}+\frac1{b-2R-\eta}
+ +\frac{2}{a(1-\eta/g_0)} \ \le\ 1 .
+\end{equation}
+The two tests use only the incident masses. Within the stated region, the outcome is independent of the arrangement with those
+row sums. Under strict inequality in \eqref{eq:region9} the
+maximizer is unique, even on $ab=g^2$.
+\end{thm}
+\begin{proof}
+For necessity alter just the indicated row, taking diagonal
+entries $\cos(u\epsilon),\cos(v\epsilon)$, their product and
+normal shift $\sin(u\epsilon)\sin(v\epsilon)$, with $u,v\ge0$.
+These are channels. In units $m_i n_i$ the second-order gain is
+$(-au^2-bv^2+2guv)\epsilon^2/2$. Indeed effects quadratic in the
+column changes on a joint edge have order four, and each incident
+end contributes according to its mass. This proves necessity.
+
+For sufficiency we may take all variable channels extreme by
+separate affinity. Write $s=1-S_1$, $t'=1-T'_2$, $e=1-Y_3$
+and $u=|S-e_1|$, $v=|T'-e_2|$ at each entry. Use $\mathbb E$
+for the uniform mean over sides and bits at the given row.
+For each side mean the two normal columns and the two translations
+in physical coordinates. In common output coordinates the joint
+gain has the four pairings
+\[
+  \bar d_A\cdot\bar d_B+
+ R\langle S_A,S_B\rangle-R\langle T'_A,T'_B\rangle
+                       -\bar Y_A\cdot\bar Y_B
+\]
+up to a constant, with the arrays in the conventions of
+Section~\ref{sec:allrot9}. Expand about the four identity maps.
+The linear part of the change, including the flags and center, per
+unit $m_i n_i$ is
+\[
+ \mathbb E[-as-bt'+(r/n-2)(s+t'-e)+g d_3].
+\]
+The bilinear primary and secondary remainder is bounded above
+after summing by the row contributions $R\mathbb E(u^2+v^2)$,
+by the arithmetic mean inequality and the given row sums.
+The vertical translation product is at most the product of the
+two mean $e$'s, which it cancels in the upper bound. Indeed
+$|d_3|+|Y_3|\le1$ by the antipodal outputs.
+For the remaining planar products the analogous row cost is
+the mean over sides of $|\bar Y_\perp|^2+|\bar d_\perp|^2$.
+
+Put $U^2=\mathbb E u^2$, $V_0^2=\mathbb E v^2$,
+$Q^2=\mathbb E(VW'-d_3^2)$. The last planar cost is at most
+\begin{equation}\label{eq:planar9}
+               \big((U+V_0)/\sqrt2+Q\big)^2 .
+\end{equation}
+In fact the first component of $S\times T'$ is bounded by $u$
+in modulus and the second by $v$. The two primary axes on a side
+are orthogonal, and so are the two secondary axes. Thus their
+mean vectors have root mean square norms at most $U/\sqrt2$
+and $V_0/\sqrt2$ respectively. Apply the triangle inequality in
+the direct sum with the translation field, using
+Lemma~\ref{lem:cof9} for the remaining contribution.
+
+The unital rotation mixture gives $s+t'-e\ge0$ (it is four
+times the mean square of the in-plane rotation coordinate).
+On the other hand
+\[
+ s+t'-e=(1-S_1)(1-T'_2)-S_2T'_1+E_3
+ \le uv+\sqrt{VW'}-|d_3|.
+\]
+Since $2s=V+u^2$, $2t'=W'+v^2$, the part of the budget after
+paying the translation and the cofactor error satisfies
+\begin{align*}
+ \tfrac12(aV+bW')-g d_3-\eta(\sqrt{VW'}-|d_3|)
+ &\ge (1-\eta/g_0)\big(\tfrac12(aV+bW')-g_0|d_3|\big)\\
+ &\ge \tfrac12 a(1-\eta/g_0)(VW'-d_3^2).
+\end{align*}
+The first step uses the arithmetic mean inequality. The second
+follows by completing a square in $\sqrt{bW'}$ and using $W'\le1$,
+with $W'=0$ immediate. Bounding $\eta uv$ by
+$\eta(u^2+v^2)/2$, the remaining budget is
+\[
+ \tfrac12\big[(a-2R-\eta)U^2+(b-2R-\eta)V_0^2+
+                 a(1-\eta/g_0)Q^2\big].
+\]
+By weighted Cauchy it covers \eqref{eq:planar9} precisely under
+the sufficient comparison \eqref{eq:region9}. Sum with weights
+$m_i n_i$. Strictness forces $U=V_0=0$ on each row.
+Fixing two orthogonal unit columns forces the identity by the
+rotation mixture and the antipodal inequalities. Independent
+extreme decompositions give the same conclusion for all channels.
+\end{proof}

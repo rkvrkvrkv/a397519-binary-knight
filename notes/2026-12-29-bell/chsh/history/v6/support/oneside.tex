@@ -1,0 +1,122 @@
+\section{Asymmetric lists and the possible support of a worst case}
+\label{sec:asym}
+
+\paragraph{One-sided mass bound.}
+For two finite lists of lengths $m,n$ carrying any feasible
+certificate at a positive scalar $z$, there exists one of mass
+at most $1064 z\min(m,n)$. In particular the other list can be
+arbitrarily long. This is a separate application of the
+differential inequality of Theorem~\ref{amp}.
+
+Assume $m\le n$. Split into extreme lists as before.
+For each product with $0<\max_i U_i\le1/266$ on Alice's side,
+multiply both leading singular values of all Alice channels and
+of the Bob channels with $V_j<1/64$ by four, following the flow,
+and replace every other Bob channel by the completely depolarizing
+channel. Along the flowing coordinates $d^2\ge 1-16(\sigma^2+\tau^2)
+\ge 1-32/64=1/2$, using the original singular values on the right.
+On every flowing pair the new generator dominates $256H$.
+
+For a replaced column the new generator is $-I/4$. The original
+one satisfies
+\[
+ 4H\preceq-G(U,V) I,\quad
+ G(U,V)=V+(1-V)U-\sqrt{U(2+U)V(2+V)}.
+\]
+On $0\le U\le1/266$, $1/64\le V\le1$, this is minimized at
+$U=1/266$, $V=1/64$. Indeed $\partial_U G<0$ in the interior.
+In $\partial_VG=1-U-(1+V)\sqrt{U(2+U)/(V(2+V))}$ the subtracted
+quantity is largest at these same endpoints and is less than
+$.51$. Direct rational squaring gives $G(1/266,1/64)>1/256$.
+Thus the same domination applies after replacement. Divide
+the coefficient by $256$ and repeat. Replaced columns remain
+depolarizing and satisfy the same comparison at each step.
+The process terminates since a nonzero leading singular value on
+Alice's side grows geometrically until the threshold is passed.
+If all Alice translations are unit the generator was nonpositive
+and can be dropped. Summing the trace tests on Alice's labels
+against any one Bob label gives the claimed mass bound because
+one of those tests charges more than $1/1064$ to each remaining
+product.
+
+\paragraph{Consequence for a whole continuum on the other side.}
+With one prescribed finite list of length $m$, the supremum of
+the corresponding finite-list feasible scores over arbitrary
+opposite lists admits an exact dual of finite mass at most
+$1064mz$ where $z$ here denotes this restricted supremum, assumed
+positive. On nested finite opposite lists from a countable dense
+set, use the preceding bound, then pad and pass to a weak limit
+of finite measures on the countable product of channel sets.
+The coefficients of every fixed pair are continuous, so no mass
+renormalization is needed. The one remaining Borel extension uses
+the selection argument on page 8 of the audit, with just the
+finitely many fixed opposite constraints. Sharpness follows by
+testing on finite feasible states. This asserts neither finitely
+many atoms of the dual nor a certificate on missing angles of
+the prescribed side.
+
+\paragraph{A support alternative for the unrestricted threshold.}
+Return to $z=\beta_*$. If
+\[
+ \liminf_{h\downarrow0}
+ \frac{\mathcal F(z+h)-1/2}{h^{3/2}}=C<\infty,
+\]
+there exists one maximizing measure in V's compactification
+such that \emph{each} trace marginal has a nonzero absolutely
+continuous part. In particular, if every maximizer has at least
+one singular marginal, the displayed ratio tends to infinity.
+This applies when every optimizer has finite angle support.
+It does not assume that exhibiting one finitely supported
+optimizer would exclude others.
+
+\paragraph{Proof.}
+Take a realizing sequence $h\downarrow0$ and strategies with
+overlap $1/2+(C+o(1))h^{3/2}$ at score at least $z+h$.
+Round to finite lists as in R with loss $o(h)$ and no increase
+of overlap. For each of these states maximize the score over its
+finite lists of angles, allowing full circles by local Pauli
+changes. These changes can be absorbed into the state without
+changing extractability. Keep distinct labels during this step,
+including labels with identical measurements. The resulting scores
+tend to $z$ by the definition of the threshold. Take a weak limit
+of the block measures along a subsequence. It is feasible against
+continuous channel tests and has score $z$.
+
+On either party define the score marginal $\sigma_h$ by weighting
+each label by its total CHSH contribution. Each weight is
+nonnegative, since its conditional score is a linear form
+maximized on the full unit circle. It is at most $2\sqrt2$ times
+the trace weight. Thus $\sigma_h$ converges weakly along the
+subsequence to a positive measure $\sigma$ dominated by
+$2\sqrt2$ times the corresponding limit trace marginal, since
+$W$ is continuous. Both sides use this same subsequence.
+
+Fix a strictly positive continuous density $w$ of integral one
+on the angle interval. In the coordinate $s(a)=\int_0^a w(t)\,dt$
+round each angle to the nearest point of a uniformly shifted
+lattice of spacing $1/m$, clipping exterior points to $[0,1]$
+before applying $s^{-1}$. There are at most $m+2$ resulting labels.
+For each angle the unclipped mean squared coordinate error is
+$1/(12m^2)$. Uniform continuity of the derivative of $s^{-1}$
+bounds the corresponding mean squared angular error by
+$(1+o(1))/(12m^2 w(a)^2)$ uniformly. Round just this side,
+keeping the other list fixed. Stationarity gives a loss equal
+to the local score times one minus the cosine of the deviation.
+Consequently some shift loses at most
+$(1+o(1))\int w^{-2}\,d\sigma_h/(24m^2)$. Forgetting the
+original labels is local and cannot increase extraction.
+
+With $m=\lceil t/\sqrt h\rceil$ for fixed $t>0$, apply the
+one-sided bound at scalar $z$. Testing the resulting certificate,
+dividing by $h$, and taking limits gives
+\[
+ 1\le 1064zt C+\frac{1}{24t^2}\int w^{-2}\,d\sigma.
+\]
+If $\sigma$ were singular, the integral could be made arbitrarily
+small. Indeed retain a compact null set carrying all but
+arbitrarily small mass, and take a continuous bump of arbitrarily
+large height there with integral at most one using a sufficiently
+short open neighborhood. Add a positive constant of integral one
+and normalize. The density stays bounded below uniformly.
+Letting $t\downarrow0$ now contradicts the inequality.
+This works for both marginals of the same optimizer.

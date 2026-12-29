@@ -1,0 +1,82 @@
+\subsection{An algebraicity test allowing two infinite marginals}
+\label{sec:format}
+Here is a different sufficient condition. It does not impose
+a cardinality bound on either primal marginal. Fix the number $s$
+of terms of the dual and a semialgebraic description of Bob's
+responses, with arbitrary real parameters. More precisely, for
+each term specify a graph formula in the parameter vector, Bob's
+unit-circle point and his Choi matrix, using algebraic constants.
+Require a unique admissible channel at every point. Only the
+formula is fixed. The coefficients, breakpoints and even the
+lengths of some pieces may vary. Alice's fields are unrestricted.
+Fix a positive algebraic upper bound $M$ on total mass.
+
+\begin{thm}\label{format}
+If certificates in this format approach $z$ arbitrarily closely,
+then $z$ is real algebraic. There exists an exact $s$-term
+certificate with both parties' responses semialgebraic over the
+real algebraic numbers. The limiting graph formulas may change.
+The same is true with the parties exchanged.
+\end{thm}
+\begin{proof}
+For fixed parameters and weights impose, at every Alice unit
+direction $a$, existence of an $s$-tuple $X$ of channels with
+\[
+ cI-W(a,b)+\sum_{j=1}^s t_j H(X^j,Y^j(b))\succeq0
+                       \quad\text{for all Bob directions }b .
+\]
+The order of these quantifiers enforces locality. Real quantifier
+elimination makes the set of attainable $c$ semialgebraic over
+the real algebraic numbers. The Alice choices can be made
+semialgebraically by minimizing the sum of squared Choi norms
+in the nonempty compact convex fibers. Thus every such $c$ is
+a genuine upper bound. The infimum of a nonempty family is
+algebraic, and under the hypothesis is $z$.
+
+For each $\delta>0$ small, choose parameters, weights and
+$c<z+\delta$ by semialgebraic selection. Such selection follows,
+for example, from cell decomposition by taking sections and
+interior points between successive graph boundaries, recursively
+in the coordinates. Use the same minimum-norm rule for Alice.
+For each fixed angle, the entries of the selected channels
+are bounded semialgebraic functions of $\delta$ and therefore
+have limits as $\delta\downarrow0$. This also holds for all
+weights because of the mass bound. The parameters themselves
+need not converge. The graphs of the limit fields are semialgebraic
+over the real algebraic numbers by the first-order definition of
+a limit. Passing pointwise for each pair in the closed matrix
+inequalities proves the claim without any uniform limit or
+interchange of two weak limits.
+\end{proof}
+
+\paragraph{A computable hierarchy and the remaining obstruction.}
+For clarity, these fixed formats can approximate $z$ when their
+size may increase. Take $N\ge2$ equally spaced directions including
+the two endpoints on each side. All coordinates are algebraic,
+by roots of unity. Let $c_N$ be the best all-angle scalar using
+mass at most $10^8$, at most $16N^2+1$ products and Bob's fields
+obtained by sine interpolation of his knot channels. The sine
+weights are rational functions of unit-circle coordinates on each
+arc. This is a fixed format. The infimum is attained with these
+interpolants by compactness of the knot data and weights, taking
+the Alice feasibility test separately for each direction.
+We have
+\[
+ 0\le c_N-z\le 2\sqrt2\sin^2\!\left(\frac{\pi}{4(N-1)}\right).
+\]
+Indeed use the optimal grid dual of Section~4 and convex reduction
+in the $16N^2$ real operator entries, padding with zero weights.
+Interpolate both lists locally. Separate affinity gives the
+interpolated generator. The score operator is multiplied by a
+number in $[\cos^2\!\left(\frac{\pi}{4(N-1)}\right),1]$ in the interpolation,
+so the stated loss suffices. The optimum grid scalar is at most
+$z$. A sharper grid scalar estimate alone need not supply such
+explicit all-angle lists.
+
+Thus a transcendental threshold would require an unbounded
+number of terms, an unbounded description on each side, or loss
+of the uniform mass cap along any approximating sequence of
+this kind. Conversely, if one fixed format reaches the threshold
+in the limit, one may apply the finite-or-arc tests of Section~6
+to the resulting exact fields. Existence of even one such fixed
+format remains open.

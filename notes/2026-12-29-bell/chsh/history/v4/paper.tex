@@ -1,0 +1,234 @@
+\newcommand{\shortname}{Local singlet extraction from CHSH}
+\newcommand{\longname}{Joint blocks and optimal channels\\[3pt]for the CHSH extraction threshold}
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,longtable,array,calc,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}\shortname}
+\fancyhead[R]{\small\color{soft}Research draft 4 \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Kirill Romashov, working draft prepared with ChatGPT},pdftitle={\shortname}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy}\longname\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Working paper prepared with ChatGPT for independent verification}
+\end{center}
+
+\begin{abstract}
+For deterministic local extraction of a maximally entangled pair
+from one copy without communication, our computer-assisted bounds are
+\[
+ \boxed{2.07260568944824<\beta_*\le
+  2\sqrt2-\frac{10000000}{13231667}<2.07266445327026.}
+\]
+The lower construction transfers part of a classical correlation
+to a signed matrix trace. The upper construction tilts two families
+of rotations. We prove attainment of a dual ensemble at the exact
+optimum of every finite angle list, give an integrated limiting
+criterion, and show that a class of aligned channel contacts cannot
+realize equality. The exact unrestricted number remains open.
+\end{abstract}
+
+\paragraph{Model and scope.}
+Write $W=A_0\otimes(B_0+B_1)+A_1\otimes(B_0-B_1)$ for binary
+observables on a tensor product and $\beta=\tr(\rho W)$.
+The quantity $\mathcal E$ is the supremum of the output overlap
+with a fixed maximally entangled two-qubit projector over pairs of
+local trace-preserving quantum channels. A fixed local unitary
+identifies this target with the singlet. There is no postselection
+or ancillary shared entanglement. Set
+$\mathcal F(v)=\inf_{\beta\ge v}\mathcal E$ in unrestricted
+dimension and $\beta_*=\sup\{v:\mathcal F(v)=1/2\}$.
+We use the local reflection dilation, qubit decomposition and
+rounding theorem of the v3 rotations paper (R), and the extreme
+qubit lemma it cites. The technical audit of v3 is denoted by A.
+The two prior papers and their original checks accompany this
+private supplement. The scripts validate finite arithmetic.
+The analytical implications require human review.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Source & Lower, rounded down & Upper, rounded up & Width\\
+\midrule
+R & 2.07257437957314 & 2.07267147868470 & $9.710\cdot10^{-5}$\\
+A & 2.07257562921671 & 2.07267090751767 & $9.528\cdot10^{-5}$\\
+Here & 2.07260568944824 & 2.07266445327026 & $5.876\cdot10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Widths are approximate. Put $L=2.07260568944824$,
+$k=13231667/20000000$, $z=2\sqrt2-v$. Throughout $2\le v\le2\sqrt2$,
+\[
+ \max(1/2,1-kz)\le\mathcal F(v)\le
+ \max(1/2,1-z/[2(2\sqrt2-L)]) .
+\]
+For the right inequality mix the lower example with the ideal
+strategy using a shared label and ideal weight
+$[(v-L)/(2\sqrt2-L)]_+$. The weighted sum of the two optima bounds
+the overlap from above. The left inequality uses the channel
+construction. The greatest separation between these two functions
+is $1/2-1/[4k(2\sqrt2-L)]<.000038875$.
+
+\section{Review of the two bounds in A}
+The independent input tables in A use $n=.021$ for an intermediate
+test and a different table, \texttt{choice4142.json}, for the final
+obstruction. We recovered both claimed endpoints. Here are the
+parts of the verification most susceptible to sign and normalization
+errors. Details are in \texttt{referee/AUDIT.md} and the replay log
+\texttt{verify.log}. The notation for the state is given in
+Section~\ref{sec:transfer}.
+
+\paragraph{The contraction estimate on pages 3--4.}
+For vectors of length at most one and $a,b'\in[0,1]$,
+\begin{align*}
+ |av-b'w|^2
+ &=(a-b')^2+ab'|v-w|^2\\
+ &\quad +(a-b')\{b'(1-|w|^2)-a(1-|v|^2)\}\\
+ &\le(a-b')^2+|v-w|^2+(2-|v|^2-|w|^2)/4 .
+\end{align*}
+For $a\ge b'$ the positive contribution has multiplier at most
+$b'(1-b')\le1/4$. The other order is symmetric. The constant
+is sharp with these coefficients, by taking $a=1,b'=1/2$,
+$|v|=1$ and $w=(1-t)v$ as $t\downarrow0$.
+
+\paragraph{Which term pays for which error.}
+There is a factor $1/2$ for the two plane columns and none for
+the $Y$ column. The signed difference squares have factors
+$R_0/2,1/2$. Young's inequality followed by bounding the error
+difference by twice the sum of squares costs
+$2n(1+\epsilon_T)R_0,2n(1+\epsilon_Y)$ inside the side mean.
+In A the parameters are $.20,.035$ and
+$C_M=g\max\{R_0(1+1/\epsilon_T)/2,1+1/\epsilon_Y\}$.
+The disjoint column sets justify the maximum. Use the independent
+subtractions in (1) below. The matrix difference uses $C_M/2$
+of its coefficient $b/2$. For the norm deficit the remaining cost is
+\[
+ \frac{C_M}8\sum_{P=A,B}(3-\|M_P\|_{\rm F}^2)
+ =\frac{C_M}8\sum_P((1-U_P)(3+U_P)+\delta_P)
+ \le C_M\av_P(1-U_P)+\frac{C_M}8\sum_P\delta_P .
+\]
+The last terms use the separate $\delta$ subtraction. The first
+term uses the scalar derivative $4bu_0^2-E-qG(x_0)>C_M$.
+The flag subtraction uses the product bound $G_A G_B$ before
+completing squares. On clipping at $.91$ the two reference functions
+are unchanged. Their squared Lipschitz bounds with respect to $G$
+are $16,25$, and the flag payment margin exceeds $.02871$.
+Thus the same subtraction has not been used twice.
+
+\paragraph{Numerical certificates in A.}
+The integer and directed-decimal arguments passed on 346 and 434
+leaves respectively. The former gives scalar upper estimates below
+$-4.46\cdot10^{-12}$, and the score is above $2.07257562921671$.
+For the upper side the old channel polynomials pass at $k=.661589$.
+The direct matrix calculation used 4775 rectangles. The separate
+trace and determinant calculations used 405 and 294 leaves.
+This gives $\beta_*\le2\sqrt2-500000/661589<2.07267090751767$.
+In the exceptional matrix leaf the three weighted coefficients
+$A,B,C$ multiply $u^2,uv,v^2$ for $u,v\ge0$, up to a common
+nonnegative factor. Positive semidefiniteness of $A,C,2A+B,2C+B$
+implies that of $A+B+C$. Expand on $u\ge v$ in $(u-v),v$
+and exchange $A,C$ for the other half. This justifies retaining
+the common zero at the ideal corner.
+
+\input{state/transfer.tex}
+\paragraph{Separate verification of the lower side.}
+The script \texttt{referee/exact\_gain611.py} contracts all four
+correlators for all 61 components over $\mathbb Q(\sqrt2)$.
+The code \texttt{referee/cross\_gain611.py} uses directed decimals and
+derivative bounds, with 471 leaves. On 84 high cells it independently
+converts the full polynomial in $x,s,t$ by tensor interpolation
+and tests the squared radical directly, without the tangent.
+All tests passed. These checks share the analytical reduction.
+
+\input{upper/upper-v4.tex}
+\input{saddle/equality.tex}
+\setcounter{equation}{5}
+\input{saddle/barrier.tex}
+
+
+\section{Consequences for exact equality}
+
+\paragraph{The new witness is strictly suboptimal.}
+For the state of Section~\ref{sec:transfer} all scalar inequalities
+in the two-large and mixed cases are strict. In two small orders
+equality forces $x_A=x_B=0$ and $U_A=U_B=0$ by the negative
+quadratic estimates. This holds in the compact closure of the
+extreme lists. But the first pair has $h=.110146763954$, in the
+stronger range of Section~\ref{sec:barrier}. Thus this state is
+not even a local maximum on the same measurement lists.
+In particular its exact score is strictly below $\beta_*$.
+One may also mix in a sufficiently small amount of the fourth
+probe. All the original contacts have $I_*=0$ and the high set
+has uniform strict slack by compactness. This proves existence
+of an improvement without specifying its size. For an explicit
+perturbation of the earlier witness at $2.072601104165038\ldots$,
+changing only the central mass from $.091151830938$ to $.091151830968$
+before normalization gives $2.072601104185818\ldots$ by both
+verifiers. The larger improvement here also changes the angles. In the
+last example increasing $b$ by $10^{-11}$ before normalization
+gives the final value in Section~\ref{sec:transfer} from
+$2.072605689441315\ldots$, with the same measurement lists.
+
+\paragraph{Weight required in the negative sector.}
+Write $J$ for the event that both Jordan angles are outside
+$\{0,\pi/4,\pi/2\}$, $P_-=(I-YY)/2$, and $f(a)=|\sin(4a)|$.
+The sector certificate accompanying R gives, when $\mathcal E=1/2$,
+\[
+ \beta < 2.072561100143+
+ \langle P_-\min\{.0414J,.13 f(a)f(b)\}\rangle.
+\]
+The replay checked all 71994000 interior pairs. Any feasible
+strategy reaching $L$ must satisfy
+\[
+ \langle JP_-\rangle>.00107703,\qquad
+ \langle P_- f(a)f(b)\rangle>.00034299 .
+\]
+Our example has joint mass $.0022023401112\ldots$, entirely in
+the negative sector. This leaves room for changing its distribution.
+
+\paragraph{Next finite problem.}
+Use the six projected coefficients of Section~\ref{upper-tilt}
+and both sector kernels in (4), keeping the full transverse
+displacements until after testing the contacts. A candidate needs
+a common set of positive channel weights, best responses on each
+side, the two angle equations, and a feasible state. A finite equality
+still needs an upper bound valid at all missing angles.
+Sections~\ref{sec:contacts} and \ref{sec:barrier} give necessary
+tests before attempting a global extension. We have neither a
+matching pair nor a proof that a finite grid realizes the limit.
+
+\paragraph{Source documents in the private archive.}
+R is \emph{Rotations and joint blocks in local singlet extraction
+from CHSH}, with its sector supplement and the preceding v2 qubit
+lemma. A is the internal technical audit \texttt{CHSH-Audit-v3.pdf}
+and its accompanying checker archive. Earlier results, the one-bit
+variant and references to prior literature are retained in the v3
+archive. This supplement makes no claim of external review or
+priority.
+\end{document}

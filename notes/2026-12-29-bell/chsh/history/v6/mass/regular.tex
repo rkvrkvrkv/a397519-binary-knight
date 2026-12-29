@@ -1,0 +1,75 @@
+\subsection{Uniform curvature for a regular local response}
+\label{sec:regular}
+For a qubit channel write $x=(d,M)$ for its Bloch data with the
+Euclidean norm on $d$ and the Frobenius norm on $M$. The payoff
+below uses overlap units, including the factor $1/4$.
+
+\begin{lem}\label{lem:regular}
+Suppose $|p|\ge .99$ and $\|B\|_{\rm F}\le\sqrt{.03}$. Then
+\[
+ f(x)=(1+p\cdot d+\langle M,B\rangle_{\rm F})/4
+\]
+has a unique maximizing qubit channel $x_*$ and every qubit
+channel $x$ satisfies
+\[
+             \|x-x_*\|^2\le 100\big(f(x_*)-f(x)\big).
+\]
+\end{lem}
+\begin{proof}
+Use input--output order for the unnormalized Choi matrix $J$,
+so $\operatorname{Tr}_{\rm out}J=I_2$. With the three Pauli
+matrices denoted by $\sigma_j$,
+\[
+ J=\tfrac12\Big(I\otimes I+I\otimes\sum_j d_j\sigma_j+
+     \sum_{j,k}M_{jk}\sigma_k^{\mathsf T}\otimes\sigma_j\Big).
+\]
+Orthogonality gives $\|J-J_*\|_{\rm F}^2=\|x-x_*\|^2$.
+Rotate the output frame so $p$ points along $Z$. The linear part
+of $4f$ is $\operatorname{Tr}(GJ)$ with
+\[
+ G=\tfrac12|p|\,I\otimes Z+E,\qquad
+ E=\tfrac12\sum_{j,k} B_{jk}\sigma_k^{\mathsf T}\otimes\sigma_j,\qquad
+ e=\|E\|_{\rm op}\le \|E\|_{\rm F}=\|B\|_{\rm F}.
+\]
+There is an optimal Hermitian dual matrix $A$ with
+$L=A\otimes I-G\succeq0$ and $\operatorname{Tr}(LJ_*)=0$
+for any maximizer $J_*$. This follows from strict feasibility
+$J=I_4/2$ and finite-dimensional semidefinite duality.
+
+Write blocks of $L$ on the two output eigenspaces of $Z$,
+positive eigenvalue first. The upper block implies
+$A\succeq(|p|/2-e)I$. The lower block $C=L_{22}$ thus satisfies
+$C\succeq c I$, $c=|p|-2e>.64$. With $T=-C^{-1}L_{21}$
+we have $t=\|T\|_{\rm op}\le e/c<.27$.
+The Schur complement yields, for column vectors $v,w$,
+\[
+ \left\langle \binom vw,L\binom vw\right\rangle
+ \ge c\,\|w-Tv\|^2 .
+\]
+This squared norm bounds from above the squared distance to the
+graph of $T$, by choosing $(v,Tv)$ on the graph. Hence for its
+orthogonal projector $\Pi$ one has $L\succeq c(I-\Pi)$, and
+$J_*=\Pi J_*\Pi$. This reasoning requires no assumption that
+the kernel equals the entire graph.
+
+Put $D=J-\Pi J\Pi$ and $Z_0=\Pi J\Pi-J_*$. In an orthogonal
+decomposition along the graph and its complement,
+$\|D\|_{\rm F}^2\le2\operatorname{Tr}((I-\Pi)J^2)
+\le4\operatorname{Tr}((I-\Pi)J)$ since $J$ is positive with trace two.
+A matrix supported on the graph has the form
+$Z_0=\binom IT B_0\binom IT^\dagger$. Its partial trace is
+$B_0+TB_0T^\dagger$, of Frobenius norm at least
+$(1-t^2)\|B_0\|_{\rm F}$. Furthermore
+$\|Z_0\|_{\rm F}\le(1+t^2)\|B_0\|_{\rm F}$.
+Since $\operatorname{Tr}_{\rm out}Z_0=-\operatorname{Tr}_{\rm out}D$
+and partial trace has Frobenius operator norm $\sqrt2$, orthogonality
+of $D$ and $Z_0$ gives
+\[
+ \|J-J_*\|_{\rm F}^2
+ \le 4\left[1+2\left(\frac{1+t^2}{1-t^2}\right)^2\right]
+       \operatorname{Tr}((I-\Pi)J).
+\]
+Finally $c\operatorname{Tr}((I-\Pi)J)\le\operatorname{Tr}(LJ)
+=4(f(x_*)-f(x))$. The total multiplier is below
+$16[1+2((1+.27^2)/(1-.27^2))^2]/.64<100$.
+\end{proof}

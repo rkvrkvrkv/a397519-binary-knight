@@ -1,0 +1,456 @@
+\section{Audit of the all-angle upper certificate}\label{up9:main}
+In the notation of v6, put $t=2\sqrt2$ and let $K$ be the
+pullback of the target projector.  The integer channel definitions
+in \texttt{upper/final.json} are the input to this section.  Neither
+the floating-point search nor its rounded operator tables are needed.
+\begin{thm}\label{up9:test}
+For every strategy of CHSH score $\beta$, deterministic local
+extraction attains at least
+\[
+  \max\{1/2,1-k_U(t-\beta)\},\qquad k_U=13231611/20000000 .
+\]
+Thus $\beta_*\le t-10000000/13231611<2.07266125466431$.
+For the \emph{fixed averaged effect} below the smallest admissible
+terminal slope is in $(.661580547,.66158055]$.
+\end{thm}
+
+\paragraph{Channels.}
+Fold each angle to $a\in[0,\pi/4]$ with a label bit $j$
+indicating reflection. Write $M=10^6$ and number the 25 patches
+from zero. Use $0\le u\le 1$ on patch $i$,
+\[
+ p=P_{i+1}+(P_i-P_{i+1})u,\qquad
+ \tan(a/2)=(\sqrt2-1)p/M.
+\]
+Use either one-sided formula on a seam. Each row is a polynomial
+in ascending powers of $u$, divided by $B$. Index ten response
+fields by $m=0,\ldots,9$. For $m=0,1,5,6$ in this order read
+two quaternions of four rows each, one for each $j$. For $q=(w,v)$
+use the unital linear part
+\[
+ (w^2-|v|^2)I+2vv^{\mathsf T}+2w[v]_\times
+\]
+in the order (main, secondary, $Y$), which is $(X,Z,Y)$
+when $j=0$ and $(Z,X,Y)$ when $j=1$. This is a rotation times
+$|q|^2$ if $q\ne0$, hence a channel for $|q|^2\le1$.
+For $m=2,3,4,7,8,9$ read the remaining six groups
+$(s,v,y,h)$ of four rows each. Use linear part
+$\operatorname{diag}(s,v,y)$ in the same order and translation $h e_Y$.
+The Choi matrix has two two-dimensional blocks with eigenvalues
+$(1\pm y\pm'\sqrt{(s\pm v)^2+h^2})/4$ in normalized convention
+(the outer $\pm'$ is independent).
+The test checks $1\pm y$ and $(1\pm y)^2-(s\pm v)^2-h^2$.
+All 800 univariate tests, including $1-|q|^2$ for the rotations,
+are strictly positive except possibly at the exact center, where
+all maps equal the identity. There are 826 Bernstein leaves.
+In particular, every one of these maps has full Choi rank off the center.
+
+\paragraph{Sector coefficients.}
+Use fields $m$ and $(m+5)\bmod 10$ with weight
+$W_{m\bmod 5}/(2\sum_{j=0}^4 W_j)$, independent of both input labels.
+Here $W_j$ denotes the integer weights in the file. Average also
+over the projection in v6 \S9. To recall its signs, write $O=H\oplus1$
+with $H=2^{-1/2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+The label flips act on the two parties by the pairs (swap $X,Z$
+and negate $Y$, half turn about $X$), and its exchange.
+Their products preserve $O$ and conjugate the CHSH blocks accordingly.
+Also average simultaneous half turns about $Y$ and simultaneous
+transpositions. The latter conjugate the Kraus operators when
+applied at input and output. All these pairs are legal.
+For a response $(d_j,L_j)$ put
+\[
+ d=(d_0+d_1)/2,\quad y=(L_0+L_1)e_Y/2,\quad
+ S=(L_0e_X,L_1e_Z),\quad D=(L_1e_X,L_0e_Z).
+\]
+The two last symmetries kill the one-body and single-$Y$ terms.
+The four main-main pair signs are $(+,+,+,-)$ in lexicographic
+flip order. For secondary-secondary they are $(+,-,-,-)$
+before reordering the two columns at both sites. The mixed signs
+give the same main-main table after reordering the secondary columns.
+Thus with primes for Bob and
+$G(F,F')=\tr(F^{\mathsf T}O F'H)/(2\sqrt2)$,
+the coefficients of $4\mathbb E K$ on
+$(I,YY,XX,ZZ,ZX,XZ)$ are
+\[
+ \mathbb E\big(1+d^{\mathsf T}O d',\ y^{\mathsf T}O y',\
+ G(S,S'),\ -G(D,D'),\ G(D,S'),\ G(S,D')\big).
+\]
+In sector $YY=eI$ set $ZZ=-eXX$ and $XZ=eZX$.
+For $4(\mathbb E K-I+k(tI-W))$ obtain three coefficients
+$(h,z,x)$ on $I,XX,ZX$ by adding to the corresponding projected
+triple of $4\mathbb E K$ the vector
+\[
+ (-4+8\sqrt2 k,\ -8k\cos(a-eb),\ -8k\sin(a+eb)).
+\]
+Positivity is $h\ge0,\ h^2-z^2-x^2\ge0$ by anticommutation.
+
+\paragraph{Checking the continuum.}
+The two positive denominators are $M^2+(3-2\sqrt2)p^2$.
+After clearing, the bidegree is at most $(32,32)$. The program
+\texttt{upper/check.py} multiplies the channel polynomials in the
+power basis, then clears the angular denominators, retaining both
+components of $\mathbb Z[\sqrt2]$. It converts each power $u^j$
+to unnormalized Bernstein controls
+$\binom{32-j}{i-j}$ for $i\ge j$ in basis $u^i(1-u)^{32-i}$.
+The cone is convex, hence membership of every control triple
+suffices. For bisection the map from control $j$ to left control
+$i\ge j$ has multiplier $2^{32-i}\binom{32-j}{i-j}$ after a
+common scaling by $2^{32}$, by substituting $u/2$. Reversing
+both indices gives the right child. Alternate the two coordinates.
+All signs are decided by integer squaring after a sign split.
+Exchange preserves both sector cones. All $25\cdot26=650$
+ordered-by-index sector tests, including both central sectors,
+pass on 6878 leaves at maximum depth 15. The accelerated run uses the identical transforms
+and cone test with GMP integers (\texttt{upper/fast\_exact.cpp}).
+No fixed-precision margin or corner exception enters this test.
+Integrate the verified pointwise inequality via the v6 block
+reduction. Some deterministic draw attains the mean or better.
+Squaring the rational endpoints after adding $1/(2k_U)$ locates
+the crossing strictly between the last two grid points of step
+$10^{-14}$ ending at the displayed upper bound.
+
+\paragraph{Audit of the earlier rounding.}
+As a separate check, \texttt{upper/rounding.py} reconstructs
+all 268950 single-site controls in the old \texttt{final.table}
+and matches its SHA-256 digest. It verifies both inequalities
+for every floor at scale $S=2^{54}$, with magnitude at most
+$6S$ after scaling. Thus each product of rounded controls has
+error at most $(12+1/S)/S$ in unscaled units.
+The three forms in the old \texttt{fast.cpp} use $41,122,122$
+products. Including their final divisions, the sum of absolute
+coordinate errors is at most $(285\cdot13+3)/S<4800/S$.
+Subtracting $4800$ in the scaled first coordinate therefore
+gives a lower bound in the Lorentz cone order. Midpoint
+truncation costs at most half a unit per coordinate, covered
+by subtracting three from the first. Products summed before
+division are bounded by $122\cdot36 S^2$.
+The division guard and at most $36\cdot32$ midpoint stages
+keep every coordinate below $65S$ in absolute value, and
+$2(65S)^2<2^{127}$. Thus signed accumulation, squaring,
+addition and midpoint truncation are safe. The central square
+in that method was checked separately.
+
+For comparison, the proposed $k=.661580545$ in the independent
+\texttt{extra.json} fails in \emph{all four} unresolved sectors.
+With patch indices, sign and local coordinates in thousandths,
+exact negative determinants occur at
+\[
+ (9,9,-,866,866),\quad (13,15,-,491,22),\quad
+ (21,24,+,816,0),\quad (22,24,+,971,0).
+\]
+The second one persists at $.661580547$ by
+\texttt{upper/refute.py}. This gives the lower side of the
+fixed-effect claim because $tI-W\succeq0$.
+This obstruction concerns those particular channel polynomials
+and probabilities. It places no lower bound on $k_e$.
+\hfill$\square$
+\section{A two-sided rigidity theorem for all maximizing channels}\label{up9:rank}
+Convexity allows one to choose extreme channels when maximizing.
+The statement below instead constrains \emph{every} maximizing
+pair, including points lying in a face. It uses no numerical value
+for a slope or a supporting mass.
+
+\begin{thm}\label{up9:rankthm}
+Let a finite labelled input have maximally mixed one-party
+marginals conditionally on the label pair, with conditional states
+that are mixtures of at most two maximally entangled two-qubit
+projectors almost everywhere. Here finite means finite trace;
+the labels may be standard Borel spaces. Allow, optionally,
+one specified label on each side to have a prescribed unitary
+response. Then every maximizing pair of measurable lists has
+Choi rank at most two at almost every free label on each side
+for its trace marginal.
+\end{thm}
+
+For a spin- and conjugation-averaged input whose two $YY$
+compressions are each supported on a real line in their sector,
+the hypothesis holds: each real line in such a sector is
+maximally entangled. Thus the theorem applies under the sector
+support result, including the terminal problem by v8
+(\(\gamma>0\) there makes the kernel in each sector at most
+one-dimensional as $W$ is traceless on it).
+In particular no law containing a positive weight of the
+full-rank exterior responses of Theorem~\ref{up9:test} can
+attain $k_e$. Indeed take a spin- and conjugation-averaged terminal
+optimizer with its central pair removed. The fixed-center law
+at $k_e$ must have almost every draw maximizing on it, by
+integrating the operator bound. Some free marginal has positive
+mass. Consequently the least slope of this fixed effect is
+\emph{strictly} above $k_e$, even after arbitrary exact retesting
+of its scalar slope. This qualitative conclusion is independent
+of the explicit bad points for the smaller slope.
+
+\begin{proof}
+Use common output axes and also change Bob's input axes by the
+target reflection. These two changes on Bob conjugate a channel
+by improper orthogonal changes at both ends, preserving the
+channel set. In these coordinates the variable part of four
+times a conditional payoff on an edge is
+\[
+ d_A\cdot d_B+\tr(M_A^{\mathsf T} M_B C^{\mathsf T}),
+\]
+where $C$ is the input correlation matrix. It is a convex
+combination of two proper rotations: for a maximally entangled
+projector the physical matrix has determinant $-1$ and is
+orthogonal. Hence $C$ has singular values $(1,r,r)$ for
+$0\le r\le1$, and $\det C=r^2$. To see this, reduce one of the
+rotations to the identity and separate the fixed axis of the
+other from its rotating plane.
+
+Fix any maximizing Alice list. Keep it unchanged and choose an
+extreme conditional best response for Bob on his free labels.
+This is possible measurably by first maximizing the conditional
+linear functional and then maximizing squared Euclidean norm
+on the maximizing face, using compact measurable selection.
+It preserves the joint maximum. We use the extreme-qubit
+normal form as in v6: an extreme channel has nonnegative
+determinant, singular values $(s,t,st)$, and if its linear part
+has rank one then its range is orthogonal to its translation.
+Rank zero means a pure preparation. Invertible extreme maps
+have positive determinant.
+
+\paragraph{Available Alice variations.}
+Suppose Alice has rank three on a positive set of free labels.
+In independent proper input and output coordinates let the
+normalized Choi kernel vector be
+$c|00\rangle+s|11\rangle$ with $c\ge s\ge0$ and $c^2+s^2=1$.
+Set $x=c^2-s^2,\ y=2cs$ and $e_3=(0,0,1)^{\mathsf T}$.
+Throughout this proof rotations of Alice's coordinates rotate
+$C$ and Bob's output coordinates correspondingly. Consider all
+perturbations
+\[
+ D=\Delta M_A=
+ \begin{pmatrix}
+ H- y z I_2/2& b\\ y b^{\mathsf T}& z
+ \end{pmatrix},
+ \quad f=\Delta d_A=-xD e_3,\quad
+ H=H^{\mathsf T},\quad\tr H=0,
+ \ b\in\mathbb R^2,\ z\in\mathbb R .
+\]
+They preserve trace and annihilate that kernel vector. Indeed
+the four times normalized Choi perturbation has diagonal blocks
+$(f\pm De_3)\cdot\sigma$ and upper off-diagonal block
+$(De_1+iDe_2)\cdot\sigma$ in the usual Pauli order.
+Both signs of a sufficiently small perturbation are feasible.
+Rank four is covered by using the same variations with
+$x=1,y=0$ and no kernel constraint. Use measurable Schmidt
+frames and exhaust by sets with smallest positive eigenvalue
+bounded below, so each basis variation can be used uniformly
+on any measurable subset. Both signs must preserve the optimum
+since their average is optimal.
+
+\paragraph{Consequences at a free opposite end.}
+Write $d=d_B,\ M=M_B,\ L=MC^{\mathsf T}$ on one edge.
+Rotate Bob's output or input infinitesimally on any measurable
+set of his free labels. The derivative is zero both before and
+after a supported Alice variation. Subtract the two equations
+and use arbitrary measurable rectangles, so for almost every
+such edge and all $(D,f)$ above,
+\begin{equation}\label{up9:rot}
+ d f^{\mathsf T}+L D^{\mathsf T}
+       \ \text{is symmetric},\qquad
+ M^{\mathsf T}D C\ \text{is symmetric}.
+\end{equation}
+Only finitely many basis variations and rotation generators
+are needed. This localization works with singular edge measures
+since rectangles determine finite signed measures.
+If Bob is a pure preparation, use the additional two-sided path
+\[
+ d(\theta)=\sqrt{1-\theta^2}\,d,\qquad
+ M(\theta)=\theta n v^{\mathsf T},\quad n\perp d,\quad
+ |n|=|v|=1.
+\]
+It measures along $v$ and prepares the two unit outputs
+$d(\theta)\pm\theta n$. The same differentiation forces the
+range of every $DC$ to lie in the line of $d$. This is
+impossible: for any nonzero $u$, the set of $Du$ spans at
+least a plane, using $H$ if $u$ has nonzero planar projection,
+and $b$ otherwise.
+
+Putting first $H$, then $b$ into the output equation of
+\eqref{up9:rot} gives
+\[
+ L=\begin{pmatrix}P&\ell\\0&t_0\end{pmatrix},\qquad
+ P=pI_2+q\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ \ell=x d_\perp,\qquad yP=(t_0-xd_3)I_2 .
+\]
+Indeed $PH$ must be symmetric for both traceless symmetric
+basis matrices and the bottom-left block must vanish.
+Then $(\ell-x d_\perp)b^{\mathsf T}$ must be symmetric
+for every $b$, and the two off-diagonal blocks of the full
+matrix must transpose into each other.
+
+If $C=u v^{\mathsf T}$ has rank one with unit $u,v$, then
+$P=0$ and $L=x d e_3^{\mathsf T}$. The input equation forces
+$M^{\mathsf T}Du$ to lie in the line of $v$ for all $D$.
+This excludes invertible $M$, so $M$ has rank one.
+Orthogonality of its range to $d$ now gives $L=0$ and
+$xd=0$. A rank-one extreme map has nonzero translation
+(the unital extreme qubit maps are rotations), hence $x=0$.
+Then $y=1$ and the $D$ span all traceless symmetric
+three-by-three matrices. Thus the $Du$ span the whole space,
+forcing $M v^\perp=0$. But $L=0$ also gives $Mv=0$, a
+contradiction.
+
+Now let $C$ be invertible. Writing $R=CC^{\mathsf T}$ and
+conjugating the input symmetry by $C$ and $C^{\mathsf T}$ gives
+\[
+                 L^{\mathsf T}D R\ \text{is symmetric}.
+\]
+For $y=0$, the allowed $D$ include arbitrary last columns with
+all else zero. Hence the range of $L^{\mathsf T}$ lies in the
+line of $Re_3$. Thus $P=0$ and $L=xd e_3^{\mathsf T}$,
+impossible by rank-one orthogonality or invertibility.
+For $y>0$ we have $q=0$, and $p=0$ would give the same
+impossibility. With $D$ supported on $H$, the planar principal
+block of $R$ commutes with every $H$, hence is scalar.
+Since $R$ has spectrum $(1,r^2,r^2)$ it follows from its
+rank-one excess over $r^2 I$ that
+$R=\operatorname{diag}(r^2,r^2,1)$. The same symmetry now
+forces $\ell=0$, and varying $b$ gives $t_0yr^2=p$.
+Here $L$ is invertible, so $\det L>0$ and $p>0$.
+In particular $L$ is positive definite.
+
+\paragraph{Return to the conditional face.}
+Let $\bar d,\bar L$ be the conditional averages over \emph{all}
+neighbors of this Alice label. At rank four the conditional
+linear functional must vanish. At rank three, Choi duality gives
+\[
+ (\bar d,\bar L)=-\lambda
+     \big(x e_3,\operatorname{diag}(y,y,1)\big),\qquad \lambda\ge0.
+\]
+Indeed Slater holds for trace-preserving Choi matrices and the
+positive slack must be supported on the kernel line. Pair its
+projector with a general trace-preserving perturbation to read
+off these coefficients. Every free-neighbor contribution to
+$\bar L$ was shown positive definite. The only other possible
+contribution comes from a single fixed unitary neighbor, whose
+$L$ is nonzero with nonnegative determinant and whose $d$ is
+zero. If both types occur, this fixed $L$ would have to be
+negative definite, impossible in dimension three. Free neighbors
+alone are also impossible. With only the fixed neighbor the
+nonzero $L$ requires rank three and $\lambda>0$, so $x=0$
+and $y=1$, again contradicting its nonnegative determinant.
+Exchange proves the other side.
+\end{proof}
+
+\subsection{Local uniqueness and the exceptional edges}
+The rank statement yields an alternative directly in terms of the
+primal input.
+\begin{cor}\label{up9:disk}
+Under Theorem~\ref{up9:rankthm}, fix one list of a maximizing
+pair. At almost every free label on the other side the conditional
+best response is either unique and extreme, or is, in suitable
+bases, the entire disk of channels
+\[
+  \begin{pmatrix}a&z\\ \bar z&1-a\end{pmatrix}
+  \longmapsto
+  \begin{pmatrix}a&wz\\ \bar w\bar z&1-a\end{pmatrix},
+  \qquad |w|\le1 .
+\]
+In the latter case a positive conditional mass of edges must
+have $\operatorname{rank}C=1$ with range along that label's
+preserved input axis (for Alice, otherwise use $C^{\mathsf T}$).
+Moreover almost every rank-one neighbor has that same axis.
+Such states are equal mixtures of two orthogonal Bell lines.
+In particular, at vertices with almost surely invertible
+conditional correlations, each fixed maximizing opposite list
+has a unique conditional best response. This does not imply
+uniqueness of the joint maximizing pair.
+\end{cor}
+
+\begin{proof}
+Take Alice as the responding side. Measurable maximizing choices
+and their convex mixtures are still maximizing. One can choose
+measurably a response of largest available Choi rank, for example
+by a countable dense selection from the compact maximizing face
+followed by a mixture with all weights positive. By the theorem
+its rank is at most two, and its range contains the range of
+every response. If two distinct optima exist, extend a line
+between them in this face until it reaches the two boundary
+points of the positive cone on that range. The trace constraint
+makes the line segment bounded, and both endpoints have rank
+one. These are unitary channels. Reduce the first to the identity
+and diagonalize the relative unitary: the two Choi vectors span
+the diagonal subspace. Trace preservation on this subspace gives
+exactly the displayed disk. A linear functional maximized at
+two distinct points of this disk is constant on it. Bases on
+the nonunique set can be chosen measurably by compact selection
+(equivalently use two unitary maximizers at maximal distance).
+
+Take the disk center on that set and replace the opposite list
+by an extreme conditional maximizing list as in the theorem.
+All disk variations remain optimal, since both signs of a
+variation average to the center. In disk coordinates the
+variations have $f=0$ and $D$ supported on the planar block,
+ranging over the span of $I_2$ and the planar quarter turn.
+The conditional average $\bar L$ therefore has planar block
+of the form
+$\left(\begin{smallmatrix}a&b\\b&-a\end{smallmatrix}\right)$.
+The payoff of the disk center in the variable part is
+$\bar L_{33}>0$. Indeed zero would also make the completely
+depolarizing channel optimal, contradicting the rank bound
+on any positive set of such labels.
+
+Use the edge localization in \eqref{up9:rot} on each free
+opposite edge. The output equation makes $L_{31}=L_{32}=0$
+and its planar block of the same traceless symmetric form.
+We claim that any such edge with $L_{33}>0$ has rank-one $C$.
+Otherwise $\det C>0$. A nonzero planar block would give
+$\det L<0$, impossible. With a zero planar block $L$ has only
+its last column, and $M$ has rank one. Symmetry of
+$L^{\mathsf T}DCC^{\mathsf T}$ with planar block of $D$ equal
+to $I_2$ forces $L_{13}=L_{23}=0$, since the leading principal
+block of $CC^{\mathsf T}$ is invertible.
+In proper singular frames the extreme $M$ lies on the smooth
+two-sided channel path
+\[
+ M(\theta)=U\operatorname{diag}(s,\theta,s\theta)V,\qquad
+ d(\theta)=U(0,0,\sqrt{(1-s^2)(1-\theta^2)})^{\mathsf T},
+ \qquad 0<s<1.
+\]
+Use measurable frames of the extreme form, at $\theta=0$.
+This path is CPTP by the two Choi block inequalities.
+The localized derivative after a disk variation gives
+$\tr(D^{\mathsf T}L'(0))=0$ for both planar generators.
+Thus the planar block of $L'(0)$ has determinant at most zero.
+But the coefficient of $\theta^2$ in
+$\det(M(\theta)C^{\mathsf T})$ is at once $s^2\det C>0$ and
+$L_{33}$ times that planar determinant, a contradiction.
+
+The single fixed opposite neighbor, if it has positive
+conditional mass, also has traceless symmetric planar block by
+subtraction from the average. Moreover the mean disk-center
+response is optimal against infinitesimal input rotations,
+which forces $\bar L_{31}=\bar L_{32}=0$ by differentiating
+the linear payoff of $M_A=e_3e_3^{\mathsf T}$. Subtracting
+again gives the same zeros on that fixed edge. If its
+$L_{33}>0$ and $C$ were invertible, its determinant would be
+nonpositive, impossible for a prescribed unitary times
+invertible $C^{\mathsf T}$.
+
+There must be positive conditional mass with $L_{33}>0$
+because its mean is positive. For those edges, rank one
+and $L_{31}=L_{32}=0$ imply the left singular direction of
+$C$ is $e_3$ (write $C=u v^{\mathsf T}$).
+In fact all rank-one edges at this label must have this axis
+up to a null set. Suppose $u$ has nonzero planar projection.
+The planar block of $L$ must vanish by rank one and its
+traceless symmetric form. Since $L_{31}=L_{32}=0$, we have
+$Mv=0$, so this is a free opposite end. The vectors $Du$ span
+the plane. Thus on every two-sided differentiable channel path
+through the opposite response the mixed derivative gives
+$M'(0)v$ parallel to $e_3$. A pure preparation is excluded by
+its measure-and-prepare paths in the theorem: take the input
+direction among a fixed basis with nonzero dot product with $v$
+and vary the transverse output. Hence $M$ has rank one.
+Input rotations make $M\Omega v$ vertical for every skew
+$\Omega$, forcing the range of $M$ vertical since $Mv=0$.
+But the singular-value path above has derivative injective
+on the kernel of $M$ with image perpendicular to that vertical
+range. This contradiction proves the assertion.
+The two-rotation reduction in the theorem gives rank one only
+for equal weights and relative rotation by $\pi$, equivalently
+orthogonal Bell lines. This proves the alternative.
+\end{proof}
+

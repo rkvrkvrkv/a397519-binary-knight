@@ -1,0 +1,228 @@
+\section{A projection for arbitrary channels and tilted rotations}
+\label{upper-tilt}
+Put $Q=\sqrt2$. Write $\mathcal E$ for the extraction overlap
+in the single-copy tensor-product model, without communication or
+postselection. The construction below yields
+\[
+ \mathcal E\ \ge\ \max\{1/2,1-k(2Q-\beta)\},\qquad
+ k=.66158335=\frac{13231667}{20000000}.
+\]
+In particular
+\[
+ \boxed{\quad\beta_*\le 2\sqrt2-\frac{10000000}{13231667}
+                  < 2.07266445327026 .\quad}
+\]
+The 44 choices of product channels in the construction are averaged
+only to prove the inequality. A fixed choice does at least as well
+as the average on a given strategy.
+
+\subsection{Projecting the full two-sided optimization}
+
+We use the local qubit reduction in Section 3 of
+\emph{Rotations and joint blocks in local singlet extraction from CHSH}
+(R). Thus the observables are $\cos(\alpha) X\pm\sin(\alpha) Z$.
+A tensor factor for multiplicity can always be ignored. At endpoints
+a scalar flag is embedded as an eigenstate of the remaining reflection.
+The argument for contractions, direct integrals and coherent inputs
+is unchanged, as the channels used below are bounded measurable
+families on the same qubits. Use the physical axis order $X,Z,Y$.
+Write $a=\min(\alpha,\pi/2-\alpha)$ for the folded angle and
+$j\in\{0,1\}$ for the reflection bit. Use $b,l$ on Bob's side.
+A central angle can be given two labels carrying identical observables.
+At the center either label can be chosen once the inequalities are
+established for both.
+
+Let $H_2=Q^{-1}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$,
+$O=\operatorname{diag}(H_2,1)$, and
+$4T=I+YY+(XX+XZ+ZX-ZZ)/Q$. Here Pauli symbol pairs denote tensor
+products. At a fixed folded angle, a completely general pair of local
+channel responses to the two labels has affine Bloch maps
+$v\mapsto d_j+M_jv$. For either party write
+\[
+ \bar d=(d_0+d_1)/2,\quad y=(M_0e_y+M_1e_y)/2,\quad
+ S=(M_0e_0,M_1e_1),\qquad D=(M_1e_0,M_0e_1),
+\]
+with $e_0,e_1,e_y$ the three physical axes. Define the bilinear pairing
+of two $3\times2$ matrices by
+\[
+ \Gamma(F,G)=\frac{\operatorname{tr}(F^{\mathsf T}O G H_2)}{2Q}.
+\]
+
+\paragraph{Projection lemma.}
+For a reflection-closed list of qubit labels, to certify a universal
+affine operator lower bound for the extracted overlap one may
+restrict without loss to convex combinations of the following
+six coefficients of $4K$, where $K$ is the pullback of $T$:
+\[
+\begin{array}{c|c@{\qquad}c|c}
+ I&1+\bar d_A^{\mathsf T}O\bar d_B& YY&y_A^{\mathsf T}O y_B\\
+ XX&\Gamma(S_A,S_B)& ZZ&-\Gamma(D_A,D_B)\\
+ XZ&\Gamma(S_A,D_B)& ZX&\Gamma(D_A,S_B).
+\end{array}
+\]
+The coefficients refer to the small-angle frame. The channel list
+on each side is chosen in its entirety for all partners.
+This lemma also applies to measurable families with all angles.
+
+\paragraph{Proof.}
+In Bloch coordinates let $H$ swap the first two axes and negate the
+third, let $X_*$ and $Y_*$ be the half turns around the corresponding
+axes, and let $C=\operatorname{diag}(1,1,-1)$ represent transposition.
+For four uniform bits $r,d,e,f$ form the pair
+\[
+ U=H^r X_*^d Y_*^e C^f,\qquad V=X_*^r H^d Y_*^e C^f.
+\]
+Use as local responses $U^{-1}\Lambda_{j\oplus r}U$ and
+$V^{-1}\Theta_{l\oplus d}V$ in Bloch notation. These operations are
+channels even when $f=1$, since conjugating both input and output by
+transposition conjugates the Kraus operators. Each response uses only
+its local label. All 16 pairs preserve $O$, and they form a group
+whose bit flips are the indicated label permutations. They carry
+the CHSH coefficient matrices from one label pair to the flipped
+pair. Thus averaging preserves any affine operator inequality valid
+on the complete list. In particular it suffices to evaluate the
+average at $j=l=0$. The reverse implication follows by implementing
+the average and conjugating in each quadrant.
+
+The average over $e,f$ cancels every one-body term and every product
+with just one $Y$. The two main axes are sent to $e_r$ and
+$(-1)^{rd}e_d$ when $e=f=0$. The two secondary axes go to
+$(-1)^d e_{1-r}$ and $(-1)^{r(1-d)}e_{1-d}$. Both $Y$ axes acquire
+the same sign. The main-main pairing therefore carries the factor
+$(-1)^{rd}/4$ and the secondary-secondary pairing the factor
+$-(-1)^{(1-r)(1-d)}/4$. The cross pairings have the corresponding
+positive Hadamard signs. This gives exactly the displayed table.
+Averaging a candidate with its exchanged version is also valid on a
+common list of folded angles.
+
+\paragraph{Contact conditions.}
+For a projected mixture consider
+$K-\tfrac12 I-\lambda(W-z I)$, $\lambda>0$. In the sector
+$YY=\ell I$ this equals $hI+pXX+qZX$, because
+$ZZ=-\ell XX$ and $XZ=\ell ZX$. The full operator condition for this
+sector is $h\ge\sqrt{p^2+q^2}$. These six bilinear coefficients thus
+suffice even for the finite dual optimization with arbitrary channels.
+If a state with $\mathcal E=1/2$ attains score $z$ on these same lists,
+every occupied sector lies in the kernel of its residual. Hence
+$h^2=p^2+q^2$ there, and for $h>0$ the normalized compression of the
+state to that sector has $(XX,ZX)$ expectations $(-p,-q)/h$.
+Indeed a positive operator with zero expectation annihilates the
+support, and the two anticommuting Pauli products have a one-dimensional
+lower eigenspace within the sector when $h>0$. Moreover each product
+strategy of positive mixture weight must separately give overlap
+$1/2$, since none can do better and the mean gives $1/2$.
+The same reasoning bounds the total weight of sectors whose minimum
+residual eigenvalue is at least $\eta>0$ by
+$\lambda(z-\beta)/\eta$ for a strategy with $\mathcal E=1/2$.
+These are simultaneous constraints on the state and the channels.
+The restricted ensemble used below has no claim to attain these
+contact equations exactly.
+
+\subsection{The tilted construction}
+
+Take five pairs of families, also using their reversals, with
+weights per order given by the following integers divided by
+$2\cdot10^9$:
+\[
+ (31409242,\,50442062,\,221043823,\,379179975,\,317924898).
+\]
+The last three pairs use the diagonal affine maps of R with the
+new data below. The first two pairs are unital. For each label, in
+local order $(e_j,e_{1-j},e_y)$, their physical matrices have the form
+\[
+ L_j=\begin{pmatrix}
+ m&-w_j&y_j\\ n&u_j&-v_j\\0&s_j&c_j
+ \end{pmatrix}.
+\]
+Here the entry names are local to this construction. They are defined
+by polynomial interpolation, including the small entries in the first
+column. Before interpolation these are a rotation in the secondary
+and $Y$ plane followed by a rotation in the main and secondary plane,
+with an overall small contraction. The second rotation allows the main
+axis to tilt towards the secondary axis.
+
+Average using the projection lemma. On unital families $Y_* C=-I$
+commutes with every linear part, reducing the 16 choices to at most
+eight. On the diagonal families the only extra choice after folding
+and unfolding the axes is the common translation sign. Hence
+$2\cdot2\cdot8+3\cdot2\cdot2=44$ products suffice.
+
+\paragraph{Channel check.}
+For the unital matrices check that the following real symmetric matrix
+is positive semidefinite, omitting subscripts:
+\[
+ B=\begin{pmatrix}
+ 1+m+u+c&s+v&y&n+w\\
+ s+v&1+m-u-c&n-w&y\\
+ y&n-w&1-m+u-c&s-v\\
+ n+w&y&s-v&1-m-u+c
+ \end{pmatrix}.
+\]
+Indeed $B/4$ has trace one, so its spectral decomposition is a convex
+combination of projectors onto real unit quaternions. The associated
+rotation matrices average to $L_j$ by the quaternion rotation formula.
+For example $L_{12}=2(B_{23}-B_{14})/4=-w$, with indices starting
+at one. A change to a left-handed basis still preserves the group of
+proper rotations under conjugation. Thus each $L_j$ is a convex
+combination of unitary qubit channels. The primary checker verifies
+nonnegativity of the sums of principal minors of orders two, three
+and four. This suffices because $\det(tI+B)$ then has positive leading
+coefficient, other coefficients nonnegative and no positive real root.
+The second checker tests every principal minor. The affine channels
+use exactly the two Choi blocks given in R.
+
+\paragraph{Exact data.}
+Use \texttt{near.json} with the two sets of five rows for Alice and
+Bob. The list \texttt{P} divided by 1000 gives 25 knots in
+$x=\tan(a/2)/(Q-1)$. The 47 integers in a row, divided by $10^9$,
+give $u$ on the first 24 knots and $v$ on the 23 interior knots.
+Supply $u(1)=v(1)=0$ and $v(0)=1$. On the first two pairs, the
+corresponding row of \texttt{tilts} supplies the 23 interior values of
+$z$, both endpoint values zero. The order of the four tilt rows is
+$A_1,A_2,B_1,B_2$. Use the natural cubic spline and rounding rule
+of R, including the $1999/2000$ multiplier for the penultimate
+Bernstein control of the final piece.
+
+Set $t=1-x$, $\delta=10^{-7}$, $P_0=1-\delta t^2$.
+For unital families first form the rational expressions
+\[
+ m_0=\frac{1-z^2}{1+z^2},\qquad n_0=\frac{2z}{1+z^2},\qquad
+ \xi=(-1)^j,\quad A=(1+u^2)(1+v^2),
+\]
+\[
+ C=1-\frac{2(v+\xi u)^2}{A},\qquad
+ S=\frac{2\xi(v+\xi u)(1-\xi uv)}{A}.
+\]
+The provisional list $(m,n,c_j,s_j,u_j,v_j,w_j,y_j)$ is
+\[
+ P_0(m_0,n_0,C,S,m_0 C,m_0 S,n_0 C,n_0 S).
+\]
+For each provisional diagonal $a$ take the actual entry
+$1-t^2[(1-a)/t^2]$. For each provisional off-diagonal parameter $a$
+take $t[a/t]$. Use removable limits at $t=0$. The final three
+families use the diagonal and translation formulas of R with the
+same $\delta$. Brackets denote the degree-eleven interpolation at
+the twelve local nodes of R, rounding ordinary coefficients to
+multiples of $10^{-16}$, ties to even. For all brackets, adjust
+the highest coefficient after rounding so that the value at the
+right endpoint of that piece is the original sample rounded to the
+same precision. This preserves first-order cancellations at the
+ideal point. The resulting polynomials themselves define the channels.
+All one-sided pieces are checked including endpoints.
+
+\paragraph{Operator check.}
+Apply the projection table in both signs to $4(K-I+k(2Q I-W))$.
+After clearing the positive half-angle denominators the entries have
+bidegree at most $(15,15)$. The matrix Bernstein test on page 5 of
+the audit, including its exceptional corner test, applies unchanged.
+The file \texttt{positive.py} checks 1152 channel conditions and
+600 signed patch pairs. All 12757 rectangles pass, at maximum
+depth 14, with one application of the corner rule. This uses
+nonnegative matrix coefficients, allowing the corner triple only
+after grouping the three terms. The file \texttt{twirl\_check.py}
+tests the underlying symmetry identities on a full bilinear basis
+of the tilted entries. The separate \texttt{dettilt.py} uses the
+three-dimensional Hadamard pairing directly, second derivatives for
+splines, Lagrange interpolation and scalar Bernstein tests of the
+trace and determinant. The two signs take 834 and 846 leaves, respectively, including the trace tests. All these tests use exact integers or
+rational numbers. No floating-point optimizer is required for verification.

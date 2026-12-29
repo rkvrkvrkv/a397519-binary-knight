@@ -1,0 +1,114 @@
+\section{A joint variation and a restriction on the sector signs}
+\label{sec:variation}
+This section concerns \emph{every} optimizer at the unrestricted
+threshold in the compact matrix-measure model. Neither a finite
+list nor absolute continuity is assumed.
+Write $\pi$ for the trace probability on pairs $(a,b)$
+and $\rho_{ab}$ for a conditional density.
+Let $C=C(a,b)$ be its real $3\times3$ Pauli correlation matrix.
+Write $w(a,b)=\tr(\rho_{ab}W(a,b))$ and let $\nu_A,\nu_B$ be
+the two marginals of the signed measure $w\,d\pi$.
+They are positive measures of mass $z$ by conditional optimality.
+Put $Q=\sqrt2$ and $\theta(a,b)=\tr(\rho_{ab}YY)$.
+
+\begin{thm}\label{qexpansion}
+For all bounded Borel real functions $f,g$ of the respective labels,
+\begin{equation}\label{qcontraction}
+  2Q\left|\int f(a)g(b)\theta(a,b)\,d\pi\right|
+       \le \|f\|_{L^2(\nu_A)}\,\|g\|_{L^2(\nu_B)} .
+\end{equation}
+In particular for any signs $s(a),t(b)$ the probability of
+$YY\ne s(a)t(b)$ exceeds $.13360$. Here $YY$ denotes the sector
+outcome on the input qubits, not a CHSH measurement outcome.
+
+More locally, take arbitrary Borel sets $S,T'$ of labels.
+Let $p=\pi(S\times T')$ and
+$\delta=\pi(S\times (T')^c)+\pi(S^c\times T')$.
+Write $e$ for the \emph{unnormalized} probability of
+$YY\ne s(a)t(b)$ in $S\times T'$. For the upper certificate
+of Theorem~\ref{qresult} with intercept $U$ and slope $k_U$,
+\begin{equation}\label{qcut}
+ (2Q-U)p\le 4Qe+\big(Q+1/(4k_U)\big)\delta .
+\end{equation}
+Thus if the sector sign factors locally throughout this rectangle,
+the two cross rectangles have combined mass at least $.42172p$.
+\end{thm}
+
+\begin{proof}
+Denote the local observable directions by $A_i(a)$ and $B_j(b)$
+as real unit vectors. Put $\epsilon_{ij}=(-1)^{ij}$, so that
+$w=\sum_{ij}\epsilon_{ij} A_i^{\mathsf T}CB_j$.
+With the state fixed, no Borel replacement of the four unit
+direction fields can increase this integral. Indeed two qubit
+Pauli directions reduce to canonical form by local rotations
+of their sum and difference. At a vanishing sum or difference
+complete the remaining direction measurably by the first
+nonparallel coordinate axis. The resulting state is obtained
+by local rotations and forgetting the old labels, so all its
+extraction tests pull back to admissible tests.
+
+Let $m_i$ be the Alice marginal of
+$\sum_j\epsilon_{ij}A_i^{\mathsf T}CB_j\,d\pi$, and similarly
+$n_j$ the corresponding Bob marginal. Each is positive since
+one can reverse a single direction on any Borel subset.
+Their sums are $\nu_A,\nu_B$. For bounded vector fields
+$u_i\perp A_i$, $v_j\perp B_j$, set
+\[
+ A_i(\tau)=\sqrt{1-\tau^2|u_i|^2}\,A_i+\tau u_i,
+ \qquad B_j(\tau)=\sqrt{1-\tau^2|v_j|^2}\,B_j+\tau v_j .
+\]
+The second-order term at a maximum is nonpositive. Rescaling the
+two perturbations independently gives the stronger joint constraint
+\[
+ \left|\int\sum_{ij}\epsilon_{ij}u_i^{\mathsf T}Cv_j\,d\pi\right|^2
+ \le \left(\sum_i\int |u_i|^2\,dm_i\right)
+       \left(\sum_j\int |v_j|^2\,dn_j\right).
+\]
+For each $r=0,1$ choose $u_i=\mathbf1_{i=r} f e_y$ and
+$v_j=\epsilon_{rj}g e_y/Q$. Both are tangent to the canonical
+directions. The left side is $2(\int fg\theta\,d\pi)^2$ and
+the second factor on the right is $\|g\|_{L^2(\nu_B)}^2/2$.
+Summing the two squared inequalities proves \eqref{qcontraction}.
+In particular the global mismatch probability is at least
+$(2Q-z)/(4Q)>.13360$. The argument also permits arbitrary local
+choices of a common normal to the two settings at commuting labels.
+
+Apply \eqref{qcontraction} to $f=s\mathbf1_S$,
+$g=t\mathbf1_{T'}$ and use the arithmetic mean in place of
+the geometric mean. The result is
+\[
+ 2Q(p-2e)\le\tfrac12(\nu_A(S)+\nu_B(T'))
+     \le\int_{S\times T'} w\,d\pi+Q\delta .
+\]
+On this rectangle the quaternion certificate guarantees mean
+overlap excess at least $k_U\int_{S\times T'}(w-U)\,d\pi$,
+with the mass included. To apply it locally, average the
+certificate with its simultaneous spin flip, use its responses
+on $S$ and $T'$, and prepare fixed matching pure outputs on the
+two complements. The two complementary preparations have overlap
+$1/2$ together. Against a single active response the overlap
+averages to $1/4$ if the input is spin averaged as well.
+We may take that input average first, since it preserves $w,\theta$
+and feasibility. More explicitly, every conditional local
+marginal then equals $I/2$ and the opposite shifts cancel in
+the response average. Thus the loss on the cross rectangles is
+$\delta/4$ and feasibility gives
+$\int_{S\times T'}w\,d\pi\le Up+\delta/(4k_U)$.
+This proves \eqref{qcut}.
+\end{proof}
+
+\paragraph{Higher-order tests at a singular direction.}
+If both factors on the right of the joint constraint equal
+the same positive value as the cross term before squaring,
+the quadratic variation vanishes. The cubic coefficient must then
+vanish and the fourth coefficient must be nonpositive, giving
+\begin{align*}
+ 0&=\int\sum_{ij}\epsilon_{ij}
+ \big(|u_i|^2 A_i^{\mathsf T}Cv_j+
+               |v_j|^2u_i^{\mathsf T}CB_j\big)\,d\pi,\\
+ 0&\le\int\sum_{ij}\epsilon_{ij}A_i^{\mathsf T}CB_j
+                    (|u_i|^2-|v_j|^2)^2\,d\pi .
+\end{align*}
+These follow by expanding the same square roots. Bounded
+perturbations ensure uniform Taylor remainders. None of these
+support restrictions implies finite termination.

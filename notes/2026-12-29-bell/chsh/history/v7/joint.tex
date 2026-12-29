@@ -1,0 +1,209 @@
+\section{A single test for the two equalities}
+\label{sec:joint}
+Write $k_c=k(u_c)$, $z_c=t-1/(2k_c)$ and
+$k_z=1/[2(t-z)]$, $u_z=(k_0-k_z)/\kappa$.
+Take a finite positive spin-invariant matrix measure $V$ and put
+\[
+ m=\langle D,V\rangle\le1/\kappa,\qquad
+ \nu=(1-\kappa m)Y_*+\kappa V,\qquad
+ n=\tr\nu,\qquad d=2k_c-n\ge0.
+\]
+For the minimizations below the center pair and corners in $V$ are
+allowed. This convention is relaxed only to get exact values of
+the defects. Write $q_X=1-F_X(\tau)$, here a scalar unrelated
+to label prices. Use the same definition of $A_X$ even for free
+centers. Define
+\begin{equation}\label{bridge7}
+ \mathcal D_X(V)=b_X+\langle A_X,V\rangle-u_c
+          -\frac{1/\kappa-m}{4\Delta}J_X-\frac{d}{\kappa}q_X .
+\end{equation}
+The first three terms are precisely the obstruction for an
+unpriced first variation on rigid lists. The two subtractions
+account for finite corner mass and freedom at the centers.
+
+\begin{thm}\label{joint7}
+The two defects of this test are
+\begin{align*}
+ D_{\rm fix}&=\min_V\sup_{X\ {\rm fixed}}\mathcal D_X(V)=u_e-u_c,\\
+ D_{\rm free}&=\min_V\sup_{X\ {\rm free}}\mathcal D_X(V)
+       =\frac{2k_c}{\kappa}\,[\mathcal F(z_c)-1/2],\\
+ \max\left(D_{\rm fix},\frac{u_z-u_c}{10^8 k_z}\right)
+   &\le D_{\rm free}\le u_z-u_c .
+\end{align*}
+The first condition of v6 holds exactly when $D_{\rm fix}=0$.
+Both hold exactly when $D_{\rm free}=0$.
+In the latter case one can choose a maximizing tangent pair
+$(V,0)$ in Theorem~\ref{tangent7} with no central or corner atoms,
+with $d>.005$, satisfying $\mathcal D_X(V)\le0$ for every free list.
+Conversely such a test suffices. For the first condition alone the
+same equivalence holds using just fixed centers.
+\end{thm}
+\begin{proof}
+Before taking any extrema we have
+\[
+ \kappa\mathcal D_X(V)=
+      F_X(\nu+d\tau)-k_c
+      = k_c-\langle I-K_X,\nu\rangle-dq_X .
+\]
+For fixed centers the minimum loss on $\nu$ is at most $k_e$,
+including if central weight is present, by testing a universal
+terminal law. An optimizing terminal measure fits the trace budget
+by Theorem~\ref{thm:replacement}. Take $V=\nu/\kappa$. This proves
+the first equality.
+
+For free centers $(\nu+d\tau)/(2k_c)$ always has score $z_c$.
+Conversely any state of that score in the measure model can be
+used by taking $d=0$ and $V$ equal to the state times $2k_c/\kappa$.
+The infimum is attained by compactness against continuous tests
+followed by marginal approximation. Using score exactly $z_c$
+is equivalent to using score at least $z_c$ by mixing with an
+unentangled low-score block and forgetting flags if necessary.
+This proves the second equality. Between $z$ and $t$ the curve
+lies below the chord of slope $k_z$ and above the line at $z$
+of slope $10^{-8}$ by v6, Theorem 1. Substitute
+$2k_c(z_c-z)=\kappa(u_z-u_c)/k_z$.
+The fixed tests are a subset of the free tests.
+
+If both obstructions vanish, use a reconstructing terminal optimizer
+from v6, Theorem 17. If only the first vanishes and only fixed tests
+are desired, take any terminal optimizer. Symmetrize, dephase endpoint
+inputs and merge repeated labels. This preserves the required
+inequalities. The old corner part is $hY_*$ with $0\le h\le1$
+by contact. Take $V=(\nu-hY_*)/\kappa$. Then $m=(1-h)/\kappa$
+and $d>.005$ by Theorem~\ref{thm:replacement}. Testing rigid
+lists in \eqref{bridge7} now gives $\mathcal B(V,0)\ge-u_c$.
+The converse follows from the defect identities.
+\end{proof}
+
+\subsection{How far can a tangent optimizer actually travel?}
+For a maximizing tangent pair with no central pair and finite price
+mass $w$, Theorem~\ref{th:transport} gives finite trace. Assume
+endpoint inputs have been dephased. For fixed-center lists set
+\[
+ \mathcal P(V,q)=
+   \sup_{J_X>0}\frac{4\Delta[-u_c-B_X(V,q)]_+}{J_X}.
+\]
+The supremum may be infinite. The largest initial length of a
+straight maximizing path \eqref{ray7} for this direction is exactly
+\begin{equation}\label{length7}
+       s(V,q)=\min\left(\frac{\kappa}{1+w},
+                    \frac1{m+\mathcal P(V,q)}\right)
+\end{equation}
+with the usual reciprocal conventions. Indeed the two deleted
+supports in Theorem~\ref{tangent7} are disjoint from the retained
+ones in the respective spaces. Hence nonnegativity requires
+$\eps m\le1$ and $\eps(1+w)\le\kappa$. For $J_X=0$ the tangent
+test holds for all lists by finite-marginal approximation and
+dephasing. For $J_X>0$ the required inequality in
+\eqref{eq:basic7} is just
+$4\Delta[-u_c-B_X]\le(1/\eps-m)J_X$.
+
+Conversely every nonzero affine segment of $\Phi$ ending at
+$\kappa$ comes from such a direction. Symmetrize a maximizing
+pair at the far end of the segment, dephase endpoints, and
+subtract its corner part and endpoint prices. Those parts are
+multiples of $Y_*,p_*$ by contact and symmetry. Divide the rest
+by the segment length. Concavity and the common supporting line
+make the interpolating pairs optimal, so the resulting tangent
+pair attains \eqref{att7}. In particular full affinity is
+equivalent to a zero-price tangent optimizer with
+$m+\mathcal P(V,0)\le1/\kappa$. No search for an infinite-mass
+zero-price direction is needed. The square-root projection bound
+alone would still allow an infinite $\mathcal P$.
+
+\subsection{Eliminating two free central responses}
+Here are two ways to attack the last term of \eqref{bridge7}.
+They also apply directly to any terminal optimizer with $k_c$
+replaced by $k_e$ and $d=2k_e-n$. Take $\nu$ without a central
+pair. By Theorem~\ref{thm:replacement} the parameter $d$ for a
+terminal optimizer is strictly positive. Fix all exterior responses
+$Y$. In the common output and input coordinates of v6, Section 16,
+let $P,Q$ be the two central channel vectors (translation followed
+by linear part). Both belong to the same compact convex set
+$\mathcal C\subset\mathbb R^{12}$ of qubit channels. On Bob apply
+$O$ to the shift and conjugate the linear part by $O$, preserving
+complete positivity by simultaneous transposition and rotations.
+There are a scalar $C$ and two vectors $U,V'$ such that
+\begin{equation}\label{inner7}
+ 4[F_X(\nu+d\tau)-k_c]=
+            C+U\cdot P+V'\cdot Q+d\,P\cdot Q .
+\end{equation}
+Specifically $C=4[F_{0,0}(\nu)-k_c]+d$, with zero vectors meaning
+depolarizing centers. The vectors are the linear coefficients of
+$4F(\nu)$ on the single-center blocks. Also $4F_X(\tau)=1+P\cdot Q$.
+
+\begin{prop}\label{prox7}
+For these exterior responses put $\psi(Z)=|Z|^2-\dist(Z,\mathcal C)^2$
+and denote the Euclidean nearest-channel projection by $\mathcal P$.
+The maximum in \eqref{inner7} is exactly
+\[
+ \max_{M\in\mathcal C}
+ C-2d|M|^2+\tfrac d2\big[\psi(2M+U/d)+\psi(2M+V'/d)\big].
+\]
+It suffices to check points satisfying
+\[
+ 2M=\mathcal P(2M+U/d)+\mathcal P(2M+V'/d).
+\]
+At points of differentiability of both projections a maximizing point
+must also satisfy
+\[
+          D\mathcal P(2M+U/d)+D\mathcal P(2M+V'/d)\preceq I .
+\]
+Each projection is a convex quadratic optimization with one
+$4\times4$ positive semidefinite Choi constraint.
+\end{prop}
+\begin{proof}
+Replace $P\cdot Q$ by the maximum over \emph{all} real $M$ of
+$2M\cdot(P+Q)-2|M|^2-(|P|^2+|Q|^2)/2$. The unique maximizing
+$M$ is $(P+Q)/2$, hence in $\mathcal C$. For fixed $M$, completing
+the two squares gives the formula and the two projections.
+The fixed point follows even without regularity. At a maximizer
+the unrestricted Hessian, when defined, is nonpositive. Since
+$\nabla\psi=2\mathcal P$ by the two variational inequalities for
+nearest points, the Hessian gives the stated test.
+\end{proof}
+
+\paragraph{Unitary centers.}
+For a qubit rotation with unit real quaternion $v$ write
+$P(v)=(0,R(v))$. Define real symmetric $4\times4$ matrices $A,B$
+by $v^{\mathsf T}Av=U\cdot P(v)$ and $v^{\mathsf T}Bv=V'\cdot P(v)$
+using the homogeneous rotation polynomial. The exact maximum with
+both centers unitary is
+\begin{equation}\label{rot7}
+ C-d+\max_{0\le s\le1}\left\{-4d s^2+
+ \min_{\alpha,\beta}\left[
+ \alpha+\beta:\begin{pmatrix}
+ \alpha I-A &-4d sI\\ -4d sI&\beta I-B
+ \end{pmatrix}\succeq0\right]\right\}.
+\end{equation}
+Indeed $P(v)\cdot P(w)=4(v\cdot w)^2-1$. Choose signs and use
+$4d(v\cdot w)^2=\max_s[8ds(v\cdot w)-4ds^2]$. At fixed $s$,
+lifting the concatenated vector $(v,w)$ gives a positive semidefinite
+matrix of size eight with trace one on each diagonal block. This
+relaxation is exact. Any matrix of rank at least two admits a
+nonzero symmetric perturbation on its range preserving both traces,
+so cannot be extreme. The trace constraints give compactness and
+the scaled identity gives strict feasibility. Semidefinite duality
+gives the inner minimum in \eqref{rot7}.
+
+An example of a sufficient analytic test is that $A$ and $B$
+share a top eigenvector. The best two rotations are then matched,
+and the fixed-center test controls them by a common output change.
+In general the separate top eigenspaces can differ. The exact
+full-channel problem in Proposition~\ref{prox7} still has to be
+controlled over the exterior responses. Neither setting $s=1$
+nor restricting the center projections to unitaries is justified.
+
+\input{centers}
+\input{rows}
+\section*{Remaining mathematical question}
+The common-direction criterion separates three possible failures.
+No maximizing tangent measure might be price-free. A price-free
+maximizer might require too large a finite penalty in
+\eqref{length7}. Finally a direction passing the fixed-center test
+might fail \eqref{bridge7} at free centers. A positive saddle value
+in Theorem~\ref{thm:curvsaddle} would already exclude the straight
+chord independently of the price test. We have no proof of its
+sign beyond nonnegativity. The mass inequality is resolved,
+but neither full affinity nor full reconstruction has been proved
+or refuted here. The exact unrestricted threshold remains open.

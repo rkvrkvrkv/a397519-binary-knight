@@ -1,0 +1,263 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,booktabs,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Shift-constrained extraction and an improved CHSH upper bound}}
+\definecolor{navy}{HTML}{143550}\definecolor{deep}{HTML}{007666}
+\definecolor{soft}{HTML}{496070}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}CHSH \enspace / \enspace QUATERNION CHANNELS}
+\fancyhead[R]{\small\sffamily\color{deep}28 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{soft}Working paper \quad / \quad External review pending}
+\fancyfoot[R]{\sffamily\bfseries\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\I}{\mathbb I}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\op}[1]{\lVert #1\rVert_{\mathrm{op}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\lead}[1]{\textbf{\color{deep}#1.}\enspace}
+\newcommand{\sect}[2]{\newpage{\sffamily\bfseries\color{navy}\Large #1\enspace #2\par}\vspace{4pt}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\st}{\mathsf T}
+\linespread{1.055}\raggedbottom
+\begin{document}
+{\sffamily\bfseries\color{navy}\fontsize{23}{27}\selectfont
+How far must local channels move\\[2pt]
+the maximally mixed qubit?\par}
+\vspace{4pt}
+{\sffamily\color{deep}KIRILL ROMASHOV RESEARCH PROJECT \quad / \quad COMPANION TO DRAFT 5}
+\vspace{5pt}
+
+\lead{Main bound}
+Write $Q=\sqrt2$ and let $T$ be a fixed maximally entangled two-qubit projector.
+For a single bipartite input let $\E$ be the supremum of the output overlap with $T$ over two local quantum channels, with no communication, postselection or ancillary entanglement. Overlap means the expectation of the projector. Set
+\[
+ W=A_0\otimes(B_0+B_1)+A_1\otimes(B_0-B_1),
+ \qquad \F(v)=\inf_{\tr\rho W\ge v}\E(\rho).
+\]
+The infimum ranges over tensor-product strategies with binary observables in arbitrary dimensions. Put $z=\beta_*=\sup\{v\in[2,2Q]:\F(v)=1/2\}$.
+
+\textbf{Theorem 1.} For $2\le v\le 2Q$, with $k_U=33079031/50000000$,
+\[
+ \F(v)\ge\max\{1/2,1-k_U(2Q-v)\},\qquad
+ \boxed{\ z\le U=2Q-\frac{25000000}{33079031}<2.07266133462979.\ }
+\]
+A finite exact certificate is given on pp.~4--6. A second result identifies a family of constrained minimax values on pp.~2--3. The unrestricted threshold is still open.
+
+\lead{What changes from draft 5}
+The projection onto two Pauli sectors is inherited. We optimize two independent three-dimensional rotations for each unital response. The leading measurement axis may acquire a $Y$ component. We then replace the normalized rotations by polynomial quaternions with norm at most one. A separate resource calculation measures the departure from unitality. The earlier lower witness is unchanged.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Source & Rounded upper endpoint & Width, rounded up \\
+\midrule
+Research draft 5 & $2.07266431161828$ & $0.000052285$\\
+This supplement & $2.07266133462979$ & $0.000049308$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both rows use $L=2.07261202678387644<z$ from the 14-dimensional construction in draft 5. Its finite checks were replayed. The comparison inherits its analytical reduction. The reduction in width is $5.69\%$. Mixing a flagged copy of this witness with an ideal block gives $\F(v)\le\max\{1/2,1-(2Q-v)/(2(2Q-L))\}$. The largest vertical separation from Theorem 1 is at $U$ and is below $0.00003262$.
+
+\lead{Status}
+This is computer-assisted mathematical work, with no external review or claim of priority. Kirill Romashov set the question and requested an independent approach. ChatGPT developed the calculations, code and draft, building on the project's earlier work.
+
+\sect{1}{An exact constrained tradeoff}
+Consider finite, locally labelled qubit blocks. A label specifies observables $\cos\alpha\,X\pm\sin\alpha\,Z$, $0\le\alpha\le\pi/2$. The state is a classical mixture on the labels with arbitrary joint qubit states conditional on them. Each side can read only its own label. A shared random index $\omega$ picks an entire pair of local channel lists. A local response has Bloch action $v\mapsto d+Mv$. Its displacement is
+\[
+ |d|=\nn{\Lambda(I/2)-I/2}_1.
+\]
+Let $G_t(v)$ be the infimum, over these strategies with score at least $v$, of the best mean overlap subject to $\mathbb E_\omega |d|^2\le t$ at \emph{each} label on \emph{each} side. For $D_t(v)$ impose the same constraint on a single deterministic pair. These are raw values. In particular a constant pure output costs one. The restriction is defined relative to the given block labels. At $t=1$ the mean has no advantage over the best pair.
+
+\textbf{Theorem 2.} Put $R=1/Q$, $c=1-R$ and
+\[
+ k(t)=\frac{2+c(1-t)}{8(Q-1)},\qquad B_t(v)=1-k(t)(2Q-v).
+\]
+For every $2\le v\le 2Q$,
+\begin{align*}
+ D_t(v)=G_t(v)=B_t(v)&\quad (0\le t\le (33/65)^2),\\
+ G_t(v)=B_t(v)&\quad (0\le t\le 171/500),\\
+ 0\le B_t(v)-G_t(v)<4.95\cdot 10^{-7}&\quad (0\le t\le 0.3435036).
+\end{align*}
+Thus $2Q-1/(2k(t))$ is the exact crossing of $1/2$ in the equality ranges. The deterministic and randomized assertions have different domains.
+
+\lead{Upper envelope}
+With probability $p=(v-2)/(2Q-2)$ use the ideal state and ideal labels $\alpha=\beta=\pi/4$. Otherwise take independent uniform endpoint labels $j,l\in\{0,1\}$ (angles $0,\pi/2$) and the states
+\[
+ \rho_{jl}=\tfrac14(I+(-1)^{jl}\sigma_j\otimes\sigma_l),
+ \qquad \sigma_0=X,\quad\sigma_1=Z.
+\]
+These have score 2 and maximally mixed marginals. The central label is distinct. Write $O$ for the orthogonal correlation matrix of $T$, $a^2=\frac12\sum_j|d_{Aj}|^2$, $b^2=\frac12\sum_l|d_{Bl}|^2$ for a fixed draw. Positivity on the two eigenstates gives $|d_j|^2+|M_je_j|^2\le1$. The two sums of main columns enter as $\frac14\sum_{j,l}(-1)^{jl}(M_{Aj}e_j)^{\st}O(M_{Bl}e_l)$. The sign matrix $((-1)^{jl})$ has norm $Q$. Cauchy--Schwarz therefore bounds four times the mean endpoint overlap minus one by
+\[
+ ab+R\sqrt{1-a^2}\sqrt{1-b^2}\le R+c\,ab.
+\]
+Averaging gives $\mathbb E ab\le t$. The ideal block has overlap at most one. Combining the blocks gives $G_t(v)\le B_t(v)$ for all $t$. This endpoint calculation extends the unital corner estimate of Valcarce et al. [2].
+
+\sect{2}{Achievability and an obstruction at the true threshold}
+\lead{A single channel per local label}
+Fold the angle to $a=\min(\alpha,\pi/2-\alpha)$ and put $x=\tan(a/2)/(Q-1)$. Choose $0\le r\le3/11$. In the local order (main axis, other axis, $Y$), use the same diagonal prescription on both sides,
+\[
+ u=r(1-x^2)(1-3x^2/4),\quad
+ w=\frac{1-x}{1+51x/50+4x^2/25+2x^3-x^4},
+\]
+\[
+ s=\frac{1-u^2}{1+u^2},\quad d=\frac{1-w^2}{1+w^2},\quad
+ h=\frac{4uw}{(1+u^2)(1+w^2)},\qquad
+ M=\operatorname{diag}(s,d,sd),\quad \vec d=h e_y.
+\]
+Both Choi determinants vanish since $(1\pm sd)^2=(s\pm d)^2+h^2$, and the two traces are nonnegative. Here $0\le u\le r<1$ and $0\le w\le 1$, so $h^2\le t=(2r/(1+r^2))^2$. The latter increases to $(33/65)^2$. Before any averaging, the pullback has two additional terms $IY,YI$. Both acquire the same sign on folding. Their contribution is retained in the determinant on p.~6. The polynomial proof on p.~6 gives $B_t$ for this deterministic pair.
+
+\lead{Mixtures}
+The second certificate on p.~5 attains $B_{t_0}$ for $t_0=171/500$. Mixing it with the $r=0$ construction in proportion $t/t_0$ proves the second equality since $B_t$ is affine in $t$. The first certificate attains at least $B_{t_*}$ at cost at most $t_1=0.3435036$, where
+\[
+ t_*=1-\frac{2(U-2)}{c(2Q-U)}=0.34349684148858\ldots
+\]
+Mix the two certificates linearly for $t_0\le t\le t_1$. The shortfall from $B_t$ is at most $c(t_1-t_*)/4<4.95\cdot10^{-7}$. This proves Theorem 2.
+
+\lead{An unrestricted necessary condition}
+Suppose an averaged pullback satisfies $K\succeq I/2+\lambda(W-zI)$ at every label pair with $\lambda>0$. This includes a finite-mass dual of draft 5 after normalization. The ideal input forces $\lambda\le1/[2(2Q-z)]$. On the four endpoint states its mean overlap is at least $1/2-\lambda(z-2)$. The preceding endpoint calculation gives
+\[
+ \boxed{\mathbb E ab\ge 1-4\lambda(z-2)/c\ge 1-\frac{2(z-2)}{c(2Q-z)}
+ \ge t_*>0.34349684.}
+\]
+In particular a uniform mean-square budget below this value cannot certify the exact threshold in this way. For the \emph{specific line} in Theorem 1 the infimum of sufficient budgets lies in $[t_*,t_1]$. The upper endpoint here is a property of that construction. It need not suffice for an optimal dual at $z$.
+\sect{3}{Reduction and symmetry}
+\lead{Qubit reduction}
+Every self-adjoint contraction $A$ can be replaced on a doubled space by a reflection with diagonal blocks $A,-A$ and off-diagonal blocks $\sqrt{I-A^2}$. The same inclusion works for both settings. An extraction map there can be composed with the inclusion. For two reflections $A_0,A_1$, the half-sum $C$ and half-difference $D$ anticommute and $C^2+D^2=I$. Their squares are central. The spectral resolution of $C^2$ gives $C=\cos\alpha\, X$, $D=\sin\alpha\, Z$ up to multiplicity on the interior, since the two normalized reflections anticommute. At an endpoint embed each scalar sign as the corresponding eigenstate.
+
+Thus a bound implemented by bounded Borel families of qubit channels holds in arbitrary dimension. Indeed, in the Heisenberg picture their adjoints form decomposable unital completely positive maps on the output matrix algebra, acting trivially on multiplicities. Positivity on every pair of fibres gives the operator inequality on the tensor product, including for coherent inputs. One may restrict to the separable invariant subspaces generated by the state support. This also handles direct integrals without conditioning on zero-probability outcomes.
+
+\lead{Conventions}
+Order the axes as $X,Z,Y$. Let $L_2=Q^{-1}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$, $O=\operatorname{diag}(L_2,1)$, so $4T=I+YY+(XX+XZ+ZX-ZZ)/Q$. Letter pairs are tensor products. At a given folded angle let $j=0$ below $\pi/4$ and $j=1$ above it. At equality either convention suffices. For each local pair of responses define
+\[
+ \bar d=(d_0+d_1)/2,\quad y=(M_0e_y+M_1e_y)/2,\quad
+ S=(M_0e_0,M_1e_1),\quad D=(M_1e_0,M_0e_1),
+\quad
+\]
+\[
+ \Gamma(F,G)=\frac{\tr(F^{\st}O G L_2)}{2Q}.
+\]
+
+\lead{The projection from draft 5}
+Let $H$ swap the first two axes and negate the third, $X_*,Y_*$ be half-turns about those axes, and $C_*=\operatorname{diag}(1,1,-1)$ represent transposition. For uniform bits $r,d,e,f$ form $U=H^r X_*^dY_*^eC_*^f$ and $V=X_*^rH^dY_*^eC_*^f$. Use $U^{-1}\Lambda_{j\oplus r}U$ and $V^{-1}\Theta_{l\oplus d}V$ in Bloch coordinates. Transposition on input and output conjugates the Kraus operators. These are local channels and $U^{\st}OV=O$.
+
+The $e,f$ average kills one-body terms and terms with a single $Y$. At the small-angle label pair the two leading axes acquire the sign product $(-1)^{rd}$. Averaging over $r,d$ gives the following coefficients of $4K$ for the pullback of $T$, in order $I,YY,XX,ZZ,XZ,ZX$,
+\[
+ 1+\bar d_A^{\st}O\bar d_B,\quad y_A^{\st}Oy_B,\quad
+ \Gamma(S_A,S_B),\quad-\Gamma(D_A,D_B),\quad
+ \Gamma(S_A,D_B),\quad\Gamma(D_A,S_B).
+\]
+The remaining label pairs are conjugate by the same operations. The exact basis calculation in \file{symmetry.py} verifies the signs and CHSH transformation for all four pairs.
+
+\sect{4}{A quaternion certificate on the whole square}
+\lead{Encoding}
+In both JSON files the increasing knots $P_i/10^6$ cover $[0,1]$. On each interval the local variable is $\tau=(P_{i+1}-10^6 x)/(P_{i+1}-P_i)$. A row stores ascending power coefficients divided by the positive integer $B$. Each row of angle data defines a function of one party's angle only. Select the piece on the right at interior knots. Both endpoint values are checked.
+
+There are five ordered pairs and their reversals. Each order of pair $i$ has probability $W_i/(2\sum W_i)$. The first 32 polynomial rows of a piece give four responses $A_1,A_2,B_1,B_2$, each with two independent quaternions $q_0,q_1$. For $q=(w,u)$ with $u\in\mathbb R^3$, set
+\[
+ R(q)=(w^2-|u|^2)I+2uu^{\st}+2w[u]_{\times},\qquad
+ M_0=R(q_0),\qquad M_1=P R(q_1)P,
+\]
+where $P$ exchanges the first two coordinates. The cross product here uses the numeric coordinate order. Both translations vanish. When $|q|^2\le1$ this map is a proper rotation with weight $|q|^2$ plus the completely depolarizing map with the remaining weight. A zero quaternion gives the latter alone.
+
+Rows 33--56 give $A_3,A_4,A_5,B_3,B_4,B_5$ in quadruples $s,d,y,h$. Use the diagonal $(s,d,y)$ in main, secondary and $Y$ order, with shift $he_y$. The Choi matrix splits into two blocks. Positivity is equivalent to $1\pm y\ge0$ and $(1\pm y)^2-(s\pm d)^2-h^2\ge0$. The proof checks these and both quaternion norms as polynomial inequalities. The expected squared shifts for each party are the weighted averages over the two orders. The symmetry leaves the costs unchanged.
+
+\lead{Sector test}
+For a pair of folded angles $a,b$ write $c_a=\cos a$, $s_a=\sin a$ and similarly for $b$. With brackets for the average over the ten ordered choices, in sector $YY=\ell I$ define
+\begin{align*}
+ H_\ell&=8Qk-3+\langle \bar d_A^{\st}O\bar d_B+\ell y_A^{\st}O y_B\rangle,\\
+ Z_\ell&=\langle\Gamma(S_A,S_B)+\ell\Gamma(D_A,D_B)\rangle-8k(c_ac_b+\ell s_as_b),\\
+ X_\ell&=\langle\Gamma(D_A,S_B)+\ell\Gamma(S_A,D_B)\rangle-8k(s_ac_b+\ell c_as_b).
+\end{align*}
+Here $ZZ=-\ell XX$ and $XZ=\ell ZX$. Consequently $4[K-I+k(2QI-W)]=H_\ell I+Z_\ell XX+X_\ell ZX$ on that sector. The last two Pauli products anticommute, so it suffices to prove $H_\ell\ge\sqrt{Z_\ell^2+X_\ell^2}$. Exchanging the parties preserves this test. For a fixed input one product pair achieves at least the mean, proving the unrestricted claim. In the constrained model we keep the mean. The separate constant lower bound $1/2$ in Theorem 1 follows by preparing a suitable product state.
+
+\sect{5}{What the integer verifiers establish}
+\lead{Polynomial coordinates}
+Set $p=(Q-1)x$. The cosine and sine of the folded angle are $(1-p^2)/(1+p^2)$ and $2p/(1+p^2)$. Multiply through by the positive denominators on both sides. All entries now lie in $\mathbb Z[Q]$ after a common positive scaling. For a polynomial $f=\sum a_i x^i$ on a local interval, write it as $\sum b_j x^j(1-x)^{n-j}$ using
+\[
+ b_j=\sum_{i\le j}\binom{n-i}{j-i}a_i.
+\]
+Use the tensor product for rectangles. If each coefficient triple belongs to the convex cone $H\ge\sqrt{Z^2+X^2}$ then so does the full polynomial. Otherwise bisect by exact basis transformation. The sign of $a+bQ$ is decided by signs and integer squares. There is no floating point tolerance in this test.
+
+\lead{Vanishing corners}
+For the scaled basis above, the basis term at $(1,1)$ is the geometric mean of those at $(0,2)$ and $(2,0)$. Write their coefficient triples as $B,A,C$, respectively. If $A,C,A+B/2,C+B/2$ lie in the cone, their three terms have a positive sum in cone order by $2uv\le u^2+v^2$. At the commuting corner of the second certificate, \file{corner.py} checks the trace and the symmetric determinant directly. After reversing the coordinates, substitution $y=xv$ covers half the square. Symmetry covers the other half.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+File & Pieces & Degree of rows & CP tests & Sector tiles & Leaves\\
+\midrule
+\file{proof.json} &25&15&800&650&8\,447\\
+\file{cap.json} &24&13&768&600&1\,336\\
+\bottomrule
+\end{tabular}
+\end{center}
+The slopes are $k_U$ and $k(171/500)$ respectively. The squared-shift checks add 25 and 24 univariate tests. Tile counts include both sectors and use exchange symmetry. Each leaf covers a closed region.
+
+\lead{The deterministic check}
+For the maps on p.~3, put $y_A=s_A d_A$ and $y_B=s_B d_B$ in scalar notation. Substitute $S=sI_{3\times2}$ and $D=dI_{3\times2}$, where $I_{3\times2}$ consists of the first two columns of the identity. Before averaging, $IY$ and $YI$ add a third anticommuting direction with coefficient $\pm(h_A y_B+\ell y_A h_B)$. The trace test is unchanged. Subtract the square of this additional coefficient from $H_\ell^2-Z_\ell^2-X_\ell^2$.
+
+For $r=R_1/J$, all channel numerators depend at most quadratically on $R_1$. Clearing the slope adds at most degree four. Hence the degrees in $r$ are at most 8 and 16 for trace and determinant. The angular degrees are at most 18 and 36 in each variable. The verifier \file{cap\_exact.py} interpolates the $r$ dependence exactly at $r=3i/(11\cdot16)$ for $0\le i\le16$, changes to the nonnegative basis and checks each coefficient on $y=xv$. All 68 coefficient surfaces pass without subdivision.
+
+\sect{6}{A rigidity identity and a test for the next search}
+\lead{An exact sum of squares}
+Fix one draw of a response pair on the commuting endpoints. Use $S_A,S_B$ as on p.~4 and let $f$ be its overlap on the four equally weighted endpoint states on p.~2. For $i=A,B$ define
+\[
+ D_i=\tfrac12\sum_j|d_{ij}|^2,\qquad
+ V_i=D_i-|\bar d_i|^2,\qquad
+ s_i=1-D_i-\tfrac12\nn{S_i}_{\rm F}^2.
+\]
+Both $V_i$ and $s_i$ are nonnegative by the variance identity and the two antipodal output tests. Direct expansion of $4f-1=\bar d_A^{\st}O\bar d_B+\Gamma(S_A,S_B)$ gives
+\begin{align*}
+ R+\tfrac c2(D_A+D_B)-(4f-1)
+ &=\tfrac12\big(V_A+V_B+|\bar d_A-O\bar d_B|^2\big)\\
+ &\quad+\tfrac R2(s_A+s_B)+\tfrac R4\nn{S_A-O S_B L_2}_{\rm F}^2.
+\end{align*}
+In particular any universal construction attaining the full endpoint line $B_t$ at budget $t$ must have all the squares zero almost surely. The two shifts on each side coincide and the two mean shifts agree after $O$. The main columns have common length $\sqrt{1-D_A}$ and are orthogonal to the shift by positivity on both input signs. They are mutually orthogonal too, since the columns of $S_A L_2=O S_B$ have equal norm. Zero-length cases are covered by the same equalities.
+
+For any ensemble proving the line in Theorem 1 at budget $t_1$, the expected right-hand side is at most $c(t_1-t_*)<1.98\cdot10^{-6}$. In particular
+\[
+ \big(\mathbb E\nn{S_A-O S_B L_2}_{\rm F}^2\big)^{1/2}<0.00335.
+\]
+This controls the leading columns at the endpoints. It leaves the secondary columns and interior angles free. A direct search can parameterize the exact equalities first and then relax them by this quantitative allowance.
+
+\lead{Where the exact formula must end}
+Let $t_c$ be the supremum of budgets with $G_t=B_t$ throughout the score interval. Convex mixing with the zero-budget solution makes the equality range downward closed. For a fixed $t$, equality at one interior score suffices. Indeed $G_t$ is convex in the score by mixing with additional local flags (duplicate angles may carry distinct flags). Restriction to each flag preserves each label budget. A convex function below a line that touches it in the interior coincides with it everywhere. The flagged witness of draft 5 gives $G_t(L)\le1/2$, so
+\[
+ 0.342\le t_c\le 1-\frac{2(L-2)}{c(2Q-L)}<0.343986.
+\]
+No equality between $t_c$ and the shift bound at the true threshold is assumed. The interval for $t_c$ and the much narrower budget interval on p.~3 answer different questions.
+
+\sect{7}{Reproduction and scope}
+\lead{Full replay}
+Use a fresh extraction of the companion archive, Python 3.10 or later and NumPy. Leave assertions enabled. From its root run
+\begin{center}
+\file{python3 -B replay.py --workers 4}
+\end{center}
+Parallel replay uses the Unix fork method. For portability omit the worker option. The quick option omits the two large sector proofs. The finite checks need no network access or cloud credentials. The optional \file{physical.py} checks 1,896 deterministic sectors numerically against explicit $4\times 4$ Pauli matrices. The logs separate the numerical search from the exact certificates.
+
+\lead{What to examine}
+\file{check.py} reads the integer rows directly. It reconstructs the physical columns, verifies complete positivity and the pointwise squared-shift budget, then computes the sector triples over $\mathbb Z[\sqrt2]$. It checks the entire square using exchange symmetry. The singular determinant routine in \file{corner.py} is called for the commuting corner of the second certificate. In the first certificate the slope is fixed by the rational string in \file{proof.json}. In the second it is derived from the budget in \file{cap.json}.
+
+\file{symmetry.py} compares the projected formulas with the full orbit on $4\times24\times24$ affine basis pairs. \file{audit.py} independently reevaluates selected rational points from the physical channel matrices in both files, including all 16 symmetry operations. These point checks test the code. Positivity on the continuum is established separately. \file{cap\_exact.py} proves the deterministic three-variable statement with the two one-body terms retained.
+
+The directory \file{lower/} repeats the earlier witness and its finite tests, including two arithmetic implementations. The inherited analytical argument requires draft 5 and its cited predecessors. No lower-bound argument is needed to verify Theorems 1 and 2. The inherited witness enters the two-sided comparisons and the upper estimate on $t_c$.
+
+\lead{Relation to preceding work}
+At zero shift the slope is $(4+5Q)/16$, the line in Kaniewski's Proposition 1 [1]. Valcarce et al. [2, Eq.~(30) and following discussion] give the unital corner value $(2+Q)/8$. The bounded-shift model on p.~2 is an auxiliary problem introduced here for analysis. Its conclusions have no implication for protocols with communication, multiple copies or postselection. We make no priority claim for the constrained problem or the unrestricted interval.
+
+\small
+[1] J. Kaniewski, \emph{Analytic and nearly optimal self-testing bounds for the Clauser--Horne--Shimony--Holt and Mermin inequalities}, Phys. Rev. Lett. \textbf{117}, 070402 (2016). \href{https://arxiv.org/abs/1604.08176}{arXiv:1604.08176}.
+
+[2] X. Valcarce, P. Sekatski, D. Orsucci, E. Oudot, J.-D. Bancal and N. Sangouard, \emph{What is the minimum CHSH score certifying that a state resembles the singlet?}, Quantum \textbf{4}, 246 (2020). \href{https://arxiv.org/abs/1910.04606}{arXiv:1910.04606}.
+
+[3] K. Romashov, \emph{Finite dual mass and linear growth at the CHSH extraction threshold}, private draft 5, 28 December 2026. Project source for the projection and the lower witness.
+\end{document}

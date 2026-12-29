@@ -1,0 +1,202 @@
+\section*{History, comparable bounds and scope of the contribution}
+\label{scope}
+\paragraph{Which threshold?}
+The CHSH functional \cite{CHSH1969} is normalized to local value
+two. Self-testing through local changes of representation and its
+robust versions have a long history \cite{MayersYao,McKague2012}.
+The optimization here takes an infimum over physical realizations
+\emph{after} optimizing the two extraction maps for each realization.
+A guaranteed overlap for one explicit construction is a lower
+bound on this optimum. An upper bound on the optimum requires
+controlling all pairs of maps for a particular adversarial state.
+These directions are reversed when expressed as bounds on $z$.
+In particular, single-copy LO and LOCC have different thresholds.
+Already Bardyn et al.\ \cite[eqs.~(18)--(20)]{Bardyn2009} separate
+these quantities. The LOCC chord from $(2,1/2)$ to $(2\sqrt2,1)$
+uses the extra resource of communication.
+
+\paragraph{Chronology of the two bounds.}
+Kaniewski \cite[Proposition 1 and eq.~(10)]{Kaniewski2016}
+gave an operator lower bound on local extractability, yielding
+$U_{\rm pub}=(16+14\sqrt2)/17$. A counterexample at a score
+near $2.0013$ already appears in Coopmans' master's thesis
+\cite[ch.~4]{Coopmans2017}. The later paper by Coopmans,
+Kaniewski and Schaffner \cite{Coopmans2019} reports a score
+near $2.0014$. Valcarce et al.\
+\cite[Secs.~3.1 and 3.5, eq.~(34)]{Valcarce2020} increased the
+obstruction using local labels and a global optimization over
+qubit maps. Their parameter $\nu=.061$ gives
+$L_{\rm pub}=2+.061(2\sqrt2-2)$.
+The interpolation follows because the ideal component scores
+$2\sqrt2$ and the remaining weight scores two.
+Bhavsar, Wooltorton and Bae \cite[Sec.~VIII, Example 3]{Bhavsar2025}
+still distinguish the open LO problem from the tight LOCC result
+and quote the bounds near $2.05$ and $2.11$.
+
+\paragraph{Size of the improvement.}
+We take a baseline from the two original formulae above. It combines two
+papers, neither of which asserted our new endpoints. Write $L$
+for the exact 61-component score of Section~8 and $U_5$ for the
+right endpoint of Section~9. The computation is
+\begin{align*}
+ L_{\rm pub}&=2.05053405460951759595\ldots,&
+ U_{\rm pub}&=2.10582293371901945195\ldots,\\
+ W_{\rm pub}&=U_{\rm pub}-L_{\rm pub}=0.05528887910950185600\ldots,\\
+ W_5&=U_5-L=0.00005228483440039839103\ldots,\\
+ W_6&=U-L=0.00004928499863243013410\ldots .
+\end{align*}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Comparison & Enclosure width & $W_{\rm pub}$/width\\
+\midrule
+Version 4 (V) & $0.00005876382202$ & $940.866$\\
+Audit of V (A4) & $0.00005587948550$ & $989.431$\\
+Versions 5 and 5.1 & $0.00005228483440\ldots$ & $1057.455$\\
+Version 6 & $0.00004928499863\ldots$ & $1121.820$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows use their displayed outward endpoints.
+The last two rows use the algebraic scores, with $U$ from Theorem~\ref{qresult}. Integer square-root
+enclosures and the complete expansion of $L$ in
+$\mathbb Q(\sqrt2)$ give
+$1057.45537<W_{\rm pub}/W_5<1057.45538$ and
+$1121.81963<W_{\rm pub}/W_6<1121.81964$.
+See \texttt{priority\_ratio.py}. This factor compares widths alone.
+For a consequence in overlap units, the present enclosure gives
+$\mathcal F(2.06)=1/2$ and
+$.504855133<\mathcal F(2.08)<.504887422$.
+
+\subsection*{What is already in the literature}
+\paragraph{Extraction methods.}
+Jordan reduction, channels acting on local blocks, operator
+inequalities and flagged examples are established methods
+\cite{Bardyn2009,Kaniewski2016,Coopmans2019,Valcarce2020}.
+Averaging a family of product maps needs no extra operational
+assumption here. On any state some deterministic product attains
+at least the average, as also discussed in
+\cite[Sec.~4]{Valcarce2020}. The normal form for extreme qubit
+channels comes from \cite[eq.~(17)]{Ruskai2001}.
+Angle-dependent rotations also appear in generalized CHSH tests
+\cite{Valcarce2022}. Those tests can use information about the two
+parts of CHSH separately. An improvement for a specified pair
+of partial scores must be uniform over all pairs giving a fixed
+sum to improve the bound here.
+The channel constructions of \cite{Lien2025} and the discussion
+of discretization in \cite[p.~11]{Bhavsar2025} are relevant
+precedents. Neither discretization nor the use of rotations
+by itself constitutes a novelty claim.
+
+\paragraph{Nearby work and recent manuscripts.}
+Chen and Miklin \cite[p.~5]{ChenMiklin2026} discuss the additional
+locality constraint for two extraction isometries. Optimizing
+an assemblage or a single unconstrained isometry does not supply
+our two-sided LO bound. The robustness estimates for arbitrary
+binary measurements in \cite{Orthey2026} address certification
+near the ideal correlations. An error estimate there would need
+conversion to an overlap above $1/2$ at the proposed intercept
+for a direct comparison. The multipartite MABK result in
+\cite{Kreindel2026} concerns $n\ge3$. One cannot substitute $n=2$
+in a theorem with this hypothesis.
+
+\paragraph{Communication as a separate problem.}
+The companion earlier note \emph{CHSH-One-Way-v3} reports a
+gain of order $\delta\min(1,M\sqrt\delta)$ at $\beta=2+\delta$
+with a single forward message from an alphabet of size $M\ge2$.
+For one bit this means order $\delta^{3/2}$ near two.
+The comparison has to fix both the alphabet and the number of copies.
+Teleportation from two-qubit inputs \cite{Verstraete2003},
+unrestricted LOCC \cite{Bardyn2009,Bhavsar2025}, collective
+distillation with limited communication \cite{Polloreno2026}
+and the memoryless one-way protocol \cite{Goel2026}
+do not by their stated tasks resolve that optimization.
+We did not identify a matching bounded-alphabet theorem.
+The companion proof is archived separately and is not an
+assumption of this paper.
+
+\subsection*{Specific claims and their limits}
+\paragraph{Quantitative bounds.}
+The defensible comparison is an improvement at both ends over
+\cite{Valcarce2020,Kaniewski2016} in the same model.
+The lower construction uses dimension 14 per party and 61
+weighted components, with joint intermediate blocks and a
+uniform upper bound on the gain of arbitrary channels.
+The earlier upper construction uses 44 product choices.
+The improved bound uses polynomial quaternions, ten ordered
+choices before discrete symmetry averaging and an independent
+integer verification on the continuum. The resulting bound on the entire curve follows
+from the two endpoint constructions and local flags.
+Among the sources identified in this search we found no tighter
+two-sided enclosure. This comparison is conditional on the
+analytic reductions and the computer-assisted proofs below.
+
+\paragraph{Threshold geometry.}
+The private audit A4 gave a $\sigma$-finite measure and a
+power $5/2$. Sections 2--4 prove a uniform finite mass, attainment
+of the minimum mass and a positive initial slope at the unknown
+threshold. This gives linear order for the actual onset.
+The substantive step beyond finite-grid duality is uniform control
+as the number of labels increases and their separation tends
+to zero. Sections 5--7 and \ref{sec:bands}--\ref{sec:flat}
+give restrictions on primal supports and conditional tests for
+their reduction. The angle-band bounds apply without a finite
+support hypothesis. The example of \cite{Valcarce2020} uses local
+dimension six at a score near $2.05$. Our result in
+Section~\ref{rank6} gives a necessity statement at higher scores.
+It excludes every local rank at most five on either side at
+$2.07154$ and trivial overlap, without fixing the other dimension.
+It does not establish that rank six suffices at the threshold. The algebraic candidate theorem requires its
+stated finiteness hypotheses. Section~\ref{sec:format} also permits two infinite marginals if one side of the approximating dual has bounded semialgebraic description, with bounded mass and term count. The projection of Section~9 and
+the probes of Sections~\ref{sec:diag-probe}--\ref{free} restrict
+the possible equality cases, even when the central channels
+in the latter test are completely free.
+
+\paragraph{Two endpoints and two restricted models.}
+Section~\ref{sec:terminal} rephrases the terminal derivative through
+an attained ratio with fixed center responses and gives an exact
+reconstruction test for a chord. Section~\ref{sec:oneflag} gives a case with a single
+scalar flag in which the full curve is strictly convex, with a
+term of order $h^{4/3}$ following the initial linear term. Its
+four-angle inequality applies to arbitrary qubit channels.
+It rules out deducing a chord from the mere presence of a
+maximal Bell block and local flags. A different restricted
+theorem in the archived rotations paper R, Section~4, uses a
+single common intermediate angle up to reflection and zero joint
+intermediate weight. Its threshold $2.07255182353178\ldots$
+is strictly below our general lower bound. We found no direct
+counterpart to these specific results in the sampled sources.
+We make no priority claim for the convexity, minimax, channel
+parametrization or real-algebraic tools used to derive them.
+
+\paragraph{Additional statements in this revision.}
+The displacement constraint is expressed per input label.
+Its exact line, sum of squares and quaternion certificate come
+from the companion note. They build on the corner method
+of \cite{Valcarce2020} and the projection in Section~\ref{upper-tilt}.
+This revision extends the deterministic range and proves a strict
+gap for larger budgets. The link to the two unrestricted derivatives
+is given by a bounded-price variational problem. The variance bound
+in Theorem~\ref{thm:dispersion} and the sector inequalities in
+Theorem~\ref{qexpansion} constrain opposite sides of the unrestricted
+problem. These additional claims have not received a separate
+exhaustive novelty search.
+
+\paragraph{Search record and provenance.}
+The comparison was updated on 28 December 2026 using the supplied
+private priority report and bibliography as leads. We checked
+the original baseline formulas and looked for competing results
+using combinations of CHSH, local extraction, singlet fidelity,
+extractability threshold, robust self-testing, one-way and LOCC
+in scholarly and web indexes. We also searched for small-dimensional
+obstructions and one-flag or qutrit models. The historical comparison is more
+secure than any negative assertion about recent preprints or
+theoretical analogues. Full indexing, independent reproduction of
+all earlier proofs and priority over unpublished work cannot be
+certified. The working drafts and their AI-assisted audits have
+no public date of precedence. Kirill Romashov selected the problem,
+set the research priorities and requested successive attempts at
+falsification. ChatGPT generated mathematical arguments, code,
+literature comparisons and draft text. These require independent
+human review.
+

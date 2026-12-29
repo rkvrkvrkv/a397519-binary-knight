@@ -1,0 +1,408 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,booktabs,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={The CHSH extraction threshold. An audit and three refinements}}
+\definecolor{navy}{HTML}{143550}\definecolor{deep}{HTML}{007666}
+\definecolor{soft}{HTML}{496070}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}CHSH \enspace / \enspace REVIEW OF VERSION 4}
+\fancyhead[R]{\small\sffamily\color{deep}28 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{soft}Working paper \quad / \quad External review pending}
+\fancyfoot[R]{\sffamily\bfseries\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\I}{\mathbb I}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\op}[1]{\lVert #1\rVert_{\mathrm{op}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\lead}[1]{\textbf{\color{deep}#1.}\enspace}
+\newcommand{\sect}[2]{\newpage{\sffamily\bfseries\color{navy}\Large #1\enspace #2\par}\vspace{4pt}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\st}{\mathsf T}
+\linespread{1.035}\raggedbottom
+\begin{document}
+{\sffamily\bfseries\color{navy}\fontsize{24}{28}\selectfont
+The CHSH extraction threshold\\[3pt]
+An audit and three refinements\par}
+\vspace{4pt}
+{\sffamily\color{deep}KIRILL ROMASHOV RESEARCH PROJECT \quad / \quad TECHNICAL SUPPLEMENT}
+\vspace{6pt}
+
+\lead{Setting}
+Let $\E(\rho)$ be the supremal overlap with a fixed maximally entangled two-qubit projector $T$ after two local trace-preserving quantum channels. Use a single copy, without communication, shared ancillary entanglement or postselection. In the tensor product model put $Q=\sqrt2$ and
+\[
+ W=A_0\otimes(B_0+B_1)+A_1\otimes(B_0-B_1),
+\]\[
+ \F(\beta)=\inf_{\tr(\rho W)\ge\beta}\E(\rho),\qquad
+ z=\beta_*=\sup\{\beta\in[2,2Q]:\F(\beta)=1/2\}.
+\]
+The infimum includes the choice of binary measurements and dimensions.
+
+\lead{Revised bracket}
+The arguments and finite certificates in this supplement give
+\[
+ \boxed{\quad 2.07260857264240<\beta_*<2.07266445212790 .\quad}
+\]
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Construction & Strict lower bound & Strict upper bound\\
+\midrule
+Version 4 (V), replayed & 2.07260568944824 & 2.07266445327026\\
+New state, V's measurements & 2.07260775325562 & ---\\
+New state and measurements & 2.07260857264240 & 2.07266445212790\\
+\bottomrule
+\end{tabular}
+\end{center}
+The displayed width is $0.00005587948550$, a $4.908\%$ reduction from V. The example uses local dimension 14. The normalized joint probability increases from $0.22023\%$ to $0.23818\%$. Most of the gain comes from bounding the transverse errors of the two parties together. The upper endpoint uses the same 44 pairs of channels as V with a slightly smaller slope.
+
+\lead{Growth above the true threshold}
+The finite dual of V gives the dimension-independent estimate
+\[
+ \F(z+h)\ \ge\ 1/2+h^{5/2}/600,\qquad 0<h\le2Q-z.
+\]
+Page 6 derives this without a bound on the mass of an optimal global ensemble.
+
+\lead{A common dual}
+Pages 7--9 construct a single $\sigma$-finite measure on pairs of Borel channel families. Its spin-averaged operator integral certifies the exact threshold pointwise. A probability distribution obtained by restricting this measure obeys simultaneous displacement tests over a continuum of angles. Finiteness of the full measure remains open.
+
+\lead{Status}
+This is an analytical draft with computer-assisted bounds. The exact unrestricted value remains unknown. There is no claim of external validation, mechanization of the full argument or literature priority. Prepared with OpenAI ChatGPT for independent review.
+
+\sect{1}{The witness and the two orders}
+\lead{Dependencies}
+V denotes \file{CHSH-Threshold-v4.pdf}, R denotes \file{CHSH-Rotations-v3.pdf} and A denotes \file{CHSH-Audit-v3.pdf}. We retain the qubit reduction in R and the state layout and scalar inequalities of V, Section 2, with the changes below. The reference papers are included with the code.
+
+\lead{Parameters}
+In axis order $e_0,e_1,e_y=X,Z,Y$ put $R_0=1/Q$, $c=1-R_0$,
+$h_{jk}=(-1)^{jk}$, $L=(R_0h_{jk})_{j,k=0,1}$ and $O=L\oplus1$.
+The target $T$ has zero Bloch marginals and correlation matrix $O$.
+Divide every entry in this table by $10^{12}$.
+\[
+\begin{array}{rrrr}
+p&b&m_1&m_2\\
+627522421744&90937481677&54019779873&31792364672\\[2pt]
+r_1&r_2&\tan(w_1/2)&\tan(w_2/2)\\
+112006620703&102897160352&87901933949&205217837007\\[2pt]
+\tan(a_1/2)&\tan(a_2/2)&n_1&n_2\\
+110157328527&230138599001&48101660853&0
+\end{array}
+\]
+Write $m=m_1$, $n=n_1$, $M=m_1+m_2$, $E=\sum m_i r_i$, $g=mn$,
+$q=1-p-E-M-g$. There are four scalar flags $(k,\epsilon)$ with output
+$\epsilon h_{kj}$ on input $j$, a central qubit at $\pi/4$, and qubits $(i,j)$ at $a_i,\pi/2-a_i$ for $j=0,1$. Observables are $\cos(a)X\pm\sin(a)Z$.
+Use uniform binary indices and signs, both orders for different types, and divide weights by $1+b$. With $\bar j=1-j$, use
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Weight & Conditional state\\
+\midrule
+$b$ & $T$ at both centers\\
+$p$ & Flags $(k,\epsilon),(j,\epsilon h_{kj})$\\
+$q$ & Flag $(k,\epsilon)$ and central Bloch vector $\epsilon Oe_k$\\
+$m_i$ & Flag $(k,\epsilon)$ and qubit $(i,j)$ with vector\\
+& $\epsilon(h_{kj}\cos w_i\,e_j+h_{k\bar j}\sin w_i\,e_{\bar j})$\\
+$m_ir_i$ & $T$ at a center and qubit $(i,j)$\\
+$g$ & Qubits $(1,j),(1,k)$ with zero Bloch marginals and matrix\\
+& $h_{jk}e_j e_k^\st-h_{\bar j\bar k}e_{\bar j}e_{\bar k}^\st-e_y e_y^\st$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The joint row has probability $g/(1+b)=0.00238184238276\ldots$.
+The CHSH score is
+\[
+ \frac2{1+b}\left[Qb+p+q+\sum_i m_i
+ \big(\cos(a_i-w_i)+r_i(\cos a_i+\sin a_i)+n_i\cos(2a_i)\big)\right].
+\]
+The 61 components give $2.072608572642402028796\ldots$. Changing just the two measurement half-angle tangents to $.110146763954$ and $.227521334835$ gives $2.072607753255621318158\ldots$. The extraction problem depends only on the state, so one proof covers both.
+
+\lead{Reduction}
+For a channel pair with overlap $F$, bound the excess $(1+b)(4F-2)$.
+In order A take Alice's center and intermediate channels and Bob's flags. Reverse roles for B. All local estimates are averaged over the two orders. The aggregate costs on the next two pages already include this average.
+
+
+\sect{2}{Keeping the angular part of the flag contrast}
+Work with two large orders as defined in V, now using $x>x_0=.474$ and
+$u>u_0=.852$, with $U=u^2=1-|d_c|$ for central translation $d_c$.
+Small and mixed orders are addressed on page 5.
+For $3\times2$ arrays the inner product is half the Frobenius inner product. Write $\nn{\cdot}$ for this array norm or the usual vector norm. Denote the two central linear maps by $M_A,M_B$.
+
+\lead{Common frame}
+Let $V_A,V_B$ collect the two flag contrast vectors, half the differences of the two output Bloch vectors at each flag index. Write $T'_A,T'_B$ for the arrays of transverse columns of row one as in V. Use the isometry $D\mapsto ODL$ on the entire second order and set, on the plane,
+\[
+\begin{array}{c|cc}
+ & A&B\\\hline
+ x_i & \nn{V_B} &\nn{V_A}\\
+ J_i & OV_B L/x_A & V_A/x_B\\
+ P_i & OM_B O & M_A\\
+ T_i & T'_A & OT'_B L
+\end{array}
+\]
+In each order $P_i$ is the opposite center expressed in the current frame. The current center is $P_{\bar i}$. Both $J_i$ have norm one.
+Write $\bar w=(w_A+w_B)/2$, $\partial w=(w_A-w_B)/2$ for every paired quantity. Below $G(x)=\sqrt{1-x^2}$.
+
+The exact contrast pairing of the flags is
+$pR_0 x_Ax_B\ip{J_A}{J_B}$, by summing $h_{jk}/4$ over the two flag indices. Thus in addition to the subtractions in V, equation (1), we retain
+\[
+  \frac{pR_0 x_Ax_B}{2}\nn{J_A-J_B}^2 .
+\]
+This distinction matters when the two orders have equal lengths and different directions.
+
+\lead{Reference curves}
+Use \file{data/joint.json} with the seven columns and linear interpolation of V. The first row references $\hat s,\hat t$ agree with $s_{01},t_{01}$ through $.866$, then interpolate linearly to $(1,1)$ at $.948$, and remain constant. Put $\hat y=\hat s\hat t$,
+$\epsilon_T=.035,\epsilon_Y=.032$, $a_l=1+1/\epsilon_l$.
+Let $B(x)=(\sqrt{R_0 a_T}\,\hat t,\sqrt{a_Y}\,\hat y)$.
+The tests give
+\[
+ g\nn{B'(x)}^2\le
+ \frac{p}{1.2209}\left(\frac{x}{G(x)}+.395\right)^2 .
+\]
+Indeed on each cell with left endpoint $l$, multiply the weighted squared derivative bound by $1.2209\,r^2/(1+.395r)^2$ with $r=G(l)/l$.
+This multiplier is maximal at the left endpoint. The derivative of $\hat y$ is affine, so both endpoints suffice. The remaining margin in $p$ exceeds $.01164$.
+
+Integrate the norm and use $.395^2<.2209R_0$ with Cauchy--Schwarz. This pays for the scalar reference differences exactly from the two original flag subtractions,
+\[
+ g\nn{B(x_A)-B(x_B)}^2\le p\big((G_A-G_B)^2+R_0(x_A-x_B)^2\big).
+\]
+The angular subtraction above remains available in full. Explicitly, with $\psi(x)=(-G(x)+.395x)/\sqrt{1.2209}$, the derivative bound implies
+$\sqrt g\,\nn{\Delta B}\le\sqrt p\,|\Delta\psi|$. The coefficient vector of this functional on $(-G,\sqrt{R_0}x)$ has squared norm $(1+.395^2/R_0)/1.2209<1$. The argument extends to the endpoint by continuity.
+
+\sect{3}{Paired transverse errors}
+\lead{Last column}
+Use V's Young split on the $Y$ columns, with $\mu_Y=2n(1+\epsilon_Y)$.
+Put $C_Y=g a_Y$. After paying the scalar reference difference on page 3, the other reference costs are bounded by $C_Y/2$ times the squared last-column difference of $M_A,OM_BO$, and $C_Y/8$ times the sum over centers of $1-|M_i e_y|^2$. This uses the unit-ball inequality of A.
+Writing $\delta_i=2U_i+U_i^2-\nn{M_i}_{\rm F}^2$, the last deficiency is at most $1-U_i^2+\delta_i$ by the plane norm bound. The last-column and scalar central subtractions and the secant in V suffice since
+\[
+ b>C_Y,\qquad 2b(1+u_0^2)-E-qG(x_0)>C_Y/2.
+\]
+We have spent none of the central plane difference.
+
+\lead{Transverse plane}
+Set $e_i=T_i-\hat t_i P_i$, $D=\partial e$, $E_0=\bar e$, $u'=\partial P$, $v=\partial J$, $f=\bar J-\bar P$.
+The transverse cost is $gR_0\nn{T_A-T_B}^2/2$.
+Since $\partial T=D+\overline{\hat t}\,u'+(\partial\hat t)\bar P$ and $\nn{\bar P}\le1$, split off only the last term by Young's inequality. Its cost was included on page 3. The other term is
+$m A\nn{D+\overline{\hat t}\,u'}^2$, with $A=2nR_0(1+\epsilon_T)$.
+
+Transfer $m\ell x_i$ of the transverse pairing as in V, with $\ell=.123358$ and $q_t=.157$. Specifically
+\[
+ \ip{J_i}{T_i}=\ip{P_i}{T_i}+\ip{J_i-P_i}{e_i}
+   +\hat t_i\ip{J_i-P_i}{P_i}.
+\]
+The last summand is at most $(1-\nn{P_i}^2)/2$, covered by the opposite central contrast deficiency since $q_t x_0>m\ell$. The first term stays in V's signed trace estimate. The mean of the middle terms, including $m\ell x_i$, equals
+\[
+ m\ell\{\ip{v-u'}{\bar xD+(\partial x)E_0}
+       +\ip{f}{\bar x E_0+(\partial x)D}\}.
+\]
+The available subtractions are $2b\nn{u'}^2$, $2pR_0 x_Ax_B\nn v^2$ and $q_t x_0\nn f^2/2$. Indeed the first uses the full plane difference in (1) with the array normalization. The last follows by dropping the nonnegative $\nn{v+u'}^2$ part of the mean of $\nn{J_i-P_{\bar i}}^2$.
+
+\lead{Cancellation}
+The coefficient of $m\ip{u'}{D}$ is now
+$2 A\overline{\hat t}-\ell\bar x$. Its magnitude is at most $.0337$ by testing the affine expression at the knots. Bounding the two magnitudes separately loses this cancellation. Complete squares in $u',v,f$ after combining their coefficients. The resulting two-variable test is given on page 5.
+
+For clarity, the terms after collecting $u',v,f$ are bounded above by
+\[
+\begin{aligned}
+ mA\nn D^2
+ &+m\ip{u'}{(2A\overline{\hat t}-\ell\bar x)D-\ell(\partial x)E_0}
+ -(2b-mA)\nn{u'}^2\\
+ &+m\ell\ip v{\bar xD+(\partial x)E_0}-2pR_0x_Ax_B\nn v^2\\
+ &+m\ell\ip f{\bar x E_0+(\partial x)D}-q_t x_0\nn f^2/2 .
+\end{aligned}
+\]
+Here we used $\overline{\hat t}^{\,2}\le1$ only on the quadratic term in $u'$. Each line is estimated by
+$\ip wj-a\nn w^2\le\nn j^2/(4a)$ for $a>0$. No last-column or radial flag subtraction is applied a second time.
+
+\sect{4}{Scalar verification and upper bound}
+Put $a=.0337$, $d_x=(1-x_0)/2$, $J=1+d_x^2/x_0$,
+$C_0=2b-mA>0$, $D_1=\nn D$, $D_2=\nn{E_0}$.
+We have $\bar x^2/(x_Ax_B)\le J$ and $(\partial x)^2/(x_Ax_B)\le J-1$ since the largest ratio of the two contrasts is $1/x_0$. After division by $m$, the three completed squares of page 4 and the direct term are at most
+\[
+\begin{aligned}
+ A D_1^2&+\frac{m(aD_1+\ell d_x D_2)^2}{4C_0}
+ +\frac{m\ell^2(\sqrt J D_1+\sqrt{J-1}D_2)^2}{8pR_0}\\
+ &+\frac{m\ell^2(d_xD_1+D_2)^2}{2q_t x_0}
+ \ \le\ \mu_T(D_1^2+D_2^2),\qquad \mu_T=A+.00078.
+\end{aligned}
+\]
+Here $D_1^2+D_2^2$ is the mean squared transverse error in V. The difference matrix has positive diagonal and determinant above $3.89\cdot10^{-7}$. A second check proves positivity by multiplying this matrix by $(1,.025)^\st$, giving two positive entries with nonpositive off-diagonals.
+
+\lead{Remaining cases}
+Keep $d=.456$ in V. Its small-order inequalities give $\gamma>.03954$. In mixed orders retain the actual large contrast $x$ while minimizing $\gamma x_{\rm small}^2+pR_0(x_{\rm small}-x)^2$. Add
+\[
+ \left[g(2+2R_0)-\frac{\gamma pR_0}{pR_0+\gamma}x^2\right]_+
+\]
+to the mixed scalar upper bound before testing negativity. The cruder substitution $x=x_0$ would fail the separate margin test by about $.0007134$. Both orders in the original comparison have the same factor $1/2$.
+
+With these substitutions the signed trace, padding and scalar tests of V apply unchanged. In particular $C'=r_1-2\mu_Y\hat y$, $B'=r_1+x\ell-2\mu_T\hat t$. We check $r_1,B'\ge |C'|$ and $\mu_Y+C'\ge0$. At $x\ge.86$ the possible remaining transverse deficit is bounded by the coefficient $\omega$ in V times $2-s^2-t^2$. The radical checks require both a positive unsquared majorant and a positive squared difference. Fixed-point Bernstein arithmetic passes on 408 final cells. Directed decimals and three-variable interpolation pass on 516 cells. Constant preparation achieves $1/2$.
+
+\lead{Upper side}
+Keep V's full channel data and replace only $k$ by $.661583349$. For $\bar K$ as in V, $4(\bar K-I+k(2Q I-W))\succeq0$ holds on 600 signed patch pairs with 12,786 matrix rectangles. Trace and determinant checks pass on 834 and 846 leaves. The 1,920 channel polynomials coincide. Thus
+\[
+ z\le 2Q-500000000/661583349<2.07266445212790 .
+\]
+
+\lead{Whole curve}
+For $L_*=2.07260857264240$ and $t=2Q-\beta$ the two bounds imply
+\[
+ \max(1/2,1-kt)\le\F(\beta)\le
+ \max\left(1/2,1-\frac{t}{2(2Q-L_*)}\right).
+\]
+Use the witness alone up to $L_*$, then mix it with the ideal strategy using a shared classical label of ideal weight $(\beta-L_*)/(2Q-L_*)$. The score is at least $\beta$ and the weighted optima bound the overlap. The largest vertical gap occurs at $t=1/(2k)$ and is below $.000036967$.
+
+
+\sect{5}{A power bound above the actual threshold}
+Here and below $z=\beta_*$. Only $2\le z<2.073$ from the numerical bounds is needed on this page. In the block model, for a product of local lists write $H$ for the average of $K-T_0$ and its simultaneous spin flip, where $K$ is the pullback of $T$, $T_0=I/2$. This uses the spin flip of V, Section 4. For Bloch data $(d_i,M_i),(d'_j,N_j)$, set
+\[
+ D_{ij}=-\tr(H_{ij})/4=(1-d_i^\st O d'_j)/4,\qquad
+ U_i=1-|d_i|,\quad V_j=1-|d'_j|.
+\]
+Then $4D_{ij}\ge U_i+V_j-U_iV_j\ge\max(U_i,V_j)$.
+The $4H_{ij}$ scalar term is $-4D_{ij}$. Its correlation matrix is $M_i^\st O N_j$, with operator contribution bounded by $\nn{M_i}_{\rm F}\nn{N_j}_{\rm F}$. By V,
+\[
+ \nn{M_i}_{\rm F}^2\le 2U_i+U_i^2,\qquad
+ \lambda_{\max}(H_{ij})\le(U_i^2+V_j^2)/4 .
+\]
+The first estimate extends to all channels by convexity of the norm and concavity and monotonicity of $\sqrt{2U+U^2}$ in $U$. The second follows by the arithmetic mean bound on the product. In particular $\lambda_{\max}\le 2D_{ij}$ and $\op{H_{ij}}\le10D_{ij}$ by the trace.
+
+\lead{Theorem}
+For $0<h\le2Q-z$, one has $\F(z+h)\ge1/2+h^{5/2}/600$.
+
+\lead{Proof}
+Take the common equispaced grid of $N=1+\lceil 3/\sqrt h\rceil$ angles from $0$ to $\pi/2$. V gives a finite conic sum with $zI-W+\sum t_\nu H^\nu\succeq0$ on this grid. Indeed its fixed-grid optimum is at most $z$. Taking traces gives $\sum t_\nu D^\nu_{ij}\le z$ for every pair.
+
+Choose $\epsilon=h/(3z)\le1/6$. Retain the generators having some $U_i$ or $V_i$ at least $\epsilon$. Their total weight $T'$ is at most $4Nz/\epsilon$ by summing the $N$ diagonal trace inequalities. For every omitted generator
+\[
+ H_{ij}\preceq\frac{\epsilon}{4}(U_i+V_j)I
+ \preceq \frac{\epsilon}{1-\epsilon/2}D_{ij} I.
+\]
+Thus omission costs at most $4h/11$ uniformly. Interpolate the retained channels separately using V's sine weights. This costs at most $2Q\sin^2(\pi/[4(N-1)])\le Q\pi^2h/72<h/5$ in score, independently of $T'$. The interpolation is a convex average of the grid inequalities in which the CHSH matrix is radially scaled.
+
+At score at least $z+h$ the retained sum has expectation at least $24h/55$. Thus $T'>0$. A fixed product is at least as good as the normalized mean. As $N\le5/\sqrt h$,
+\[
+ \E-1/2\ \ge\ \frac{24h}{55}\,\frac{h}{12Nz^2}
+ \ \ge\ \frac{24h^{5/2}}{55\cdot60\cdot(2.073)^2}
+ \ >\ \frac{h^{5/2}}{600}.
+\]
+Taking the infimum proves the assertion. This argument makes no assertion about the derivative at $z$.
+
+In the interpolation step, neighboring angles $l,u$ use weights proportional to $\sin(u-a),\sin(a-l)$. The interpolated vector of cosine and sine equals $r_a(\cos a,\sin a)$ with
+$r_a=\cos((u-l)/2)/\cos(a-(u+l)/2)$. The same rule on the other side replaces $W$ by $r_a r_b W$, so the bound follows from $\op W\le 2Q$. At no point is a grid-dependent approximation of each individual channel required.
+
+\sect{6}{An exact common dual on countably many labels}
+\lead{Theorem}
+There is a $\sigma$-finite positive measure $\mu$ and jointly Borel local qubit channels $\Lambda(a,\omega),\Gamma(b,\omega)$ for all $a,b\in[0,\pi/2]$. For their spin-averaged generators of page 6,
+\[
+ zI-W(a,b)+\int H(a,b,\omega)\,d\mu(\omega)\succeq0,
+ \qquad \int D(a,b,\omega)\,d\mu(\omega)\le z .       \tag{I}
+\]
+The integral of the operator norm is at most $10z$ at every angle pair. The generating lists can be taken pointwise in the closure of extreme channels before spin averaging. The measure can have infinite total mass. In particular (I) alone does not give a single normalized dual of positive slope.
+
+This sharpens V's finite-restriction statement by imposing the same measure and local responses on all angle pairs. We first construct the measure and then extend the responses, maintaining the inequalities at every pair.
+
+\lead{Dense lists}
+Fix a countable dense sequence of angles on each side including $0,\pi/4,\pi/2$. Use a common sequence and index it by positive integers. Let $X$ be the countable product of the two lists of compact qubit channel sets, with the product topology. This is compact metrizable. On the first $k$ angles choose the finite conic sum from V at $z$ and interpret its coefficients as an atomic measure $\mu_k$ on $X$. Repeat label one outside the first $k$ entries. Thus $\int D_{ij}\,d\mu_k\le z$ for all indices, even where we do not impose the operator constraint yet.
+
+Set $d_*=\sum_{i,j\ge1}2^{-i-j}D_{ij}$. This is continuous by uniform convergence. The finite measures $\nu_k=d_*\mu_k$ have mass at most $z$. Pass to a weakly convergent subsequence with limit $\nu$ on $X$. Put
+\[
+ d\mu=\mathbf1_{\{d_*>0\}}\,d_*^{-1}\,d\nu
+\]
+with zero density on the zero set. The sets $d_*\ge1/r$ have finite mass and exhaust the positive set. Every $H_{ij}$ vanishes wherever $d_*=0$.
+
+\lead{Sign at the deleted set}
+Fix $i,j$ and a unit vector $\xi$. The quotient
+$\ip{\xi}{H_{ij}\xi}/d_*$, extended by zero, is bounded by the norm estimate and $D_{ij}\le2^{i+j}d_*$. It is upper semicontinuous since
+\[
+ \lambda_{\max}(H_{ij})/d_*
+ \le 8D_{ij}^2/d_*\le 8\cdot 2^{2i+2j}d_* .
+\]
+Its integral against $\nu$ therefore dominates the limsup of the integrals against $\nu_k$. The constraint for $i,j$ holds eventually and passes to (I). The quotient $D_{ij}/d_*$ extended by zero is nonnegative lower semicontinuous, giving the trace bound as well. This completes the countable construction.
+
+\lead{Converse}
+If (I) held with a smaller scalar and the same integrability bound, testing it on a finite feasible strategy would bound that strategy's score by this scalar. The integral of each spin-averaged test has nonpositive expectation on such a strategy. By V the supremum of finite feasible scores is $z$. Thus the scalar in (I) is sharp within this formulation. This conclusion concerns an integral of differences. It does not involve subtracting two separately infinite integrals.
+
+\sect{7}{Borel extension while preserving every inequality}
+\lead{A common bounded set}
+Use $\mu$ on the positive set from page 7. The space of square integrable real vector fields on it is a separable Hilbert space, since this is a $\sigma$-finite Borel measure on a standard Borel space. Represent each Alice response by the 12 coordinates $(d_i-d_1,M_i)$, and each Bob response by $(d'_j-d'_1,N_j)$, using the respective original first translations as fixed origins. These fields lie in a common ball of squared radius $44z$. Indeed
+\[
+ |d_i-Od'_j|^2\le8D_{ij},\quad
+ |d_i-d_1|^2\le16(D_{i1}+D_{11}),\quad
+ \nn{M_i}_{\rm F}^2\le 12D_{i1}.
+\]
+Bob has the same bounds. Intersect each weakly compact metrizable ball with the constraint that the reconstructed affine map is a qubit channel almost everywhere. This set is convex and norm closed by almost everywhere subsequence convergence, hence weakly closed.
+
+\lead{Why the operator inequality is closed in one response}
+Fix a Bob field in his set. On finite-measure subsets, integrals of $D$ and the scalar tests $\ip{\xi}{H\xi}$ are continuous affine functions of the weak Alice variable. Exhaust the space by $d_*\ge1/r$. Nonnegativity of $D$ makes its full integral lower semicontinuous. On the sublevel $\int D\le z$, the integrated correlation term is continuous since $N$ is fixed in $L^2$ and this term is a linear pairing with $M$. The scalar part of $H$ is $-D$. Thus the full integrated scalar tests are upper semicontinuous on this sublevel. This proves closedness of (I), also with a varying angle because $W$ is continuous. The argument works with the parties exchanged.
+
+\lead{Successive choices}
+For each Alice angle impose (I) with all original Bob indices. Each fiber is nonempty by taking weak subsequential limits along the dense Alice angles. The graph is closed in a compact metric product. Choose an Alice field Borel measurably. Now fix all these Alice responses and impose (I) for Bob against every one of them. The graph is again closed, even for this uncountable intersection. The original Bob indices work against every chosen Alice response. Density and compactness give nonempty fibers again. No simultaneous weak continuity of the bilinear pairing is needed.
+
+For either selection, cover the compact response set at stage $r$ by finitely many closed sets of diameter at most $2^{-r}$. Keep the first intersecting the fiber and all previously chosen sets jointly. Each finite history uses closed-set projections of compact sets, hence Borel tests. The nested intersections determine a Borel limit.
+
+\lead{Representatives}
+A weak Borel selection on the ball is norm Borel, by separability and the coordinate series for the norm. Approximate it to $2^{-r}$ in $L^2$ by the first adequate element of a countable dense family with Borel representatives. These jointly Borel approximations converge almost everywhere for each fixed angle, by summability of squared errors. Take their pointwise limit where valid and any fixed channel elsewhere. Each angle changes only on its own null set, so every pair still satisfies (I).
+
+
+\sect{8}{One contact distribution for a continuum of tests}
+\lead{Extreme responses}
+The compact closure of the extreme qubit channel set generates the entire channel set. The affine dimension of the channel set is at most 12 in Bloch coordinates, so 13 terms suffice at each response by convex reduction. The compact parameter set of such decompositions has a closed graph. Apply the same Borel selection as on page 8. Give each side one independent uniform seed to draw its component at every angle by cumulative weights. This enlarges $\mu$ by two probability factors. Separate affinity preserves the integrals of $D$ and $H$ pointwise in the angles. For rigor, first integrate $D$ by Tonelli, then use $\op H\le10D$ to integrate the spin average. This finishes the proof of (I).
+
+\lead{Complementary slackness}
+Fix any maximizing feasible matrix-valued probability measure of V, Section 4. Feasibility extends to Borel channel tests by $L^1$ approximation on the two trace marginals and projection onto the compact convex Choi set. Integrate (I) against the maximizing measure. Fubini applies to the spin-averaged generator by the uniform $10z$ bound. The first two terms cancel in expectation, while the mean of the last term is nonpositive by feasibility. Thus the residual annihilates the occupied state almost everywhere and $\mu$-almost every response pair is a contact. Indeed both that pair and its simultaneous flip give overlap at most $1/2$, and their average attains $1/2$. This argument integrates the averaged generator before drawing conclusions about its individual terms.
+
+\lead{Consequence of the five probes}
+Use V's displacement $\mathcal D_h$ and $h=\tan(a/2)$ from its Section 5, with the flags realized as eigenstates at $0,\pi/2$. Define $I_*$ by $\max(U_{\rm center},V_{\rm center})\ge1/2$. Its mass $M_*$ is at most $8z$ by the central trace bound on page 6. The probe of score $\beta_\tau>z$ in each row of V, with parameters $b,g,\eta$, satisfies
+\[
+ 8(1+b)(\beta_\tau-z)\le
+ \int I_*\big(g\mathcal D_h-\eta\big)\,d\mu .
+\]
+Indeed test (I) on the probe and apply V's probe inequality to both members of the spin pair. The flip leaves the linear parts and translation lengths unchanged. On the high set the sum of the two penalties $Z$ is at least one, and on its complement the upper bound is nonpositive. This proves $0<M_*<\infty$.
+
+The probability $\pi=I_*\mu/M_*$ is a single distribution on contacts for the chosen optimum, with
+\[
+ \mathbb E_\pi\mathcal D_h\ge\frac{\eta}{g}
+   +\frac{(1+b)(\beta_\tau-z)}{zg}
+ \ >\
+ \begin{cases}
+ .015104 & .085\le h\le .1112,\\
+ .005044 & .0787\le h\le .1172\quad\text{otherwise}.
+ \end{cases}
+\]
+The lower bounds use concavity in the measurement angle on each of the five intervals and rational evaluations at both endpoints. These are simultaneous expectations. Individual channels can vary in their displacement. Responses away from the support of a maximizing state may have considerable freedom. The normalized restriction need not itself certify (I). The contact conclusion holds for each chosen maximizing measure, with the possible exceptional null set depending on that measure.
+
+\sect{9}{Review findings and reproducibility}
+\lead{What was actually checked}
+The standalone manuscript matches the one in the v4 archive. All 467 listed hashes matched. The finite-certificate replay of V passed with its original data, including the two lower certificates, the 61-component contraction, five probes, projection test, two upper checks and comparison of the polynomial tables. These computations use the supplied v4 implementations. The two revised lower checks are modifications of those programs and share a single analytical argument.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Finite checks & V & This supplement\\
+\midrule
+Fixed-point lower cells & 389 & 408\\
+Directed-decimal lower cells & 471 & 516\\
+Matrix test rectangles & 12,757 & 12,786\\
+Determinant method, two signs & 834 / 846 & 834 / 846\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Critical readings}
+The passage from small and mixed orders to two large orders in V uses sign-sensitive coefficients. The check of $B'\ge|C'|$ must precede the column deficits. The bound $L_t\le2-s^2-t^2$ follows from $L_t+L_s=|Y_j|^2-(\sigma\tau)^2$ and $s^2+t^2=\sigma^2+\tau^2$. Both signs must be checked when squaring the radical. In V's closed-cone argument deletion works because the limiting spin-averaged generators are negative semidefinite. The measurable step on pages 7--8 preserves that sign and uses separate weak closure.
+
+The fixed-list suboptimality claim of V can now be checked without the compact perturbation argument. The new state with the old measurements has strictly higher score. The restricted one-angle value from R, the one-bit model and the unrestricted threshold are different questions. Neither the old displacement test nor the new one rules out all optimizers of local dimension 14.
+
+\lead{Directions for independent review}
+The new lower bound depends especially on the factor of two for the plane norm, the sign of the paired term on page 4 and the use of the small-order penalty only in the mixed comparison. The common dual requires the spin average inside the integral. The extension takes two separate weak limits. A finite total dual mass, a finite optimal list and the exact threshold remain unproved.
+
+\lead{Reproduction}
+In \file{CHSH-Audit-Checks-v4.zip}, use \file{python3 verify.py} for the revised tests and add \file{--v4} to include V. The option \file{--diagnostics} runs a numerical comparison of the large-order estimate and a separate four-Kraus-operator search. Of 120,000 sampled cases, 113,337 passed the large-order filter. The search used 192 random starts and two controls for 2,000 iterations. No violation above rounding was observed. These diagnostics have no role in the proof. The accompanying Russian instructions give the dependencies and provenance.
+\end{document}

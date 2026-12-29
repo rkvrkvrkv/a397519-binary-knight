@@ -1,0 +1,268 @@
+\section{A stronger obstruction from the last Bloch column}
+This section uses the notation of the v4 audit, pp.~2--5, and
+\emph{CHSH Threshold v4}, Section~2. In particular
+$R_0=1/\sqrt2$, $c=1-R_0$, $m=m_1$, $n=n_1$, $g=mn$.
+Within a fixed order, a mean over $j$ always has weights $1/2,1/2$.
+All the intermediate-channel calculations below concern row one.
+The score and parameter table are given at the end of the section.
+
+\paragraph{The point of the refinement.}
+A uniform square bound on the difference of the two last columns
+discards variance over the two local labels. We keep this variance,
+then resolve the last column in a random frame attached to the opposite
+center. Its projection onto an appropriate transverse axis can be charged
+to the principal-column pairing. A scalar inequality handles the projection
+onto the last axis. This reduces the coefficient of the signed trace penalty.
+
+\paragraph{Frames and padding.}
+In local coordinates, write $P_i^{\rm loc}=OM_{\bar i}O$ for the opposite
+center in order $i=A,B$. Sample independent proper rotations $Q_i$ with
+means $P_i^{\rm loc}$ as in v4. Put $U_A'=I,\ U_B'=O$ to move the
+output vectors to the common frame, and set
+\[
+ R_i=U_i'Q_i,\qquad r_i'=R_i e_y,\qquad
+ Y_{ij}=U_i'N_{ij}e_y,\qquad S_{ij}=U_i'N_{ij}e_j.
+\]
+Only the sampling of $Q_i$ uses proper rotations. All the displayed
+frames $R_i$ are orthogonal. Write $h_i=\hat y_i$ and
+$e_{ij}=Y_{ij}-h_i r_i'$. In this paragraph the symbol $e_{ij}$ is
+a vector error, distinct from the basis vectors $e_j$.
+
+For an extreme intermediate channel $N_{ij}$ with singular values
+$\sigma,\tau,\sigma\tau$ choose
+\[
+ t=\max\{\tau,|N_{ij}e_{\bar j}|\},\qquad
+ s=(\sigma^2+\tau^2-t^2)^{1/2}.
+\]
+This choice is valid by the bound on the sum of two squared column norms.
+The restriction of $N_{ij}$ to the span of $e_j,e_y$ has operator norm
+at most $s$. If $t=\tau$ this follows from $s=\sigma$. Otherwise its
+squared Frobenius norm is $s^2+\sigma^2\tau^2$ and its smaller singular
+value is at least $\sigma\tau$. Consequently, for every realization,
+\[
+ (Y_{ij}\cdot R_i e_j)^2
+ \le s^2-(S_{ij}\cdot R_ie_j)^2
+ \le 2(s-S_{ij}\cdot R_ie_j).
+\]
+
+\paragraph{Variance bound.}
+Write $\mathbb E$ for the uniform mean over indicated labels or orders,
+and $\mathbb E_Q$ for the rotation average.
+Set $w_{ij}=e_{ij}\cdot r_i'$,
+$u_{ij}=e_{ij}-w_{ij}r_i'$, and use
+$\mathrm{Var}(f)=\mathbb E|f|^2-|\mathbb E f|^2$.
+For $0<\theta\le 1/12$ let
+$\lambda=\theta(1+1/(1-4\theta))$.
+For each fixed $i$ we have
+\[
+ \theta\mathbb E_j |u_{ij}|^2
+ \le \tfrac12\mathrm{Var}_j(u_{ij})
+     +\lambda\mathbb E_j(Y_{ij}\cdot R_ie_j)^2.
+\]
+Indeed on each of the two transverse axes let $a$ be the component at
+the matching label and $b'$ the other component.
+The scalar inequality
+$\theta(a^2+(b')^2)\le(a-b')^2/4+\lambda a^2$
+follows by completing a square in $b'$.
+
+For two real numbers $a,b'$ with mean $d$, we have
+\[
+ \tfrac12(a^2+(b')^2)\le 6d^2+\tfrac54(a_+^2+(b')_+^2).
+\]
+For opposite signs $a\ge0\ge b'$ the difference equals
+$(3a/2+b')^2$, and the equal-sign cases are immediate.
+Apply this to $w_i=\mathbb E_j w_{ij}$, using convexity of
+$x\mapsto x_+^2$. If $f_i=\mathbb E_j e_{ij}$,
+the common-frame mean $\bar w$ equals
+$\bar f\cdot\overline{r'}+\partial f\cdot\partial r'$.
+Since $|\partial f|\le 2$,
+\[
+ \theta\mathbb E_{ij} w_{ij}^2\le
+ \tfrac12\mathbb E_i\mathrm{Var}_j(w_{ij})
+ +12\theta\big(|\bar f|^2+|r_A'-r_B'|^2\big)
+ +\tfrac52\theta\mathbb E_{ij}(w_{ij})_+^2 .
+\]
+The remaining one-sided cost satisfies
+\[
+ (w_{ij})_+^2\le (st-h_i)_+^2+(1-h_i)(L_s+L_t).
+\]
+Indeed $|Y_{ij}|^2\le1$ and
+$|Y_{ij}|^2=(\sigma\tau)^2+L_s+L_t\le (st)^2+L_s+L_t$.
+The derivative of $(\sqrt z-h_i)_+^2$ on the unit interval
+is bounded by $1-h_i$.
+
+\paragraph{Application to the audit split.}
+Apply the audit's Young split with the actual centers before sampling
+any rotations. By Jensen's inequality, the squared difference of the
+two errors is bounded by the rotation average of the corresponding
+squared difference. Indeed, the cost remaining after paying the reference
+term is at most $m\mu/4$ times the averaged squared difference below,
+where $\mu=2n(1+\epsilon_Y)$. For each realization and independent
+labels $j,k$,
+\[
+ \tfrac14\mathbb E_{jk}|e_{Aj}-e_{Bk}|^2
+ = \mathbb E_{ij}|e_{ij}|^2-|\bar f|^2
+ -\tfrac12\mathbb E_i\mathrm{Var}_j(e_{ij}).
+\]
+Use the preceding estimates on the fraction $\theta$ of the first
+term. The two variances add to $\mathrm{Var}_j(e_{ij})$ for each
+order. The mean term suffices since $12\theta\le1$.
+Let
+\[
+ \rho=(1-\theta)\mu,\qquad \nu=\tfrac52\theta\mu,\qquad
+ \Lambda=\mu\lambda,\qquad H_c=12m\mu\theta.
+\]
+Upon averaging rotations the extra central cost is
+\[
+ H_c\left(|M_Ae_y-OM_Be_y|^2+
+             \sum_{i=A,B}(1-|M_i e_y|^2)\right).
+\]
+Independence is used in this equality. Together with the audit's
+reference costs it is covered by the same last-column and central
+deficiency subtractions and secant because, writing $C_Y=g(1+1/\epsilon_Y)$,
+\[
+ b>C_Y+2H_c,\qquad
+ 2b(1+u_0^2)-E-qG(x_0)>C_Y/2+4H_c.
+\]
+In particular $b/2>C_Y/8+H_c$ covers each $\delta_i$.
+
+What remains per unit $m$, in the order and label average, is at most
+\[
+ \rho\big(|Y|^2+h^2-2h z_Y\big)
+ +2\Lambda(s-z_S)
+ +\nu\big((st-h)_+^2+(1-h)(L_s+L_t)\big).
+\]
+Here the $z$ pairings use the actual opposite center after averaging.
+The plane transfer and the transverse square are untouched by this
+argument.
+
+\paragraph{Plane refinement.}
+Keep the audit's common frame, $\partial$, $D$, $E_0$, $u'$, $v$ and
+$f$ in the transverse calculation. In its notation take
+$\ell=.122850$, $q_t=.157$ and $A=2nR_0(1+\epsilon_T)$.
+Two changes sharpen the two-variable comparison.
+First, since $\|Z\|_p^2=\|Z\|_{\rm F}^2/2$ on the plane,
+the central plane subtraction is
+$b\|P_A-P_B\|_p^2=4b\|u'\|_p^2$.
+Second, the contribution of the transferred central contrast before
+dropping the square in $v+u'$ is bounded below by
+\[
+ \frac{q_t}{4}
+ \big(x_A\|f+(v+u')\|_p^2+x_B\|f-(v+u')\|_p^2\big)
+ \ge \frac{q_t x_Ax_B}{2\bar x}\|f\|_p^2 .
+\]
+This follows by minimizing over $v+u'$ and spends this square only once.
+
+Write $D_1'=\|D\|_p$, $D_2'=\|E_0\|_p$,
+$d_x=(1-x_0)/2$, $J=1+d_x^2/x_0$ and $a=.03138$.
+At every knot we verify $|2A\hat t-\ell x|\le a$, hence the
+same inequality holds along every cell. Combining the transfer and
+transverse coefficients as on p.~4 of the audit and completing
+squares in $u',v,f$ gives, after division by $m$, at most
+\begin{align*}
+ & A(D_1')^2+
+ \frac{m(aD_1'+\ell d_x D_2')^2}{4(4b-mA)}
+ +\frac{m\ell^2(\sqrt J D_1'+\sqrt{J-1}D_2')^2}{8pR_0}\\
+ &\quad+\frac{m\ell^2}{2q_t x_0}
+ \left(\frac{1+x_0}{2}d_x^2(D_1')^2+
+             2d_xD_1'D_2'+(D_2')^2\right)
+ \\
+ &\le \mu_T\big((D_1')^2+(D_2')^2\big),\qquad \mu_T=A+.00067 .
+\end{align*}
+For the last square use $\bar x/(x_Ax_B)\le 1/x_0$ and, more
+precisely,
+\[
+ \frac{\bar x(\partial x)^2}{x_Ax_B}
+ \le \frac{1+x_0}{2x_0}\,d_x^2 .
+\]
+To see this take $v_1=\max x_i$, $v_2=\min x_i$.
+The quantity $(v_1-v_2)^2(1/v_1+1/v_2)/8$ increases in $v_1$
+and decreases in $v_2$. The final matrix comparison has positive
+diagonals and determinant exceeding $2.70\cdot10^{-6}$.
+
+\paragraph{Signed trace and scalar costs.}
+Set $r=r_1$,
+$B'=r+x\ell-2\mu_T\hat t$, $C'=r-2\rho h$, and
+$P_*=\rho+\nu(1-h)$. The signed trace argument of v4 applies with
+\[
+ r-2\Lambda\ge |C'|,\qquad B'\ge |C'|,\qquad \rho+C'\ge0.
+\]
+Indeed the three linear coefficients are now $r-2\Lambda,B',C'$,
+and $2\Lambda s$ restores the original leading term at $z_S=s$.
+The negative-sign trace excess is paid by
+$\rho((st)^2-(\sigma\tau)^2)$. After the flag contrast drift
+bound of v4 the two padding tests for $q'=q-q_t$ become
+\begin{align*}
+ x(1-M/q')C_1+r-2\Lambda-|C'|&\ge 2(P_*-(1+R_0)n),\\
+ x(1-M/q')(D_1-\ell)+B'-|C'|&\ge 2(P_*-\mu_T-cn).
+\end{align*}
+These suffice by $L_s\le 2(s-|S|)$, $L_t\le2(t-|T|)$.
+For $x\ge .84$ the second may fail. As in v4 we then charge
+$\omega(2-s^2-t^2)$ with
+\[
+ \omega=\left[P_*-\mu_T-cn-
+  \tfrac12\left(x(1-M/q')(D_1-\ell)+B'-|C'|\right)\right]_+ .
+\]
+The other new scalar terms are
+\[
+ \mu_T(t-\hat t)^2+\rho(st-h)^2+\nu(st-h)_+^2 .
+\]
+Up to $x=.894$ we bound the last squared positive part by
+$(st-h)^2$ and above this cutoff by $(1-h)^2$.
+The separate drift expression uses the reference $(s_{01},t_{01})$
+below $.84$ and $(\hat s,\hat t)$ above, with either choice allowed
+independently of the last-column reference. Throughout this proof
+row two is unchanged. For $x<.6$ we additionally bound
+\[
+ (st-h)^2\le\tfrac65(st-s_{01}t_{01})^2
+             +6(\hat s-s_{01})^2t_{01}^2
+\]
+since $\hat t=t_{01}$ there. Thus the original matrix test works
+with the rescaled coefficient and an explicit constant cost.
+For $.84\le x\le1$ row two is already at $(1,1)$ at the knots
+and along each cell. The direct two-variable radical test applies
+to row one as in the audit. Small and mixed orders use the
+unchanged audit procedure, with the actual large $x$ retained.
+
+\paragraph{Reproduction.}
+In the notation of p.~2 of the audit, divide this table by $10^{12}$.
+\[
+\begin{array}{rrrr}
+p&b&m_1&m_2\\
+626523237785&90868906918&55277968116&31614039076\\
+r_1&r_2&\tan(w_1/2)&\tan(w_2/2)\\
+114093804418&103138564598&87534309763&206176415014\\
+\tan(a_1/2)&\tan(a_2/2)&n_1&n_2\\
+109707509007&231041373254&50485131300&0
+\end{array}
+\]
+Use $\theta=.066$, $\epsilon_Y=.0363$, $\epsilon_T=.037$ and
+$x_0=.474$, $u_0=.852$, $d=.456$. Use the seven-column table
+in \texttt{witness.json} with scaling as in the audit.
+Assign $\hat s,\hat t$ at knots up to $.848$ their row-one values
+$s_{01},t_{01}$, increasing $\hat s$ by $.25(.6-x)_+/.126$.
+At knots from $.848$ to $.950$ move from the pair at $.848$ to
+$(1,1)$ by the fraction
+\[
+ z\left(1+.026(1-z)^4+.15z(1-z)\right),
+ \qquad z=\frac{x-.848}{.102}.
+\]
+Set both equal to $1$ thereafter. Interpolate the assigned knot
+values linearly, then multiply them to obtain $h=\hat s\hat t$.
+The audit's joint derivative test with $\psi$ applies unchanged,
+including the low-contrast adjustment. Its margin in $p$ exceeds
+$.00441$. Run \texttt{python3 verify.py} in the bracket directory
+with the supplied \texttt{arith.py}. Fixed-point interval arithmetic
+and Bernstein subdivision resolve 465 cells, with maximum outer
+depth 8. A separate checker, \texttt{python3 crosscheck.py}, uses
+directed decimal intervals, ternary subdivision and trivariate Bernstein
+interpolation. It resolves 570 cells including 104 direct radical tests.
+Both checks use the same rational witness and analytic reductions.
+The supplied rational parameters give
+\[
+ 2.07261202678387644 < \beta_{\rm state}
+                        < 2.07261202678387645 .
+\]
+The bound on the overlap and constant local preparations give
+extractability $1/2$. This supplies a 14-dimensional obstruction
+on each side and proves $\beta_*>2.07261202678387644$.

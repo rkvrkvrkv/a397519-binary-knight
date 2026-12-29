@@ -1,0 +1,113 @@
+\section{Obstructions to sparse optimal angle supports}
+\label{v5graphs}
+The following tests apply to every maximizer in the compact
+matrix-measure model of V, including singular measures.
+Write $Q=\sqrt 2$, $c_*=4(Q-1)$ and $z=\beta_*$. Partition
+each angle interval into finitely many Borel cells. Choose one
+representative per cell at distance at most $\delta$ from every
+point in the cell. The two partitions need not coincide.
+Use the bipartite graph whose vertices are the cells and whose
+edges are the cell pairs with positive trace mass. Edge weights
+$p_e$ are those masses, summing to one.
+
+\paragraph{Support test.}
+If deleting edges of total mass $d$ leaves a forest, then
+\[
+ d\ \ge\ (z-2-4Q\delta^2)/c_*.
+\]
+More generally, suppose that in the remaining graph each edge
+belongs to at most one simple cycle and all cycles have length at
+least $g$. Then
+\[
+ d\ \ge\ (z-2-4Q\delta^2)/c_*-
+             \tfrac12\tan^2\big(\pi/(2g)\big).
+\]
+In particular, as the mesh tends to zero the lower limits of the
+required deletion masses exceed $.04382$ for forests and $.00792$
+for $g=6$. The conclusions hold at $\delta=0$ on an exact finite
+support. A finite optimizer must contain a four-cycle or two
+simple cycles sharing an edge. On such a support one can discard
+vertices of degree one successively before testing that condition.
+
+\paragraph{Proof.}
+Coarsening the two labels preserves feasibility, since coarse
+channels pull back to Borel channels. The corresponding CHSH
+score $\beta'$ using the representatives is at least
+$z-4Q\delta^2$. To see this, vary just Alice's angle function
+first. Holding Bob fixed, the conditional score is a linear form
+in $(\cos a,\sin a)$ maximized at the actual angle. Local Pauli
+changes allow either coordinate sign, so its coefficient vector
+is a nonnegative multiple of that unit vector, as in V.
+Its norm is at most $2Q$. Thus the one-sided loss is at most
+$2Q(1-\cos\delta)\le Q\delta^2$, and the same holds varying
+just Bob from the original point. The mixed correction is
+bounded by $2Q\delta^2$ since the CHSH operator is bilinear in
+the two planar vectors and has norm at most $2Q$ on unit inputs.
+This proves the claim without any regularity of the cells.
+
+For each normalized coarse edge state let $f_e$ be the largest
+overlap with a maximally entangled vector and let $\beta_e$ be
+its score. Then
+\[
+ \beta_e\le2+c_*(f_e-1/2).
+\]
+Indeed, local rotations diagonalize the real planar CHSH
+coefficient matrix, giving a Bell eigenbasis. The two nonnegative
+eigenvalues are $2\sqrt{1+u},2\sqrt{1-u}$ for
+$u=\sin(2a)\sin(2b)$. For $f_e\le1/2$ ignoring the other
+eigenvalues gives $\beta_e\le4f_e$. For $f_e\ge1/2$ put at most
+$f_e$ on the first eigenvector and use the second eigenvalue
+on the remaining mass in the upper bound. Cauchy--Schwarz gives
+$\beta_e\le 2\sqrt{1+(2f_e-1)^2}$, a convex function lying
+below the chord between $1/2$ and $1$. Hence
+$\sum p_e f_e\ge1/2+(\beta'-2)/c_*$.
+
+By a fixed unitary choose the target to be
+$(|00\rangle+|11\rangle)/\sqrt2$. Pulling it back by two local
+unitaries parametrizes maximally entangled projectors by
+relative rotations $A_i^{-1}B_j$ in $SO(3)$, where the conjugation
+on Bob's factor is absorbed into $B_j$. If the assigned rotation
+is at rotation-angle distance $\theta$ from an edge optimizer,
+the achieved overlap is at least $f_e\cos^2(\theta/2)$. In fact
+maximally entangled unit vectors, up to phase, correspond to unit
+real quaternions up to sign. Their expectation on the edge is
+a real positive semidefinite quadratic form restricted to the
+unit sphere, and their absolute scalar product is
+$\cos(\theta/2)$. The estimate follows by resolving along
+a top eigenvector of this form.
+
+On a forest assign all desired relative rotations exactly by
+recursion from the roots. On a cycle of length $k$, orient the
+edges around it, inverting the desired rotations when necessary.
+Write $P_s$ for the successive products of the first $s$ desired
+rotations, $P_0=I$. If the first vertex frame is $A$, choose
+the $s$-th frame as
+$A\exp(-sL/k)P_s$, where $\exp L=P_k$ and $L$ has rotation
+angle norm at most $\pi$. The last frame is again $A$. By
+bi-invariance the error of each edge is at most $\pi/k$.
+This assignment can start at any previously fixed vertex. In a
+graph with edge-disjoint simple cycles the blocks are bridges
+and cycles arranged in a tree within each component. Indeed a
+path outside a cycle connecting different vertices of that
+cycle would create another cycle sharing an edge. The recursion
+therefore applies to all retained edges.
+
+With $q_g=\cos^2(\pi/(2g))$, the resulting legitimate local
+unitaries give
+\[
+ 1/2\ \ge\ q_g\sum_{\rm retained} p_e f_e
+ \ \ge\ q_g\big(1/2+(\beta'-2)/c_*-d\big).
+\]
+For a forest take $q_g=1$. This proves both estimates.
+
+\paragraph{Deterministic dependence.}
+If one label is a measurable function of the other on all
+but mass $d$ of any feasible measure, then its score is at
+most $2+c_*d$. Partition the range into intervals of
+vanishing mesh and refine the source angle partition by their
+inverse images as well as by its own small intervals. Keeping
+only edges consistent with the function leaves a union of
+stars. For a general measure the score converges under this
+rounding by uniform continuity of $W$, which suffices here.
+Consequently no maximizing measure has this form with
+$d\le.04382$, in either direction.

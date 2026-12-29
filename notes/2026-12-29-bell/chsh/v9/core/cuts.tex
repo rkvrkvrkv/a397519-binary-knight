@@ -1,0 +1,235 @@
+\section{A uniform gap for transported Bloch vectors at the threshold}
+\label{sec:gap9}
+Here we use the trace law $\pi$ of any minimizing input at $z$ in the
+block model, with the central pair \emph{included}. Spin averaging the
+input suffices and does not change its two-body correlations or score.
+Use common axes on Bob, absorbing $O$ on both his input and output.
+Write $C_{ab}$ for the resulting conditional correlation matrix. It
+belongs to $\operatorname{conv}SO(3)$, by the locally maximally mixed
+Bell decomposition of v8 (or diagonalization in two proper frames).
+In particular its norm is at most one. For a field of real vectors on
+the Bob labels define
+\[
+  (\mathcal C g)(a)=\mathbb E[C_{ab}g(b)\mid a].
+\]
+The two $L^2$ spaces use the respective trace marginals, and contain
+three real coordinates per label. This operator describes transport
+of a Bloch direction, with averaging over the unknown opposite label.
+
+\begin{thm}\label{th:transport9}
+At the unrestricted threshold,
+\[
+                 \|\mathcal C\|_{2\to2}\le 1-0.0000443 .
+\]
+This covers arbitrary Borel supports. In particular there is no
+nonzero exactly transported vector field, including fields supported on a small component. The inverse of $I-\mathcal C^*\mathcal C$ is given by
+its norm-convergent geometric series.
+\end{thm}
+
+\subsection{Localizing the score with bounded cost}
+Take the disjoint union of both label sets. For a Borel subset $S$
+let $m$ be its internal edge mass, $b_\partial$ its crossing mass,
+and $W_S$ the unnormalized score on its internal edges. Write $w_{ab}$
+for the conditional score. We first prove
+\begin{equation}\label{eq:local9}
+    -1.25 b_\partial\ \le W_S-zm \le 1.25 b_\partial .
+\end{equation}
+Only the lower inequality is needed below.
+
+Use the symmetrized finite dual at $z$ of v6. On almost every
+edge, contact gives
+$\int(F_X(a,b)-1/2)\,d\mu(X)=w_{ab}-z$,
+where $F_X(a,b)$ is the conditional payoff, and each draw
+almost surely maximizes the total spin-averaged payoff.
+We recall precisely the estimates used from the independent
+central-atom note, equations (2), (5), (6).
+In common axes let $e_A,e_B$ be the endpoint mean translations,
+$D_A,D_B$ the center translations and $u=|D_A||D_B|$.
+For any local translation $d_i$ with $e_{\rm opp}$ on the other side,
+\[
+ \int |e_A-e_B|^2\,d\mu<.004,\quad
+ \int (1-u)\,d\mu<1.531,\quad
+ \int u(1-e_{\rm opp}\cdot d_i)\,d\mu<.366 .
+\]
+In each draw let $e_*$ be the longer of $e_A,e_B$, breaking ties
+in favor of Alice. Replace all channels in $S$ by matched pure
+preparations with a common random Bloch vector of mean $u e_*$.
+This average compares legal deterministic lists. On an internal
+edge the new payoff is $1/2$. On a crossing edge with exterior
+vertex $i$ the new payoff is $(1+u e_*\cdot d_i)/4$.
+For either orientation,
+\[
+ \int (1-u e_*\cdot d_i)\,d\mu
+ \le 1.531+(\sqrt{.366}+\sqrt{.002})^2<1.955 .
+\]
+Indeed $2(1-e\cdot d)=|e-d|^2+1-|e|^2+1-|d|^2$.
+Replacing $e_{\rm opp}$ by $e_*$ can only decrease the missing
+length term $1-|e|^2$. The triangle inequality in the weighted
+direct sum with weight $u$ gives the bound.
+Thus the integrated loss on a crossing edge is at most
+$t-z+1.955/4<1.25$. Optimality of the old list proves the lower
+inequality. For the reverse inequality replace
+only the exterior by matched preparations. The internal gain
+is unchanged,
+the exterior gain is zero and the new crossing cost is at most
+$1.955/4$ per edge. The new total gain cannot be positive, which
+even gives $W_S-zm\le(1.955/4)b_\partial$.
+
+\subsection{An almost common direction and its transverse plane}
+Fix measurable unit vectors $u_a,v_b$ and put
+$d_{ab}=1-u_a^{\mathsf T}C_{ab}v_b$, $D_S=\int_{S,S}d_{ab}\,d\pi$.
+For any perpendicular fields $p_a\perp u_a$, $q_b\perp v_b$
+of length at most one we claim
+\begin{equation}\label{eq:perp9}
+ \left|\int_{S,S}p_a^{\mathsf T}C_{ab}q_b\,d\pi\right|
+                     \le D_S+b_\partial/2 .
+\end{equation}
+First take unit fields and complete $(u,p)$ and $(v,q)$ to positive
+orthonormal frames. Rotate them to the same basis on $S$, preparing
+the same pure output everywhere outside. In the new frames the
+matrix entries satisfy $|C_{22}-C_{33}|\le1-C_{11}$, first on
+rotations by the quaternion formula and then by convexity. The
+internal gain in units $4F-2$ is at least $2C_{22}-2d_{ab}$,
+the crossing gain is $-1$ and the remaining gain is zero.
+Use zero extractability gain, also reversing the last two axes on
+one side. This proves \eqref{eq:perp9}. Average signs independently
+on both sides with local means given by the required lengths.
+A uniform random seed on each side realizes the means measurably,
+including at zero, using an arbitrary Borel perpendicular completion.
+
+Decompose each CHSH direction into its parallel and perpendicular
+parts. The purely axial contribution is at most $2m$ by the scalar
+CHSH bound. The four transverse terms are bounded using
+\eqref{eq:perp9}. For each of the two mixed contributions,
+the sum of the absolute sum and difference of two axial
+coefficients is at most two. The transverse part of $C_{ab}v_b$
+and that of $C_{ab}^{\mathsf T}u_a$ each have length at most
+$\sqrt{2d_{ab}}$. Integration gives
+\[
+ W_S\le 2m+4D_S+2b_\partial+4\sqrt{2mD_S}.
+\]
+\begin{proof}[Proof of Theorem~\ref{th:transport9}]
+Let $f,g$ have unit $L^2$ norm and write $f=r u$, $g=s v$ with
+$r,s\ge0$. At zero choose the unit direction arbitrarily. Then
+\[
+ \epsilon=1-\langle f,\mathcal C g\rangle
+      =\tfrac12\int(r-s)^2\,d\pi+\int rs\,d_{ab}\,d\pi.
+\]
+Put $H=\int(r-s)^2\,d\pi/2$. Apply the local score bounds on
+the sets where $r^2$ and $s^2$ respectively exceed the same level
+$\lambda\ge0$, integrating over all levels. The integrated crossing
+mass is $B=\int|r^2-s^2|\,d\pi\le\sqrt{8H}$. The integrated
+internal mass is $1-B/2$ and the integrated $D_S$ is at most
+$\epsilon-H$ by $\min(r^2,s^2)\le rs$. For $l=.0726168<z-2$,
+Cauchy gives
+\begin{align*}
+ l&\le (3.25+l/2)\sqrt{8H}+4\epsilon+4\sqrt{2(\epsilon-H)}\\
+ &\le\sqrt{[8(3.25+l/2)^2+32]\epsilon}+4\epsilon .
+\end{align*}
+For $\epsilon\le .0000443$ the right side is below $.07260$.
+\end{proof}
+
+\subsection{A stronger obstruction in the normal direction}
+In the normal direction define the scalar kernel
+$C_Y(a,b)=\tr(YY\rho_{ab})$, acting with the same conditional
+expectation convention as $\mathcal C$. Measuring the sector of
+$YY$ here just describes the mathematical decomposition. It is
+not an allowed shared observation for the parties.
+\begin{cor}\label{cor:sign9}
+For any two local sign fields $\sigma(a),\tau(b)$ the mass of
+sectors with $\ell\ne\sigma(a)\tau(b)$ exceeds $.30352$.
+Moreover $\|C_Y\|_{2\to2}\le .9708$.
+\end{cor}
+\begin{proof}
+Spin and real averaging preserve the score and $C_Y$. Each
+conditional state becomes a mixture of real Bell lines from the two
+sectors. Take $u_a=\sigma(a)e_Y$, $v_b=\tau(b)e_Y$.
+On a matching line the two transverse diagonal entries after the
+frame change are equal, and on a mismatching line they are opposite,
+since the transformed correlation is a proper rotation carrying
+the first basis vector to itself or its negative. Thus the gain
+on a matching line is twice the transverse entry, and on a
+mismatching line it is $-2$. Denote internal mismatching mass by $M$,
+so $D_S=2M$. Each of the four CHSH terms restricted to matching
+lines has integral bounded above in modulus by $M+b_\partial/2$
+by the same rotation test. All measurement directions are transverse.
+Use the quantum maximum on the other lines to obtain
+\[
+  W_S\le (4+t)M+2b_\partial .
+\]
+On the full space $M\ge z/(4+t)>.30352$. Apply the level argument
+to scalar fields with the indicated signs. With $l_0=2.0726168$,
+\[
+ l_0\le (3.25+l_0/2)\sqrt{8H}+(2+t/2)(\epsilon-H).
+\]
+For $\epsilon\le .0292$ the right side increases up to $H=\epsilon$
+and even there is strictly less than $l_0$.
+\end{proof}
+The mismatching mass includes the half contribution from an
+equal mixture. It is not a lower bound on entanglement.
+
+\subsection{Expansion, including after removal of the ideal pair}
+Use the two-role certificate of the independent exterior note
+reviewed in Section~\ref{sec:st9audit}. Put $k'=1.87110/t$.
+For any $S$ omitting at least one center, assign the roles on $S$
+so that any present center is in role one. On internal edges
+the certificate reads
+\[
+ K_{12}-I+k'(tI-W)\succeq .0001I+B_1+B_2.
+\]
+At each vertex the corresponding $B$ has nonnegative conditional
+integral, and $B\preceq2I$. Summing only on $S$ therefore gives
+an internal contribution at least $-2b_\partial$, since a crossing
+edge has only one end in $S$. Use the certified responses on $S$
+and matched pure preparations with a uniform sign outside,
+independent of the original shared index, with the same sign on
+both sides. The mean crossing payoff is $1/4$. Consequently
+\[
+ (.0001+1/2-k'(t-z))m
+ \le (2.25+1.25k')b_\partial,\qquad
+                   m\le 29100\,b_\partial
+\]
+by \eqref{eq:local9}. This estimate has no mass multiplier from
+the finite dual.
+
+Remove the ideal pair and call the resulting edge law $\pi_o$,
+without normalization. Write $\zeta_o$ for the sum of its two
+marginals. For sets missing both centers the same estimate
+applies since the removed edge is external. For sets containing
+exactly one center the independent separating bound gives
+$\pi_o(\partial S)>.0000248(t-z)$, and
+$\pi_o(S,S)<1.32113(t-z)$. In particular
+\[
+ \zeta_o(S)\le107001\,\pi_o(\partial S)
+                    \quad(c_A\notin S).
+\]
+For scalar $f$ vanishing at $c_A$ integration on superlevel sets
+of $f^2$ and Cauchy imply
+\[
+ \int|f_A-f_B|^2\,d\pi_o
+      \ge [2(107001)^2]^{-1}\int f^2\,d\zeta_o .
+\]
+Thus the anchored estimate of v8 extends to the unrestricted
+threshold after removing the ideal pair. The two gaps concern
+different operators. The vector estimate used the full state.
+
+\subsection{Consequence for an extracting field}
+In this subsection the input is spin averaged. Take the Bloch matrices $M_i$ and shifts $d_i$ of a list and
+put $u_i=1-|d_i|$. Write $\zeta$ for the sum of the two full
+marginals. Testing each output row against $\mathcal C$ and using
+the arithmetic mean inequality for the translations gives
+\[
+ 4F_X-2\le\tfrac12\int
+  \left[(1-\delta)\|M_i\|_F^2-(1-|d_i|^2)\right]d\zeta,
+                  \qquad \delta=.0000443.
+\]
+The bound $\|M_i\|_F^2\le2u_i+u_i^2$ now shows that every
+non-preparation maximizing field must satisfy
+\[
+ \int u_i^2\,d\zeta\ \ge\
+            \frac{2\delta}{2-\delta}\int u_i\,d\zeta .
+\]
+In particular a uniform infinitesimal deformation of preparations
+cannot be another maximizer. The inequality alone leaves open
+large deviations on rare labels.
+

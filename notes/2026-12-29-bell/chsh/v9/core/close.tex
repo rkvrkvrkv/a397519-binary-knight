@@ -1,0 +1,67 @@
+\section{What still prevents a value of the general threshold}
+
+\paragraph{Proved separation.}
+There are two distinct causes of slack. The lower input has
+no nontrivial active maximizing response, whereas a true optimizer
+has one acting almost perfectly on the central test. On the upper
+side the interior channels of the fixed law are too noisy to
+be exact. Neither argument bounds the fraction of the numerical
+width attributable to that side. The need for joint intermediate
+entanglement follows from a separate certificate. The lower
+example already contains such an edge, so the certificate does
+not by itself force more labels than the example uses.
+
+\paragraph{A remaining variational problem.}
+For a terminal optimal measure $\nu$ of deficit one, with central
+pair removed and trace $n$, put $d=2k_e-n>0$. Define
+\[
+ a_X=n-k_e-F_{X,I,I}(\nu),\qquad
+ b_X(P,Q)= F_{X,P,Q}(\nu)-F_{X,I,I}(\nu),
+ \qquad q(P,Q)=1-F_{P,Q}(\tau).
+\]
+Here $X$ contains only the exterior responses and $P,Q$ are
+the two central channels. By the v6 reconstruction criterion,
+$k_z=k_e$ if and only if there is one such $\nu$ with
+\[
+          b_X(P,Q)\le a_X+dq(P,Q)
+                     \qquad\text{for all }X,P,Q .
+\]
+For sufficiency normalize $\nu+d\tau$ by $2k_e$. Necessity
+follows by removing the ideal atom from a threshold optimizer
+in the equality case. The new results constrain the same
+input on both sides. One cannot choose a new input for each
+central deviation. In particular at $a_X=0$ the first
+variation in a relative central rotation must vanish. A strictly
+positive curvature value $C_*$ of v7 would rule out this
+reconstruction. The signed derivative may cancel even with the
+two spectral gaps proved above. Neither its sign beyond
+nonnegativity nor the global test has been established.
+Even equality would still require an evaluation of $k_e$.
+
+\paragraph{Conjectural route and falsification test.}
+It is worth testing networks carrying several types of negative
+joint edges. In the fixed-boundary regime of
+Theorem~\ref{th:cof9} only the incident sums appear. The
+conjectural step would be to use a comparable estimate at
+a nonidentity contact by centering the same cofactor calculation
+at the maximizing row response. The residual terms involving
+both the translation and the orientation of the last column
+then have linear parts. The cancellation used at the identity
+does not transfer automatically. Proposition~\ref{pr:rewire9} gives an explicit
+failure of eliminating the edge pattern in that extension.
+One would need a certificate retaining a bilinear term from
+each pair of nonidentity reference maps as well as a bound
+on their coupled deviations. The diagonal counterexample
+rules out simply dropping the rotation test.
+
+\clearpage
+\section*{Reproducibility and scope}
+This research note was prepared with ChatGPT for Kirill
+Romashov, who set the question and supplied the project materials.
+The history folder gives the earlier proofs. The present supplement depends on their block model,
+normal forms and compact duality. Its proofs combine analytic
+arguments with integer and rational checks. No proof assistant was used for these results. The accompanying release includes selected prior proofs, the source for this text,
+and a replay program. In the extracted directory use
+\texttt{python3 v9/recheck.py --hashes --inherited}. The fast
+operator replay requires GMP and a C++17 compiler. The original
+exploratory optimizations are outside the proof dependencies.

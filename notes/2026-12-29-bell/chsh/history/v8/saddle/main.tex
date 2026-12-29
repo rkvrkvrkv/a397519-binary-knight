@@ -1,0 +1,533 @@
+\section{Local and global tests for two free central channels}
+\label{sec:anchored8}
+This section concerns the full unpriced optimization. Keep the
+notation of v6, Section 16 and v7, Sections 6--8. Take a
+spin-invariant terminal optimizer $\nu$ of deficit one with
+no central pair, $n=\tr\nu$, $k=k_e$, $d=2k-n>.005$.
+Write $P,Q$ for the two central channels in the common frames,
+$Y$ for all exterior responses and
+\[
+ G_Y(P,Q)=F_{Y,P,Q}(\nu)-(n-k),\quad
+ a_Y=-G_Y(\id,\id)\ge0,\quad
+ q(P,Q)=1-F_{P,Q}(T).
+\]
+Here $T$ is at the central pair and all payoffs use overlap units.
+The full reconstruction test is $G_Y(P,Q)\le d q(P,Q)$ for all
+lists. The value of the curvature game of v7 will be denoted by
+$C_*$. Our first result isolates precisely which nonunitary
+directions can add an obstruction at arbitrarily small $q$.
+Our second result gives a sharp universal penalty for the mean
+of two channels and a sufficient test on scalar slices.
+
+\subsection{Choi coordinates and the central generator}
+Use normalized Choi matrices $J_P,J_Q$ in the same common input
+and output frames. In particular Bob's linear part is conjugated
+by $O$ and the translation multiplied by $O$, as in v7. Then
+\[
+ q(P,Q)=1-\tr(J_PJ_Q).
+\]
+Indeed $\tr(J_PJ_Q)=(1+d_P\cdot d_Q+\tr M_P^{\top}M_Q)/4$
+by the Pauli expansion. Use right-handed Pauli coordinates and
+the orthonormal Choi basis
+$e_0=|\Phi^+\rangle$, $e_j=(I\otimes(-i\sigma_j))e_0$ for $1\le j\le3$.
+In these coordinates the full channel set is
+\begin{equation}\label{eq:choi8}
+ J=\begin{pmatrix}
+ 1-x&r^{\top}-i w^{\top}\\
+ r+i w&B
+ \end{pmatrix}\succeq0,\qquad
+ B=X+i[w]_\times,\quad X=X^{\top}\ \mathrm{real},\quad x=\tr X,
+ \qquad r,w\in\mathbb R^3 .
+\end{equation}
+Here $[w]_\times v=w\times v$ and $4w$ is the translation.
+For a unitary with quaternion $(s,v)$ the matrix is the real
+rank-one projector on $(s,v)$. These projectors span the real
+symmetric matrices and their affine hull gives all unital
+trace-preserving data by dimension. The remaining term is
+$I\otimes(w\cdot\sigma)$, giving the indicated imaginary entries
+by the Pauli product formula. This also proves sufficiency.
+
+Since the two centers never occur together in $\nu$, there are
+bounded real vectors $b_i=b_i(Y)$ and bounded Hermitian matrices
+$K_i=K_i(Y)$ of size three, $i=A,B$, such that
+\begin{equation}\label{eq:decomp8}
+ G_Y(P,Q)=-a_Y+\sum_{i=A,B}\big(2b_i\cdot r_i+\tr(K_i B_i)\big).
+\end{equation}
+They are determined uniquely since the depolarizing channel
+is an interior point of the affine slice.
+In particular $b_B=b_Y$ of v7. If the coefficient of the
+physical translation in $4F$ is $u_i$, then
+$K_i=D_i+i[u_i]_\times/2$ with $D_i=\Re K_i$.
+A rotation on side $i$ alone adds $2s b_i\cdot v+v^{\top}D_i v$
+to the joint identity-center payoff.
+
+\begin{prop}\label{prop:onesided8}
+For a fixed exterior list with $a_Y=0$ and a real number $p$,
+the inequality $G_Y(P,\id)\le p q(P,\id)$ for every qubit channel
+$P$ is equivalent to $b_A=0$ and $K_A\preceq pI$. The identical
+test applies on Bob's side.
+\end{prop}
+\begin{proof}
+Small rotations of both signs force $b_A=0$. For each complex unit
+vector $u$ the direction $B=t uu^\dagger+2t^2 I$, $r=0$ is feasible
+for all sufficiently small positive $t$. Indeed $|w|\le t$ from
+the imaginary part, so $B\succeq ww^{\top}/(1-x)$ by
+$1-x\ge1/2$. Divide by $t$ and take the limit for necessity.
+For sufficiency use $B\succeq0$ and $q(P,\id)=\tr B$.
+\end{proof}
+
+Consequently, even when $C_*=0$, each candidate supplied by its
+saddle condition must still pass two three-dimensional complex
+matrix tests on almost every draw of each universal terminal law.
+One strictly excessive eigenvalue for such a draw rules out that
+candidate. The first-order condition $b_B=0$ implies $b_A=0$
+on these draws by simultaneous output rotation and stationarity
+of the noncentral outputs. In the real matrix test for rotations
+alone the imaginary part disappears. Dropping it in the full
+problem would miss dissipative directions.
+
+\subsection{A sharp purity bound at prescribed unitary overlap}
+Put $A=\Re J$ and let $a=\lambda_{\max}(A)$, the best overlap
+of $J$ with a unitary Choi vector. Define
+\[
+ \gamma(a)=\frac{1-(2\sqrt a-1)^4}{2},
+ \qquad 1/4\le a\le1.
+\]
+\begin{thm}\label{thm:purity8}
+Every qubit channel satisfies $1-\tr J^2\ge\gamma(a)$.
+Equality is attainable at every $a$. Thus for two arbitrary
+channels, with $\bar J=(J_P+J_Q)/2$ and
+$\bar a=\lambda_{\max}(\Re\bar J)$,
+\begin{equation}\label{eq:mean8}
+ q(P,Q)\ge
+      \gamma(\bar a)+\tfrac14\|J_P-J_Q\|_{\rm F}^2 .
+\end{equation}
+The function of $\bar a$ cannot be increased at even one argument.
+\end{thm}
+\begin{proof}
+Write $J=A+iS$ for real symmetric $A$ and real skew $S$.
+The translation part satisfies $S^{\top}S=|w|^2 I$ by
+\eqref{eq:choi8}. Denote the eigenvalues of $A$ by
+$a\ge b\ge c'\ge e\ge0$, summing to one.
+We have $|w|^2\le\min(ae,bc')$. Indeed the real form of positivity
+has diagonal blocks $A$ and off-diagonal blocks $-S,S$.
+For positive definite $A$ its Schur complement gives
+$S^{\top}A^{-1} S\preceq A$. The eigenvalues of the left
+hand side are $|w|^2$ times those of $A^{-1}$, so the ordered
+eigenvalue inequalities give the claim. Add a small positive scalar
+to $A$ and pass to the limit in the singular case.
+
+With $z=a+e$ and $f(z)=z^2+(1-z)^2$ it follows that
+\[
+ \tr J^2=a^2+b^2+(c')^2+e^2+4|w|^2
+       \le f(z)-2|ae-bc'|.
+\]
+Put $e_0=(1-\sqrt a)^2$, $z_0=a+e_0\ge 1/2$.
+We prove the last expression is at most $f(z_0)$.
+For $1/2\le z\le z_0$ this is monotonicity.
+For $z<1/2$, $(a-b)(a-c')\ge0$ implies
+$bc'-ae\ge a(1-2z)$, hence the bound is at most
+$f(z)-2a(1-2z)$. Its derivative is $4z-2+4a\ge0$ since
+$z\ge a\ge1/4$. Its value at $1/2$ suffices.
+For $z>z_0$ use $bc'\le(1-z)^2/4$. The upper bound
+$f(z)-2a(z-a)+(1-z)^2/2$ has derivative $5z-3-2a$,
+nonpositive since $z\le a+(1-a)/3$. Its value at $z_0$
+is $f(z_0)$, proving the claim.
+
+Finally $f(z_0)=1-\gamma(a)$. Equality is realized by the
+amplitude damping channel with linear part
+$\operatorname{diag}(s,s,s^2)$ and translation $(0,0,1-s^2)$,
+where $s=2\sqrt a-1$. Its largest real Choi eigenvalue is
+$(1+s)^2/4$ and its purity is $(1+s^4)/2$.
+Apply the result to the average channel and use
+$\tr(J_PJ_Q)=\tr\bar J^2-\|J_P-J_Q\|_{\rm F}^2/4$.
+Taking identical amplitude damping channels proves sharpness.
+\end{proof}
+
+For example, in the common output gauge sending a top real
+eigenvector of $\bar J$ to $e_0$, one has
+$x_A+x_B=2(1-\bar a)\le 3q(P,Q)$. Indeed
+$\gamma(a)\ge2(1-a)/3$ by concavity between the endpoints.
+The factor three is sharp at matched pure preparations.
+Close to matched rotations the same bound improves to
+$x_A+x_B\le q+O(q^2)$ by Taylor expansion at one.
+Common quaternion left multiplication gives precisely the allowed
+common rotations of all outputs, including their translations.
+
+\subsection{All local obstructions reduce to one moving center}
+Write $A_{\rm loc}$ for the decreasing limit as $\epsilon\downarrow0$
+of the supremum of $G_Y(P,Q)/q(P,Q)$ over $Y$ and
+$0<q(P,Q)\le\epsilon$. Supremums here can be infinite. Define
+\begin{align*}
+ L_i&=\lim_{\epsilon\downarrow0}\sup_{a_Y\le\epsilon}
+                  \lambda_{\max}(K_i(Y)),\\
+ R_i&=\lim_{\epsilon\downarrow0}\sup_{a_Y\le\epsilon}
+   \lambda_{\max}\left(D_i(Y)+
+                   \frac{b_i(Y)b_i(Y)^{\top}}{a_Y}\right).
+\end{align*}
+As in v6, at zero denominator the rank-one term is zero if
+$b_i=0$, and otherwise the largest eigenvalue is infinite.
+These are tests over the fixed-center game only.
+
+\begin{thm}\label{thm:local8}
+For every terminal optimizer in this section
+\[
+ R_A=R_B,\qquad A_{\rm loc}=\max\{R_B,L_A,L_B\}.
+\]
+The same $A_{\rm loc}$ is obtained if every list must have at
+least one identity center. In particular if each of the three
+numbers is strictly less than $d$, a uniform neighborhood of
+\emph{all} matched rotations passes the full reconstruction test
+with strict linear margin in $q$. If any number exceeds $d$,
+that input fails reconstruction at arbitrarily small $q$.
+\end{thm}
+
+\begin{proof}
+For rotations only, set Alice's center to the identity by a common
+output change and choose $s=\sqrt{1-|v|^2}$. For competitive
+sequences as $v\to0$ one must have $a_Y\to0$ by boundedness of
+the coefficients. Dividing \eqref{eq:decomp8} by $|v|^2$ and
+completing the square in $1/|v|$ gives the upper bound $R_B$.
+For the lower bound choose a sequence of top directions $u$,
+changing sign so $\beta=b_B\cdot u\ge0$. If $a_Y>0$ and
+$\beta^2/a_Y$ stays away from zero, put $v=(a_Y/\beta)u$.
+Then $v\to0$ and replacing $s$ by one in the quotient costs $O(a_Y)$.
+If $\beta^2/a_Y\to0$, take $|v|=a_Y^{1/4}$ instead.
+At zero denominators use arbitrarily small rotations directly.
+These cases after subsequences give $R_B$. The reverse gauge
+gives $R_A$. Either gauge uses no restriction on the exterior
+lists. Similarly each $L_i$ is attained in the limiting sense by
+the rank-one perturbations in Proposition~\ref{prop:onesided8},
+choosing $t\downarrow0$ with $a_Y=o(t)$ and leaving the other
+center at identity.
+
+For the upper bound suppose $R_B$ finite. Consider $q\downarrow0$
+along lists with quotients bounded below. By a common output change
+make a top eigenvector of $\Re J_P$ equal to $e_0$, so $r_A=0$.
+Then $x_A=O(q)$ by the purity bound, since
+$2q=(1-\tr J_P^2)+(1-\tr J_Q^2)+\|J_P-J_Q\|_{\rm F}^2$.
+For either channel $|w|\le x$ by positivity of $B$.
+Consequently the exact identity
+\[
+ q=x_A+x_B-x_A x_B-\tr(B_A B_B)-2w_A\cdot w_B
+\]
+implies $x_B=O(q)$ and $x_A+x_B=q+O(q^2)$.
+Put $r=r_B$. The Schur complement gives $|r|^2\le x_B$ and
+\[
+ B_B-rr^{\top}\succeq -O(q^{3/2})I
+\]
+by expanding $(r+iw_B)(r+iw_B)^\dagger/(1-x_B)$.
+In particular $a_Y\to0$ follows again from boundedness and
+the lower bound on the quotients. Now
+\begin{align*}
+ G_Y(P,Q)
+ &\le -a_Y+2b_B\cdot r+r^{\top}D_B r\\
+ &\quad +\lambda_{\max}(K_A)x_A+
+   \lambda_{\max}(K_B)(x_B-|r|^2)+O(q^{3/2}).
+\end{align*}
+The first line is at most $(R_B+o(1))|r|^2$ by the scalar square
+inequality, also at $a_Y=0$. The three nonnegative weights sum
+to $q+O(q^2)$. This proves the upper bound.
+\end{proof}
+
+\paragraph{What the zero saddle condition transfers.}
+The limiting matrices in $L_i$ are taken over every near-optimal
+list, and each is only of size three. The quotient in $R_i$ is
+the only possible source of an unbounded local obstruction.
+There is a quantitative way to transport cancellation of $b_i$
+from the laws in v7 to other lists. Regard the two independent
+exterior lists $P',Q'$ as the vertices of a bipartite graph with
+edge length $\sqrt{a_{(P',Q')}}$. Assign the vectors
+$-b_A(Q')$ to Bob vertices and $b_B(P')$ to Alice vertices.
+These dependencies are exact because the central pair is absent.
+For every edge,
+\begin{equation}\label{eq:metric8}
+       |b_A(Q')+b_B(P')|^2\le n\,a_{(P',Q')}.
+\end{equation}
+Indeed apply the same quaternion $(s,v)$ at the two centers,
+leaving all exterior responses fixed. The resulting payoff is
+bounded by the fixed-center maximum by a common change of outputs.
+The excess over that maximum is a quadratic form on the unit
+quaternion sphere with constant-coordinate entry $-a_Y$, mixed
+vector $b_A+b_B$ and lower block bounded below by $-nI$, since
+overlaps are nonnegative. Positivity of its negative gives
+\eqref{eq:metric8}.
+
+If $C_*=0$, take a minimizing measure from v7, Theorem~13.
+For this measure both vertex vectors vanish almost surely along
+the edges of each universal law, by \eqref{eq:metric8}. Let $Z$
+be the union of the endpoints of such full-measure sets of edges,
+one set from each law on which $a_Y=b_A=b_B=0$. Use path distance
+with the displayed lengths, permitting arbitrary Borel vertices.
+Then $|b_i|\le\sqrt n\,\dist(\cdot,Z)$ for the corresponding
+vertex, including the zero-distance closure. For example, on
+Alice's side this yields
+\[
+ |b_B(P')|^2\le
+ n\inf_{Q'_0\in Z} a_{(P',Q'_0)} .
+\]
+In particular any family of near-optimal edges whose Alice
+vertices have distance at most $C\sqrt{a_Y}$ from $Z$ satisfies
+the uniform torque estimate of v6. Failure of that estimate
+requires a sequence whose ratio of distance to $\sqrt{a_Y}$
+diverges on \emph{both} sides, or a zero-length edge carrying
+nonzero torque in a different component. Thus testing a single
+list for nonzero torque does not by itself certify $C_*>0$.
+
+\subsection{A convex test on scalar slices for finite deviations}
+For fixed $Y$ and $a\in[1/4,1]$ maximize
+\begin{equation}\label{eq:slice8}
+ G_Y(P,Q)-\frac d4\|J_P-J_Q\|_{\rm F}^2
+ \quad\mbox{subject to}\quad
+ \Re\bar J\preceq aI,\qquad (\Re\bar J)_{00}=a
+\end{equation}
+over the two copies of \eqref{eq:choi8}. Denote this value by
+$V_Y(a)$. This is a concave quadratic maximization on a convex
+set, equivalently an SDP by one Schur complement. The exact
+constraints imply $r_A+r_B=0$. Every pair of centers admits
+this gauge after the same output change on all labels.
+Consequently
+\begin{equation}\label{eq:sufficient8}
+          V_Y(a)\le d\gamma(a)\quad\mbox{for all }Y,a
+\end{equation}
+suffices for full reconstruction, by \eqref{eq:mean8}. The
+bound is tight in particular at the two necessary equality
+tests, matched identity-center contacts and matched pure
+preparations. At each $a$ it retains the exact penalty on
+pairs whose average has maximal purity at that value of $a$.
+The test is sufficient and may lose precision elsewhere.
+
+There is no loss of the local slope in this relaxation.
+In the gauge of \eqref{eq:slice8} set $r_0=2(1-a)=x_A+x_B$.
+Direct multiplication using the opposite off-diagonal real
+vectors gives
+\[
+ 1-\tr\bar J^2=r_0+O(r_0^2),\qquad
+ \gamma(a)=r_0+O(r_0^2).
+\]
+Thus $0\le q-\gamma(a)-\|J_P-J_Q\|_{\rm F}^2/4=O(q^2)$
+uniformly as $q\downarrow0$. Conversely $a\uparrow1$ forces
+both channels to approach identity in this gauge. In particular
+if the maximum in Theorem~\ref{thm:local8} is strictly below $d$,
+then \eqref{eq:sufficient8} holds uniformly for $a$ sufficiently
+close to one.
+
+For the rest of the scalar interval $V_Y(a)$ is concave by mixing
+the feasible pairs at two parameters. An affine upper bound on
+$V_Y$ on a subinterval therefore need only be compared with
+$d\gamma$ at its two endpoints, by concavity of $\gamma$.
+Such upper bounds are supplied by feasible dual SDP multipliers.
+The remaining quantifier over $Y$ is essential. Neither the sign
+of $C_*$ nor the exact value of the unrestricted threshold
+follows from this test alone.
+
+\subsection{An exact dual transfer from universal laws to individual lists}
+Here we prove a second characterization of the zero-curvature
+problem and a transfer result. This requires a derivative which is
+continuous on moving labels. Write $\mathcal K$ for the compact
+convex set of all spin-invariant positive measures with mass at most
+$10$, deficit one and $a_Y\ge0$ for all fixed-center lists. Here
+$a_Y(\mu)=\langle I-K_Y,\mu\rangle-k$ and $K_Y$ is the
+spin-averaged effect with the centers fixed. We temporarily allow a
+central pair and impose no reflection symmetry. As in v7, Section 7,
+continuous tests suffice by marginal approximation, and every such
+measure is a terminal optimizer plus a multiple of $\tau$.
+Write $L_Y=K_Y-I+kD$, $D=tI-W$, $t=2\sqrt2$.
+Thus $\langle L_Y,\mu\rangle=-a_Y(\mu)$ on $\mathcal K$.
+
+For $\mu\in\mathcal K$ write $b_Y(\mu)$ for the Bob central
+rotation coefficient as before and $g_Y(\mu)$ for the coefficient
+obtained instead by rotating \emph{all} Bob outputs, in each case
+dividing the first derivative in the quaternion vector by two.
+Both vanish on $\tau$. For continuous lists $g_Y$ is weakly
+continuous in $\mu$. Moreover
+\begin{equation}\label{eq:replaceb8}
+             |g_Y(\mu)-b_Y(\mu)|^2\le 10a_Y(\mu).
+\end{equation}
+Indeed their difference rotates just the noncentral outputs, a
+permitted fixed-center test. Apply the quaternion square argument
+of \eqref{eq:metric8}. In particular the two coefficients coincide
+almost surely under every terminal law.
+
+Let $\Lambda$ be the universal terminal laws of v7.
+For $M>0$ define a number by testing \emph{all} individual lists,
+\[
+ c_M(\mu)=
+ \min_{\substack{\omega\ge0,\ \tr\omega\le M\\
+                 \omega\ {\rm spin\ invariant}}}
+     \ \sup_Y \big\{|g_Y(\mu)|^2+\langle L_Y,\omega\rangle\big\}.
+\]
+The additional matrix measure $\omega$ has no deficit or contact
+constraint. The following theorem separates the zero-saddle
+condition from the possible escape of its multipliers.
+
+\begin{thm}\label{thm:multiplier8}
+For every $\mu\in\mathcal K$,
+\begin{equation}\label{eq:dualm8}
+  c_M(\mu)\ \downarrow\
+   c(\mu):=\max_{\lambda\in\Lambda}
+               \mathbb E_\lambda |b_Y(\mu)|^2
+        \quad (M\to\infty).
+\end{equation}
+In particular $C_*=\lim_{M\to\infty}\min_{\mu\in\mathcal K}c_M(\mu)$.
+A finite $M$ with $c_M(\mu)=0$ exists exactly when some
+$\rho\in\mathcal K$ and some finite $m\ge0$ satisfy
+\begin{equation}\label{eq:transfer8}
+       |g_Y(\mu)|^2\le m\,a_Y(\rho)
+             \qquad\mbox{for every individual list }Y .
+\end{equation}
+Here $\rho$ can differ from $\mu$.
+\end{thm}
+\begin{proof}
+The supremum is unchanged by restricting to continuous lists with
+the prescribed centers, by marginal approximation for both measures.
+Compactness of the allowed measures and lower semicontinuity give
+attainment, including the joint minimum over $\mu$.
+Integrating against any universal law gives $c_M(\mu)\ge c(\mu)$,
+since the mean residual is positive and
+\eqref{eq:replaceb8} is exact on contacts.
+
+For the reverse bound, finite-mixture minimax on the compact
+$\omega$ set gives
+\[
+ c_M(\mu)=
+ \sup_{\lambda}
+ \left\{\mathbb E_\lambda |g_Y(\mu)|^2-M\,\delta_\lambda\right\},
+ \quad
+ \delta_\lambda=\sup_{a,b}
+        \left[-\lambda_{\min}\big(\mathbb E_\lambda L_Y(a,b)\big)\right]_+ .
+\]
+Here $\lambda$ ranges over finite mixtures of continuous lists.
+Indeed any proposed strict lower bound on the minimum is witnessed
+by a finite subcover of tests, and finite minimax applies to their
+affine functionals of $\omega$. The worst negative eigenvector may
+be spin averaged because the effects were spin averaged.
+
+Take asymptotically maximizing laws as $M\to\infty$.
+The derivatives are uniformly bounded, so $\delta_\lambda=O(1/M)$.
+Therefore $\mathbb E_\lambda a_Y(\mu)\le10\delta_\lambda$.
+Equation~\eqref{eq:replaceb8} allows replacing $g_Y$ by $b_Y$ in
+the mean square at cost $o(1)$. The marked compactness argument
+of v7, Theorem~12, now supplies an exact terminal law whose mean
+square is at least the upper limit. Its hypotheses are precisely
+uniformly vanishing operator errors, identity centers and a fixed
+finite measure for the central-strip integral. An atom $\tau$ in
+this measure contributes zero. No symmetry of its angle distribution
+is required. This proves \eqref{eq:dualm8}. The minima have the
+stated limit by testing a minimizer of $c$ and using the pointwise
+lower bound. Indeed $c$ is convex and invariant under the finite
+reflection group, which acts on universal laws and rotates or
+reflects the derivative vectors orthogonally. If exchanging the
+parties, the two derivatives are negatives of one another on
+contacts. Thus symmetrization cannot increase $c$ and v7 applies.
+
+If $c_M(\mu)=0$, an attaining $\omega$ satisfies
+$\langle L_Y,\omega\rangle\le0$ on every list. If its deficit
+$m=\langle D,\omega\rangle$ is positive, divide by $m$.
+Any central atom after normalization is a multiple of $\tau$
+by the strict central residual on the complement and contact.
+Delete this multiple. The remaining normalized measure has
+mass below $10$ by v6, Theorem~16, and satisfies
+\eqref{eq:transfer8}. At zero deficit $\omega$ is a multiple of
+$\tau$, so $g_Y(\mu)$ vanishes for all lists and we may use
+$m=0$. Conversely take $\omega=m\rho$ in the minimum.
+\end{proof}
+
+\begin{thm}\label{thm:iteration8}
+Suppose a nonempty compact convex subset $\mathcal S$ of
+$\mathcal K$ has the following property. For each $\mu$ in
+$\mathcal S$, \eqref{eq:transfer8} holds for some $\rho$ in
+$\mathcal S$ with some finite multiplier depending on $\mu$.
+Then it holds for a \emph{single} measure with $\rho=\mu$.
+In particular the terminal curve is exactly linear on a
+positive-length interval. Conversely a positive-length interval
+implies the hypothesis for some $\mathcal S$.
+
+Consequently, if the terminal linear interval has length zero,
+there is a single $\mu\in\mathcal K$ with $c_M(\mu)>0$
+for \emph{every} finite $M$. If in addition $c$ vanishes
+on all terminal optimizers, that measure has $c_M(\mu)\downarrow0$
+without finite attainment.
+\end{thm}
+\begin{proof}
+For integer $j\ge1$ the points admitting \eqref{eq:transfer8} in
+$\mathcal S$ with $m=j$ form a compact subset. Indeed use
+continuous tests and project the closed subset of
+$\mathcal S\times\mathcal S$, then use marginal approximation.
+By Baire's theorem one of these subsets contains a relative
+neighborhood of a point $\mu_0$. Compactness gives $0<s<1$ such
+that $(1-s)\mu_0+s\mu$ lies in this neighborhood for \emph{all}
+$\mu\in\mathcal S$. By linearity and the square inequality,
+\[
+ |g_Y(\mu)|^2 \le
+ \frac{2}{s^2}\left(
+ |g_Y((1-s)\mu_0+s\mu)|^2+|g_Y(\mu_0)|^2\right).
+\]
+Use the mean of the two corresponding witnesses $\rho$.
+This gives the uniform multiplier $4j/s^2$ throughout $\mathcal S$.
+
+Starting at any point, iterate the witness selection and average
+the first $N$ inequalities. Jensen bounds the squared derivative
+of the mean on the left. On the right the mean of the witnesses
+differs from that mean by the last minus the first term divided
+by $N$. Take a weakly converging subsequence of means. Continuous
+tests give \eqref{eq:transfer8} with $\rho=\mu$ at the limit, and
+approximation extends this to all Borel lists.
+Now \eqref{eq:replaceb8} gives $|b_Y(\mu)|^2\le(2m+20)a_Y(\mu)$.
+Remove any central atom, which changes neither quantity. The
+uniform torque criterion of v6, Section~16, gives positive length.
+Conversely that criterion and \eqref{eq:replaceb8} give the required
+property on a singleton. Finally take $\mathcal S=\mathcal K$
+and use Theorem~\ref{thm:multiplier8} for the contrapositive.
+\end{proof}
+
+In particular, if the terminal optimizer is unique after deleting
+the central pair, $C_*=0$ is equivalent to vanishing limiting
+multiplier value for that optimizer, and finite attainment at zero is
+equivalent to a positive terminal linear interval. In the absence of
+uniqueness, vanishing of the minimum in \eqref{eq:dualm8} need
+not give the hypothesis on a whole invariant set. The iteration
+distinguishes the two obstructions. A straight interval so obtained
+need not reach the threshold.
+
+\paragraph{A fixed finite budget necessary for the entire chord.}
+For the chord question there is an absolute budget for these
+multipliers. Suppose $(1-hn)\tau+h\nu$ attains the optimal value
+$p=1-kh$ for some $0<h\le1/(2k)$. Fix an arbitrary identity-center
+list $Y$, then apply a common output rotation on Bob's side only.
+The payoff as a homogeneous quadratic form on unit quaternions is
+represented by
+\[
+ \begin{pmatrix}
+ p-h a_Y(\nu)& h\,g_Y(\nu)^{\top}\\
+ h\,g_Y(\nu)& B_\perp
+ \end{pmatrix}.
+\]
+It is positive semidefinite since payoffs are nonnegative, and is
+bounded above by $pI$ by optimality. The two-by-two minor on the
+top coordinate and the direction of $g_Y(\nu)$ therefore gives
+\[
+            |g_Y(\nu)|^2\le (1/h-k)\,a_Y(\nu).
+\]
+In particular for the full chord, \eqref{eq:transfer8} must hold
+with $\rho=\nu$ and $m=k$. Since $k<.662$ and $n<1.318$,
+the single necessary test
+\[
+                      \min_{\mu\in\mathcal K} c_{.873}(\mu)=0
+\]
+follows by taking $\omega=k\nu$. A positive value in this finite
+budget test rules out the chord even if $C_*=0$.
+Equivalently, by joint minimization and finite-mixture minimax,
+for any $M>0$
+\[
+ \min_{\mu\in\mathcal K} c_M(\mu)=
+ \sup_{\lambda\ {\rm finite,\ continuous}}
+ \left\{\min_{\mu\in\mathcal K}\mathbb E_\lambda|g_Y(\mu)|^2
+              -M\delta_\lambda\right\}.
+\]
+Indeed the functions of $(\mu,\omega)$ are jointly convex and
+continuous for each continuous list, and the same finite-cover
+argument applies on their compact product. Thus a single
+approximate law with the displayed strict inequality, with its
+full uniform error charged, would suffice for a negative result.
+The test has not been evaluated here.

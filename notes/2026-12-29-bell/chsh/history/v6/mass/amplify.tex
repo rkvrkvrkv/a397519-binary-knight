@@ -1,0 +1,191 @@
+\section{Amplification near pure preparation}
+\label{sec:amplify}
+Use the spin-averaged generator $H$ and $U=1-|d|$ of the audit.
+Put $\epsilon_0=1-1/\sqrt2$. All lists in this comparison consist of
+qubit channels in the compact normal form below. It suffices to
+start with these by separate linearity and finite convex reduction.
+The comparison is an operator inequality simultaneously on every
+pair of labels.
+
+\begin{thm}\label{amp}
+Assume that the maximum $U$ across both lists lies in
+$(0,\epsilon_0)$. There is an amplified pair of lists with
+maximum $U=\epsilon_0$ and a number $t>0$ such that
+\[
+                        H(t)\succeq e^{4t} H(0).
+\]
+More precisely, for every intermediate time the derivative satisfies
+$\dot H\succeq4H$. If all $U$ are zero then $H\preceq0$.
+\end{thm}
+
+\begin{proof}
+Write an individual channel as $(du,M)$ with $u$ a unit translation
+direction and $d$ now its length. In proper singular frames the linear
+part has diagonal $(\sigma,\tau,\sigma\tau)$ with
+$1\ge\sigma\ge\tau\ge0$, and $u$ lies along the third output axis up
+to sign, with
+$d=\sqrt{(1-\sigma^2)(1-\tau^2)}$. This is the qubit normal form
+used in V. Keep frames and signs fixed and multiply $\sigma,\tau$
+by $e^t$ until the first translation reaches length $1/\sqrt2$.
+The new maps are channels. In diagonal frames the two Choi blocks
+have nonnegative diagonal and determinant zero since
+$(1\pm\sigma\tau)^2-d^2=(\sigma\pm\tau)^2$.
+At every time $\sigma^2,\tau^2\le1-d^2\le1/2$.
+With $P=uu^{\mathsf T} M$ and $A=M-P$ one has
+\[
+  \dot A=A,\qquad \dot P=2P,\qquad
+  \dot d=-r,\qquad
+  r=d\left(\frac{\sigma^2}{1-\sigma^2}
+               +\frac{\tau^2}{1-\tau^2}\right).
+\]
+Also $r\ge2(1-d)$ since $dr=1-d^2-(\sigma\tau)^2$
+and $\sigma\tau\le1-d$.
+
+It is enough to test the derivative inequality on maximally
+entangled input vectors. Indeed a scalar plus a real two-body Pauli
+correlation has a Bell eigenbasis up to local rotations, by proper
+signed singular value decomposition. There are no one-body terms
+after the spin average. For such an input with correlation matrix
+$C$ the test takes the form
+\[
+  4\langle H\rangle=\langle x,y\rangle-1
+     =\tfrac12\big(g_x+g_y-\|x-y\|^2\big),\quad
+  x=(du,M),\quad y=(d' u',M'),\quad
+  g_x=\|x\|^2-1=2\sigma^2\tau^2 .
+\]
+Here the second translation is rotated by $O$ and its linear part
+$N$ becomes $M'=O N C^{\mathsf T}$. Orthogonality preserves the
+formulas for lengths and derivatives. The matrix norm is Frobenius.
+Since $\dot g_x=4g_x$, we need
+\[
+  2\|\Delta x\|^2-\langle\Delta x,\Delta\dot x\rangle\ge0,
+  \qquad \Delta x=x-y .
+\]
+The left side is
+\begin{align*}
+ &\|\Delta A\|_{\rm F}^2+\langle \Delta P,\Delta A\rangle_{\rm F}
+ + (d-d')\big((2d+r)-(2d'+r')\big)\\
+ &\hspace{12mm}+\big(2dd'+(dr'+d'r)/2\big)|u-u'|^2 .
+\end{align*}
+The last coefficient is at least $d+d'$.
+
+\paragraph{Length terms.}
+Both $d$ and $2d+r$ are 1-Lipschitz as functions of
+$(\sigma,\tau)$ on this domain. The domain is convex because the
+geometric mean of the two nonnegative concave factors defining $d$
+is concave. For $s=\sigma^2, v=\tau^2$,
+\[
+ |\nabla d|^2=\frac{s(1-v)}{1-s}+\frac{v(1-s)}{1-v}
+       \le d^{-2}-1\le1 .
+\]
+The first inequality follows by multiplication by $d^2$,
+since the difference of the numerators is $sv(3-s-v)$.
+Moreover, differentiation gives
+\[
+ \nabla(2d+r)=
+ \left(\frac{s}{1-s}-\frac{v}{1-v}\right)
+ (-\partial_\sigma d,\partial_\tau d),
+\]
+with prefactor at most one in absolute value.
+Thus the third term is at least
+$-(\sigma-\sigma')^2-(\tau-\tau')^2$.
+
+\paragraph{Frame terms.}
+Set $E=\sigma\sigma'+\tau\tau'-\langle A,A'\rangle_{\rm F}$.
+Then
+\[
+ \|\Delta A\|_{\rm F}^2
+  =(\sigma-\sigma')^2+(\tau-\tau')^2+2E.
+\]
+Write $P=\sigma\tau\,u w^{\mathsf T}$ with $w$ a unit right
+null vector of $A$ (choose its sign accordingly). Use $w'$ similarly.
+We have
+\[
+ 2E\ge \frac{\tau}{\sigma'}|A'w|^2,\qquad
+ 2E\ge \frac{\tau'}{\sigma}|Aw'|^2 ,
+\]
+where a zero denominator gives a zero right side. To see the first,
+let $L,R$ be the orthogonal transition matrices of left and right
+singular frames of $A,A'$, with third right axes $w,w'$.
+For $a=(\sigma,\tau,0)$ and $a'=(\sigma',\tau',0)$,
+$\langle A,A'\rangle_{\rm F}=\sum a_i a'_j L_{ij}R_{ij}$.
+Use $2L_{ij}R_{ij}\le L_{ij}^2+R_{ij}^2$ and the rearrangement
+inequality for doubly stochastic matrices. In the $R$ sum raise
+$a_3$ to $\tau$. The maximal sorted pairing stays unchanged since
+$a'_3=0$. Hence $2E\ge\tau\sum_j a'_j R_{3j}^2$, which proves the
+claim. The second follows by exchange. Consequently
+\[
+  \sigma\tau |A'w| \le \sigma\sqrt{\tau\sigma'}\sqrt{2E}
+     \le \tfrac12\sqrt{2E}.
+\]
+The reversed bound holds too. As $u^{\mathsf T}A=0$ and
+$(u')^{\mathsf T}A'=0$, the mixed term is at least
+$-|u-u'|\sqrt{2E}$. The expression to be proved nonnegative
+is therefore at least
+\[
+ 2E-|u-u'|\sqrt{2E}+(d+d')|u-u'|^2\ge0 .
+\]
+Integrating the derivative of $e^{-4t}H(t)$ proves the assertion.
+At $U=0$ all linear parts vanish, proving the last case.
+\end{proof}
+
+\paragraph{Sharp cutoff for this flow.}
+To test the length bound take $M=\operatorname{diag}(\sigma,0,0)$
+with translation along the third axis, and compare it with a
+neighboring channel of this form in the same frames. Such comparison
+frames are obtained by choosing the second channel and Bell input.
+The quadratic coefficient in the distance test is
+$1-(\sigma^2/(1-\sigma^2))^2$, negative for $\sigma^2>1/2$.
+Thus the derivative test for this particular flow fails above the
+stated cutoff.
+
+\begin{cor}\label{massgrid}
+On any two fixed lists of at most $N$ labels the exact dual bound
+at a positive scalar $z$ can be certified with mass at most
+$4Nz/\epsilon_0$, whenever it is feasible.
+\end{cor}
+\begin{proof}
+Pad by repetition. Use V's finite dual, extreme decomposition, and
+spin averaging. Drop the zero-$U$ lists and amplify every list below
+the cutoff, dividing its coefficient by $e^{4t}$. The residual stays
+positive semidefinite. For each retained generator,
+$\sum_i D_{ii}\ge\epsilon_0/4$ since $4D_{ii}\ge\max(U_i,V_i)$.
+Trace the new certificate on each diagonal block and sum.
+\end{proof}
+
+\begin{thm}\label{growthimproved}
+For the unrestricted threshold $z=\beta_*$ and $0<h\le2\sqrt2-z$,
+\[
+                \mathcal F(z+h)\ge\tfrac12+h^{3/2}/49.
+\]
+\end{thm}
+\begin{proof}
+Suppose first $0<h\le1/125^2$ and take
+$N=1+\lceil1.14/\sqrt h\rceil$. Use independent shifted lattices,
+as in R's rounding theorem. With
+$\Delta=\pi/(2(N-1))$, each angle has uniform rounding error
+on $[-\Delta/2,\Delta/2]$. Intervals of length $(N-1)\Delta$
+meet at most $N$ rounding cells with a consistent half-open
+tie convention. Fold exterior representatives back by Pauli
+conjugations. This local preprocessing cannot increase
+extractability. The mean score is multiplied by
+$\operatorname{sinc}^2(\Delta/2)$. Since $z+h<2.074$ and
+$\operatorname{sinc}^2(x)\ge1-x^2/3$ here, some fixed rounding
+gives a finite-label strategy with score at least
+\[
+ z+h-\frac{2.074\pi^2}{48(N-1)^2}
+ \ge z+\left(1-\frac{2.074\pi^2}{48\cdot1.14^2}\right)h .
+\]
+The corollary at $z$ gives a positive mass bounded by
+$4Nz/\epsilon_0$. Divide the integrated overlap improvement by
+this mass. Since $N\sqrt h\le1.14+2/125$, the resulting coefficient
+of $h^{3/2}$ is at least
+\[
+ \frac{.2928\,(1-2.074(22/7)^2/(48\cdot1.14^2))}
+ {4(2.073)(1.14+2/125)}>1/49 .
+\]
+For larger $h$ the audited affine certificate with slope $k>.661$
+and zero-gain intercept less than $z+.00005588$ gives
+$\mathcal E-1/2\ge .661(1-.00005588\cdot125^2)h>h/49$.
+Here $h<1$. This proves the claim upon taking the infimum.
+\end{proof}

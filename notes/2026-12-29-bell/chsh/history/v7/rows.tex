@@ -1,0 +1,48 @@
+\subsection{Local equations for a putative common direction}
+The variation itself has a further necessary test that does not
+require knowing the minimizing channel law off its support.
+Let $(V,q)$ be any maximizing tangent pair, including a possibly
+infinite one satisfying \eqref{weighted7}. Use the original,
+unfolded angles. On all rows away from the endpoints and the
+center we have, as locally finite scalar measures,
+\[
+   \int_b\tr(\partial_a W(a,b)\,dV(a,b))=0,\qquad
+   \int_b\tr(W(a,b)\,dV(a,b))\ge0 .
+\]
+The column equations also hold. More strongly the two coefficients
+of $\cos a,\sin a$ in the row score have conditional means
+proportional to $(\cos a,\sin a)$ with a nonnegative multiplier.
+
+Indeed change the row angle on a set bounded away from these
+three special labels by a small signed constant, leaving its
+density unchanged, and push the corresponding price along with
+it. This preserves \eqref{weighted7}. Any frozen test pulls back
+to a frozen test on the old labels. In its $B_X$ the only change
+is the score increment times $k_0-\kappa b_X\ge k(1)>0$.
+A strictly positive total increment is impossible by maximality.
+Taking both first and second derivatives on every such set proves
+the assertions, since $\partial_a^2 W=-W$. This argument works
+even if labels coalesce.
+
+There is also a local channel equation at an unpriced tangent
+optimum. By Theorem~\ref{th:transport} its input is finite.
+For each fixed optimal rigid law, almost every draw attains
+$B_X(V,0)=-u_c$ by contact and approximation by frozen lists.
+Holding the boundary data fixed, it maximizes overlap over the
+interior responses. For example, on Alice write $C_{ab}$ for
+the conditional correlation matrix in axis order and $N_b$
+for Bob's linear map before absorption of $O$. On almost every
+interior noncentral row the Alice map $(d_a,M_a)$ must maximize
+the linear functional
+\[
+  (d,M)\longmapsto
+  d^{\mathsf T}\mathbb E[O d_B(b)\mid a]
+  +\tr\!\left(M^{\mathsf T}\mathbb E[O N_b C_{ab}^{\mathsf T}\mid a]\right)
+\]
+over qubit channels. Otherwise replacement on a positive-measure
+subset by one of countably many dense channels improves the
+overlap. The two equations use the same conditional state.
+Together with the endpoint equations of Section~\ref{sec:price-normal}
+they allow a candidate to be rejected before attempting the
+global inequalities. Solving the local equations alone does not
+guarantee those inequalities.

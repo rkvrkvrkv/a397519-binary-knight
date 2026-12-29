@@ -1,0 +1,251 @@
+\newcommand{\shortname}{Local singlet extraction from CHSH}
+\newcommand{\longname}{Finite dual mass and linear growth\\[3pt]at the CHSH extraction threshold}
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,longtable,array,calc,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}\shortname}
+\fancyhead[R]{\small\color{soft}Research draft 6 \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Kirill Romashov, working draft prepared with ChatGPT},pdftitle={\shortname}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy}\longname\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Working paper prepared with ChatGPT for independent verification}
+\end{center}
+
+\begin{abstract}
+We consider deterministic local extraction of one maximally entangled
+qubit pair from a single copy without communication. At the true
+CHSH threshold $z$, we construct a common dual measure of finite
+total mass on Borel responses for the entire angle square.
+The mass bound is independent of the number and spacing of local
+labels. Hence the optimal guaranteed overlap has a strictly positive
+right derivative at $z$. Its value is the reciprocal of the minimum
+dual mass. Two separate computer-assisted arguments give
+\[
+ \boxed{2.07261202678387644<z\le
+  2\sqrt2-\frac{2500000}{3307903}<2.07266131178251.}
+\]
+We bound the required angle support, rule out two families of
+extraction maps, and characterize the terminal derivative by
+an attained ratio. Trivial overlap at score at least $2.07154$
+requires both local ranks to be at least six. For a central qubit
+and a single scalar flag on each side we find the exact, strictly
+convex extraction curve. We resolve a displacement-constrained problem on a range of budgets, prove strict separation of two versions of that problem, and give a lower bound on the variance of a channel parameter in every finite threshold certificate. We also identify the unique maximizing state and prices at one end of the constrained dual problem. The exact numerical threshold and existence of a
+finite optimal support remain open.
+\end{abstract}
+
+\paragraph{Model.}
+For two binary observables on each side set
+$W=A_0\otimes(B_0+B_1)+A_1\otimes(B_0-B_1)$ and
+$\beta=\tr(\rho W)$. Let $\mathcal E$ be the supremal output
+overlap with a fixed maximally entangled projector $T$ under a pair
+of local trace-preserving quantum channels, with no postselection
+or additional shared entangled state. A fixed local unitary converts
+the target to the singlet. We use overlap, without a square root.
+In the tensor-product model, allowing all dimensions, set
+\[
+ \mathcal F(v)=\inf_{\beta\ge v}\mathcal E,\qquad
+ z=\beta_*=\sup\{v\in[2,2\sqrt2]:\mathcal F(v)=1/2\}.
+\]
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Source & Lower rounded down & Upper rounded up & Width\\
+\midrule
+V, version 4 & 2.07260568944824 & 2.07266445327026 & $5.8764\,10^{-5}$\\
+A4, its audit & 2.07260857264240 & 2.07266445212790 & $5.5879\,10^{-5}$\\
+Versions 5 and 5.1 & 2.07261202678387 & 2.07266431161828 & $5.2285\,10^{-5}$\\
+Version 6 & 2.07261202678387 & 2.07266131178251 & $4.9285\,10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Widths are approximate. With $k=.66158060$ and
+$L_*=2.07261202678387644$, the full vertical bracket is
+\[
+ \max(1/2,1-kt)\le\mathcal F(v)\le
+ \max\big(1/2,1-t/[2(2\sqrt2-L_*)]\big),\qquad t=2\sqrt2-v .
+\]
+The right bound follows by mixing the lower example with the ideal
+pair using a shared classical label. The maximum separation is below
+$.000032604$. The affine certificate has slope $k$ at its upper intercept.
+Our guaranteed slope at the true threshold is smaller and follows
+from a separate argument.
+
+\paragraph{Scope.}
+This earlier revision retains the earlier estimates for comparison.
+The finite-mass proof is independent of the improved numerical endpoints.
+The new results start at Section~\ref{sec:quaternion}. The exact arithmetic for the two endpoints is
+reproducible offline. The analytic proofs have not been formally
+verified or externally refereed.
+
+\input{literature}
+\section{Setup and the audit of version 4}
+\label{review}
+Write R for the version 3 rotations paper, V for
+\emph{Joint blocks and optimal channels for the CHSH extraction threshold}
+and A4 for \emph{CHSH-Audit-v4.pdf}. Selected earlier proofs appear in the history directory. The notation A in inherited formulas
+denotes the audit of version 3.
+
+\paragraph{Reduction.}
+We use the local reflection dilation, Jordan decomposition and
+rounding theorem of R, and the compact formulation in V, Section 4.
+Each angle $a$ lies in $[0,\pi/2]$. In qubit coordinates take
+the two observables $\cos a\,X\pm\sin a\,Z$, so that
+\[
+ W(a,b)=2(\cos a\cos b\,XX+\cos a\sin b\,XZ+
+             \sin a\cos b\,ZX-\sin a\sin b\,ZZ).
+\]
+Here juxtaposed Pauli symbols mean tensor products. In axis order
+$X,Z,Y$ take $O=2^{-1/2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)
+\oplus1$ and $4T=I+YY+(XX+XZ+ZX-ZZ)/\sqrt2$.
+The reduction is local. Multiplicity systems may be discarded, and
+endpoint characters embedded as eigenstates. Every finite positive
+block array of total trace one is itself realizable with local
+classical labels. A channel can use its own label only.
+
+For channels with Bloch data $x=(d,M),y=(d',N)$, write
+$K=(\Lambda^*\otimes\Gamma^*)(T)$. The generator $H$ averages
+$K-I/2$ with its simultaneous spin flip. The flip conjugates
+each map at input and output by $A\mapsto Y A^{\mathsf T}Y$,
+changing $d$ to $-d$ and retaining $M$. Complete positivity is
+preserved by conjugation of Kraus operators and unitary changes.
+On a pair of input systems the simultaneous spin flip is unitary
+conjugation of the full transpose. It fixes $W$, preserves positive
+states and removes the one-body terms upon averaging. Thus
+\[
+ 4H=(d^{\mathsf T}O d'-1)I+
+       \sum_{j,k}(M^{\mathsf T}O N)_{jk}\sigma_j\otimes\sigma_k,
+ \quad D=-\tr H/4=(1-d^{\mathsf T}O d')/4 .
+\]
+The spin-averaged tests on a state equal the original tests on its
+spin average. This is why the optimum CHSH score under the overlap
+cap $1/2$ is the same using either set of tests.
+Put $U=1-|d|$, $V'=1-|d'|$ (also denoted $V_j$ at a Bob label).
+Then $4D\ge\max(U,V')$. The normal form for extreme qubit maps is
+that of Ruskai, Szarek and Werner, \emph{An Analysis of Completely-Positive
+Trace-Preserving Maps on $2\times2$ Matrices},
+\href{https://arxiv.org/abs/quant-ph/0101003}{quant-ph/0101003},
+Eq.~(17), with signs absorbed in proper frames. In particular
+$\|M\|_{\rm F}^2\le2U+U^2$.
+
+For context, a positive matrix measure on the angle square has
+trace mass one. It is feasible if every pair of Borel channel
+fields has overlap at most $1/2$. One can equivalently test
+continuous fields, by $L^1$ approximation on the trace marginals
+followed by projection onto the convex Choi set. Compactness
+then gives an optimizer. Its score is $z$ by the rounding theorem.
+In particular one can round via local random shifts and forget the
+original labels, so the supremum of feasible finite scores is $z$.
+Even a sequence with gain tending to zero suffices in this argument.
+Round first at a fixed mesh, then use compactness on bounded-size
+lists to take the zero-gain limit before refining the mesh.
+
+\subsection{Attempts to falsify the audit}
+\paragraph{Pages 2--5.}
+The 61 components of A4 give score
+$2.072608572642402028796\ldots$. Changing only the two measurement
+angles as specified there gives $2.072607753255621318158\ldots$.
+The common-frame sign is $v-u'$ for transfer of the opposite
+center and $v+u'$ for the current one. Reversing this sign loses the
+cancellation. On page 4 the term called the full plane subtraction
+is conservative. The ordinary squared Frobenius norm is twice the
+squared plane norm. Thus the available term in V, equation (1),
+is $4b\|u'\|_p^2$, which covers the $2b\|u'\|_p^2$ used there.
+The last-column budget is separate. In the mixed comparison one
+must keep the actual large $x$ while minimizing over the small one.
+Fixing it at $x_0$ too early fails by more than $.00071$.
+Both arithmetic paths use the sharper comparison, test the
+unsquared sign before the squared radical, and pass on 408 binary
+and 516 ternary leaves. The upper calculation at $k=.661583349$
+passes on 600 signed patch pairs, with 12,786 matrix rectangles
+and 834 and 846 scalar leaves for the respective signs.
+The test logs include the failed crude margin. Numerical attacks
+are supplemental.
+
+\paragraph{Page 6.}
+The two-body expectation is bounded by the nuclear norm, then by
+$\|M\|_{\rm F}\|N\|_{\rm F}$ in $4H$. The channel bound extends by
+concavity of $\sqrt{2U+U^2}$ and of $1-|d|$.
+Consequently $\lambda_{\max}(H)\le(U^2+(V')^2)/4\le2D$ and
+$\|H\|_{\rm op}\le10D$ by trace. Dropping low-activity lists in the
+sense $U,V'<h/(3z)$ costs at most $4h/11$, using
+$4D\ge U+V'-UV'$. Sine interpolation costs less than $h/5$ on
+the grid of A4 and applies to the whole residual. The retained
+mass is at most $12Nz^2/h$, $N\le5/\sqrt h$. This confirms
+$\mathcal F(z+h)\ge1/2+h^{5/2}/600$.
+
+\paragraph{Pages 7--9.}
+The reweighting by $d_*=\sum 2^{-i-j}D_{ij}$ on a countable dense
+set is valid. For each fixed pair $D_{ij}/d_*$ extended by zero
+is lower semicontinuous. The positive part of every scalar test of
+$H_{ij}/d_*$ tends to zero at $d_*=0$ by the quadratic bound above.
+Thus extension by zero is upper semicontinuous for that test.
+These are the required opposite directions for weak convergence.
+The shifted $L^2$ fields on the positive set have squared norms
+at most $44z$ by the trace inequalities. On the trace sublevel
+the integrated two-body term is separately weakly continuous
+and $-\int D$ is upper semicontinuous. Choosing the two sides
+successively avoids joint weak continuity. The Borel version
+argument below also explains why angle-dependent null sets cause
+no loss. The probe restriction in A4 has positive mass at most
+$8z$. Only the restricted distribution obeys the quoted normalized
+displacement tests directly. The new finite construction below
+makes the entire certificate normalizable.
+
+\input{mass/amplify}
+\input{finite}
+\input{slopes}
+\input{support/graphs}
+\input{support/criteria}
+\input{cubature}
+\input{bracket/anisotropic}
+\input{upper/bound}
+\input{conclusion}
+\input{supportnew/bands}
+\input{five/six}
+\input{supportnew/critical}
+\input{supportnew/formats}
+\input{supportnew/flat}
+\input{boundnew/diagonal}
+\input{free/free}
+\input{massnew/terminal}
+\input{massnew/oneflag}
+\input{quaternion/verified}
+\input{qmass/rigid}
+\input{grow/dispersion}
+\input{grow/across}
+\input{qprobe/obstruction}
+\input{qsupport/variation}
+\input{qsupport/states}
+\input{qsupport/separation}
+\input{qmass/localize}
+\input{outlook6}
+\input{references}
+\end{document}

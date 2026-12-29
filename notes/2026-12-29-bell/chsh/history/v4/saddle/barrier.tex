@@ -1,0 +1,252 @@
+\section{A displacement required at an optimal contact}
+\label{sec:barrier}
+
+An auxiliary state with a score above the universal upper bound can
+rule out proposed contact sets for other states. We use $R=1/\sqrt2$,
+$c=1-R$ and the orthogonal correlation matrix $O$ of the target $T$
+in the order $X,Z,Y$. Its plane block is $L_{jk}=R(-1)^{jk}$.
+Use a finite list on each side containing the four flags, the center
+and a pair of intermediate labels of angles $a,\pi/2-a$ as in
+the audit of version 3. Additional labels are arbitrary.
+Set $h=\tan(a/2)$. A contact for a state of extractability $1/2$
+is a product of local channel lists attaining $1/2$.
+
+Let $N_{P,j}$ denote the Bloch linear part on intermediate
+label $j$ on side $P=A,B$. Let $B_P$ be the $3$-by-$2$ array
+with column $\bar j=1-j$ given by $N_{P,j}e_{\bar j}$.
+Put $Y_{P,j}=N_{P,j}e_y$ and
+\[
+ \mathcal D=\frac R2\|B_A-O B_B L\|_{\rm F}^2
+       +\frac14\sum_{j,k=0}^1\|Y_{A,j}-O Y_{B,k}\|^2 .
+\]
+In particular, identical diagonal coefficients on both parties and
+both reflected labels in their respective local axis orders give
+$\mathcal D=0$. Let $U_P=1-\|d_{P}\|$, where $d_{P}$ is
+the central channel's Bloch translation.
+
+\begin{thm}
+Suppose a block-diagonal state of extractability $1/2$ is a
+local maximum of the CHSH score among \emph{all} block-diagonal
+states of extractability $1/2$ with the fixed measurement lists.
+For each available pair of complementary angles with
+$.0787\le h\le .1172$, there is a contact satisfying
+\[
+ \max(U_A,U_B)\ge 1/2,\qquad \mathcal D>.005 .
+\]
+For $.085\le h\le .1112$ one can require $\mathcal D>.015$.
+More strongly, given $r_*$ such pairs there is a \emph{single}
+probability distribution on at most $r_*+1$ contacts, all
+satisfying $\max(U_A,U_B)\ge1/2$, for which the stated strict
+bounds hold on the expected displacements of all pairs
+simultaneously. The individual contacts may differ.
+\end{thm}
+
+\paragraph{Perturbation of the state.}
+Use the universal upper bound $2.07266445327026$ of Section~\ref{upper-tilt}.
+For each indicated $h$, we construct a state $\tau$ on the same
+labels of score $\beta_\tau>2.0726645$. Write $F_\tau$ for its
+overlap under a fixed list in the compact closure of products of
+local extreme lists. It suffices to optimize on this closure,
+by linearity in each channel. For constants $b,g,\eta>0$ with
+$\eta/g$ above the claimed displacement, let $I_*$ indicate
+$\max(U_A,U_B)\ge1/2$. We prove
+\begin{align}
+ (1+b)(4F_\tau-2)
+ &\le I_*\frac g2\mathcal D
+  -\frac{\eta}{2}\sum_{P=A,B} Z(U_P),\label{eq:probe}\\
+ Z(U)&=U\quad (U<1/2),\qquad Z(U)=1\quad (U\ge1/2).
+ \nonumber
+\end{align}
+Take one test state $\tau_i$ for each of the $r_*$ pairs, choosing
+a row with the stronger displacement bound whenever applicable.
+On contacts in the above compact closure satisfying $I_*=1$,
+consider the vector with entries
+\[
+ v_i=(g_i\mathcal D_i-\eta_i)/(1+b_i).
+\]
+We claim the convex hull of these vectors meets the nonnegative
+orthant. Otherwise strict separation of a compact convex set
+from this closed cone gives numbers $p_i\ge0$ summing to one
+such that $\sum_i p_i v_i<0$ on all these contacts. If there are
+none, choose arbitrary probabilities. The crucial point is that
+$I_*$ depends only on the common central channels. By
+\eqref{eq:probe}, the state $\sum_i p_i\tau_i$ has overlap
+strictly below $1/2$ at each contact with $I_*=1$, hence also
+in an open neighborhood of each. On the open set $I_*=0$
+its overlap is at most $1/2$. Outside the union of these open
+sets the original state's overlap is uniformly below $1/2$
+by compactness. Adding a sufficiently small positive fraction
+of the mixture therefore preserves extractability $1/2$ and
+increases the score, a contradiction. Carath\'eodory's theorem
+now gives a common distribution with
+$\mathbb E\mathcal D_i\ge\eta_i/g_i$ for every $i$.
+The data make the latter ratios strictly greater than the
+asserted constants. In particular every indicated pair has
+some individual contact satisfying its strict bound.
+
+\paragraph{Dual consequence.}
+Let $\bar K$ be an average of pullbacks of $T$ over extreme
+product lists, with $\bar K-\frac12 I\succeq \lambda(W-z I)$
+on every pair of labels. Assume $\lambda>0$ and $z<\beta_\tau$.
+For any list the central target pair has $4F_T-2\le U_A^2+U_B^2$
+by the Frobenius estimate of R, the version 3 paper on rotations.
+Since $Z(U)\ge U^2$, averaging \eqref{eq:probe} and testing
+the two states gives
+\[
+ \mathbb E[I_*\mathcal D]\ \ge\
+ \frac{8\lambda}{g}\left[
+ (1+b)(\beta_\tau-z)+\frac\eta2(2\sqrt2-z)\right].
+\]
+This holds for every decomposition into extreme lists.
+The displacement must be evaluated before averaging the channels.
+
+\paragraph{Five test states.}
+Use just the first pair of angles of the state in the audit,
+with $m_1=m$, $r_1=r$, $n_1=n$, and no second row.
+Thus $g=mn$, $q=1-p-m(1+r+n)$ and the total mass before
+normalization is $1+b$. All data below are exact. Here $w$ is
+the flag-to-intermediate input angle. The measurement angle $a$
+may vary over each whole interval.
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{c|rrrrrrr}
+$h$ interval&$p$&$b$&$m$&$\tan(w/2)$&$r$&$n$&$\eta$\\\hline
+$[.0787,.0909]$&.5541153869&.0913279583&.1368245027&.065299483&.1287870193&.10&.00007000\\
+$[.085,.099]$&.55399044&.0901881268&.1391774492&.07424751&.1496183987&.1175&.00024693\\
+$[.0914,.1077]$&.5595844932&.089132904&.1353437751&.0836067669&.1735280113&.135&.00027589\\
+$[.1024,.1112]$&.5655344559&.0879512838&.1303143528&.09340696&.2015204042&.155&.0003050\\
+$[.11,.1172]$&.5658030372&.0879078&.1300515663&.0944150477&.204797783&.1575&.00010243
+\end{tabular}
+\end{center}
+The score is
+\[
+ \beta_\tau=\frac2{1+b}\left[\sqrt2 b+p+q+
+ m\left(\cos(a-w)+r(\cos a+\sin a)+n\cos(2a)\right)\right].
+\]
+This is concave in $a$ in the first octant. Rational half-angle
+formulas suffice at both endpoints. All five states attain overlap
+above $.501$ under the explicit tilted channels of Section 6 of R
+at $x=1$.
+
+\paragraph{Proof of \eqref{eq:probe}.}
+Use the ordered scalar reduction of R with $U=u^2$ for the center
+on the same side as the intermediate maps. Use $x$ for the opposite
+flag contrast, $y,z'$ for its two Hadamard-transformed lengths, with
+$y^2+(z')^2=2x^2$. As the intermediate label $j$ varies these two
+lengths interchange. Suppress the order and $j$ on the padded lengths
+$s,t$ of the two plane columns. Set
+\[
+ G=\sqrt{1-x^2},\quad C=R\cos w,\quad D=R\sin w,\quad S=s+t+st .
+\]
+The singular value and translation formulas used in R are preserved
+on taking limits of extreme channels.
+
+Keep the difference squares of R's joint row unaltered. Their
+total contribution is exactly $g\mathcal D/2$. The remaining term
+is at most the order and label average of
+$-g(cs^2+(1+R)t^2)$. If both $U$ are below $1/2$ use instead
+the crude bound $gR(s^2+t^2)$ and no difference squares.
+Write $\alpha,\gamma$ for $(c,1+R)$ in the former case and
+$(-R,-R)$ in the latter. Use $d=.47$ and $.90$, respectively.
+
+For $v=\min(1,\sqrt2 u_{\rm opposite})$ use
+\[
+ vS\le S-d+\frac{[2d-S]_+^2}{4d}+dv^2 .
+\]
+Exchange the $v^2$ and opposite central translation terms between
+orders in the mean, using a common $d$ on both sides. Apart from
+the possible difference squares the excess is therefore bounded
+by the mean of
+\begin{align*}
+ &2bU^2-pcx^2+q((1-U)G+\mathcal R-1)
+   +mr(d\min(1,2U)-U)\\
+ &\quad +m\left(G\sqrt{(1-s^2)(1-t^2)}+Cys+Dz't-1
+   +r\left(S-d+\frac{[2d-S]_+^2}{4d}\right)
+   -n(\alpha s^2+\gamma t^2)\right),
+\end{align*}
+where either $\mathcal R=ux$ or $\mathcal R=(y+z')/2$ is valid.
+
+\paragraph{Low order.}
+For $U<1/2$ take $\mathcal R=ux$. The positive-part expression
+$S-d+[2d-S]_+^2/(4d)$ is at most $(1+1/d)(s^2+t^2)/2$.
+Bound the radical by $1-(s^2+t^2)/2$, complete squares separately
+in $s,t$ and average over $j$. The result is at most
+$-A x^2+qxu-Bu^2$, with
+\[
+ a_\xi=\frac{1-r(1+1/d)}2+n\xi,\quad
+ A=pc+q/4-\frac m4\left(\frac{C^2}{a_\alpha}+
+ \frac{D^2}{a_\gamma}\right),\quad B=q-b-mr(2d-1).
+\]
+The checks $a_\alpha,a_\gamma,A,B>0$, $4A(B-\eta)>q^2$
+prove the required upper bound $-\eta U$.
+
+\paragraph{High order.}
+For $U\ge1/2$ take $\mathcal R=(y+z')/2$.
+The $U$ dependence is convex, hence evaluating at $1$ and adding
+$[mr+qG-3b]_+/2$ bounds both endpoint choices.
+On a cell $x\in[l,z]$ take any reference $s_0,t_0\in[0,1]$.
+As in R, subtract the mean-zero term
+$m(Cs_0-Dt_0)(y-z')/2$. Cauchy--Schwarz and
+$\sqrt{a^2+b'^2}\le a+b'^2/(2a)$ for $a>0$ give
+\[
+ q\mathcal R+m(Cys+Dz't)
+ \ \le_{\rm av}\ 
+ z(q+m(Cs+Dt))+
+ \frac{zm^2}{2q}\big(C(s-s_0)-D(t-t_0)\big)^2 .
+\]
+Here the inequality is after averaging over $j$ on both sides.
+
+Choose $H>0$, $K\ge0$ with $HK\ge1-l^2$. The radical is at most
+$[H(1-s^2)+K(1-t^2)]/2$. Put $e=[2d-s_0-t_0]_+$,
+$\Delta=(s-s_0,t-t_0)$,
+$L_0=r/d$ for $e=0$ and $L_0=5r/(4d)$ otherwise.
+Then
+\[
+ \frac r{4d}[2d-S]_+^2\le \frac{5re^2}{4d}+
+ \tfrac12 L_0\|\Delta\|^2
+\]
+by $[2d-S]_+\le e+\sqrt2\|\Delta\|$ and Young's inequality.
+Define
+\[
+ f(s,t)=z(Cs+Dt)+r(S-1)-1+
+ \tfrac12[H(1-s^2)+K(1-t^2)]-n(cs^2+(1+R)t^2).
+\]
+The negative Hessian after the two quadratic corrections is
+\[
+ M=\begin{pmatrix}H+2cn-L_0&-r\\-r&K+2(1+R)n-L_0\end{pmatrix}
+       -\frac{zm}{q}\binom{C}{-D}(C,-D).
+\]
+The certificate checks $M\succ0$ and, with $f_0,\nabla f_0$
+evaluated at the reference,
+\begin{align*}
+ 2b-pcl^2+q(z-1)+\tfrac12[mr+q\sqrt{1-l^2}-3b]_+
+ +m\left[f_0+\frac{5re^2}{4d}
+ +\tfrac12\nabla f_0^{\mathsf T} M^{-1}\nabla f_0\right]<-\eta .
+\end{align*}
+This completes the high-order bound by completing squares.
+The program \texttt{final\_probe.py} proposes rational references using
+floating point and verifies the inequalities by fractions. It
+rounds $C,D$ upwards in the original positive terms before
+balancing, rounds $c,1+R$ downwards in the signed penalties, and
+rounds the remaining radical upwards. No sign decision depends on
+the quality of the proposed references.
+
+\paragraph{Obstruction to a direct continuation of the proof.}
+Suppose the audited proof or R is varied within its original
+two-row scheme, keeping the strict slack in the small and mixed
+cases, the flag and matrix costs and the final monotonicity in
+$U$. Allow the last scalar bound to be nonpositive, including
+equality at candidate contacts. At a contact the two small
+orders force $x=0$ and $U=0$ on both sides by the strict quadratic
+bounds. A mixed contact is excluded. In two large orders equality
+forces $x_A=x_B$ and $M_A=OM_BO$ by the strict flag and central
+cost inequalities. In the audit, equal clipped variables also
+force equal original variables for equality in the flag subtraction.
+The reference differences vanish. Any nonzero transverse or
+$Y$ discrepancy now makes the Young split strict because its
+error coefficient is $1+\epsilon$ with $\epsilon>0$. Therefore
+$\mathcal D=0$ at every large contact in the closure of the
+extreme lists. The theorem rules out optimality in the unrestricted
+problem anywhere in the indicated angle range under these hypotheses.
+Matching the two bounds requires a new equality mechanism. This
+conclusion does not exclude other states of local dimension fourteen.

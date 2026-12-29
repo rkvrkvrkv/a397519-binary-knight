@@ -1,0 +1,78 @@
+\section{The initial slope and an exact penalty}
+Let $g(\rho)=\mathcal E(\rho)-1/2$ in the block model, using
+the supremum over Borel channel lists on matrix measures. Put
+$T_*=2\sqrt2$. Write $\mathfrak m$ for the least total mass
+of an all-angle certificate at $z$.
+
+\begin{thm}\label{slope}
+The least mass is attained. The following identities hold:
+\[
+  0<10^{-8}\le\frac1{\mathfrak m}
+    =\mathcal F'_+(z)
+    =\inf_{0<h\le T_*-z}\frac{\mathcal F(z+h)-1/2}{h}
+    \le\frac1{2(T_*-z)} .
+\]
+For every $M\ge\mathfrak m$,
+\[
+ z=\max_\rho \{\langle W,\rho\rangle-Mg(\rho)\}
+\]
+over all positive matrix measures of trace mass one. For
+$M>\mathfrak m$ every maximizer is feasible for the original
+threshold and has score $z$.
+\end{thm}
+\begin{proof}
+Shared classical flags give convexity of $\mathcal F$, by mixing
+arbitrarily close approximants whose local direct-sum labels are
+accessible to both parties. The function is nondecreasing. By
+interior continuity $\mathcal F(z)=1/2$. Convexity identifies the
+right derivative with the infimum in the formula. Its upper bound
+follows by using $\mathcal F(T_*)\le1$ and its lower bound follows
+from Theorem~\ref{main}. Write $c$ for this derivative. Every
+positive mass $M$ in an exact certificate gives $c\ge1/M$.
+Zero mass is impossible by testing the ideal angle pair.
+
+Conversely, on any finite grid, for every block state one has
+$\beta-z\le c^{-1}g(\rho)$. In using this inequality take spin-invariant
+states or replace $\rho$ by its spin average, retaining $\beta$.
+Thus for all block states $\beta-z$ is at most $c^{-1}$ times
+the largest \emph{spin-averaged} gain. Minimax between a state and
+the convex hull of these generator arrays gives a single ensemble of
+mass $c^{-1}$ on that grid. Indeed the minimum over states of the
+largest expected residual is nonnegative, so a mixture has all
+blocks positive semidefinite. The finite-mass extension above now
+gives a certificate of that mass everywhere. This proves attainment
+and the identity. Integrating a minimum-mass certificate against
+any block measure gives the penalty inequality. The maximizing
+feasible measure of V attains it, and excess mass strictly penalizes
+every positive gain.
+\end{proof}
+
+\paragraph{Exactness on finite grids.}
+For a pair of finite lists, the argument of Theorem~\ref{main}
+works with $z$ replaced by their own feasible maximum $b_0$.
+Use separate marginal floors, two trees and the same estimates.
+For unequal list sizes $m,n$ the preliminary mass bound uses
+$\max(m,n)$ trace pairs covering every index. Take
+$\epsilon<1/[100(m+n)]$ so that
+$\lambda\le2\sqrt2/(1-(m+n)\epsilon)<3$.
+Thus the same penalty $M=10^8$ gives the exact feasible maximum
+on every grid. For $M>10^8$, even an approximate optimizer with
+penalized objective at least $b_0-\eta$ satisfies
+$g(\rho)\le\eta/(M-10^8)$. This is independent of the number and
+spacing of labels.
+
+\paragraph{Algebraic approximants with an error bound.}
+Let $b_{mn}$ optimize also the $m,n$ angles. It is attained by
+compactness and real algebraic by quantifier elimination on the
+unit arcs, states, and channel Choi matrices. The penalty result
+permits replacing the universal zero-gain constraint by the same
+fixed game for all sizes. If $N\ge2$ then
+\[
+ b_{NN}\le z\le \frac{b_{NN}}{\operatorname{sinc}^2(\pi/[4(N-1)])}.
+\]
+Indeed, round a maximizing measure using the two independent shifted
+lattices in Theorem~\ref{growthimproved}. An average score is bounded
+by the maximum finite score. The bound also follows by rounding
+arbitrarily close feasible finite strategies. Equality $b_{NN}=z$
+for some $N$ is equivalent to existence of a finite primal optimum.
+This geometric estimate alone cannot decide finite termination.

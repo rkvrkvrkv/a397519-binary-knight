@@ -1,0 +1,91 @@
+\section{Randomized and deterministic extraction on the same state}
+\label{sec:qseparation}
+Although the two worst-case values coincide in the first range
+of the quaternion note, the optimizing states need not coincide.
+For an individual state use brackets for the best value at a
+fixed cost, as in Section~\ref{sec:qstates}.
+
+\begin{thm}\label{thm:qsep}
+For every $0<u<1$ and $2\le v<2Q$ there is a labelled state
+of score $v$ for which
+\[
+ D_u[\rho]=B_u(v),\qquad
+ G_u[\rho]\ge B_u(v)+
+ \frac{2Q-v}{2Q-2}\,\frac{u(1-u)}{4096}.
+\]
+In particular for $0<u\le7820000/29062881$ this gives deterministic
+minimizers which do not minimize the randomized value.
+\end{thm}
+
+\begin{proof}
+Put $R=1/Q$ and $c=1-R$. Begin with the four equally weighted
+endpoint blocks of the quaternion note. In block $(0,0)$ add
+\[
+ -\delta\big(|++\rangle\langle--|+|--\rangle\langle++|\big),
+ \qquad \delta=cu/256,
+\]
+where $|\pm\rangle=(|0\rangle\pm|1\rangle)/\sqrt2$.
+The eigenvalues on the marked subspace are $1/2\pm\delta$.
+The score remains two.
+
+Consider an endpoint channel of squared shift $|d|^2\le u$,
+with marked column $m$, and put
+\[
+ s=1-|d|^2-|m|^2,\qquad e=s+u-|d|^2.
+\]
+In the marked basis its off-diagonal image $J$ satisfies
+\begin{equation}\label{qoff}
+                         \|J\|_1^2\le 32 e/u .
+\end{equation}
+Indeed let $\psi_\pm$ be the two orthogonal unit Stinespring
+outputs. The smaller output eigenvalues satisfy
+$\eta_\pm=(1-|d\pm m|)/2$ and $\eta_++\eta_-\le s$.
+Replace each vector by its leading Schmidt term
+$\sqrt{1-\eta_\pm}\,x_\pm\otimes y_\pm$ at norm cost
+$\sqrt{\eta_\pm}$. If $|d|^2<u/2$ or $s>\sqrt u/4$,
+contractivity of partial trace in trace norm gives
+$\|J\|_1\le1$ and suffices. Otherwise
+\[
+ |\langle x_+,x_-\rangle|\ge |d|-\eta_+-\eta_-\ge\sqrt u/3 .
+\]
+This follows since the length of the mean of two pure qubit
+Bloch vectors equals the modulus of their inner product, and
+the replacements change that mean by at most $\eta_++\eta_-$.
+In the cross outer product the trace norm cost is at most
+$\sqrt{\eta_+}+\sqrt{\eta_-}\le\sqrt{2s}$ by telescoping.
+The original cross product has trace zero. Thus the trace norm
+of the partial trace of the leading cross term is at most
+$3\sqrt{2s/u}$ by dividing its absolute trace by
+$|\langle x_+,x_-\rangle|$. Adding back the error proves
+\eqref{qoff}.
+
+For the unperturbed endpoint mixture the square identity on
+page 7 of the quaternion note bounds the deficit in $4F-1$
+below $R+cu$ by at least $(c/4)\sum e$, the sum over four
+local channels. In fact the shift slack contributes
+$(c/4)\sum(u-|d|^2)$ and the column slack contributes
+$(R/4)\sum s$. The perturbation can add to $4F-1$ at most
+\[
+  2\delta\|J_A\|_1\|J_B\|_1
+      \le (32\delta/u)\sum e .
+\]
+This uses the block mass $1/4$, the unit operator norm of
+the target and \eqref{qoff}. Hence the deterministic endpoint
+value has not increased. It is attained by the common-shift
+measure-and-prepare responses of Section~\ref{sec:qstates},
+which ignore the coherence.
+
+At zero cost instead take identity on both label-zero qubits
+and marked dephasing on the others. The old endpoint value was
+$(1+R)/4$. The coherence now increases it by
+$\delta(1+R)/8$, since
+$\langle++|4T|--\rangle=-(1+R)$.
+Use this strategy with probability $1-u$, otherwise prepare
+matching pure outputs on the endpoints. The resulting gain
+over the deterministic value is
+$(1-u)\delta(1+R)/8=u(1-u)/4096$.
+Finally mix in the ideal block with probability
+$(v-2)/(2Q-2)$ and use identity at both centers in every branch.
+The two parts are locally distinguished, so their deterministic
+values add with exactly these weights.
+\end{proof}

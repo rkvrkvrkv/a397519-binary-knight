@@ -1,0 +1,72 @@
+\subsection{The signed derivative on smooth physical tests}
+The punctures in Theorem~\ref{tangent7} need not obscure the
+variation of the original measures. We spell out a topology and a
+normalization for which the signed difference quotients themselves
+are controlled. In this subsection average the optimizing pairs over
+spin flip, CHSH reflections and party exchange. These operations
+preserve optimality. Use \emph{signed} angles near the endpoints.
+For example crossing $a=0$ changes the sign of the secondary
+observable and acts by conjugation by $X$ on Alice. Crossing
+$a=\pi/2$ acts by $Z$. Use the same convention on Bob. One may
+average a test over these extra signed copies in each local chart,
+or work directly with the corresponding equivariant tests on the
+original closed intervals. This is a fixed choice of physical
+symmetry. It need not preserve nonsymmetric first moments of the
+unsigned distance.
+
+Let $G$ be a $C^2$ Hermitian matrix field on the square, $f$
+a $C^2$ price test on the two local intervals, with the above
+symmetries. In particular at endpoints the tests extend across
+the boundary by the indicated conjugations and the scalar test
+extends evenly. Write $G_*=\langle G,Y_*\rangle$ and
+$f_*=\int f\,dp_*/\kappa$. Along every convergent subsequence of
+Theorem~\ref{tangent7} we have
+\begin{align}
+ \lim\frac{\langle G,Y_P-Y_*\rangle}{\eps}
+        &=\langle G-G_*D,V\rangle,\label{state7}\\
+ \lim\frac{\int f\,d(p_P-p_*)}{\eps}
+        &=-f_*+\int(f-f_*)\,dq .\label{prices7}
+\end{align}
+Both limits are uniform on the respective $C^2$ unit balls.
+Thus in this dual norm the families of difference quotients
+are precompact. For the unweighted total trace in particular,
+even without averaging the input,
+\[
+ \lim\frac{\tr Y_P-1/\Delta}{\eps}
+       =\frac{1}{\Delta}\langle W-2I,V\rangle .
+\]
+When the measures on the right are infinite the displayed
+subtractions must be made \emph{inside} the integrals.
+
+Indeed $G$ at a corner commutes with the two marked Pauli
+observables separately. The simultaneous spin symmetry makes
+its good-parity compression scalar. By transitivity the scalar
+is $\Delta G_*$. Its first partial derivatives have zero
+compression there because each anticommutes with the corresponding
+marked Pauli. The same rules hold for $D$, which equals $\Delta I$
+on that space. Taylor's estimate now bounds $G-G_*D$ in both
+signs by $C(r^2I+\Pi_-)$, uniformly for the unit ball.
+Similarly $f-f_*=O(a_i^2)$. The exact mass and deficit constraints
+give \eqref{state7}--\eqref{prices7} by Theorem~\ref{tangent7}.
+Away from fixed puncture neighborhoods, bounded $C^2$ families are
+precompact in the continuous norm, so finite nets and
+\eqref{dini7} prove uniformity.
+
+There is also a converse at the level of \emph{first-order}
+optimality. Take any symmetric maximizing tangent pair, dephased
+at literal endpoint inputs, without the center pair. It is the
+punctured limit of a family of normalized pairs of value
+$\Phi(\kappa-\eps)-o(\eps)$, and the same two signed formulas hold
+for that family. To prove this repeat the rounding in
+Theorem~\ref{modulus7} with $s=\eps^{1/5}$. Finiteness of
+\eqref{weighted7} suffices in place of its power bound. The mixed
+error tends to zero by dominated convergence with factor
+$\mathbf1_{r>s}s/r$, and the discarded joint integral tends to
+zero. Actual endpoint inputs were already dephased. For a fixed
+pair on the punctured square, rounding and dephasing have therefore
+vanished in the limit. The enlarged remainder divided by $\eps$
+is $O(\eps s^{-4})=o(1)$. For the signed formulas, rounding decreases
+$r$ and dephasing preserves the marked parity, so the same integrable
+domination applies. This converse does not say that every such pair
+arises from \emph{exact} optimizers. The distinction matters for
+a possible higher-order selection among maximizing directions.

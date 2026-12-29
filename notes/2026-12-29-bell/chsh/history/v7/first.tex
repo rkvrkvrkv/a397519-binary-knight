@@ -1,0 +1,159 @@
+\section{First variations and rigidity}
+\label{sec:first}
+We continue the earlier manuscript \emph{CHSH-Threshold-v6}, referred to as
+v6. Its complete text and verification archive accompany this supplement.
+The task is single-copy extraction by local trace-preserving quantum
+channels with no communication, postselection or ancillary entanglement.
+The figure of merit is the overlap with a maximally entangled projector.
+Use the block reduction of v6. The label on either side is an angle in
+$[0,\pi/2]$. In axis order $X,Z,Y$, write
+\[
+ t=T_*=2\sqrt2,\quad R=1/\sqrt2,\quad c_0=1-R,\quad
+ L_2=R\begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad O=L_2\oplus1 .
+\]
+The target $4T=I+YY+R(XX+XZ+ZX-ZZ)$ sits at the center pair
+$(\pi/4,\pi/4)$ in the state $\tau$. Products of Pauli symbols mean
+tensor products. Write $D=tI-W$ with
+\[
+ W(a,b)=2(\cos a\cos b\,XX+\sin a\cos b\,ZX+
+              \cos a\sin b\,XZ-\sin a\sin b\,ZZ).
+\]
+For a product list $X'$ of local channels, $K_{X'}$ denotes the
+pullback of $T$, averaged with the simultaneous spin flip to remove
+one-body terms. We often shorten the list symbol to $X$.
+Its mean on a positive matrix measure $Y$ is $F_X(Y)=\langle K_X,Y\rangle$.
+All lists are Borel. Unless specified as free, the centers are identities.
+Write $d_i$ for the Bloch translation at a local label $i$ (including
+the party), $b_i=|d_i|^2$, $b_X$ for the average over the four local
+endpoints, and
+\[
+ \Delta=t-2,\qquad \kappa=\frac{c_0}{4\Delta},\qquad
+ k(u)=\frac{1}{2\Delta}+\kappa(1-u),\qquad k_0=k(0).
+\]
+In the price problem of v6, Sections 19 and 25, put
+\[
+ H(Y,p)=\inf_X\{\langle I-K_X,Y\rangle+\textstyle\int b_i\,dp(i)\},
+ \qquad \Phi(P)=\max_{\langle D,Y\rangle=1,\ |p|=P}H(Y,p).
+\]
+Here $Y,p$ are finite positive measures, $p$ scalar on the two local
+label spaces, and $Y$ excludes the center pair. There is no exclusion
+of single-center blocks. We use the attainment and minimax statements of
+v6, including $\Phi(P)=\min_\mu(k_\mu+P b_\mu)$ for a law on lists,
+with least simultaneous slope $k_\mu$ in $\mathbb E K_X\succeq I-k_\mu D$
+and $b_\mu=\sup_i\mathbb E b_i$. We have
+\[
+ k_e=\Phi(0)=\mathcal F'_-(t),\quad
+ \Phi(\kappa)=k_0,\quad \Phi'_-(\kappa)=u_c,\quad
+ u_e=(k_0-k_e)/\kappa.
+\]
+Here $\mathcal F$ is the worst best overlap at score at least its argument.
+The unknown threshold is $z=\beta_*=\max\{v:\mathcal F(v)=1/2\}$.
+The two tests of v6, Theorem 21, ask whether $u_c=u_e$ and whether
+$k_e=1/[2(t-z)]$. Even two affirmative answers would leave the
+evaluation of $u_c$.
+
+At the four corners put equal probabilities and conditional states
+$(I+(-1)^{jl}\sigma_j\sigma_l)/4$ for bits $j,l$ indexing the two
+endpoints and $\sigma_0=X,\sigma_1=Z$. Call this state $\xi$.
+The unique maximizing pair at $\kappa$ is
+$Y_*=\xi/\Delta$, $p_*=(\kappa/4)\sum_{\rm ends}\delta_i$.
+The v6 sum of squares is
+\[
+ J_X=R+c_0 b_X-(4F_X(\xi)-1)\ge0,\qquad
+ \langle I-K_X,Y_*\rangle=k_0-\kappa b_X+J_X/(4\Delta).
+\]
+In the equality class $\mathcal R$ with dephased endpoint inputs,
+write $E=(e_X,e_Z)$, $x\in[0,1]$, $g=\sqrt{1-x^2}$, $U\in O(3)$.
+The marked columns in the two endpoint labels on each side and their
+translations satisfy
+\[
+ S_A=xUE,\quad OS_B=xUE L_2,\qquad d_{Aj}=Od_{Bj}=g Ue_Y.
+\]
+Then $b_X=g^2$. The full equality class $\mathcal R^+$ permits
+compatible coherences at $g=0$. Define
+$A_X=K_X-I+(k_0-\kappa b_X)D$ even for nonrigid lists.
+
+\subsection{Fixed directions and a bound on the error}
+Let $V,q$ be arbitrary finite positive matrix and price measures,
+respectively, $V$ omitting the central pair. Set $m=\langle D,V\rangle$,
+$w=|q|$ and, for sufficiently small $\eps>0$, set
+\begin{equation}\label{ray7}
+ Y_\eps=(1-\eps m)Y_*+\eps V,\qquad
+ p_\eps=(1-\eps(1+w)/\kappa)p_*+\eps q .
+\end{equation}
+Define the linear test
+\[
+ B_X(V,q)=-b_X-\langle A_X,V\rangle+\int (b_i-b_X)\,dq(i).
+\]
+\begin{thm}\label{th:ray7}
+The inward directional derivative of $H$ along \eqref{ray7} equals
+$\inf_{X\in\mathcal R^+} B_X(V,q)$. If $V$ is dephased at every endpoint
+input, the class can be taken to be $\mathcal R$ and the error in
+the first-order expansion is $O_{V,q}(\eps^{4/3})$. The supremum of
+these derivatives is $-u_c$, already over finite dephased tests.
+\end{thm}
+\begin{proof}
+Exactly, for all such $\eps$,
+\begin{equation}\label{eq:basic7}
+ H(Y_\eps,p_\eps)-k_0
+ =\inf_X\{(1-\eps m)J_X/(4\Delta)+\eps B_X(V,q)\}.
+\end{equation}
+In fact the coefficient of $b_X$ after collecting terms is
+$\eps(m\kappa-1-w)$. Restriction to $J_X=0$ gives the upper estimate.
+An $\eps^2$-minimizer has $J_X=O(\eps)$ by boundedness.
+The four endpoint responses lie in a compact set. They approach
+the zero set in distance, and replacing only them changes $B_X$ by
+$o(1)$ uniformly in all other coordinates. No compactness of the
+set of Borel fields is required. In the dephased case we can dephase
+the four responses first. The projection in v6, Section 19, keeps
+$b_X$ fixed and moves each endpoint by at most $12J_X^{1/4}$ in
+Euclidean Bloch data. Hence the error in $B_X$ is at most
+$C J_X^{1/4}$, for instance $C=11\tr V+24w$ by the Bloch pairing
+and the Lipschitz bound on squared shifts. Minimizing
+$J/(8\Delta)-\eps C J^{1/4}$ proves the rate.
+Finally the derivative is bounded above by the inward change of
+$\Phi$. The reverse supremum follows from the finite obstruction
+formula of v6, Section 19, by subtracting one from its objective.
+Dephasing tests at the marked inputs leaves all rigid payoffs and
+deficits unchanged there.
+\end{proof}
+
+\subsection{An exact identity for the first obstruction}
+For any minimizing law at $P$ put
+$S_\xi=\langle\mathbb E K_X-I+k_\mu D,Y_*\rangle$.
+All three terms in
+\[
+ e(P)= k_\mu+\kappa b_\mu-k_0
+ =S_\xi+\kappa(b_\mu-\mathbb E b_X)+\mathbb E J_X/(4\Delta)
+\]
+are nonnegative. At differentiability points of $\Phi$ the left hand
+side is independent of the minimizing law.
+\begin{prop}\label{integral7}
+One has the exact improper integral
+\[
+ u_e-u_c=\int_0^\kappa\frac{e(P)}{(\kappa-P)^2}\,dP.
+\]
+At points of nondifferentiability one may set the integrand to zero.
+Also $e(P)=o(\kappa-P)$ uniformly over choices of minimizing laws.
+\end{prop}
+\begin{proof}
+Set $f(s)=(k_0-\Phi(\kappa-s))/s$ for $s>0$. By concavity it
+increases weakly from $u_c$ to $u_e$. It is locally absolutely
+continuous away from zero since all slopes lie in $[0,1]$.
+Every minimizing law supplies a supporting line. Thus at almost
+every $s$, $s^2 f'(s)=s b_\mu-s f(s)=e(\kappa-s)$.
+Integrate before passing to zero. All supporting slopes converge
+to $u_c$ at this one-sided limit by the secant bounds.
+\end{proof}
+If both a corner and an endpoint price have positive mass, symmetry
+and contact kill the first two terms. Indeed dephase the endpoint
+inputs and average the maximizing pair over CHSH reflections,
+party exchange and simultaneous spin flip. These changes cannot
+decrease the value. With a minimizing law, the residual and cost
+slacks integrate to zero. The score-minus-two space at a corner
+has strictly positive residual since $k_\mu(t+2)>1$. Hence the
+averaged corner portion is proportional to $\xi$, and every endpoint
+is priced. This does \emph{not} kill the $J_X$ term.
+For example bounded variation norms of the two difference quotients
+imply all those atoms survive for small $s$, but the formula still
+requires a separate estimate on $\mathbb E J_X$.

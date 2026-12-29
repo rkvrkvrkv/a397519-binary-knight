@@ -1,0 +1,56 @@
+\subsection{A sufficient test including nonunitary centers}
+There is a way to use the rotation pencil for the full problem in
+part of the parameter space. Denote the norms of the translation
+components of $U,V'$ by $h_A,h_B$. For $0\le p\le d$ let $H_p$
+be the rotation maximum in \eqref{rot7} with $d$ replaced by $p$
+and $C$ by $C+3(d-p)$. Thus matched rotations retain their value.
+Put $\delta=|d_A|$ and $\eta=|d_B|$ for the central shifts.
+
+\begin{prop}\label{reserve7}
+For all central channels the left side of \eqref{inner7} is at most
+\[
+      \min_{0\le p\le d}\{H_p+[h_A+h_B+3p-2d]_+\}.
+\]
+In particular a pencil bound $H_p\le0$ at any $p$ with
+$h_A+h_B\le2d-3p$ proves the entire central test for this exterior
+list. At $p=0$ one may replace $h_i$ by
+$[h_i-(\lambda_1-\lambda_2)_i/2]_+$, using the two largest
+eigenvalues of each of $A$ and $B$.
+\end{prop}
+\begin{proof}
+The linear parts $M,N$ of the centers are means of proper
+rotations. Take independent decompositions. The rotation test
+bounds their linear payoffs including $C$ and
+$3(d-p)+p\,\tr(M^{\mathsf T}N)$ by $H_p$.
+The qubit Frobenius bound in v6 gives
+\begin{align*}
+ \tr(M^{\mathsf T}N)&\le
+ \sqrt{(3-4\delta+\delta^2)(3-4\eta+\eta^2)}
+ \le 3-2(\delta+\eta)+\delta\eta .
+\end{align*}
+The right side is nonnegative, and the difference of the squares
+is $(\delta-\eta)^2$. Therefore the remaining contribution is at most
+\[
+ h_A\delta+h_B\eta-2(d-p)(\delta+\eta)+(2d-p)\delta\eta .
+\]
+This is bilinear plus affine on the unit square. Its maximum at
+the four vertices gives the displayed positive part.
+
+At $p=0$ each rotation term is bounded separately. If $v$ is
+the random unit quaternion of the first decomposition, put
+$G=\mathbb E vv^{\mathsf T}$. For any unit $w$,
+\[
+ 4w^{\mathsf T}Gw=1+\tr(R(w)^{\mathsf T}M)
+  \le 1+2\sqrt{1-\delta}+(1-\delta)\le4-2\delta .
+\]
+The trace bound is that of v6, Section 19, after rotating the
+output. It follows that
+$\tr(AG)\le\lambda_1(A)-(\lambda_1(A)-\lambda_2(A))\delta/2$.
+Use the same reasoning for $B$. Truncating negative translation
+coefficients upwards to zero preserves the upper bound.
+\end{proof}
+When the two top eigenspaces intersect, the fixed-center test
+gives $H_0\le0$. Thus the remaining sum-of-shifts comparison
+with the two spectral gaps certifies a class of exterior responses
+without a free-center optimization. It need not hold for arbitrary
+exterior data.

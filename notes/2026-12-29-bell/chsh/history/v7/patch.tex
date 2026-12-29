@@ -1,0 +1,159 @@
+\section{A local extension and control of the missing first moment}
+\label{sec:patch}
+In this section $a,b$ in estimates are distances to the nearer endpoint,
+in radians. Put $r=\max(a,b)$ and let $\Pi_-$ be the projection onto
+the score-minus-two space of the nearest corner. Ties away from
+the corners can be resolved arbitrarily. In a folded chart at $(0,0)$
+this is $(I-XX)/2$. Reflections take the other charts into this one.
+Reflecting Alice's angle exchanges $X,Z$ on Alice and negates $Z$
+on Bob, with the corresponding signs on $Y$ for proper rotations.
+Use the exchanged rule for Bob.
+
+Fix a feasible rigid law at $u=u_c$ from v6, Section 19, symmetrized
+by CHSH reflections, exchange and complex conjugation. Its draws
+have identity centers and dephased endpoint channels. Write
+\[
+ q_0=\mathbb E x^2=1-u,\qquad
+ M=\mathbb E x\ge 1-c_0q_0,\qquad .34224\le u\le .34374.
+\]
+Let $L=\mathbb E K_X-I+k(u)D\succeq0$.
+We first perturb the channel law to control the first variation
+of the maximizing input and prices.
+\begin{thm}\label{patch7}
+For all small $s>0$ the responses within distance $s$ of either
+endpoint can be replaced without changing their actual endpoint data
+or any responses outside these strips. Expected local costs stay
+at most $u$, with saving at least $c_1 a^2$ on the replaced Alice
+strip and $c_1 b^2$ on Bob's. The new residual $L_s$ obeys
+\begin{align*}
+ L_s&\succeq c_1(r^2 I+\Pi_-),&&r\le s,\\
+ L_s&\succeq -C a b\, I,&&\min(a,b)\le s<r,\\
+ L_s&=L,&&\min(a,b)>s,
+\end{align*}
+for fixed $c_1>0$, $C<\infty$ independent of $s$.
+\end{thm}
+
+\subsection{Inside both strips}
+Put $\lambda=62/25$ and $l=\lambda/\sqrt{q_0}$. In the local output
+frames $U$ on Alice and $OUO$ on Bob, use a diagonal map with
+main, secondary and $Y$ entries
+\[
+             x,\qquad v=l x a,\qquad x v ,
+ \qquad d=g\sqrt{1-v^2}\,e_Y
+\]
+on Alice, using $b$ on Bob. The main and secondary axes are exchanged
+in the high chart. When the output frame is improper, negate the last
+linear entry before applying the frame, leaving the shift unchanged.
+This is simultaneous input and output reflection composed with
+a proper change of output frame. The diagonal map is a channel by the
+two Choi tests $(1\pm xv)^2=(x\pm v)^2+g^2(1-v^2)$ and $|v|\le1$.
+Both determinants have the same sign, so it cancels in $YY$.
+The shift saving is $l^2a^2\mathbb E(x^2g^2)$ and the expectation is at
+least $(M-q_0)^2>0$. In these frames the target pairing remains $O$.
+Folding both parties gives the same spin-averaged formula in every chart.
+
+In the low chart put
+\[
+ S=8k(u),\qquad H=S-Rq_0,\qquad B=R l q_0,\qquad
+ d_0=l^2\mathbb E(x^2g^2)\le\lambda^2 u,\qquad
+ y_0=l^2\mathbb E x^4=\lambda^2-d_0.
+\]
+The expansion of $4L_s$ is
+\begin{align*}
+ &H(I-XX)+(B-S)(aZX+bXZ)\\
+ &\quad+\tfrac12(a^2+b^2)(S\,XX-d_0I)
+     +ab[(S-R\lambda^2)ZZ+y_0YY]+O(r^3).
+\end{align*}
+Here the $ZZ$ coefficient from the two secondary columns is
+$-R l^2\mathbb E x^2$ and the shift pairing is
+$\mathbb E[g^2\sqrt{1-l^2x^2a^2}\sqrt{1-l^2x^2b^2}]$.
+On $XX=+1$, $ZZ=-YY$ and $(ZX)(XZ)=YY$. The Schur complement
+eliminating $XX=-1$ therefore has quadratic term
+\[
+ \tfrac{\alpha}{2}(a^2+b^2)I+\gamma ab\, YY,\qquad
+ C_0=(S-B)^2/H,\quad
+ \alpha=S-d_0-C_0,\quad\gamma=y_0-S+R\lambda^2-C_0.
+\]
+The resulting strict margins are
+\[
+ \alpha-\gamma=2S-(1+R)\lambda^2>.08,\quad
+ \alpha+\gamma\ge(1-2u+R)\lambda^2-2C_0>.05.
+\]
+The rational interval checks are included in \texttt{patch.py}.
+The complement has a uniform positive quadratic lower bound, while
+the other diagonal block tends to $2H I$. This proves the claimed
+joint bound by applying the same Schur argument after subtracting
+a sufficiently small multiple of $r^2 I+\Pi_-$, since the inverse of
+the large block changes by $O(c_1)$ and the coupling is $O(r)$.
+
+\subsection{Across a strip boundary}
+Suppose Alice is replaced at $a\le s<b$ and Bob is unchanged.
+For $b$ bounded below, the difference from $L(0,b)$ is $O(a)$,
+as desired. Work at small $b$, folding to the low chart.
+Use Bob's output frame $OUO$, with a sign change on the input
+$Y$ column if its determinant is negative. The resulting Bloch
+data $(d,m,z,y)$ (shift and $X,Z,Y$ columns) come from a physical
+channel. The frame choices can be carried through the symmetry
+averaging. Conjugating both parties replaces $U$ by
+$\operatorname{diag}(1,1,-1)U$, so the new law is still conjugation
+invariant. Under reflection with physical plane transformations
+$P_A,P_B$ (extended by $-1$ on $Y$), one has $P_A O=O P_B$,
+and the new frame is $P_A U P_A^{\mathsf T}$ with its last column
+negated to give the correct translation. This is precisely the
+rule above including the sign of the last linear entry. These
+conventions also work at $g=0$ or $x=0$ by retaining the frame as
+part of the random draw. Thus terms involving exactly one $Y$
+vanish after averaging.
+
+Test the original residual on the two Alice endpoints with this
+Bob angle. On the marked positive subspace the two tests give
+\[
+ \mathbb E[g d_Y+x e_j^{\mathsf T}O m]\ge
+ u+R q_0-S(1-\cos b),\qquad j=X,Z .
+\]
+The average on the left is $\mathbb E[g d_Y+R x m_X]$. Twice its
+shortfall from $u+R q_0$ equals
+\[
+ c_0(u-\mathbb E|d|^2)+
+ \mathbb E\big[|d-ge_Y|^2+R|m-xe_X|^2+
+ R(1-|d|^2-|m|^2)\big].
+\]
+All summands are nonnegative. They are $O(b^2)$ and both tests
+individually have slack $O(b^2)$. Positivity of the two residuals,
+whose norms are uniformly bounded, now bounds their off-diagonal
+blocks between the two marked subspaces by $O(b)$. In particular
+\begin{equation}\label{off7}
+        \mathbb E[x e_j^{\mathsf T}O z]=O(b),\qquad j=X,Z .
+\end{equation}
+This follows by reading the Pauli coefficient with secondary
+Bob axis, since the score term there is $O(b)$.
+
+The remaining coefficient is more subtle. Individual channels
+can retain coherence when $g$ vanishes. We claim
+\[
+                  \mathbb E|z_Z-x y_Y|=O(b).
+\]
+In the adjusted frame put $P_\pm=(I+gY\pm x X)/2$ (rank one),
+and let $\psi_\pm$ be Stinespring images of the two marked input
+vectors. The sum of their squared errors under projection by
+$P_\pm\otimes I$ is $1-g d_Y-x m_X$, of expectation $O(b^2)$
+by the preceding squares. The image
+$J=(z\cdot\sigma-i y\cdot\sigma)/2$ of $(Z-iY)/2$
+is the partial trace of their cross outer product. Consequently
+$\mathbb E\|J-P_+JP_-\|_1=O(b)$ by telescoping and Cauchy--Schwarz.
+With an error of this same order in mean trace norm,
+\[
+                 g\{Y,J\}+x[X,J]=2J .
+\]
+Taking the real $Z$ coefficient proves the claim. In conjunction
+with \eqref{off7} it gives $\mathbb E[x^2y_Y]=O(b)$.
+
+In the $XX$ splitting, $4L(0,b)$ has lower diagonal block tending
+to $2H I$ and off-diagonal block $O(b)$. The replacement changes
+both diagonal blocks by $O(a^2+ab)$. Indeed shifts and the main score term
+change by $O(a^2)$, the $ZZ$ and $YY$ contributions use precisely
+\eqref{off7} and the last estimate, and the score has $ZZ$ term
+$O(ab)$. The off-diagonal block changes by $O(a)$.
+Thus the Schur complement changes by $O(ab)$ since $a\le b$.
+Adding a sufficiently large multiple of $ab I$ restores positivity.
+Exchanging parties completes the proof of Theorem~\ref{patch7}.

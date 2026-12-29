@@ -1,0 +1,91 @@
+\section{An exact unitary regime}
+Here $m_A,m_B$ are the masses with just the indicated center,
+$m=m_A+m_B$. Write $d$ for the mass at the center pair, supported
+on $T$. Exterior pairs and responses can be arbitrary. The input
+is spin averaged.
+
+\begin{thm}\label{thm:polar8}
+If $d\ge D_{\rm pol}=\max\{9m_A/8,9m_B/8,5m/8\}$, for each fixed
+exterior list the full optimum over the two centers is attained on
+rotations. For strict inequality every maximizing pair is unitary.
+In the symmetric case the criterion reduces to $d\ge5m/8$.
+For any $d\ge0$ the possible gain beyond rotations is bounded by
+$[(D_{\rm pol}-d)/2]_+$.
+\end{thm}
+\begin{proof}
+In common axes a spin-averaged edge has a correlation $C$ in
+the convex hull of $SO(3)$. Indeed proper singular frames
+diagonalize a locally maximally mixed state in a Bell basis, and
+the common coordinate change reverses the determinant sign.
+On an edge with rotation $R$ the normalized payoff is
+\[
+ f(P,Q;R)=\frac{1+d_P\cdot d_Q+\tr((M_P R)^{\mathsf T} M_Q)}4 .
+\]
+This is a normalized Choi inner product after rotating the input
+of $Q$. An average over $R$ again gives one channel against $P$.
+
+Use the v6 extreme form with singular values $1\ge a\ge b\ge h=ab$
+in proper frames and $|d_P|^2=(1-a^2)(1-b^2)$. Let $U$ be the
+polar rotation using those frames. For the other extreme channel
+use $a',b',h',V$. Since $\|M_P\|^2_{\rm F}+|d_P|^2=1+2h^2$,
+\[
+ 8f-4=2(h^2+h'^2)-\|M_P R-M_Q\|_{\rm F}^2-|d_P-d_Q|^2 .
+\]
+Thus the free test of v7 is an integrated squared distance
+inequality for every extreme assignment, averaging also over $R$.
+For arbitrary labels the reduction to such assignments follows
+by optimizing first one side then the other. Conditional coefficients
+are measurable. A countable dense subset of extreme channels and
+the first index within $\epsilon$ of the supremum suffice.
+
+Omit $R=I$ from the arguments. We claim
+\[
+ f(P,Q)\le hh'f(U,V)+(1-hh')/2,\qquad
+ f(P,L)\le h f(U,L)+9(1-h)/16
+\]
+for arbitrary opposite channel $L$. Expand $M_P=hU+(M_P-hU)$
+and similarly on Bob. Von Neumann's trace inequality on the
+three terms outside $hh'\tr(U^{\mathsf T}V)$ bounds their sum
+by $aa'+bb'-2hh'$. Further $|d_P||d_Q|\le(1-aa')(1-bb')$
+by Cauchy--Schwarz. This proves the first inequality.
+
+For $h<1$ put $A=(a-h)/(1-h)$, $B=(b-h)/(1-h)$. Then
+$A+B\le1$ and $|d_P|/(1-h)=\sqrt{1-(A-B)^2}$.
+Test against an extreme $L$ with largest singular values $x,y$.
+For $l=(x+y)/2,j=(x-y)/2$ the trace inequality gives
+\begin{align*}
+ \frac{4(f(P,L)-h f(U,L))}{1-h}
+ &\le1+Ax+By+\sqrt{1-(A-B)^2}\sqrt{(1-x^2)(1-y^2)}\\
+ &\le1+l+\sqrt{j^2+(1-x^2)(1-y^2)}
+ \le1+l+1-l^2\le9/4 .
+\end{align*}
+Indeed the last radicand is $(1-l^2)^2-(1+2l^2)j^2+j^4$.
+Use affinity for general $L$. The case $h=1$ is immediate.
+Taking $a=b\uparrow1$, $x=y=1/2$ with aligned frames and
+parallel translations gives limiting quotient $9/16$ in the
+second inequality before multiplication by four.
+
+Replace the extreme centers by the rotation pairs
+$(U,V),(U,U),(V,V),(Z,Z)$ with probabilities
+$hh',h(1-h'),(1-h)h',(1-h)(1-h')$, respectively, with $Z$
+a uniform Pauli rotation. The central gain is at least
+$d(1-hh')/2$. Against the Alice arm, the first two pairs give
+the polar term of weight $h$, the last contributes one quarter
+of its weight, and the unused pair has nonnegative payoff.
+Apply the second inequality and its Bob analogue. For
+$x=1-h,y=1-h'$ the possible total loss is at most
+\[
+ 9(m_Ax+m_By)/16-mxy/4-d(x+y-xy)/2.
+\]
+Bilinear interpolation bounds this by its largest corner
+value, proving the constants. Under strict inequality the
+bound is negative except at $x=y=0$. Some deterministic pair
+does as well as the average. A nonextreme maximizing pair
+decomposes independently into extreme pairs, all maximizing.
+In the strict case those must be rotations. For fixed $Q=V$
+unitary the payoff on rotations at $P$ has real Choi coefficient
+$d vv^{\mathsf T}+A$, $A\succeq0$ of trace $m_A$, where $v$
+represents $V$. Its top eigenvalue is simple since $d>m_A$.
+Thus only one rotation maximizes against $V$. Apply also on
+the other side to prove the assertion for independent mixtures.
+\end{proof}

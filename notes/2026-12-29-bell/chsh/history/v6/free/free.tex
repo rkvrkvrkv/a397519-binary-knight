@@ -1,0 +1,129 @@
+\section{Free flags and free centers still require nontrivial intermediate responses}
+\label{free}
+We now drop every restriction on the flags and on both central
+channels. We keep the three probes and the notation of
+Section~\ref{sec:diag-probe}. In the local order $(e_j,e_{\bar j},e_y)$
+of the two reflected intermediate qubits require that the channel
+on a given side have the same diagonal linear part and the same
+translation parallel to $e_y$. The two parties may choose different
+maps. These requirements may hold after common changes of output
+frames preserving $O$. Call this property $\mathcal A_h$ of a product
+of lists. Its complement is measurable since the output frame group
+is compact.
+
+\begin{thm}\label{freeflags}
+For every $h\in[.0787,.1126]$ the corresponding probe $\tau_h$
+has overlap at most $1/2$ against every product with $\mathcal A_h$.
+For any finite dual at $z$ with normalization
+$\int H\,d\mu\succeq W-zI$ one has
+\[
+  \mu(\mathcal A_h^c)\ge 2(\beta_{\tau_h}-z).
+\]
+In particular at $.0957962$ this mass exceeds $.0001282167$.
+\end{thm}
+The right side concerns mass, not probability. The statement is
+pointwise in $h$. It does not assert a positive mass of lists
+breaking the condition at all angles simultaneously. The probe
+is a test of extraction maps, not a feasible state for the primal.
+For the proof use the fixed physical output frames after undoing
+the common rotation. The class is closed under the simultaneous
+spin flip, and the overlap excess is always at most $1/2$. This
+proves the measure assertion once we bound the restricted overlap.
+
+\paragraph{Variables.}
+By separate affinity use extreme centers and extreme intermediate
+maps in the axial diagonal section of Section~\ref{sec:diag-probe}.
+Write the signed plane entries as $s_0,t_0$ and $S_0,T_0$, their
+absolute values as $s,t,S,T$, and the translation lengths as
+$d=\sqrt{(1-s^2)(1-t^2)}$ and $D_*=\sqrt{(1-S^2)(1-T^2)}$.
+The last entries are $s_0t_0,S_0T_0$. Write the central linear
+parts as $M,M'$ and their translation lengths as $1-a^2,1-A^2$.
+Here $a$ is a channel parameter, independent of the measurement
+angle. Let $x,y$ be the plane norms of the two flag contrast
+arrays, $G=\sqrt{1-x^2}, H_0=\sqrt{1-y^2}$. These bound the norms
+of the mean biases by averaging the constraints on the two signs.
+Write $C=R\cos w$, $D=R\sin w$, $\ell=CS+DT$.
+
+\paragraph{A common bound for eight cases.}
+For equal signs of the two last entries use $\epsilon=1$,
+$i=\pm1$, $j=1$, and put
+\[
+ J_*=i(sS-tT),\qquad u_*=A(s+t)+A^2st.
+\]
+For opposite signs exchange parties so the first entry $s_0t_0$
+is negative. Use $\epsilon=-1$, $j=\pm1$, $J_*=sS+tT$, and
+\[
+ u_*=\begin{cases}
+ i(s-t)A+st(1-2A)&i=\pm1,\\
+ st-.70Ax\ell/r&i=0 .
+ \end{cases}
+\]
+Zero entries can use either compatible sign convention. We claim
+that $(1+b)(4F_{\tau_h}-2)$ is bounded by the maximum over these
+cases of
+\begin{align*}
+ & b(2aA+2a^2A^2-a^2-A^2)+p(GH_0+Rxy-1)\\
+ &\quad +g(dD_*-1-\epsilon stST+R J_*)\\
+ &\quad +\tfrac q2[(1-a^2)H_0+(1-A^2)G+ay+Ax-2]\\
+ &\quad +\tfrac m2[dH_0+D_*G-2+yj(Cs+\epsilon Dt)+x\ell]\\
+ &\quad +\tfrac{mr}2[d(1-A^2)+D_*(1-a^2)+u_*+a(S+T)+a^2ST-2].
+\end{align*}
+
+Indeed the central singular values $\sigma,\tau,\sigma\tau$
+satisfy $\sigma^2+\tau^2\le2a^2$, $\sigma\tau\le a^2$, and likewise
+on Bob's side. The trace singular value inequality bounds the
+linear central pairing by $2aA+a^2A^2$. The joint row follows by
+substitution. Write $u=(M_{00}+M_{11})/2$, $Y=M_{yy}$.
+Then $|u|\le a$, $|Y|\le\sqrt2 a$ and $Y\ge2|u|-1$
+by the diagonal Pauli twirl. The opposite intermediate pairing is
+$(S_0+T_0)u+S_0T_0Y$. With equal signs of $S_0,T_0$ use the
+trace singular value inequality with weights
+$(S+T)/2,(S+T)/2,ST$ in decreasing order. With opposite signs use
+$|S-T|+\sqrt2 ST\le S+T$. This proves the claimed bound for
+this pairing and suffices for both pairings when $\epsilon=1$.
+
+For $\epsilon=-1$ put $v=|(M'_{00}+M'_{11})/2|\le A$. The first
+intermediate pairing is at most $|s-t|v+st(1-2v)$. To retain
+the cost of small $v$, combine the two terms against Alice's flag
+contrasts $V$ before taking norms. With $J=OVL$ and
+$P=[e_0,e_1]$ these terms before averaging the two orders are
+\[
+ \langle J,qM'P+m(CS_0+DT_0)P\rangle_p
+ \le x\sqrt{(qA+m\ell)^2-2qm\ell(A-v)}
+ \le x(qA+m\ell)-.70mx\ell(A-v).
+\]
+The first bound uses $\|M'P\|_p\le A$. The second uses concavity
+of the square root and $q>.70(q+m(C+D))$. The zero denominator
+case follows by continuity. The combined bound is affine in $v$,
+so its maximum occurs at $0$ or $A$, exactly the cases for $u_*$.
+The other flag pairing uses $|Cs-Dt|$, accounting for $j$.
+
+\paragraph{Certification.}
+If $a,A\le e=1/2$, take the root mean squares $X,U,S',T'$ of
+the paired variables $(x,y),(a,A),(s,S),(t,T)$. Return to
+the actual intermediate pairings and use $|Y|\le\sqrt2 e<.71$.
+With $A_0=p(1-R)+q(1-e^2)/2+m/2$, $B_0=q+mr-2be^2$ and
+$K=1/4+r(1/2-.71)-nR$, the excess is at most
+\[
+ -A_0X^2-B_0U^2+qXU+
+ m[(CX+rU)S'+(DX+rU)T'-K((S')^2+(T')^2)] .
+\]
+Indeed $dH_0\le 1-y^2/2-(s^2+t^2)/4$,
+$d(1-A^2)\le1-A^2-(1-e^2)(s^2+t^2)/2$,
+and $dD_*+stST\le1$. The last-column term costs at most
+$.71(s^2+t^2)/2$ before weighting. We weakened the resulting
+coefficient to $K$ above. The Schur complement after maximizing
+over $S',T'$ is strictly negative definite in the upper bound.
+
+Outside this region the eight bounds are certified separately.
+Use the same denominator clearing as in Section~\ref{sec:diag-probe},
+now on $[0,1]$ for the six magnitudes, leaving $a,A$ unchanged.
+The first two splits are on $a,A$, so only the lower--lower
+child uses the analytic estimate. All other leaves close by
+strictly negative upper Bernstein coefficients. The three
+calculations visit $160416$, $126272$ and $211942$ nodes, respectively,
+including the analytic branches. See \texttt{free/left.py},
+\texttt{majorant.py}, \texttt{right.py} and \texttt{tensor.cpp}.
+Only the score depends on the measurement angle within each
+interval. The endpoint tests in Section~\ref{sec:diag-probe}
+therefore apply throughout. \hfill$\square$

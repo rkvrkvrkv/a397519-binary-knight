@@ -1,0 +1,77 @@
+\section{When a finite first marginal suffices}
+\label{finite-other}
+Here is another route to finite primal support. It concerns a
+hypothetical optimizer with a finite Alice list, even if the common
+dual has infinitely many atoms. We first remove an automatic
+degeneracy of the channel test.
+
+\input{support/onebound}
+
+\subsection{An exact replacement criterion}
+Let an optimum have a finite Alice list of length $m$. Use spin
+averaging on its blocks. Disintegrate over the Bob marginal $\eta$
+and write $\rho_i(b)$ for positive conditional blocks, with traces
+summing to one. For an Alice list $X$ and a Bob channel $Y$ define
+\[
+ f_b(X)=\max_Y\sum_i\tr[\rho_i(b)H(X_i,Y)],\qquad
+ F(X)=\int f_b(X)\,d\eta(b),\qquad
+ w_b=\sum_i\tr[\rho_i(b)W(a_i,b)] .
+\]
+The conditional maximum is measurable by a countable dense set,
+with Borel near-maximizers. Thus $F\le0$. Use the compact test set
+$\mathcal K$ of Alice lists in the qubit normal form with
+$\max_i U_i\ge1/266$. Feasibility on $\mathcal K$ alone suffices.
+Indeed, for any violating list choose opposite Borel responses
+with positive integrated gain. Convex decomposition permits an
+extreme Alice list. The opposite channels can be replaced to
+arbitrary accuracy in value by members of a fixed countable dense
+subset of the compact normal forms, using the first near-optimal
+member and its stored frames. Apply the one-sided amplification
+above until the Alice cutoff is reached. The finite number of steps
+is determined by Alice. On Bob's side a replaced depolarizing map
+can stay depolarizing in all subsequent steps. Every step preserves
+strict positivity. This argument also applies to a finite replacement
+of the marginal.
+
+\begin{prop}\label{cub}
+Suppose the zero set of $F$ on $\mathcal K$ consists of finitely
+many orbits of simultaneous proper rotations of all Alice outputs,
+with representatives $X_1,\ldots,X_s$. Suppose for some $\kappa>0$
+\[
+ F(X)\le-\kappa\,{\rm dist}(X,\{F=0\})^2
+\]
+on $\mathcal K$ near the zero set. Assume that for $\eta$-almost
+every $b$, the functions $f_b$ admit $C^2$ extensions on common
+ambient open balls about the representatives, with uniformly bounded
+and uniformly equicontinuous derivatives through order two.
+Use the same formula for $f_b$ on those balls (or assume measurable
+jets for the extensions). Then an optimal strategy with both
+angle lists finite exists.
+\end{prop}
+\begin{proof}
+Both $f_b$ and $F$ are constant on these orbits, because an Alice
+output rotation $R$ can be absorbed by the Bob output rotation
+$O^{\mathsf T}R O$. Choose small balls so the quadratic Taylor
+remainders at the representatives are bounded by
+$\kappa\|X-X_j\|^2/4$ uniformly. Preserve by positive finite
+quadrature the integrals of $w_b$ and all values, gradients and
+Hessians of $f_b$ at the representatives. Also preserve the values
+on a sufficiently fine finite net of $\mathcal K$. Such a simultaneous
+choice of positive weights totaling one and finitely many $b$ exists
+by the finite-dimensional barycenter argument of Section~\ref{sec:criteria},
+restricting to the full-measure set of admissible $b$.
+For $X$ sufficiently close to the zero set, rotate its closest
+point to the representative. The difference between the new and
+old means is bounded by twice the Taylor remainder bound and cannot
+overcome the quadratic gap. On the compact complement the original
+gap is uniform and positive. The functions $f_b$ are uniformly
+Lipschitz in $X$ on $\mathcal K$ by bounded affine coefficients,
+so the net can be chosen to keep the new mean negative there.
+If the zero set is empty only the net is needed.
+Use the selected conditional states with the selected weights.
+All tests hold and the score is unchanged.
+\end{proof}
+This gives explicit sufficient hypotheses. Neither isolation of
+contacts modulo rotations nor smoothness at the active channels
+has been proved for an optimizer. A change of maximizing Bob
+channel can spoil smoothness even when the value is continuous.

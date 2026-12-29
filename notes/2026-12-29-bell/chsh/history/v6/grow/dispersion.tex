@@ -1,0 +1,227 @@
+\section{A compulsory spread in every finite threshold certificate}
+\label{sec:spread}
+We now use the commuting tests and just one intermediate row
+without assuming either a straight extraction curve or a rigid law.
+In this section $Q=\sqrt2$, $R=1/Q$, $c=1-R$ and $T_*=2Q$.
+For any finite positive measure $\mu$ of response lists with
+\[
+             \int(K_X-I/2)\,d\mu(X)\succeq W-zI
+\]
+on all label pairs, integrate also over an independent uniform
+choice of one side $i$. Denote the resulting integral by
+$\int_*$. The spin-averaged convention is allowed throughout:
+all tests below have maximally mixed local marginals after
+averaging signs within each block. Let $d_{ic}$ be the central
+shift on side $i$, and $D_i$ the mean of the two squared endpoint
+shifts there as in \eqref{eq:qSOS}. Define
+\[
+ a_i=\sqrt{1-|d_{ic}|},\qquad x_i=\sqrt{1-D_i},\qquad
+ A=\int_* a_i^2 .
+\]
+The two square roots have different arguments. In particular
+the central norm here is unsquared.
+
+\begin{thm}\label{thm:dispersion}
+For every such certificate,
+\[
+ 1.51153158<A<1.518 .
+\]
+Reweight the side and list by $a_i^2/A$ relative to $\int_*$.
+On this probability space the variable $Y=x_i/a_i$ satisfies
+\[
+ \mathbb EY<.808831,\qquad
+ \operatorname{Var}(Y)>.002297,\qquad
+ \operatorname{sd}(Y)>.0479 .
+\]
+Its essential range has diameter greater than $.0958$.
+The same assertions hold for a terminal certificate with slope
+$k\le k_U$, rescaled by $1/k$, with $z$ replaced by its own
+crossing. In this case $a_i=1$ and the reweighted law is just the
+original probability with a uniform side choice.
+\end{thm}
+The spread here concerns the joint choice of list and side. There
+is no requirement that a given side separately have this variance.
+Adding any amount of pure constant preparation on both sides
+does not affect the reweighted law.
+
+\subsection{Three preliminary bounds}
+Put $X_2=\int_* x_i^2$, $d=4(z-2)$ and let $\bar i$ be the other
+side. The four commuting tests give $cX_2\le d$ by
+\eqref{eq:qSOS}. The ideal test gives
+\[
+       2(T_*-z)\le\int_* a_i a_{\bar i}\le A.
+\]
+Indeed $4F_X(T)-2$ is at most
+$(1-a_A^2)(1-a_B^2)-1+3a_Aa_B\le2a_Aa_B$ by the Frobenius
+bounds $\|M_i\|_{\rm F}^2\le2a_i^2+a_i^4$.
+For a score-two comparison of endpoint label $j$ with the
+opposite center take the equiprobable marked signs $\epsilon$
+and opposite Bloch vectors $\epsilon Oe_j$, averaging over $j$
+and the two orders. The mean of $4F_X-2$ is at most the order
+mean of $a_{\bar i}x_i-a_{\bar i}^2$. The bias contribution is at
+most $1-a_{\bar i}^2$, and the contrast bound follows by Cauchy--Schwarz
+on the two columns. The center has squared plane norm at most
+$2a_{\bar i}^2$ on any orthonormal pair of input vectors.
+For an extreme map this follows from
+$\sigma^2+\tau^2\le2(1-|d_{ic}|)$, and convexity extends it to all maps.
+Thus
+\[
+ A-d\le\int_* a_{\bar i} x_i\le\sqrt{A X_2}.
+\]
+It is important that this last test uses opposite sides.
+Writing $A_0=1.51153158$, $X_0=.99232526$, the bound $z\le U$ gives
+\begin{gather*}
+ A_0<A<1.518,\qquad .986<X_2<X_0,\\
+ \int_*(x_i-.81a_{\bar i})^2<.0063,\qquad
+ \int_*(a_i-a_{\bar i})^2<2(A-A_0).
+\end{gather*}
+For example $(A-d)^2/A$ increases for $A>d$ and already
+exceeds $X_0$ at $1.518$. On $a_i=0$ we bound $x_i^2$ by
+$2(x_i-.81a_{\bar i})^2+2(.81)^2(a_i-a_{\bar i})^2$.
+Consequently
+\[
+ X_+=\int_* x_i^2\mathbf1_{\{a_i>0\}},\qquad
+             .60<X_+/A<.656504 .
+\]
+
+\subsection{A comparison using the same side}
+Fix $\tan(w/2)=.151$ and $r=.085$. Put $h_{lj}=(-1)^{lj}$,
+$\bar j=1-j$. On side $i$ use either an endpoint $l$ (weight one)
+or the center (weight $r$). The opposite side always uses an
+intermediate label $j$ with folded angle
+\[
+ \alpha=\arctan\frac{\sin w+r}{\cos w+r}
+\]
+and reflection bit $j$. For the endpoint part take marked sign
+$\epsilon$ and intermediate Bloch vector
+$\epsilon(h_{lj}\cos w\,e_j+h_{l\bar j}\sin w\,e_{\bar j})$
+with uniform independent indices and sign. For the center part
+take $T$ and a uniform $j$. The unnormalized score is
+$2[\cos(\alpha-w)+r(\cos\alpha+\sin\alpha)]
+=2\sqrt{(\cos w+r)^2+(\sin w+r)^2}$.
+Write $H_i$ for the sum of the two weighted payoffs in units
+$4F-2$. Therefore
+\[
+ \int_* H_i\ge
+ 4\left[2\sqrt{(\cos w+r)^2+(\sin w+r)^2}-(1+r)z\right]
+ > H_0=-.1335094 .
+\]
+
+For a single list suppress $i$ and use $x=x_i$, $a=a_i$,
+$v=\min(1,Qa)$. We claim that $H_i+1+r$ is bounded above by
+the maximum over $0\le s,t\le1$ of
+\begin{equation}\label{eq:one-row}
+ (R x\cos w+rv)s+(R x\sin w+rv)t+rvst+
+       (\sqrt{1-x^2}+r(1-a^2))\sqrt{(1-s^2)(1-t^2)} .
+\end{equation}
+Only intermediate channels need be extreme by separate affinity.
+For each $j$ pad the two plane column lengths to $s_j,t_j$ with
+$s_j^2+t_j^2=\sigma_j^2+\tau_j^2$ and both at most $\sigma_j$,
+as in Section~8. Then $s_j t_j\ge\sigma_j\tau_j$, and the
+shift norm is bounded by $\sqrt{(1-s_j^2)(1-t_j^2)}$.
+Use $s,t$ equal to the respective root mean squares over $j$.
+Cauchy--Schwarz bounds the mean shift by the last square root
+in \eqref{eq:one-row}. The two endpoint main columns have
+root mean square norm at most $x$. Transforming them by $O$
+and $L_2$ preserves that norm. The uniform signs and the two
+Hadamard sums then give the terms $Rx(s\cos w+t\sin w)$.
+The endpoint mean shift has length at most $\sqrt{1-x^2}$.
+For the center, its linear part has operator norm at most
+$\sqrt{1-(1-a^2)^2}\le v$ by the two antipodal output tests.
+The opposite trace norm averages to at most $s+t+st$.
+This proves the claim without any alignment assumption on the axes.
+
+\paragraph{Exact scalar majorant.}
+Set $P=.35903$, $C=.66055$, $\gamma=.1828$. We prove
+\begin{equation}\label{eq:major6}
+           a x+\gamma H_i\le P a^2+C x^2 .
+\end{equation}
+Here are complete details of the small polynomial certificate in
+\texttt{grow/dispersion.py}. Replace $R\cos w,R\sin w$ by the
+upper rationals $.67558014,.20878573$. For $a\le.7$ replace
+$rv$ by $p=1.414214ra$, otherwise use $p=r$.
+Denote the two new linear coefficients in \eqref{eq:one-row} by
+$A',B'$, its last multiplier by $G$, and put
+\[
+ Z=1+r+(Pa^2+Cx^2-ax)/\gamma,\quad
+ D=(A')^2+G^2-p^2,\quad J=A'Z+pB'.
+\]
+After optimizing over $t$, it suffices to bound
+$A's+\sqrt{(B'+ps)^2+G^2(1-s^2)}$ by $Z$.
+Check $Z\ge A'+B'+p$ and either
+\[
+ J\ge D \qquad\text{or}\qquad
+              (Z^2-(B')^2-G^2)D-J^2\ge0\quad(D>0).
+\]
+Indeed squaring leaves a quadratic of leading coefficient $D$
+and linear term $-2J$. The first branch places the minimum
+at one. If it fails then $D>J\ge0$, and the second branch
+suffices. Substitute $x=2b/(1+b^2)$ so that
+$\sqrt{1-x^2}=(1-b^2)/(1+b^2)$. Clear the common positive
+denominator. For $h=.7$ use the four charts for $(a,b)$
+\[
+ (hu,huv),\quad (huv,hv),\quad (hu,h+(1-h)v),\quad
+ (h+(1-h)u,v),\qquad 0\le u,v\le1 .
+\]
+In each chart the integer Bernstein tree proves the two required
+conditions on every leaf. The leaf counts are $12,1,1,40$.
+All outward replacements are checked by integer arithmetic.
+
+On $a=0$ one has $H_i\le0$ because both terms have separable
+outputs. Integrating \eqref{eq:major6} only on $a_i>0$ therefore
+gives, for $\eta=X_+/A$,
+\[
+ \mathbb EY=\frac{\int_*a_i x_i}{A}
+ \le P+C\eta-\gamma H_0/A_0,\qquad \mathbb E Y^2=\eta .
+\]
+The upper bound is less than $.808831$. Subtracting its square
+from $\eta$ gives a concave quadratic, greater than $.002297$
+at both $.60$ and $.656504$. This proves the variance bound.
+Any variable on an interval of length $l$ has variance at most
+$l^2/4$, by comparison with its midpoint. This proves
+Theorem~\ref{thm:dispersion}. For the terminal version, the proof
+used only the upper bound on the crossing and the positive tests
+stated above. A terminal law has perfectly matched centers by
+Theorem~\ref{thm:terminal}.
+
+\subsection{A strict separation of the two constrained values}
+\begin{thm}\label{thm:D-break}
+For every $.32170518\le t\le1$ and $2<v<T_*$ one has
+$D_t(v)<B_t(v)$. In particular $D_t(v)<G_t(v)$ throughout
+$.32170518\le t\le.34224$ at every interior score.
+\end{thm}
+\begin{proof}
+For $t\ge.344$ the flagged witness at the lower endpoint
+already gives $G_t(L)<B_t(L)$ and convexity excludes contact
+at any interior score. For the remaining interval, suppose there
+is interior contact for $D_t$. Convexity holds by the flagged
+mixing argument of Section~\ref{sec:rigid-price}, applied to
+deterministic lists. Thus the whole line is attained. Apply
+minimax to the three tests $\xi$, the ideal block, and the
+normalized intermediate row just constructed, now with
+$\tan(w/2)=.11009543$ and $r=.0688058$. These are on common
+label lists and have scores at least two. Every mixture admits
+a deterministic budget-feasible response reaching its line.
+Hence a common law over such deterministic lists passes all
+three tests. Every draw obeys the cap, including at the endpoints.
+The ideal test gives $a=1$ almost surely. By \eqref{eq:qSOS}
+each endpoint cost equals $t$ almost surely, so $x=\sqrt{1-t}$.
+Thus \eqref{eq:one-row} with $a=1$ must have maximum at least
+\[
+ Z_*=3(1+r)-\frac{2+cx^2}{Q-1}
+       \left[Q(1+r)-\sqrt{(\cos w+r)^2+(\sin w+r)^2}\right].
+\]
+In fact it is strictly smaller. On
+$.809\le x\le.823586558900$, which contains the full required
+range, use the same quadratic test with $p=r$, $G^2=1-x^2$,
+and $Z=Z_*$. Round the positive square roots down to multiples
+of $10^{-22}$ and use the next multiple for an upper bound.
+Use upper bounds for $A',B'$, the slope and the bracket,
+thus a lower bound for $Z_*$. All coefficients of $Z-A'-B'-p$,
+$D$ and $(Z^2-(B')^2-G^2)D-J^2$ are strictly positive in the
+univariate Bernstein basis on this interval, as checked by
+\texttt{dispersion.py}. This contradicts the third test.
+\end{proof}
+This exclusion applies even after allowing a common random choice
+among products individually satisfying the cap. The exact last
+budget for deterministic contact remains undetermined.

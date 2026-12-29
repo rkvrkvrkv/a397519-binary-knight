@@ -1,0 +1,153 @@
+\section{When a local rotation test is globally exact}
+\label{sec:allrot9}
+Retain the first row and all the notation of
+Theorem~\ref{lo9:rotation}. Fix the external responses as there,
+in particular fixing the centers and flags. No alignment or
+reflection constraint is imposed on the four channels in that row.
+Write
+\[
+ A=(xC+2r)/n,\qquad B=(xD+2r)/n,\qquad
+ J=(x(C+D)+2r)/n,\qquad g=\sqrt{1-x^2}/n
+\]
+for $n>0$. These are local parameters, unrelated to the integrated
+constants in the other sections.
+
+\begin{thm}\label{th:rotation9}
+Suppose $A\ge8$, $J\ge12$. The four identities maximize the
+payoff over \emph{all unital channels} in this row if and only if
+\begin{equation}\label{eq:threshold9}
+ B\ \ge\ 3+4R+\frac1{A-3+4R}.
+\end{equation}
+At $x=1$ the same equivalence holds for arbitrary channels.
+More generally it holds whenever $g\le 2R-1$.
+At equality the global estimate still forces the four maximizing
+channels to be identities under these hypotheses.
+\end{thm}
+
+The finite-amplitude assertion is essential here. Instability is
+detected at the identity by Theorem~\ref{lo9:rotation}, but the
+converse requires controlling all rotations and their mixtures.
+
+\begin{proof}
+We prove a sufficient estimate with adjustable parameters, useful
+also outside the stated regime. A channel's linear part is a
+mixture of rotations by the unital symmetrization. For each of the
+four entries take any such decomposition, without changing its
+actual translation. Represent a rotation by
+$I+2wK+2K^2$, where in local primary, secondary, normal order
+\[
+ K=\begin{pmatrix}0&-P&-U\\P&0&-V\\U&V&0\end{pmatrix},
+ \qquad w^2+P^2+U^2+V^2=1 .
+\]
+Use an overline for the expectation at a given entry, and
+$\mathbb E$ for the average over the four entries and their
+decompositions. Set $\alpha=\mathbb E U^2$, $\beta=\mathbb E V^2$,
+$\gamma=\mathbb E P^2$. The loss in the linear local terms
+divided by $2m_1 n$ is $A\alpha+B\beta+J\gamma$.
+For each side define four two-vectors indexed by the \emph{axis}:
+\[
+ a_j=\overline{wU}_j,\quad b_{\bar j}=\overline{wV}_j,\qquad
+ c_j=\overline{PV}_j,\quad d_{\bar j}=-\overline{PU}_j .
+\]
+For these two-vectors change Bob's coordinates by $L$. Put
+$a_\pm=(a_A\pm L a_B)/2$ in terms of the original vectors, and
+similarly for $b,c,d$. The vertical parts of the primary and
+secondary arrays are $2(a+c),2(b+d)$. The planar projection
+of the mean normal column is $-(a+b-c-d)$.
+
+Write $V_S,V_T$ for the means over the four entries of one minus
+the squared length of the actual primary and secondary columns.
+Let $\Delta$ be the change in gain $G$ from the identity responses,
+divided by $2m_1 n$. Direct expansion gives
+\begin{align}
+ \Delta \le {}&-(A-2)\alpha-(B-2-4R)\beta-(J-4R)\gamma
+     -4R(\beta+\gamma)^2 + Z/2 \notag\\
+ &-R(V_S+V_T)/2+
+       \tfrac12(g\mathbb E|d_{\rm out}|+\mathbb E|d_{\rm out}|^2),\label{eq:global9}\\
+ Z={}& |a_-+b_--c_--d_-|^2-4R|a_-+c_-|^2\notag\\
+     &-|a_++b_+-c_+-d_+|^2-4R|b_++d_+|^2 .\notag
+\end{align}
+Here $d_{\rm out}$ denotes the physical translation.
+To verify the expansion, put both column arrays in common frames,
+using the half Frobenius inner product. The primary pairing is
+$1-V_S-\|S_A-S_B\|^2/2$. For the secondary pairing use
+\[
+ 1-\langle T_A,T_B\rangle
+ =8(\beta+\gamma)-V_T-\|T_A+T_B-2E\|^2/2
+\]
+where $E=(e_X,e_Z)$. Its last square includes the squared
+projection $16(\beta+\gamma)^2$ along $E$ and the vertical part.
+The loss in the normal-normal pairing is at most
+$4(\alpha+\beta)$ minus the dot product of the two planar
+projections, since the product of the vertical deficits is
+nonnegative. The joint translation pairing is bounded by the
+mean translation square. These facts give \eqref{eq:global9}.
+
+On each channel,
+$|d_{\rm out}|\le\sqrt{(1-|S_j|^2)(1-|T_j|^2)}$.
+For an extreme channel this follows by compressing
+$I-M^{\mathsf T}M$ to the two axes. The determinant of the
+compression is at least the product of its two smallest original
+eigenvalues, equal to $|d_{\rm out}|^2$, and the product of its
+diagonal entries is larger or equal. Extend by concavity of the
+geometric mean. Consequently both translation averages in
+\eqref{eq:global9} are at most $\sqrt{V_S V_T}$.
+For unital channels omit them. Otherwise choose $u,v\ge0$ with
+\[
+         (u+2R)(v+2R)\ge(1+g)^2 .
+\]
+The entire second line of \eqref{eq:global9} is at most
+$(u V_S+v V_T)/4$. For unital channels or $g\le2R-1$ take
+$u=v=0$. Expanding squared distances from the original unit
+columns gives
+\[
+ V_S/4\le\alpha+\gamma-(|a_-+c_-|^2+|a_++c_+|^2)/2 ,
+\]
+and the secondary analogue with $\beta,b,d$.
+
+Set $H=A-3+4R$, $A_0=A-2-u$, $B_0=B-2-4R-v$ and
+$J_0=J-4R-u-v$. Assume $H>0,A_0>0,B_0\ge1+1/H$.
+Drop the plus terms and the credit from the secondary vertical
+variance. In the following line all vectors have subscript minus.
+Completing the square in $a$ shows
+\begin{align*}
+ &|a+b-c-d|^2-(4R+u)|a+c|^2-A_0|a|^2\\
+ &\quad\le |b-c-d|^2-(4R+u)|c|^2+
+             H^{-1}|b-(1+4R+u)c-d|^2\\
+ &\quad\le (1+1/H)|b|^2+
+     2L_*|b|\sqrt{|c|^2+|d|^2}+M_*(|c|^2+|d|^2).
+\end{align*}
+With $j=1+4R+u$ take $L_*^2=(1+j/H)^2+(1+1/H)^2$,
+and let $M_*\ge0$ dominate the largest eigenvalue of
+\[
+ \begin{pmatrix}2-j+j^2/H&1+j/H\\1+j/H&1+1/H\end{pmatrix}.
+\]
+An absolute row-sum bound suffices.
+By Jensen and the unit quaternion equation,
+\[
+ |a_-|^2/2\le\alpha-\alpha^2,\quad
+ |b_-|^2/2\le\beta-\beta^2,\quad
+ (|c_-|^2+|d_-|^2)/2\le\min(\gamma,4\gamma(\alpha+\beta)).
+\]
+For the last bound apply Cauchy within each of the four entries
+and then bound a sum of products by the product of sums.
+It follows that
+\[
+ \Delta\le -A_0\alpha^2-(1+1/H+4R)\beta^2
+  -(J_0-M_*)\gamma+4L_*\sqrt{\gamma\beta(\alpha+\beta)} .
+\]
+We have even dropped $-4R(2\beta\gamma+\gamma^2)$.
+Thus a sufficient condition is the existence of $D_*>0$ with
+\begin{equation}\label{eq:aux9}
+  1+1/H+4R\ge D_*+D_*^2/(4A_0),\qquad
+  J_0\ge M_*+4L_*^2/D_* .
+\end{equation}
+Indeed use the first inequality to pay $D_*\beta(\alpha+\beta)$
+and complete a square. For $u=v=0$ under the theorem's assumptions
+one has $H>7$, $A_0\ge6$, $j<4$, $L_*^2<185/49$, $M_*=3$
+is admissible and $D_*=3$ gives both comparisons strictly.
+For the first absolute row sum one may check the endpoints of
+$1/H\in[0,1/7]$ by convexity.
+This proves sufficiency and the equality statement. Necessity
+is the second variation in Theorem~\ref{lo9:rotation}.
+\end{proof}

@@ -1,0 +1,134 @@
+\section{The unique optimizer at the largest relevant price}
+\label{sec:price-limit}
+We can solve one end of the price problem in
+Section~\ref{sec:rigid-price} completely. A limit at that end
+requires control of the unweighted trace. Convergence of the
+deficit alone could miss mass concentrating at both ideal angles.
+Use $\Phi(P)$ for the value at total price $P$,
+$\varphi(x,y)=x^2(1-y)^2+y^2(1-x)^2$ for the angular polynomial
+of Theorem~\ref{qangle}, and $D=T_*I-W$.
+The folded coordinates $x,y$ equal zero at the four commuting
+pairs and one at the center. In what follows the inputs are
+measures on the actual angle square, with repeated labels merged.
+
+\begin{thm}\label{thm:price-limit}
+In the deficit-one model with no central pair, the unique maximizing
+state and prices at $P=\kappa$ are
+\[
+        Y_*=\xi/(T_*-2),\qquad
+        p_*=\tfrac{\kappa}{4}\sum_{i=A,B}
+                   (\delta_{i,0}+\delta_{i,\pi/2}).
+\]
+For \emph{every} maximizing pair $(Y_P,p_P)$ as $P\uparrow\kappa$,
+both measures converge weakly to the displayed pair, including
+their masses. In fact, with $\epsilon=\kappa-P$,
+\begin{align*}
+ \int\varphi\,d\tr Y_P&\le (4u_e/c)\epsilon,\\
+ \int x_i^2\,dp_P(i)&\le
+ \frac{u_e-t_0}{.85t_0}\epsilon,\qquad t_0=7820000/29062881,\\
+ \int (x^2+y^2)\,d\tr Y_P&=O(\epsilon).
+\end{align*}
+In the second line $x_i$ means the folded coordinate of a priced
+local label. Here $u_e$ is determined by the unrestricted
+terminal derivative, and $c=1-1/\sqrt2$.
+\end{thm}
+
+\begin{proof}
+The slope of the chord between $(0,k_e)$ and $(\kappa,k(0))$
+in the price problem is $u_e$. By concavity,
+$k(0)-\Phi(P)\le u_e\epsilon$.
+Test the maximizers with the explicit zero-cost fields from
+Theorem~\ref{qangle}. If $L_0=K_0-I+k(0)D$ then
+\[
+ \tfrac c4\int\varphi\,d\tr Y_P
+ \le\langle L_0,Y_P\rangle\le k(0)-\Phi(P).
+\]
+For the deterministic fields of cost $t_0$ in
+Theorem~\ref{qresult}, the same argument gives
+$\int(t_0-h_i^2)\,dp_P(i)\le(u_e-t_0)\epsilon$.
+Writing $\rho=391/5000$, $z'=1-x_i^2$, monotonicity of the shift
+factors gives
+\[
+ \frac{|h_i|}{\sqrt{t_0}}\le\frac{z'(1+\rho)}{1+\rho(z')^2},
+ \qquad
+ 1-\frac{z'(1+\rho)}{1+\rho(z')^2}
+ =\frac{(1-z')(1-\rho z')}{1+\rho(z')^2}\ge .85x_i^2.
+\]
+This proves the first two bounds.
+
+\paragraph{No trace can disappear into the ideal pair.}
+We show that $D\preceq C L_0$ whenever $\max(x,y)\ge1/2$,
+for an absolute finite $C$. If $\min(x,y)\le .9$, use
+$\varphi\ge .0025$ and $D\preceq 2T_*I$.
+In the remaining region let $\alpha,\beta$ denote signed
+deviations from $\pi/4$. The half-angle formula gives
+$|\alpha|\le1-x$, $|\beta|\le1-y$. Set
+$E_2=(1-x)^2+(1-y)^2\le\varphi/.81$.
+By the sector formulas of Theorem~\ref{thm:defgame}, on the
+plus sector $W$ differs from $T_*P_0$ by at most $T_*E_2$
+in norm, while on the minus sector its norm is at most $.2T_*$.
+Here $P_0=2T-I$ on the plus sector. Thus
+\[
+ I-T\preceq D/(.8T_*)+E_2 I .
+\]
+The two unital dephasings defining $K_0$ are mixtures with the
+identity, of nonidentity weights $(1-g(x))/2,(1-g(y))/2$.
+The probability that either factor is changed is at most $E_2/2$.
+It follows that
+\[
+ L_0\succeq [k(0)-1/(.8T_*)]D-2E_2 I .
+\]
+The bracket is positive and $E_2 I\preceq 4 L_0/(.81c)$.
+This establishes the claimed comparison.
+
+The conditional derivative and sector argument for price
+maximizers in Section~\ref{sec:rigid-price} gives, on any strip
+$S$ of noncentral Alice angles,
+\[
+ T_*\tr Y_P(S\times\text{all})
+ \le14\int_{S\times\text{all}}\tr(D\,dY_P).
+\]
+First stay a positive distance from the center when using the
+cotangent identity, then pass to the union. Apply the estimate to
+$x\ge1/2$ with the center removed and to the corresponding Bob
+strip. If Alice is exactly central and $y<1/2$,
+$\varphi\ge1/4$ already bounds that mass, and similarly for Bob.
+If one coordinate is central and the other is at least $1/2$
+but noncentral, it belongs to the opposite strip. The central
+pair is absent. Thus the whole region $\max(x,y)\ge1/2$ has
+trace $O(\epsilon)$. Outside it $x^2+y^2\le4\varphi$.
+This proves the third estimate.
+
+\paragraph{Identification at the limit.}
+The uniform trace bound gives subsequential weak compactness.
+All limits are supported on the commuting endpoints and have
+unit deficit and total price $\kappa$. For fixed continuous
+channel lists with identity centers the tested objective passes
+to the limit. Its value is at least $k(0)$ since
+$\Phi(P)\to k(0)$. Every choice on the four endpoint labels
+extends continuously by convex interpolation with the identities.
+Hence every limit maximizes at $\kappa$. The same arguments with
+$\epsilon=0$ apply to every maximizer there.
+
+The first operator comparison forces support in the score-two
+subspaces at the endpoints. Hence the trace is $1/(T_*-2)$.
+For any law with mean label costs at most $u$, the priced
+inequality at $\kappa$ bounds the overlap on the normalized
+state by $1-(T_*-2)(k(0)-\kappa u)=B_u(2)$.
+Taking any $0<u<u_c$ and applying Theorem~\ref{qstates}
+therefore gives precisely $\xi$. Finally choose the endpoint
+measure-and-prepare fields of that theorem with all squared
+shifts equal to $u$. They attain the priced minimum. Vary just
+one squared shift inside $(0,1)$, holding the others fixed.
+The derivative of the unnormalized overlap is
+$c/[16(T_*-2)]=\kappa/4$, since on the two incident edges
+the derivative of the Bloch pairing is $c/2$.
+Stationarity fixes each of the four prices. This identifies
+all subsequential limits and proves uniqueness.
+\end{proof}
+
+The value of the limiting measure is explicit. The desired
+left derivative involves the first-order departure of optimal
+measures from that limit. Uniqueness alone does not determine it.
+In particular the estimates allow small noncommuting components
+of order $\kappa-P$, which can contribute at first order.

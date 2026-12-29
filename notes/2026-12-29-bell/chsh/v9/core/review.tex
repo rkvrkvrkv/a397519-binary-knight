@@ -1,0 +1,55 @@
+\subsection*{Proof and verification map}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.29\linewidth}@{}}
+\toprule
+Claim & Primary evidence in \texttt{v9/} & Independent check or limit\\
+\midrule
+Lower interval endpoint &
+Appendix L and \texttt{lower/witness.json} &
+\texttt{lower/check.py} and direct contraction in \texttt{blocks.py}\\[4pt]
+Failure of diagonal responses &
+\texttt{lower/proposal.json} and \texttt{lower/obstruction.py} &
+The explicit rotations are rechecked on all 61 components\\[4pt]
+Upper interval endpoint &
+\texttt{upper/final.json}, \texttt{check.py}, \texttt{accelerated.py} and
+\texttt{fast\_exact.cpp} &
+The unrounded proof covers all 650 sectors. \texttt{rounding.py}
+audits the legacy table\\[4pt]
+Forced interior pairs &
+\texttt{third/verify.py} and \texttt{third/repaired.txt} &
+\texttt{third/crosscheck.py} tests formulas at rational points\\[4pt]
+Central, arm, cut and restricted bounds &
+\texttt{third/audit/replay.sh} and the two source notes from
+\texttt{branch/measures} &
+Inherited checks with additional analytic review\\[4pt]
+Constants in the geometric arguments &
+\texttt{core/constants.py} and \texttt{core/lift.py} &
+Rational comparisons. The general theorems use the proofs in the text\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Scope of the repetition.}
+The supplied default replay uses a temporary copy. It requires
+Python with assertions enabled and NumPy. The inherited branch
+also uses SymPy. The C++ files are compiled from the saved source.
+The upper operator test accepts a slower Python implementation
+of the transform via \texttt{--portable}. SHA-256 checks concern
+file identity. They are separate from mathematical verification.
+The release includes selected predecessor proofs. Unused searches and earlier test runs are omitted.
+
+\paragraph{Additional attempts at falsification.}
+The file \texttt{upper/tests/global\_random.py} uses direct
+correlation contractions on 1,000 mixtures of rotations and 300
+three-row networks. It checks the signs and normalizations in the
+two row estimates. The zero-failure observation is supplementary
+only. Exploratory searches for the restricted scalar kernel do not determine an extremal law.
+
+\paragraph{Remaining dependencies for a referee.}
+The all-angle extension and finite-mass result are in v6,
+Sections 9 and 16 and the finite dual section. The tangent
+measure, curvature saddle and common-direction test are in v7.
+The common Bloch-frame convention and the anchored derivative
+calculation are in v8. The earlier editions contain the literature
+and provenance notes. The present revision concerns internal
+mathematical validity and makes no updated priority assessment.

@@ -1,0 +1,87 @@
+\clearpage
+\section*{A uniform bound for the whole CHSH curve}
+Use $t=2\sqrt2$, and the outward rational endpoints
+\[
+  L=2.07261682935828,\qquad U=2.07266125466431.
+\]
+Let $x_+=\max(0,x)$ and $P_r(v)=1/2+(v-r)_+/[2(t-r)]$ on $[2,t]$.
+A direct consequence of the two proposed certificates in Sections 1 and 2 is
+\[
+ \boxed{\quad P_U(v)\le\mathcal F(v)\le P_L(v)\qquad(2\le v\le t).\quad}
+\]
+Indeed the upper-threshold certificate gives a fidelity lower bound
+$\max(1/2,1-k_U(t-v))$ with $k_U=13231611/20000000$.
+Its crossing occurs strictly before $U$, giving the left inequality.
+For the other direction, the input of Section 1 has score $b_0>L$
+and optimal overlap $1/2$. It alone proves the claim up to $b_0$.
+Above $b_0$ mix it with the ideal realization, using perfectly correlated
+local flags. The weight of the latter is $(v-b_0)/(t-b_0)$.
+Restriction of any pair of local channels to either summand is again a
+pair of channels, so the mixture has optimal overlap at most the mixture
+of the two optima. These optima can in fact be attained simultaneously
+by reading the flags. This gives $P_{b_0}(v)\le P_L(v)$.
+The window between the two curves is piecewise linear, increasing on
+$[L,U]$ and decreasing on $[U,t]$. Thus
+\begin{align*}
+ \sup_{2\le v\le t}(P_L(v)-P_U(v))
+  &=\frac{U-L}{2(t-L)}<0.00002938920,\\
+ \sup_{2\le v\le t}\left|\mathcal F(v)-\frac{P_L(v)+P_U(v)}2\right|
+  &<0.00001469460.
+\end{align*}
+At $v=2.08$ the proposed enclosure is
+$0.50485517<\mathcal F(v)<0.50488428$.
+These are bounds in units of projector overlap. Neither bounding line
+is asserted to be the optimum. The midpoint is an approximation to
+a numerical guarantee, without a proposed physical channel attaining it.
+
+\paragraph{How to test this result.}
+The rational comparisons are in \texttt{curve.py}. The witness requires
+both the complete analytic appendix in \texttt{v9/lower/} and the
+interval checks. For the upper side one needs the all-angle matrix
+inequality, not just sampled channels. The two sides can be checked
+without resolving the curvature question in Section 10.
+\clearpage
+\section*{From two observables to local maps}
+This note spells out the reduction needed for the preceding two-sided
+bound. It also specifies the convention on communication. For
+self-adjoint contractions $A_i$, $B_j$ let
+\[
+ \mathcal B=A_0\otimes(B_0+B_1)+A_1\otimes(B_0-B_1).
+\]
+Each local contraction $A$ can be replaced by a reflection on two copies
+of the local Hilbert space, with block rows
+$(A,\sqrt{I-A^2})$ and $(\sqrt{I-A^2},-A)$.
+Use the same embedding into the first summand for both settings. This
+preserves the score. Extraction channels on the enlarged space
+compose with the embedding to give channels on the original input.
+
+For reflections $R_0,R_1$ put $C=(R_0+R_1)/2$ and $S=(R_0-R_1)/2$.
+They anticommute and $C^2+S^2=I$, so $|C|,|S|$ commute with both
+and are the cosine and sine of a common angle operator. Off both
+kernels, their signs are anticommuting reflections. One sign swaps
+the eigenspaces of the other isometrically, giving a qubit pair of
+Pauli axes $X,Z$ tensored with a multiplicity space. On the kernels,
+embed the remaining sign in the corresponding Pauli eigenstates.
+This gives the angles and $W$ above, with either discrete or
+continuous spectrum.
+
+Each draw in Section 2 specifies one measurable channel field per
+party. In the adjoint picture use the unital completely positive maps
+pointwise on the output matrix units, with identities on the
+multiplicities, and compress through the embeddings. Bounded Borel
+functional calculus preserves the operator inequalities, including
+at atoms on the seams where a consistent one-sided convention is used.
+The adjoints have finite-dimensional domain and are normal. Thus the
+operator inequality applies to every input, including coherences
+between blocks. Its finite weighted average uses the same draw on the
+entire state. On each realization a single pair attains at least that
+average. No party reads the remote angle and no message is sent.
+
+\paragraph{Comparison.}
+See J. Kaniewski, \href{https://arxiv.org/abs/1604.08176}{arXiv:1604.08176},
+and X. Valcarce et al., \href{https://arxiv.org/abs/1910.04606}{arXiv:1910.04606},
+for the benchmark and earlier methods. For the qubit normal form see
+M. B. Ruskai, S. Szarek and E. Werner,
+\href{https://arxiv.org/abs/quant-ph/0101003}{quant-ph/0101003}, Eq.~(17).
+See the companion paper for a separate result allowing one forward bit.
+\clearpage

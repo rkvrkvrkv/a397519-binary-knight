@@ -1,0 +1,223 @@
+\section{Two reflected rows and an instability inside the gap}\label{lo9:section}
+This section uses local notation. In particular $b$ denotes a mass parameter.
+Use axes $X,Z,Y$, planar basis $e_0,e_1$, $H_{kj}=(-1)^{kj}$,
+$R=1/\sqrt2$, $c=1-R$, $L=RH$, $O=L\oplus1$.
+Write $T$ for the Bell state of correlation $O$.
+The input has four scalar flags $(k,\epsilon)$,
+a center qubit and two pairs of reflected qubits $(i,j)$, $i=1,2$ and $j=0,1$.
+Flags output $\epsilon H_{kj}$ at setting $j$. Qubit observables are
+$\cos a\,X\pm\sin a\,Z$, at $\pi/4$ in the center and $a_i,\pi/2-a_i$
+in row $i$. Use independent uniform signs and bits, and equiprobable orders
+for unlike labels. Divide all masses below by $1+b$. Write
+$g=m_1n$, $n_1=n$, $n_2=0$, $M=m_1+m_2$, $E=\sum_i m_i r_i$ and
+$q=1-p-E-M-g$.
+\begin{itemize}
+\item $b$ on $T$ between centers, $p$ on flags
+$(k,\epsilon),(j,\epsilon H_{kj})$, $q$ on flag $(k,\epsilon)$ and
+center vector $\epsilon Oe_k$.
+\item $m_i$ on that flag and a row-$(i,j)$ vector
+$\epsilon(H_{kj}\cos w_i\,e_j+H_{k\bar j}\sin w_i\,e_{\bar j})$,
+where $\bar j=1-j$. Put $m_i r_i$ on $T$ between row $i$ and center.
+\item $g$ on the two first rows $(1,j),(1,k)$, with Bell correlation
+$H_{jk}e_je_k^{\mathsf T}-H_{\bar j\bar k}e_{\bar j}e_{\bar k}^{\mathsf T}
+-e_Ye_Y^{\mathsf T}$. These signed permutations have determinant $-1$.
+\end{itemize}
+There are 61 components. Their CHSH score is
+\[
+ \frac{2}{1+b}\left[\sqrt2\,b+p+q+\sum_i m_i
+ \{\cos(a_i-w_i)+r_i(\cos a_i+\sin a_i)+n_i\cos(2a_i)\}\right].
+\]
+The following entries are integers divided by $10^{12}$. The first column of data
+is from the independent branch. The second is a new test input.
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule & Certified witness & Rotation test\\\midrule
+$p$&625163760222&614589907782\\
+$b$&90773451608&90602061099\\
+$m_1$&56987415889&64998859480\\
+$m_2$&31368582667&33001133290\\
+$r_1$&116951481902&119654653421\\
+$r_2$&103468229520&102766804049\\
+$\tan(w_1/2)$&87081585776&77743546167\\
+$\tan(w_2/2)$&207494934578&204815015914\\
+$\tan(a_1/2)$&109147613385&99062576205\\
+$\tan(a_2/2)$&232281744337&229752861434\\
+$n$&53730839439&67000000000\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Audit of the unrestricted lower certificate}
+\begin{prop}\label{lo9:lower}
+The certified witness on $14\times14$ has maximum overlap $1/2$ and score
+strictly between $2.07261682935828667562384430464955130994965$ and\\
+$2.07261682935828667562384430464955130994967$.
+\end{prop}
+\begin{proof}
+We incorporate the full analytic reduction in Appendix L, Sections 1--8 (also in \texttt{lower/proof-en.md}), with its knot table
+\texttt{lower/witness.json}. Here are the crucial checks and the independent
+arithmetic proof. Write $G=(1+b)(4F-2)$.
+Restrictions of a channel to the local input blocks are channels, and conversely
+they can be realized together after local pinching. Separate affinity allows
+extreme channels. In the qubit normal form recalled in v6 the singular values
+are $\sigma,\tau,\sigma\tau$ with $\sigma\ge\tau$, and the squared translation
+is $(1-\sigma^2)(1-\tau^2)$. For primary and secondary columns $S,T'$ on one
+qubit set $t=\max(\tau,|T'|)$, $s^2=\sigma^2+\tau^2-t^2$.
+Then $s\ge |S|$ by the two-column singular-value bound, and
+$st\ge\sigma\tau$. On the primary and last plane the operator norm is at most
+$s$. Indeed for $t>\tau$ the squared Frobenius norm there is
+$s^2+\sigma^2\tau^2$ and the smaller squared singular value is at least
+$\sigma^2\tau^2$. This justifies the primary-column payment even for tilted
+channels.
+
+Take the half Frobenius inner product on two-column arrays. Store the
+primary column of bit $j$ in slot $j$, the secondary in slot $\bar j$.
+Transform Bob's arrays by $V\mapsto OVL$ and vectors by $O$.
+The linear part of the $g$ term divided by $g$ is
+$R\langle S_A,S_B\rangle-R\langle T'_A,T'_B\rangle-
+\bar Y_A\cdot\bar Y_B$, with $\bar Y$ the mean last column.
+Bounding translations and primary products by mean squares and retaining the
+other two squared differences gives exactly (L1) of the appendix. In particular
+the loss coefficients on $s^2-|S|^2,t^2-|T'|^2$ are $1+R,c$, respectively.
+The opposite-center linear part is a mean of proper rotations, by two independent
+signs of means $\sigma,\tau$ and their product in the singular frames.
+Jensen is applied only to the positive squared error. Independent frames contribute
+both variances, since the expected squared difference of the two random last
+axes is the squared difference of their means plus both variances.
+
+For the zero mode in Section 5 the factor $4/3$ follows from
+$4/3-[1-d^2+(1+d)^2/4]=3(d-1/3)^2/4$.
+The two-order identity (L3) follows by subtracting half the average within-bit
+variance and the squared grand mean from the second moment.
+The two scalar inequalities there follow from completing squares, with
+$(A-2)(A-2+2D_A)=A^2$ in the opposite-sign case.
+The integrated reserve pays only the small side when the larger contrast
+crosses one of the two specified cuts. The paired choice depends on the
+larger contrast, so these two payments cannot accumulate. The transfer in
+(L5) costs a term proportional to $x$ from its first square, since the
+available penalty there is proportional to $x$ too. In Section 7, for the
+negative trace coefficient, the sign change costs at least $2\sigma\tau$,
+since an orthogonal matrix of negative determinant in dimension three has
+trace at most one. For the residual $t$ padding one may use
+$|Y|^2-\sigma^2\tau^2\le 1-\sigma^2\tau^2\le 2-s^2-t^2$.
+These checks preserve the signs and factors in the scalar comparisons.
+
+The new implementation \texttt{lower/check.py} uses integer intervals at
+scale $10^{54}$, rational half-angle formulas, and outward square roots.
+It rechecks the small and mixed cases, both cuts, all mode costs and all
+four interval regimes. In each cell write $x=x_m+h u$ with $|u|\le1$.
+The quadratic comparisons of Section 8 are multiplied by $H_1H_2>0$
+and evaluated as ordinary polynomials in $u$ on both choices of each
+maximum. Their constant coefficient plus the absolute tail bounds the result,
+including the interval upper costs of the completed squares.
+For the remaining radical comparison bound each polynomial coefficient of
+$Z$ in the nonnegative monomials $s^it^j$ below by its affine truncation
+minus the absolute higher tail. Bound $\sqrt{1-x^2}$ above by its midpoint
+tangent. Both sides are now affine in $u$ for fixed $s,t$, so test
+$u=\pm1$ before squaring. At each end verify positivity and then positivity
+after squaring and subtracting the squared radical. The exact integer test
+homogenizes each variable as $U/(U+V)$, clears denominators and checks for
+positive coefficients, splitting by $(U,V)\mapsto(U,U+2V)$ and
+$(2U+V,V)$ as needed. The four regimes took $402,19,44,366$ cells with
+maximum bisection depth eight and $22\,988$ homogeneous test nodes.
+Thus $G\le0$. Matched pure preparations attain zero. This is a separate
+arithmetic check of the same analytic reduction, not a formalization.
+\end{proof}
+
+\subsection{An exact test for counterrotations}
+Consider the following restricted family of responses. Both centers are identity. Take $0\le x,s_i,t_i\le1$.
+Both parties output $\sqrt{1-x^2}e_Y+\epsilon x e_k$ on flag $(k,\epsilon)$.
+On each row take the diagonal map in the primary, secondary and last axes
+with entries $s_i,t_i,s_it_i$ and translation
+$\sqrt{(1-s_i^2)(1-t_i^2)}e_Y$, the same parameters for both parties and bits.
+These are channels: the two Choi block inequalities are saturated since
+$(1\pm s_it_i)^2-(s_i\pm t_i)^2=(1-s_i^2)(1-t_i^2)$ and the diagonal
+entries are nonnegative. Put $C_i=R\cos w_i$, $D_i=R\sin w_i$.
+The exact expression on this family is
+\begin{align*}
+ G_{\rm diag}&=2b-pcx^2+q(x-1)+\sum_i m_i B_i,\\
+ B_i&=x(C_i s_i+D_i t_i)+r_i(s_i+t_i+s_it_i-1)-1\\
+ &\quad-n_i(cs_i^2+(1+R)t_i^2)
+ +\sqrt{(1-x^2)(1-s_i^2)(1-t_i^2)}.
+\end{align*}
+
+\begin{thm}\label{lo9:rotation}
+At $s_1=t_1=1$, hold the other responses fixed. Write
+$r=r_1$, $C=C_1$, $D=D_1$. The first-row identity responses maximize $G$
+over all four independently chosen unitary rotations fixing their respective
+primary axes if and only if
+\[
+                         xD+2r\ \ge\ (3+4R)n .
+\]
+For a local maximum under all first-row rotations it is necessary that
+\[
+ \begin{pmatrix}
+ xC+2r-(3-4R)n&-n\\
+ -n&xD+2r-(3+4R)n
+ \end{pmatrix}\succeq0 .
+\]
+\end{thm}
+\begin{proof}
+Index each party's two angles by the secondary axis. For that axis $e_k$
+send $e_k$ to $\cos\theta_k e_k+\sin\theta_k e_Y$ and
+$e_Y$ to $\cos\theta_k e_Y-\sin\theta_k e_k$.
+Write $a,b'$ for the two mean cosines and $u,v$ for the vectors of sines.
+The secondary pairing becomes $ab'+u^{\mathsf T}Lv/2$, and the mean last-axis
+pairing becomes $ab'+u^{\mathsf T}Lv/4$. Thus the gain divided by $m_1$ is
+\[
+ n\big[(1+R)(1-ab')-(R/2+1/4)u^{\mathsf T}Lv\big]
+ -(xD+2r)\big[1-(a+b')/2\big].
+\]
+Now $1-ab'\le2-a-b'$, $|u|^2\le4(1-a)$ and
+$|v|^2\le4(1-b')$. Hence $|u^{\mathsf T}Lv|\le2(2-a-b')$.
+All bounds are tight to second order for infinitesimal angle vectors
+$\epsilon V,-\epsilon LV$. This proves both directions.
+
+For the stronger necessary test, on Alice's bit $j$ exponentiate the
+skew generator sending $e_j\mapsto U_j e_Y$, $e_{\bar j}\mapsto V_{\bar j}e_Y$,
+$e_Y\mapsto-U_j e_j-V_{\bar j}e_{\bar j}$, with parameter $\epsilon$.
+On Bob's side use $-LU,-LV$ in place of $U,V$. To second order the changes
+in the primary and secondary pairings are $-\epsilon^2|U|^2$ and
+$-\epsilon^2|V|^2$. The loss in the last-axis pairing is
+$\epsilon^2[(|U|^2+|V|^2)/2+|U+V|^2/4]$.
+The local flag and center terms cost
+$\epsilon^2[(xC+2r)|U|^2+(xD+2r)|V|^2]/4$
+per unit of $m_1$. Combining gives minus one quarter of the stated
+quadratic form as the second-order coefficient.
+\end{proof}
+
+\begin{cor}\label{lo9:counter}
+The rotation test input has score strictly between
+$2.07264365$ and $2.07264367$. Every response in the above diagonal
+family, including arbitrary convex mixtures with matched preparations,
+has overlap at most $1/2$. Yet an explicit product of channels has
+overlap greater than $0.50001$.
+\end{cor}
+\begin{proof}
+For $x\le x_0=.474$, bound each square root by
+$1-(s_i^2+t_i^2)/2$, drop the negative $n_i$ terms and complete
+squares. The base increases up to $x_0$ since $q>2pcx_0$, so
+\[
+ G_{\rm diag}\le 2b-pcx_0^2+q(x_0-1)+
+ \sum_i m_i\left[-r_i+\frac{(x_0 C_i+r_i)^2+(x_0 D_i+r_i)^2}{2(1-r_i)}\right]<0.
+\]
+Above $x_0$ majorize each root by
+$[H_i(1-s_i^2)+K_i(1-t_i^2)]/2$, with $H_i$ the positive
+piecewise affine table in \texttt{lower/proposal.json} and
+$K_i=\max((1-x^2)/H_i,xD_i+2r_i-2(1+R)n_i)$.
+Expand the resulting quadratic at the tabulated $(s_{0i},t_{0i})$.
+Its negative Hessian has diagonal $H_i+2cn_i,K_i+2(1+R)n_i$
+and off-diagonal $-r_i$. The checker \texttt{lower/obstruction.py}
+verifies positivity of this matrix and bounds the increase by half
+the squared dual norm of the gradient using the inverse matrix.
+The same Taylor check as above proves strict negativity on 308 cells.
+For the unrestricted response set $x=.98614$, all $s_i=t_i=1$,
+and use the first rotation formula with half-angle tangents
+$(.14,0)$ and $(-.14R,-.14R)$. Direct substitution gives
+$(G_{\rm diag}+\Delta G)/(4(1+b))>10^{-5}$.
+\end{proof}
+
+Thus a candidate lying well inside the interval survives a continuum
+of scalar tests and fails a concrete algebraic one. This rules out
+using scalar contacts alone to certify such inputs. It does not show
+that the optimal state must have a different arrangement of labels.
+

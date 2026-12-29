@@ -1,0 +1,254 @@
+\section{Simultaneous optimality at the threshold}
+\label{sec:contacts}
+An affine certificate at a strictly excluded score is given in R.
+Taking its limit might send the slope to zero. Here we show that
+on \emph{each fixed finite list} an exact, ordinary ensemble exists
+at the optimum itself. We then pass to a continuum statement with
+explicit control of both complementary slacks.
+
+\subsection{Finite lists and the apparent singularity}
+Use arbitrary fixed lists of $m,n$ qubit angles, including endpoints
+if desired. Subscripts $i,j$ index blocks. For each pair $c$ of
+complete local channel lists put
+\[
+ K^c_{ij}=(\Lambda_i^*\otimes\Gamma_j^*)(T),\qquad
+ H^c_{ij}=K^c_{ij}-I/2 .
+\]
+Pair an array with a state by summing block traces. Let $b$ be
+the maximum score over positive block arrays $\rho$ of total trace
+one with $\langle H^c,\rho\rangle\le0$ for every $c$. Feasibility
+is exact overlap $1/2$. Compactness gives a maximizer.
+
+\begin{thm}\label{attain}
+The number $b$ is the \emph{minimum} of $z$ for which
+\[
+ R_{ij}=zI-W_{ij}+\sum_\nu t_\nu H^{c_\nu}_{ij}\succeq0
+ \quad\text{for all }i,j,\qquad t_\nu\ge0.               \tag{2}
+\]
+Ordinary products of channel lists suffice, with at most $16mn+1$
+terms. If some block has largest CHSH eigenvalue above $b$, the
+sum of the coefficients at equality is positive and finite. Its
+reciprocal is an attainable affine slope at $b$.
+\end{thm}
+
+\begin{proof}
+Every such $z$ bounds $b$ by testing feasible states. Conversely,
+for every $z>b$ the strict dual in R gives (2). In detail,
+minimize over states the maximum of the two payoffs $z-\beta$
+and $\max_c\langle H^c,\rho\rangle$. This minimum is positive
+by compactness. Bilinear minimax against the convex hull of all
+payoff arrays gives a positive definite combination on each block.
+The first payoff has positive weight by testing a product state.
+Divide by this weight to obtain (2).
+
+The following symmetrization is essential to the limit argument.
+Conjugate every channel at input and output by the qubit spin
+flip $X\mapsto Y X^{\mathsf T} Y$. This sends $(d,M)$ to $(-d,M)$
+and preserves complete positivity, by conjugation of the Kraus
+operators and unitary changes. Average the original list pair
+and its simultaneous flip, writing $H$ for this average.
+The operation on each residual is averaging with a unitary
+conjugate of its full transpose. It fixes $W$, preserves positivity
+and removes all one-body terms. It also allows us to assume
+maximally mixed marginals on each nonzero normalized primal block.
+
+First decompose the channel lists into extreme channel lists by
+separate linearity and pair each product with its simultaneous flip.
+For a single such averaged generator set
+$D_{ij}=-\tr(H_{ij})/4=(1-d_i^{\mathsf T}O d'_j)/4$,
+$D=\sum_{ij}D_{ij}$. These are nonnegative. Put
+$U_i=1-|d_i|$, $V_j=1-|d'_j|$. Then
+\[
+ U_i,V_j\le4D_{ij},\qquad
+ \lambda_{\max}(H_{ij})\le (U_i^2+V_j^2)/4.              \tag{3}
+\]
+Indeed the two-body matrix in $4H$ is $M_i^{\mathsf T}O N_j$.
+Its operator expectation is bounded by the nuclear norm of this
+matrix, hence by the half sum of squared Frobenius norms.
+Use $\|M_i\|_{\rm F}^2\le2U_i+U_i^2$ and the analogous inequality
+for $N_j$. For these generators the bounds follow directly from the qubit
+lemma of R. The scalar term is at most $(1-U_i)(1-V_j)-1$.
+Combining gives (3).
+
+If $D=0$, (3) and the trace imply $H=0$.
+The normalized arrays $H/D$ for $D>0$ are bounded, by (3)
+and the trace on each block. In any limit with $D\to0$, (3)
+bounds the largest eigenvalue of $H_{ij}/D$ by $8D$.
+Consequently the limiting array is \emph{negative semidefinite}
+on every block. Such a summand can simply be dropped from (2).
+
+To formalize this argument take $z\downarrow b$. Tracing (2)
+gives $\sum t_\nu D^\nu\le mnz$ since $W$ is traceless.
+Reduce each sum of averaged generators to at most $16mn+1$
+terms by convex reduction, retaining the sum of normalized weights.
+Pass to a subsequence in the coefficients $t_\nu D^\nu$,
+the normalized arrays and the underlying compact channel lists.
+Drop the terms with $D^\nu\to0$ as above. The other limits
+are ordinary averaged generators with finite coefficients.
+Undo the averaging and reduce the finite sum once more by
+Carath\'eodory. A zero total weight would give $bI\succeq W$
+on every block, proving the last assertion.
+\end{proof}
+
+
+\paragraph{Exact equations for the two players.}
+For a feasible state and (2),
+\[
+ z-\beta=\sum_{ij}\tr(\rho_{ij} R_{ij})
+         +\sum_\nu t_\nu\, (1/2-F_\nu(\rho)),\qquad
+ F_\nu(\rho)=\langle K^{c_\nu},\rho\rangle.              \tag{4}
+\]
+Every summand is nonnegative. At optimality for both sides this is
+equivalent to $R_{ij}\rho_{ij}=0$ and $F_\nu(\rho)=1/2$
+for every positive weight. Together with feasibility these equations
+are sufficient. Theorem~\ref{attain} ensures a dual partner for each
+maximizing state on a prescribed list.
+Applying the projection of Section~\ref{upper-tilt} on reflected
+lists turns the first equation into two explicit sector equations.
+
+For each active product there are additional local tests that involve
+only matrices of order four. Freeze the opposite list and all the
+state blocks. For each label let $G$ denote the unique Hermitian
+coefficient of the local channel Choi matrix $J$ in the resulting
+overlap contribution, in input--output order. This means
+$\tr(GJ)$ equals the contribution summed over remote labels,
+using the unnormalized Choi convention.
+There is a Hermitian $2\times2$ matrix $A$ such that
+\[
+ A\otimes I-G\succeq0,\qquad (A\otimes I-G)J=0,\qquad
+ J\succeq0,\quad\tr_{\rm out} J=I .
+\]
+Indeed each local choice is a best response, and $J=I_4/2$ is
+strictly feasible for that one-label semidefinite program. These
+conditions alone do not ensure joint optimality.
+
+At an optimizer with free angles, keeping the state fixed also
+keeps extraction fixed. Write
+$W(a,b)=2(\cos a\cos b\,XX+\cos a\sin b\,XZ+
+\sin a\cos b\,ZX-\sin a\sin b\,ZZ)$.
+Define $P_i=\sum_j\tr[\rho_{ij}(\cos b_j XX+\sin b_j XZ)]$,
+$Q_i=\sum_j\tr[\rho_{ij}(\cos b_j ZX-\sin b_j ZZ)]$.
+Then $(\cos a_i,\sin a_i)$ maximizes its scalar product with
+$(P_i,Q_i)$ on the first-quadrant unit arc. In fact it may use
+the entire circle, since changing the sign of either local axis
+is equivalent to a Pauli conjugation of the state at that label,
+which preserves feasibility. Thus $(P_i,Q_i)$ is a nonnegative
+multiple of $(\cos a_i,\sin a_i)$, including at the endpoints.
+The exchanged equation holds on Bob's side. All these relations
+are polynomial for finite lists using real coordinates and sines
+and cosines as variables. The universal primal constraint over
+channel lists must still be enforced.
+
+\subsection{Continuum state and a uniform dual limit}
+The following formulation avoids a presumed finite alphabet of
+optimal angles. Write $I_a=[0,\pi/2]$. Use positive $4\times4$
+matrix-valued measures $\rho$ of trace mass one on $I_a^2$.
+Pair with continuous operator fields by integration. Call a measure
+feasible if $\langle H^c,\rho\rangle\le0$ for every pair of
+continuous qubit channel functions of the local angles. This is a
+compactification of finite strategies.
+
+\begin{thm}\label{continuous}
+The maximum of $\langle W,\rho\rangle$ on these measures exists
+and equals $\beta_*$. It is also the infimum of $z$ in (2) with
+finite continuous channel ensembles and the inequality required
+at every angle pair. Let $b_{\rm grid}$ denote the fixed-list
+optimum on a common grid including both endpoints of mesh at most
+$\Delta$. Then
+\[
+ b_{\rm grid}\le\beta_*\le b_{\rm grid}+
+ 2\sqrt2\sin^2(\Delta/2).
+\]
+There are finite continuous ensembles for which both nonnegative
+terms of (4), integrated against \emph{any} maximizing measure,
+sum to at most $2\sqrt2\sin^2(\Delta/2)$.
+\end{thm}
+
+\begin{proof}
+Positivity, trace mass and all the continuous inequalities are
+weak-star closed on a bounded set of measures, giving compactness.
+Every finite feasible qubit strategy gives a feasible measure.
+By the rounding theorem of R their score supremum is $\beta_*$,
+including the case of unattained infima in the original definition.
+
+Take an exact ensemble on the grid from Theorem~\ref{attain}.
+Between neighboring angles $l,u$ use normalized interpolation
+weights proportional to $\sin(u-a),\sin(a-l)$ on each local
+channel. These are continuous across knots, preserve complete
+positivity and trace, and interpolate the unit vector of sines and
+cosines to $r_a(\cos a,\sin a)$ with
+\[
+ r_a=\frac{\cos((u-l)/2)}{\cos(a-(u+l)/2)}
+ \in[\cos(\Delta/2),1] .
+\]
+By separate linearity the interpolated certificate has $r_a r_b W$
+in place of $W$. Since $\|W\|\le2\sqrt2$, adding
+$2\sqrt2\sin^2(\Delta/2)$ to the scalar bound proves feasibility
+on the entire square. Every such certificate bounds the measure
+maximum by integration. Let the mesh vanish and apply (4).
+\end{proof}
+
+Continuous tests can equivalently be replaced by Borel local
+channels. With respect to each trace marginal, continuous
+matrix fields approximate bounded Borel fields in $L^1$.
+Project pointwise onto the compact convex Choi set in Euclidean
+norm. This preserves continuity and cannot increase the error.
+Bounded bilinearity then gives convergence of the integrals.
+In particular the conditional versions of the two angle equations
+hold almost everywhere for an optimizing measure. One can change
+angles measurably and conjugate the state locally before pushing
+it forward. Every channel test of the new measure pulls back to
+a Borel test of the original one. Maximizing the conditional
+scalar product therefore cannot improve the score on a set of
+positive marginal mass.
+
+\paragraph{A common two-dimensional description.}
+A maximizing measure can be chosen invariant under simultaneous
+spin flip and full transposition. Each operation preserves $W$
+and permutes the channel tests. Equivalently, relative to its
+scalar trace measure, the normalized block has no one-body term
+and belongs to the real span of $I,YY,XX,XZ,ZX,ZZ$. It
+commutes with $YY$. Thus its conditional data consist of two
+probabilities $w_\pm$ summing to one and two vectors $v_\pm$
+in the closed unit disk, the $(XX,ZX)$ means in each sector.
+Indeed the two anticommuting matrices are real Pauli axes in
+that sector. An averaged dual residual $h_\ell I+
+p_\ell XX+q_\ell ZX$ there contributes exactly
+\[
+  w_\ell\big[h_\ell-\|(p_\ell,q_\ell)\|+
+    \|(p_\ell,q_\ell)\|(1+\widehat{(p_\ell,q_\ell)}\cdot v_\ell)\big]
+\]
+to the local slack, with the last term set to zero at zero norm.
+Both pieces are nonnegative. By the preceding theorem, their
+integrals tend to zero for the interpolated grid optima after
+the same two symmetrizations. On sectors where the vector norm
+stays bounded below, the occupied state must approach the
+opposite unit direction in weighted mean square, by
+$\|v+u\|^2\le2(1+u\cdot v)$ for unit $u$. This is an integrated
+constraint and does not assume pointwise convergence of the channels.
+
+\paragraph{An attained operator formulation.}
+There is even a pointwise Hermitian field $B(a,b)$ with
+\[
+ \beta_* I-W+B\succeq0,\qquad
+ B|_{S\times T}\ \preceq\ \sum_\nu t_\nu H^{c_\nu}|_{S\times T}
+ \quad\text{for every finite }S,T,                       \tag{5}
+\]
+where each finite restriction may use its own ordinary ensemble
+and $t_\nu\ge0$. Conversely any $z$ replacing $\beta_*$ in (5)
+is an upper bound. To see existence, restrict each coordinate
+to $\|B\|\le 3(2\sqrt2+\beta_*)$. This contains all feasible
+sums in (5) with the first inequality, by the nonpositive trace
+and the lower eigenvalue bound. On a given finite rectangle,
+impose the existence of a dominating ensemble after the simultaneous
+spin average, taking $B$ spin invariant too. This requirement
+within the first inequality is closed. Indeed, along a converging
+sequence use the same trace bound, normalization and deletion of
+negative limit terms as in Theorem~\ref{attain}. Every finite
+collection of these conditions is satisfied by solving on the
+union of its lists. Product compactness gives (5). The converse
+uses only finite strategies and R. This field need not be
+measurable. We do not infer a single finite global ensemble or a
+strictly positive limiting slope from (5). The preceding continuous
+ensembles give the integrated statement without that assumption.
+

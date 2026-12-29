@@ -1,0 +1,489 @@
+\section{The terminal slope and a test for a straight extraction curve}
+\label{sec:terminal}
+Put $t=2\sqrt2$, $c=\pi/4$, and let $\tau$ be the state $T$ on
+the label pair $(c,c)$. In this section $K$ includes the spin average
+unless specified otherwise. It is an effect. We use spin-invariant
+states, which suffice by averaging, and write $F_X(\rho)$ for the
+overlap under a product list $X$. Define
+\[
+  E_0(\rho)=\sup_{X:\ X_A(c)=X_B(c)=\mathrm{id}} F_X(\rho),
+  \qquad d(\rho)=t-\langle W,\rho\rangle.
+\]
+One may add a missing center label of zero weight. Preparing the
+same pure product at all sites is no longer admissible in this
+supremum. In particular $E_0$ can be below $1/2$.
+
+\begin{thm}\label{thm:terminal}
+The following three numbers are equal:
+\begin{enumerate}
+\item $k_{\rm end}=\mathcal F'_-(t)$,
+\item the supremum of $(1-E_0(\rho))/d(\rho)$ over finite block
+states with no weight on $(c,c)$,
+\item the smallest $k$ admitting an all-angle probability distribution
+of product lists fixing both center channels to the identity, with
+\begin{equation}\label{eq:terminal}
+ I-\mathbb E K(a,b)\preceq k\big(tI-W(a,b)\big)
+ \quad\text{for every }a,b.
+\end{equation}
+\end{enumerate}
+In the second item let $m$ be the probability of exactly one center
+label. For $0<p<1$, mixing on the \emph{same} local labels gives
+\begin{equation}\label{eq:dilute}
+ 0\le \mathcal E((1-p)\tau+p\rho)-1+p(1-E_0(\rho))
+ \le \frac{3m^2p^2}{16(1-p)} .
+\end{equation}
+No additional flag marking the two terms of the mixture is allowed.
+\end{thm}
+
+\begin{proof}
+Write the two center channels in a common frame as $(d_A,A)$ and
+$(d_B,B)$, using $d_B=Od'_B$, $B=ON_BO^{\mathsf T}$ on Bob's side.
+For any such list let $q=1-F_X(\tau)$. Then
+\[
+ 8q=\sum_{i=A,B}(3-\|x_i\|^2)+\|x_A-x_B\|^2,
+ \qquad x_A=(d_A,A),\quad x_B=(d_B,B).
+\]
+By the qubit norm bound $\|x_i\|^2\le1+2(1-|d_i|)^2$,
+each summand $3-\|x_i\|^2$ is at least $2|d_i|$.
+Both matrices $A,B$ belong to the convex hull of proper rotations.
+Indeed spin averaging each channel individually removes its translation,
+and a unital qubit channel in proper signed singular frames is a
+mixture of Pauli conjugations by Choi positivity.
+Conjugation by $O$ preserves proper rotations.
+Consequently $q=0$ forces both translations to vanish and
+$A=B$ to be a rotation, by equality of the Frobenius norm with
+$\sqrt3$. Such a matched pair can be set to identities by common
+changes of the output frames on all labels preserving $T$.
+
+Replace the two centers by a random matched pair of rotations
+whose common mean is $C=(A+B)/2$, keeping the remaining lists
+fixed. Its mean payoff on $\rho$ is at most $E_0(\rho)$ by the
+output change just described. On a block with one center the
+payoff depends affinely on that center, with linear coefficient
+of norm at most $\sqrt3/4$ in the Bloch coordinates. This follows
+by multiplying the opposite matrix by the input correlation,
+of operator norm at most one, and using $\|x\|\le\sqrt3$.
+For either center,
+\[
+ \|x_i-(0,C)\|^2=|d_i|^2+\tfrac14\|A-B\|_{\rm F}^2\le4q .
+\]
+There is no block with two centers in $\rho$. Thus
+$F_X(\rho)-E_0(\rho)\le m\sqrt{3q}/2$.
+Maximizing $pm\sqrt{3q}/2-(1-p)q$ proves the upper bound
+in \eqref{eq:dilute}. The lower bound follows by fixing both centers.
+
+The score of this mixture is $t-pd(\rho)$. Since $\mathcal F(t)=1$
+by the affine bound, division by $pd(\rho)$ and $p\downarrow0$
+show that the second number is at most $k_{\rm end}$.
+Call the second number $k_0$. It is at least $1/[2(t-z)]$
+by applying $E_0\le\mathcal E$ to feasible states approaching $z$
+and discarding their central pair. In detail, the central loss for
+fixed identities is $\tr((I-T)\rho_{cc})$ and is at most
+$\tr((tI-W(c,c))\rho_{cc})/t$ by the spectrum at the center.
+The loss and deficit on the remaining blocks add to these, and
+$1/t<1/[2(t-z)]$. Thus removal can only improve the ratios in
+question once they exceed $1/t$.
+
+In particular the inequality with $k_0$ holds on every finite
+list even with the central pair included. On spin-invariant states
+the spin-averaged and ordinary payoffs coincide. For arbitrary
+states use their spin averages. Finite-dimensional minimax
+now gives \eqref{eq:terminal} on every finite list. Use the
+finite-mass extension of Section~\ref{sec:finite}, starting
+with $c$ in the dense set and retaining the prescribed responses
+there on both sides. The measurable selections can keep all
+original coordinates, because each original field remains
+admissible at its own angle at both stages.
+This proves existence in item three at $k_0$.
+Conversely \eqref{eq:terminal} implies
+$\mathcal F(v)\ge1-k(t-v)$ and hence $k_{\rm end}\le k$.
+\end{proof}
+
+\paragraph{Endpoint rigidity.}
+Any probability certificate at the optimal terminal slope, even
+if originally unrestricted, fixes $T$ perfectly at the central
+pair almost surely. Thus its centers may be made identities by
+a measurable output change depending on the list. The same argument
+gives a quantitative restriction on a threshold certificate of
+mass $M$. After normalization to probability, its central infidelity
+satisfies
+\[
+ \mathbb E q\le \frac{M-2(t-z)}{2M},\qquad
+ \mathbb E\big[2|d_A|+2|d_B|+\|x_A-x_B\|^2\big]\le8\mathbb E q .
+\]
+In particular, with $\mathfrak m$ as in Theorem~\ref{slope},
+\begin{align*}
+  1/\mathfrak m=1/[2(t-z)]
+  &\quad\Longleftrightarrow\quad
+  k_{\rm end}=1/[2(t-z)]\\
+  &\quad\Longleftrightarrow\quad
+  \mathcal F(v)=\max\{1/2,1-k_{\rm end}(t-v)\}
+  \quad(2\le v\le t).
+\end{align*}
+These equivalences follow from convexity. If they hold, \emph{every}
+minimum-mass certificate can be put in the common center gauge.
+
+\subsection{A compact problem attaining the terminal ratio}
+\label{sec:defgame}
+Write $D(a,b)=tI-W(a,b)$ in this subsection, unrelated to the
+trace deficit used earlier. It is positive definite off $(c,c)$.
+Let $\mathcal L$ be the pairs of continuous channel lists which
+are identically the identity channels on some neighborhood of $c$,
+allowed to depend on the pair. On the punctured square put
+\[
+  J_X=D^{-1/2}(I-K_X)D^{-1/2},\qquad X\in\mathcal L.
+\]
+At the missing point use the inverse of $D(c,c)$ on $T^\perp$
+and zero on $T$. This defines a continuous positive matrix field.
+
+Indeed with $r^2=(a-c)^2+(b-c)^2$, the top CHSH eigenvalue is
+$2\sqrt{1+\sin(2a)\sin(2b)}=t-\Theta(r^2)$ near the center.
+Its projector $P$ satisfies $P-T=O(r^2)$, since in the
+$YY=+1$ sector the operator is
+$2(\cos(a-b)XX+\sin(a+b)ZX)$ and both coefficients have vanishing
+gradient there. The other eigenvalues stay uniformly below $t$.
+Thus $(I-T)D^{-1/2}$ converges to the inverse square root on
+$T^\perp$, extended by zero, and $K_X=T$ near the center.
+We will also use
+\begin{equation}\label{eq:defcomp}
+ D(a,b)\asymp r^2 T+I-T
+\end{equation}
+in positive operator order with absolute constants. Locally compare
+first to $r^2 P+I-P$ and use $\|P-T\|=O(r^2)$ on each vector,
+in both directions. Compactness gives comparison globally.
+
+\begin{thm}\label{thm:defgame}
+Over positive matrix measures $\Sigma$ on the closed square of
+trace mass one,
+\[
+ k_{\rm end}=\max_{\Sigma}\inf_{X\in\mathcal L}
+                  \int\tr(J_X\,d\Sigma).
+\]
+The maximum is attained and every maximizer has zero mass at
+$(c,c)$. One can take a spin-invariant maximizer. For every
+maximizer the measure on the punctured square
+\[
+       d\nu=D^{-1/2}\,d\Sigma\,D^{-1/2}
+\]
+satisfies
+\[
+ \int\tr(D\,d\nu)=1,\qquad n:=\int\tr(d\nu)\le 28/t<10.
+\]
+After spin averaging if necessary, $\rho=\nu/n$ is an actual
+maximizing state for the ratio in Theorem~\ref{thm:terminal} on
+Borel angle lists. Its score deficit is at least $t/28$.
+Finiteness of the angle support is not claimed.
+\end{thm}
+\begin{proof}
+The maximum exists by upper semicontinuity on a compact space.
+Every finite test state of Theorem~\ref{thm:terminal} gives
+$\Sigma=D^{1/2}\rho D^{1/2}/d(\rho)$ with the same minimized
+ratio. An arbitrary assignment on finitely many noncentral angles
+extends by interpolation in the convex channel set, keeping
+identities near the center. Thus the maximum is at least $k_{\rm end}$.
+
+For the reverse inequality take the probability certificate
+\eqref{eq:terminal} at $k_{\rm end}$ with identity centers.
+Set both responses to identities at angles within $\epsilon$ of
+$c$, independently on each side. For a fixed cutoff, these
+Borel pairs are legitimate tests for the infimum: approximate
+them by continuous lists in $L^1$ of the trace marginals, using
+projection onto the convex channel set and keeping identities
+on the half-sized neighborhood by a continuous cutoff. On the
+smaller central square all losses coincide, and outside it the
+factor $D^{-1/2}$ is bounded. Hence the normalized integrals
+converge. This argument is pointwise in the list and requires
+no measurable choice of approximants.
+
+Off the central pair the mean normalized loss after the cutoff
+is bounded above by
+\[
+ k_{\rm end}\,D(a,b)^{-1/2}D(\tilde a,\tilde b)D(a,b)^{-1/2},
+\]
+where a tilde replaces an angle by $c$ only inside the cutoff.
+By \eqref{eq:defcomp} this is uniformly bounded. At each fixed
+noncentral pair it eventually reduces to $k_{\rm end}I$.
+At the central pair the loss is at most $I/t$.
+Bounded convergence therefore bounds the infimum by
+$k_{\rm end}(1-\gamma)+\gamma/t$, where $\gamma$ is the trace
+mass at that pair. Since $k_{\rm end}>1/t$, equality forces
+$\gamma=0$. Spin averaging preserves these tests.
+
+For a maximizing $\Sigma$, conditionally modify Alice's angles
+and apply local Pauli conjugations to the input state on a Borel
+set $|a-c|\ge\epsilon$. Such a set has finite $\nu$ trace.
+Pulling the optimal probability certificate for the modified
+angles back to the original labels gives Borel channel tests.
+They still fix both centers. The same cutoff argument applies
+as before, since the mean loss on the modified rows is bounded
+by one before normalization and $D^{-1/2}$ is bounded there.
+If the change in CHSH score on those rows is $\Delta$, we obtain
+\[
+ k_{\rm end}\le\int\tr((I-\mathbb E K_{\rm pulled})\,d\nu)
+                   \le k_{\rm end}(1-\Delta) .
+\]
+Therefore $\Delta\le0$. Maximizing the sinusoid conditionally,
+including its two independent coordinate signs by Pauli changes,
+gives zero conditional derivative at almost every noncentral
+Alice angle, even at endpoints. This can be seen by using
+countably many angle replacements and arbitrary Borel subsets
+of the finite strip. The argument for Bob is identical.
+
+\paragraph{Uniform bound on the unweighted trace.}
+Put $k=k_{\rm end}$ and $u=kt$. The numerical bracket and the
+existing affine bound give $.66<k<.662$, hence $1.866<u<1.873$.
+Take a certificate at $k$ averaged by the symmetries of
+Section~\ref{upper-tilt}. The identity centers are preserved.
+Write $\bar K$ for the averaged effect and
+$L=kD-I+\bar K$. The cutoff argument without any modification
+gives $\int\tr((I-\bar K)\,d\nu)=k$. Consequently $L$ annihilates
+the density of $\nu$ almost everywhere. Both $L$ and $W$ split
+into sectors $YY=\ell I$, $\ell=\pm1$. In either sector put
+\[
+ P_0=(XX+ZX)/\sqrt2,\quad R_0=(XX-ZX)/\sqrt2,\quad
+ x=a-c,\quad y=b-c.
+\]
+The two reflections $P_0,R_0$ anticommute. The respective score
+operators are
+\begin{align*}
+ W_+&=t(\cos x\cos y\,P_0+\sin x\sin y\,R_0),\\
+ W_-&=-t(\cos x\sin y\,P_0+\sin x\cos y\,R_0).
+\end{align*}
+Write $L_\ell=hI+sP_0+wR_0$. Here $h\ge u-1$ by $\bar K\succeq0$.
+For each occupied sector, brackets denoting expectations in its
+normalized density, the anticommutator with $R_0$ gives
+$|\langle R_0\rangle|=|w|/h$.
+
+The coefficient of $R_0$ in $\bar K(c,b)$ vanishes in both
+sectors. Reflection of the first angle swaps $XX$ and $ZX$
+at this fixed angle. Likewise the coefficient in $\bar K(a,c)$
+vanishes in the plus sector, where reflection of the second
+angle also interchanges them. We bound the deviation from
+these identities. For Bloch data $X_a$ of a random Alice channel
+and $X_c=(0,I_3)$, testing \eqref{eq:terminal} at $(a,c)$ on $T$
+gives
+\[
+ \mathbb E\|X_a-X_c\|^2
+ \le8\,\tr((I-\bar K(a,c))T)\le8u(1-\cos x)\le4u x^2 .
+\]
+Here $4\tr(K(a,c)T)=1+\tr M_a$ and $\|X_a\|^2\le3$.
+The same bound holds on Bob's side. The Bloch formula and
+Cauchy--Schwarz therefore give
+\begin{align*}
+ \|\bar K(a,b)-\bar K(c,b)\|_{\rm op}&\le \sqrt{3u}|x|/2,\\
+ \|\bar K(a,b)-\bar K(c,b)-\bar K(a,c)+T\|_{\rm op}
+ &\le u|xy|.
+\end{align*}
+Indeed the double difference on any input state is a bilinear
+pairing of the two response differences with norm at most $1/4$,
+since the state's correlation matrix is contractive.
+Consequently
+\[
+ |w_+|\le u(|xy|+|\sin x\sin y|),\qquad
+ |w_-|\le \sqrt{3u}|x|/2+u|\sin x\cos y|.
+\]
+
+On $x\ne0$ define $B=W+\cot x\,\partial_a W$.
+Its two sectors are $t(\sin y/\sin x)R_0$ and
+$-t(\cos y/\sin x)R_0$. We claim that on occupied sectors
+\[
+                     |\langle B\rangle|\le13\langle D\rangle .
+\]
+In the plus sector $\langle D\rangle\ge t(1-\cos y)$ by
+$|y|\le\pi/4$. Using $|x/\sin x|\le1.111$,
+$|y\sin y|\le2(1-\cos y)$ and $\sin^2y\le2(1-\cos y)$
+gives the factor $2(1+1.111)u/(u-1)<10$.
+In the minus sector $\|W_-\|_{\rm op}\le2$.
+The required factor is then at most
+\[
+   \frac{t}{t-2}\frac{1.111\sqrt{3u}/2+u}{u-1}<13 .
+\]
+Off-diagonal parts of the density between sectors affect none
+of these expectations.
+
+Integrate on $|x|\ge\epsilon$. The conditional derivative term
+vanishes, so
+\[
+ t\int_{|x|\ge\epsilon}\tr(d\nu)
+ =\int_{|x|\ge\epsilon}\tr((D+B)\,d\nu)
+ \le14 .
+\]
+Let $\epsilon\downarrow0$ and repeat after exchanging the parties.
+The two punctured strips cover the square except for $(c,c)$,
+which has no mass. This proves the claimed finite trace.
+For finite $\nu$, the infimum of the loss extends to all Borel
+lists fixing both centers by approximation in $L^1$ of the trace
+marginals, using shrinking identity neighborhoods. Their common
+point at $c$ is kept unchanged. Since $\nu$ has normalized deficit
+one, division by $n$ proves the ratio assertion.
+\end{proof}
+
+\subsection{Length of the terminal linear interval}
+Let $\mathcal N$ be the spin-invariant maximizing measures $\nu$
+of Theorem~\ref{thm:defgame}, with the central pair omitted and
+normalized deficit one. Write $k=k_{\rm end}$.
+For $\nu\in\mathcal N$, write $n=\tr\nu$ for the total mass and set
+\[
+ q_X=1-F_X(\tau),\qquad
+ G_X=F_X(\nu)-(n-k),\qquad
+ A(\nu)=\sup_{X:\,q_X>0} G_X/q_X .
+\]
+Payoffs on unnormalized measures are linear. The supremum uses
+Borel lists, with unrestricted centers. It can be infinite.
+Matched pure preparations give $A(\nu)\ge2k-n$.
+
+\begin{thm}\label{thm:terminalpiece}
+The length $h_0$ of the maximal interval ending at $t$ on which
+$\mathcal F(t-h)=1-kh$ is given by
+\[
+ h_0=\sup_{\nu\in\mathcal N}\frac1{n+\max\{0,A(\nu)\}},
+ \qquad 1/\infty:=0.
+\]
+If $h_0>0$ the supremum is attained. In particular, the initial
+slope equals the slope of the chord to the ideal point if and
+only if some $\nu\in\mathcal N$ satisfies
+\begin{equation}\label{eq:reconstruct}
+                      n\le2k,\qquad A(\nu)\le 2k-n .
+\end{equation}
+Unconditionally, for $0<h<1/10$,
+\[
+ 0\le\mathcal F(t-h)-1+kh
+ \le\frac{3\cdot10^2 h^2}{16(1-10h)} .
+\]
+\end{thm}
+\begin{proof}
+For $0<h\le1/n$ put $\rho_h=h\nu+(1-hn)\tau$ on the same labels.
+Then
+\[
+ F_X(\rho_h)=1-kh+hG_X-(1-hn)q_X .
+\]
+Whenever $q_X=0$ one has $G_X\le0$ by the matched-center argument.
+The claimed interval for this state follows immediately.
+The quadratic estimate follows by \eqref{eq:dilute} with $p=hn$,
+using the same proof on Borel lists.
+
+For clarity, any such block measure gives an upper bound on
+$\mathcal F$ at its mean score in the interior, by rounding angles,
+forgetting labels locally and using continuity. Conversely a sequence
+approaching the infimum has, after block reduction and spin averaging,
+a weakly converging subsequence of positive matrix measures.
+Continuous tests pass to the limit, and Borel tests follow by
+$L^1$ approximation on the marginals. The limit thus attains the
+infimum in the measure model. If $0<h\le1/(2k)$ and the curve
+equals $1-kh$ at $t-h$, the limit has score exactly $t-h$
+by \eqref{eq:terminal}. The central block is proportional to $T$:
+on its orthogonal complement the central residual is at least
+$(kt-1)I$, strictly positive. Removing the central pair and
+dividing by $h$ gives a positive measure of deficit one and
+mass $n\le1/h$. Against all lists with fixed identity centers
+its loss is at least $k$, so its $D^{1/2}$ normalization is a
+maximizer of Theorem~\ref{thm:defgame}. Hence it belongs to
+$\mathcal N$, and the displayed payoff identity proves necessity.
+The equality set is a closed interval by convexity and continuity
+and cannot extend past $1/(2k)$. Equality there is equivalent to
+$z=t-1/(2k)$ by the terminal bound and the definition of $z$.
+This proves all assertions.
+\end{proof}
+
+\paragraph{A test involving relative rotations only.}
+There is an exact criterion for $h_0>0$ involving only a
+three-component first variation. Fix $\nu\in\mathcal N$. Fix
+arbitrary lists $Y$ off the center, impose the identity on
+Alice's center, and put a unitary with rotation $R$ in the common
+frame on Bob's center. Write $p=(s,v)$ for a unit real quaternion
+representing $R$. The quantity $q_X$ is $|v|^2$.
+The payoff difference is quadratic on this sphere:
+\[
+ G_X=-d_Ys^2+2s b_Y^{\mathsf T}v+v^{\mathsf T} C_Yv,
+ \qquad d_Y\ge0 .
+\]
+Indeed $G_X$ depends affinely on $R$ and its entries are
+quadratic in the quaternion. All coefficients are uniformly
+bounded for fixed $\nu$. The nonnegative $d_Y$ is the shortfall
+from the optimal payoff with both centers fixed.
+
+Let $A_R$ be the same supremum as $A(\nu)$ restricted to
+unitary centers. The common output change puts these centers in
+the form above. Optimizing $s/|v|$ at fixed $v/|v|$ gives
+\[
+ A_R=\sup_Y\lambda_{\max}(C_Y+b_Y b_Y^{\mathsf T}/d_Y).
+\]
+At $d_Y=0$ omit the quotient for $b_Y=0$ and use $+\infty$
+otherwise. In particular $A_R<\infty$ exactly when
+\begin{equation}\label{eq:torque}
+                 |b_Y|^2\le C d_Y\quad\text{for every }Y
+\end{equation}
+for some finite constant $C$. This requires a zero first
+variation at \emph{every} maximizing list, together with a
+uniform bound along near-maximizers.
+
+For arbitrary centers replace their linear parts by independent
+random rotations with the prescribed means and discard translations.
+The expected loss on $\tau$ becomes
+$q'=q_X+d_A\cdot d_B/4\le3q_X/2$ since
+$|d_A|+|d_B|\le4q_X$. The payoff on $\nu$ changes by at most
+$nq_X$, because only single-center blocks are affected, with
+translation coefficient of norm at most $1/4$ per unit of mass.
+Thus
+\[
+             A_R\le A(\nu)\le n+\tfrac32\max\{0,A_R\}.
+\]
+It follows that $h_0>0$ if and only if \eqref{eq:torque} holds for
+some $\nu\in\mathcal N$. For the stronger chord condition
+\eqref{eq:reconstruct}, checking only rotations provides a
+necessary test. Its sufficiency is not proved.
+
+\paragraph{Second-order behavior on a specified ray.}
+Take the closure of the bounded set of coefficient triples
+$(d_Y,b_Y,C_Y)$ in the finite-dimensional real coefficient space.
+Let $B_0$ be the largest $|b|$ in this closure at $d=0$,
+a nonempty slice since $E_0(\nu)=n-k$.
+For this particular $\rho_h$ one has the exact expansion
+\[
+            \mathcal E(\rho_h)=1-kh+B_0^2 h^2+o(h^2).
+\]
+For unitary centers optimize the preceding quadratic expression
+in $hG_X-(1-hn)|v|^2$. Any nonnegative candidate has
+$|v|=O(h)$ by boundedness and then $d_Y=O(h)$.
+Compactness gives $|b_Y|\le B_0+o(1)$ for such candidates.
+Completing the square gives the upper coefficient $B_0^2$.
+For the lower coefficient use a maximizing triple in the closure
+with $d=0$, $v=hb$ and $s=\sqrt{1-|v|^2}$. Taking the closure
+does not change the supremum at any fixed $h$.
+
+For arbitrary centers the estimate in the proof of
+\eqref{eq:dilute} gives $G_X\le n\sqrt{3q_X}/2$.
+Thus a nonnegative candidate has $q_X=O(h^2)$.
+The independent random rotations just used change the objective
+by at most $hn q_X+q_X^2$, using
+$|d_A\cdot d_B|/4\le q_X^2$.
+The resulting error is $O(h^3)$, proving the expansion.
+Consequently $\limsup_{h\downarrow0}(\mathcal F(t-h)-1+kh)/h^2$
+is at most $\inf_{\nu\in\mathcal N}B_0(\nu)^2$.
+An equality for the full curve at second order would require
+an additional lower bound.
+
+\paragraph{A finite approximation of the terminal slope.}
+Let $k_N$ be the supremum in Theorem~\ref{thm:terminal}, allowing
+both lists to use at most $N$ angles each, including $c$, with
+the central pair excluded. Then, for $N\ge3$,
+\[
+ k_N\le k_{\rm end}\le
+ k_N\left[1+28\left(1-\operatorname{sinc}^2
+             \left(\frac{\pi}{4(N-2)}\right)\right)\right].
+\]
+Indeed, take a maximizing $\nu$ of deficit one and mass $n$.
+Round all noncentral angles independently between parties by
+randomly shifted lattices of spacing $\pi/(2(N-2))$, folding
+exterior points back by local Pauli changes. Keep $c$ exactly.
+At most $N-1$ rounded cells occur on a party besides $c$.
+With probability one no noncentral label is sent to $c$ up to
+trace-null sets, by Fubini. Each noncentral unit angle vector
+before folding has mean multiplied by the stated sinc. On a
+block the mean score is therefore multiplied by that number or
+its square. Using $\|W\|\le t$ bounds the increase of the mean
+deficit by $tn$ times one minus the square. Some fixed rounding
+does at least as well, and it cannot decrease the minimal loss
+because rounded lists pull back to Borel lists fixing the centers.
+Use $tn\le28$. Each $k_N$ is real algebraic by quantifier
+elimination, allowing a supremum rather than requiring attainment.

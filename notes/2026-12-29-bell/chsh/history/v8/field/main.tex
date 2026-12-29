@@ -1,0 +1,362 @@
+\section{An exact central atom in the unrestricted problem}
+\label{sec:field8}
+
+Here $t=2\sqrt2$, $c=\pi/4$, $D=tI-W$, $U=W/t$, and $\tau$ is
+the ideal Bell projector $T$ placed at $(c,c)$. We use the compact
+matrix-measure model of v6. A central atom means trace mass at this
+exact pair of angles. A central arm has precisely one angle equal
+to $c$. The two signs refer to the sectors of $YY$ on the input.
+Write $h=t-\beta$, $k_z=1/[2(t-z)]$ and
+$k_e=\mathcal F'_-(t)$. We use the v6 bounds
+\[
+ L_0=2.07261202678387644<z,\qquad
+ .6615374<k_z\le k_e\le k_U=.66158060 .
+\]
+For $z\le\beta<t$, take a positive supporting slope $p$ at $\beta$
+and put
+\[
+ \gamma=\frac{p\beta-\mathcal F(\beta)}{pt}.
+\]
+
+\begin{thm}\label{thm:field8}
+For every minimizing input $\rho$ at score $\beta$ the following hold.
+\begin{enumerate}
+\item If $\gamma\ge .43$, the central block is a multiple of $T$ and
+\[
+           \tr\rho_{cc}>1-1.318h>.0038 .
+\]
+This is unconditional on $2.07304\le\beta<t$. It holds at
+$\beta=z$ if $\mathcal F'_+(z)\ge .584$.
+\item If $\gamma\ge .46540$, the plus sector of the central
+arms has mass greater than $.000012h$ on the set where the
+other folded angle $a$ satisfies
+\begin{equation}\label{eq:window8}
+            0<2.4142\tan((c-a)/2)<.9999.
+\end{equation}
+On that sector the density is proportional to $T$ in the folded
+frame. This is unconditional for $2.148\le\beta<t$.
+\end{enumerate}
+Every terminal maximizing measure of v6, Theorem~16, normalized
+to deficit one with the central pair removed, also has plus-arm
+mass greater than $.000012$ in \eqref{eq:window8}. These are
+bounds on the sum of the two orientations. They imply half the
+bound on each for exchange-symmetric inputs.
+\end{thm}
+
+In particular, some contact with a strictly noncommuting,
+noncentral label is compulsory on the arms of every terminal
+optimizer. Neither the four commuting labels nor labels converging
+to those endpoints can account for all the stated mass. No
+separation from the center by a fixed positive distance is claimed.
+
+\begin{proof}
+\noindent\textbf{The slope and the center.}
+A supporting law with symmetrized mean effect $\bar K$ exists by
+the all-angle minimax and extension argument in v6, Section~16,
+applied to this supporting line as in v7, Theorem~11. Thus
+\[
+       L=\bar K+pt(\gamma I-U)\succeq0.
+\]
+Its integral on $\rho$ is zero. Indeed the score of an optimizer
+is exactly $\beta$ since $p>0$, and each product list has payoff
+at most $\mathcal F(\beta)$. In the terminal case use instead
+$p=k_e$, $\gamma=1-1/(t k_e)>.46540$ and a minimizing terminal
+law, whose centers are identities. Then $\langle L,\nu\rangle=0$
+on any terminal optimizer $\nu$. The spin average may be taken
+throughout since it preserves the CHSH score and the masses
+in both sectors and cannot increase optimal extraction. We use
+the projection symmetries of v6, Section~9, on the law.
+
+On the central pair $U$ has upper eigenline $T$ and is nonpositive
+on its orthogonal complement. The projected effect there is
+diagonal with respect to that line and its complement. Thus
+$\gamma>0$ and positivity of $\bar K$ force all occupied mass
+there onto $T$. Equivalently the spin-averaged residual has zero
+pairing with the original input as well, so the assertion holds
+before spin averaging. Write $\sigma$ for the measure with the
+central block removed and $m=\tr\sigma$. Then
+$\langle D,\sigma\rangle=h$. In the terminal case set
+$\sigma=\nu$ and $h=1$ in the next estimates. Whenever a test
+$K'$ fixes both centers we have
+\begin{equation}\label{eq:unital8}
+             \langle K'-I,\sigma\rangle\le -k_z h .
+\end{equation}
+In the unrestricted problem the test has unit payoff on $T$ and
+$\mathcal F(\beta)\le1-k_z h$ by convexity. In the terminal
+problem the stronger upper bound $-k_e$ holds.
+
+For $\beta>L_0$ we have
+\[
+ p\ge\frac{1/2-k_U(t-\beta)}{\beta-L_0},\qquad
+ \gamma\ge \frac{L_0-1/(2p)}{t}.
+\]
+These follow by testing the supporting line at $L_0$, where
+$\mathcal F(L_0)=1/2$, and using the affine guarantee of v6.
+The first bound is increasing in $\beta$. Substitution at
+$2.07304$ and $2.148$ gives respectively $\gamma>.4307$ and
+$\gamma>.4654006$. Direct substitution of $p=.584$ in the second
+bound gives $\gamma>.43$.
+
+\noindent\textbf{Replacement with free centers.}
+Use $x=c-a$, $y=c-b$ in a folded quadrant and let
+$v=2.4142\tan(x/2)$, $w=2.4142\tan(y/2)$.
+In sector $\ell=\pm1$ use $P_0=(XX+ZX)/\sqrt2$ and
+$R_0=(XX-ZX)/\sqrt2$. Then
+\[
+ U=\cos x\,A P_0+\sin x\,B R_0 ,
+\quad (A,B)=
+ \begin{cases}(\cos y,\sin y)&\ell=1,\\
+               (\sin y,\cos y)&\ell=-1.
+ \end{cases}
+\]
+These two reflections anticommute. On a plus arm $x=0$,
+the mean effect is diagonal in $P_0$ by reflection and
+$U=\cos y\,P_0$. By the same positivity argument as at the
+center the occupied plus line must be $P_0=1$, which on this
+sector is $T$. This proves the density assertion, including
+before spin averaging by zero pairing with the projected residual.
+
+The change from v7, Theorem~9, is to replace Alice's response
+on any set of noncentral rows by the \emph{actual response at
+Alice's center in the same draw}. This is admissible even when
+neither center is fixed. The expected payoff cannot improve
+since the law attains the optimum. At a noncentral row with
+normalized conditional pairing $\mathbb E_x$ it follows that
+\[
+ \mathbb E_x L(c,b)\le
+ pt\,\mathbb E_x[U(a,b)-U(c,b)]
+     =pt(1-\cos x)\mathbb E_x U(a,b).
+\]
+For the equality use $U(c,b)=\cos x\,U-\sin x\,\partial_x U$
+and zero conditional angle derivative. In the unrestricted case
+any positive score change by a local Borel angle replacement would
+contradict optimality by pulling back the supporting tests.
+At an endpoint use signed angles folded back with a local Pauli
+change, so the derivative is again zero. The terminal version
+is v6, Theorem~16. The folded expressions are used after the
+replacement, which is made on the original local labels.
+
+Choose $(\eta,b_0)=(.43,.544)$ or $(.46540,.596)$ with
+$\eta\le\gamma$. Set $m_-=\eta+A$, and $m_+=\eta-A$ if
+$\ell=-1$ and $w\le b_0$, zero otherwise. The cut makes
+$m_+\ge0$. Reflection at $c$ makes $\bar K(c,b)$ diagonal
+in $P_0$ within the sector. Positivity of both $L$ and
+$\bar K$ gives
+\[
+ \frac{L(c,b)}{pt}\succeq
+ J_x=m_+\frac{I+P_0}{2}+m_-\frac{I-P_0}{2}.
+\]
+For bounded real $\alpha(v)$ and bounded nonnegative $r(v)$
+put
+\[
+ B_x=\alpha(v)\cot x\,\partial_x U+
+        r(v)\left(U-\frac{J_x}{1-\cos x}\right)
+ \quad(x>0),\qquad B_x=0\quad(x=0).
+\]
+Define $B_y$ by exchange, swapping $P_0,R_0$ on the minus sector.
+Then $\langle B_x+B_y,\sigma\rangle\ge0$. In fact the conditional
+inequality makes the scalar pairing of $J_x/(1-\cos x)$ integrable.
+On a normalized occupied sector the bound
+$|\langle R_0\rangle|^2\le2(1-\langle P_0\rangle)$, together
+with $m_-\ge\eta$, controls the derivative term by
+Cauchy--Schwarz. Thus the limit from strips away from the center
+is legitimate for these measures.
+
+\noindent\textbf{First pointwise test.}
+Use $(\eta,b_0)=(.43,.544)$ and the degree-five Bernstein controls
+for $\alpha,r$, respectively, divided by $10^5$,
+\[
+ \begin{pmatrix}
+ 63089&51635&21631&4428&-26781&-1809\\
+ 33795&20950&4396&0&0&0
+ \end{pmatrix}.
+\]
+Take the same unital dephasing $K_f$ as in v7, Theorem~9,
+with diagonal $(1,f(v),f(v))$ in main, secondary and last order,
+where $f(v)=1-(1-s)^4/(1+s^2)^2$ and $s=(1-v)/(1+.1716v)$.
+On every pair except the central one,
+\[
+ U+B_x+B_y\preceq
+ .708 I+\frac{41}{40}\big[K_f-I+1.957(I-U)\big].
+\]
+The integer checker \texttt{field/mass.py} proves this modified
+pointwise test by the coefficient method given below. Integration
+and \eqref{eq:unital8} yield
+\[
+       m\le h\frac{1/t+(41/40)(1.957/t-k_z)}{1-.708}
+                <1.318 h.
+\]
+In the unrestricted case $h\le t-z<t-L_0$. This proves the
+first assertion.
+
+\noindent\textbf{Second pointwise test.}
+Use $(\eta,b_0)=(.46540,.596)$ and Bernstein controls for
+$\alpha,r$ and four auxiliary functions $p_1,p_2,q_1,q_2$.
+All integers below are divided by $10^6$. A row with five entries
+has degree four and a row with seven has degree six.
+\[
+\begin{array}{c|rrrrrrr}
+ \alpha&172003&136978&20941&33178&9&&\\
+ r&86479&58022&4&0&0&&\\
+ p_1&0&7&70703&142178&284625&161594&271128\\
+ p_2&378191&338714&385858&429112&373799&618771&375471\\
+ q_1&0&0&91112&275783&432725&609127&999996\\
+ q_2&378335&369348&469498&564680&628060&881853&999994
+\end{array}
+\]
+Let $C(z)=(1-z^2)/(1+z^2)$, $S(z)=2z/(1+z^2)$. At any
+noncentral angle take a channel with linear diagonal
+$(a,b,ab)$ and translation $d e_Y$ in the same axis order,
+where
+\[
+ a=C(p_i(v)),\quad b=C(q_i(v)),\quad
+ d=S(p_i(v))S(q_i(v)).
+\]
+These are channels since the diagonal Choi tests have
+$(1\pm ab)^2-(a\pm b)^2=d^2$ and $|ab|\le1$.
+Use the identity at the exact center, even if the limit differs.
+Choose $i=1,2$ uniformly and use the same index on both sides.
+Write $K'$ for the mean spin-averaged effect. Let $E$ denote
+the plus-sector projection on central arms satisfying
+\eqref{eq:window8}, zero elsewhere. Off the central pair,
+\begin{equation}\label{eq:forcearm8}
+ K'-I+1.87110(I-U)-B_x-B_y
+               \succeq 3\cdot10^{-6} I-.30 E .
+\end{equation}
+Therefore
+\[
+ .30\langle E,\sigma\rangle\ge
+        (k_z-1.87110/t)h+3\cdot10^{-6}m
+             >.30\cdot .000012h.
+\]
+This proves the second assertion and the terminal statement.
+
+\noindent\textbf{Exact arithmetic for both pointwise tests.}
+For Alice's diagonal data $(a,b,ab,d)$ and Bob's
+$(a',b',a'b',d')$ the coefficients of the effect in
+$(I,P_0,R_0)$ are
+\[
+ \left(\frac{1+dd'+\ell aba'b'}4,\ 
+       \frac{(a+b)(a'+\ell b')}8,\ 
+       \frac{(a-b)(a'-\ell b')}8\right).
+\]
+They follow by inserting the diagonals into the Bell projector.
+The coefficients of $-B_x$ at $x>0$ are
+\[
+ \left(\frac{r(m_++m_-)}{2(1-\cos x)},\ 
+ (\alpha-r)\cos x\,A+\frac{r(m_+-m_-)}{2(1-\cos x)},\ 
+ -[\alpha\cos^2 x/\sin x+r\sin x]B\right).
+\]
+For each residual triple $(H,Z,X)$ positivity is equivalent
+to $H\ge0$ and $H^2-Z^2-X^2\ge0$. Substitute
+$\tan(x/2)=5000v/12071$ and likewise on Bob, clearing positive
+denominators on noncentral axes. Check the exact center separately
+on one axis, the other orientation following by exchange.
+The cut in $m_+$ is used to subdivide the minus sector in each
+variable. The plus sector in the second test requires a separate
+arm cut at $.9999$. Both choices of formula at a shared boundary
+are checked.
+The first computation uses integer power coefficients converted
+to Bernstein form as in v7 and takes 24 leaves. For the second,
+\texttt{field/verify.py} works directly in the basis
+$v^i(1-v)^{n-i}$ without binomial factors. The clearing factor
+in one noncentral variable is proportional to
+\[
+ v^2(1+\tan^2(x/2))
+       \prod_{i=1,2}(1+p_i(v)^2)(1+q_i(v)^2).
+\]
+The resulting degrees per variable are at most 57 and 114
+for the triple and determinant, respectively. Polynomial products
+are convolutions in this basis. Nonnegative coefficients certify
+each test after at most six additional bisections, using 22
+leaves in total. A separate interpolation check of the first
+test is in \texttt{field/massindependent.py}.
+The file \texttt{field/cross.py} checks the scalar margins,
+all fourteen univariate numerators of degree at most 57 in
+the second test at 58 rational nodes, the subdivision transforms,
+and representative tensor identities.
+\end{proof}
+
+\subsection{An exact game with one scalar central penalty}
+Let $\mathcal G$ consist of finite spin-invariant positive
+matrix measures $\nu$ without a central pair, with
+$\langle D,\nu\rangle=1$ and $n=\tr\nu\le1.318$.
+For $s\ge1.318$ set
+\[
+ R(s)=\sup_{\nu\in\mathcal G}\inf_{X\ {\rm free}}
+ \left\{\langle I-K_X,\nu\rangle+(s-n)q_X\right\},
+ \qquad q_X=1-F_X(\tau).
+\]
+The set $\mathcal G$ is independent of $s$. The infimum includes
+all central channels and is taken on the same local labels.
+
+\begin{cor}\label{cor:game8}
+For all $2.07304\le t-1/s<t$,
+\[
+       R(s)=s[1-\mathcal F(t-1/s)].
+\]
+The supremum is attained. Each corresponding optimal input in
+the original problem decomposes, after spin averaging, as
+$\rho=(\nu+(s-n)\tau)/s$ with $\nu$ attaining the supremum.
+The same conclusions hold whenever $\beta=t-1/s\ge z$ has a
+positive supporting slope with $\gamma\ge .43$.
+
+The function $R$ is concave and nondecreasing. On the indicated
+open interval its supergradients are precisely the expected
+central infidelities $\mathbb E q_X$ in supporting laws, allowing
+all supporting slopes. For every $s$ in the unconditional range,
+\[
+ 0\le k_e-R(s)\le k_U-.6615374,\qquad
+ \lim_{s\to\infty}s[k_e-R(s)]=C_* .
+\]
+\end{cor}
+\begin{proof}
+For each $\nu\in\mathcal G$ the displayed mixture has trace one
+and score $t-1/s$, and $s$ times its minimized loss equals the
+inner infimum. Conversely Theorem~\ref{thm:field8} gives exactly
+this decomposition of every spin-averaged optimizer. This proves
+attainment despite the puncture in the definition of $\mathcal G$.
+The inner infimum of affine functions is jointly concave in
+$(s,\nu)$, with slopes in $s$ nonnegative. Maximizing over a
+fixed convex set preserves concavity here by interpolating two
+nearly optimal measures.
+
+A supporting slope $p$ gives the supergradient
+$1-\mathcal F(\beta)-p/s$ by multiplication of its supporting
+line by $s$. All supergradients are obtained this way by the
+two one-sided derivatives. The central atom is positive, so
+the supporting law has equality on $T$ at that exact label.
+Thus this supergradient equals $\mathbb E q_X$. The bounds use
+the chord and terminal line, and the limit follows from v7,
+Theorem~12.
+\end{proof}
+
+In particular an exact plateau $R(s)=k_e$ at any finite $s$
+in this range would force $C_*=0$. This reduction supplies an
+exact game on a nonasymptotic interval. It does not show a
+plateau or decide whether $s[k_e-R(s)]$ stays bounded away from
+zero. At $s=2k_z$ the same representation is conditional on
+the slope assumption, which the numerical bracket alone does
+not imply.
+
+\paragraph{A necessary interior equality for every terminal law.}
+Fix a terminal optimizer and pinch each input into its two $YY$
+sectors. This is the mean of the identity and simultaneous local
+$Y$ conjugation. It preserves the score and cannot improve the best
+fixed-center overlap, since conjugating inputs and outputs together
+retains the identity centers and preserves $T$. Thus the pinched
+input is still optimal. The theorem gives a positive measure on
+the indicated interior arms carrying precisely $T$ on the plus
+sector. For each fixed all-angle terminal law, in its identity
+center gauge, let $M_a$ be the random Bloch linear part at the
+noncentral label on such an arm. Complementarity against the pinched
+input gives, almost everywhere for that arm measure,
+\[
+             3-\mathbb E\tr M_a=4k_e t(1-\cos x).
+\]
+Indeed the overlap with one identity on $T$ is
+$(1+\tr M_a)/4$. This identity also holds for a law before
+symmetrization. Any countable family of optimal laws therefore
+has simultaneous saturation at some common strictly interior
+arm. The identity controls a mean trace, leaving the skew parts
+in the torque test unconstrained by this argument.

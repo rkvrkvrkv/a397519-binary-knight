@@ -1,0 +1,685 @@
+\newcommand{\shortname}{One-way communication and CHSH}
+\newcommand{\longname}{The one-way communication cost\\[3pt]of extracting a singlet from CHSH}
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}\shortname}
+\fancyhead[R]{\small\color{soft}Review draft 3 \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Kirill Romashov, working draft prepared with ChatGPT},pdftitle={\shortname}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy}\longname\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Research draft for independent verification}
+\end{center}
+
+\newcommand{\Em}{\mathcal E_{M}}
+\newcommand{\Fm}{\mathcal F_{M}}
+\newcommand{\Fb}{\mathcal F_{M,d}}
+\newcommand{\del}{\delta}
+\newcommand{\topv}{2\sqrt{2}}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\zz}{\mathsf Z}
+\begin{abstract}
+Suppose Alice may send one of $M$ classical symbols to Bob during singlet extraction
+from a state certified by CHSH. How much singlet fraction do local operations
+then guarantee? For $M\ge2$ and score $2+\del$, we obtain a gain over
+$1/2$ of order $\del\min\{1,M\sqrt{\del}\}$, uniformly in both parameters.
+In particular, one bit suffices for a strictly positive gain at every
+violation. Without a dimension bound the one-bit gain has order
+$\del^{3/2}$ at the local bound. At score $2.01$ an angle-weighted moving window guarantees overlap above
+$0.50075813706$ with one bit. The maximum over scores of the
+difference between the unlimited-communication and $M$-symbol
+worst-case guarantees has order $M^{-2}$. The converse allows arbitrary
+quantum instruments at the sender. It uses four product states per
+angle and a determinant inequality for qubit filters. The witnesses
+have receiver dimension six. For sender dimension bounded by $d$, the exact alphabet size needed to attain the full linear guarantee at every score is $\lceil d/2\rceil$.
+\end{abstract}
+
+\section{Setting and results}
+Bardyn et al.~\cite[Eq.~(20)]{B} derived a linear CHSH lower bound
+with classical communication. They left its tightness open in that
+discussion. Bhavsar et al.~\cite[Eq.~(8)]{BW} give the corresponding
+equality, for which we include an elementary matching example. Without communication,
+even a strictly positive violation can leave the singlet fraction at
+its trivial value~\cite{C,V}. We ask how the guarantee depends on the
+size of a one-way message alphabet. Communication here concerns
+extraction only. There is no communication during the Bell test. The extraction
+acts on the premeasurement state, as a separate task, without
+requiring it to survive a destructive measurement.
+
+\paragraph{Related work and scope.}
+For a known two-qubit input, Verstraete and Verschelde~\cite{VV}
+already use a one-way filter and a fallback product state.
+The block decomposition in~\cite{B,V} also motivates our protocol.
+In a different task, Goel~\cite[Secs.~2--3]{Goel} uses finite
+compression of two observables and forwards Alice's Jordan label
+in a many-copy distillation construction. The number of dimensions
+of a register preserving the observables and the number of classical
+symbols needed for singlet overlap are distinct resources.
+Limited forward communication also appears in the study of
+collective yields by Polloreno~\cite{Poll}. Here we count the
+outgoing symbols on one input, including a fallback whenever used.
+The main issue is a converse for arbitrary instruments, which need
+not explicitly communicate a discretized angle.
+
+Let $\rho$ be a density operator on a tensor product and let
+\[
+ W=A_0\otimes(B_0+B_1)+A_1\otimes(B_0-B_1)
+\]
+for binary observables (self-adjoint contractions). Fix a maximally
+entangled two-qubit projector $T$. Our convention for fidelity is
+squared overlap with this pure target. Let
+\[
+ \Em(\rho)=\sup\sum_{m=1}^M
+  \tr\!\left[T(\mathcal A_m\otimes\mathcal B_m)(\rho)\right],
+ \qquad
+ \Fb(\beta)=\inf_{\substack{\tr(\rho W)\ge\beta\\\dim\HH_A\le d}}
+    \Em(\rho).
+\]
+Throughout, $M$ is a positive integer and $2\le\beta\le2\sqrt2$.
+The $\mathcal A_m$ are completely positive maps with sum trace
+preserving, and $\mathcal B_m$ are channels. Each outputs a qubit.
+This includes local ancillas and private outcomes. The allowed
+communication is a single classical message from Alice to Bob. Shared randomness
+does not improve the supremum by linearity. No auxiliary entanglement
+or postselection is allowed. The maps may depend on the strategy,
+as usual for extractability. The infimum ranges over states and
+observables. Write $d=\infty$ for no dimension constraint and
+$\Fm=\mathcal F_{M,\infty}$. Put
+\[
+ k=\frac{1}{4(\sqrt2-1)},\quad
+ L(2+\del)=\frac12+k\del,\quad
+ g=\frac{6\sqrt2}{\pi}-2,\qquad c=\frac{\pi^2\sqrt2}{16}.
+\]
+The two endpoints of $L$ are realized by a product strategy at
+score two and a maximally entangled pair at score $\topv$.
+Mixing these with perfectly correlated local labels proves
+$\Fm(2+\del)\le L(2+\del)$, since each product component remains
+separable under the protocol. This argument also applies for $d\ge3$
+by using one extra one-dimensional summand.
+
+\begin{thm}\label{main}
+For every $M\ge2$, $d\ge2$ and $0<\del\le\topv-2$, put
+$n=\lfloor d/2\rfloor$ with $1/\infty=0$. Uniformly,
+\[
+ \boxed{\quad
+ \Fb(2+\del)-\frac12
+ =\Theta\!\left(\del\min\{1,M(\sqrt\del+1/n)\}\right).\quad}
+\]
+The notation means two inequalities with absolute positive constants.
+More explicitly, with $N=\lceil\sqrt{3c/\del}\rceil$, the gain is at least
+\[
+ k\del\max\left\{
+  \frac23\min\left(1,\frac{M-1}{N+1}\right),
+   \min\left(1,\frac{M-1}{n}\right)\right\}.
+\]
+For $0<\del\le g/2$ and $\nu=\del/g$, it is at most
+\[
+ \min\left\{\frac{\nu}{2},\
+ M\left(\frac{\nu}{2n}+\frac{32\nu^{3/2}}{3\sqrt{1-\nu}}\right)\right\}.
+\]
+\end{thm}
+
+\begin{cor}\label{comm}
+For $M\ge2$ the largest deficit from the unrestricted curve satisfies
+\[
+ \sup_{2\le\beta\le\topv}\bigl[L(\beta)-\Fm(\beta)\bigr]=\Theta(M^{-2}).
+\]
+Thus the worst-case fixed-length communication needed for a uniform
+additive error $\varepsilon$ is
+$\tfrac12\log_2(1/\varepsilon)+O(1)$ bits from Alice to Bob.
+\end{cor}
+
+There is a distinction between one fixed bit and a fixed positive
+fraction of the ideal linear gain. At one bit ($M=2$), the worst
+unrestricted gain is of order $\del^{3/2}$ near two. At any fixed
+finite sender dimension the same bit guarantees a gain linear in
+$\del$. For bounded sender dimension we compute the exact initial slope
+in Section~4. Section~5 exhibits a family where a bit sent in the
+reverse direction gives a different power of the violation.
+
+\section{Rounding the sender's angle}
+\subsection{A channel on Bob's side for each pair of angles}
+Write $\xx,\zz$ for Pauli matrices. In the standard two-reflection
+decomposition the observables have the form
+\[
+ A_j(a)=\cos a\,\xx+(-1)^j\sin a\,\zz,\quad
+ B_j(b)=\cos b\,\xx+(-1)^j\sin b\,\zz,\quad a,b\in[0,\pi/2].
+\]
+Write $W(a,b)$ for the resulting two-qubit Bell operator.
+
+\begin{lem}\label{local}
+For each $a,b$ there is a channel $\mathcal D_{a,b}$ on Bob alone,
+measurable in the two angles, for which
+\[
+ (\id\otimes \mathcal D_{a,b}^{*})(T)
+ \succeq \tfrac12\I+k\big(W(a,b)-2\I\big).
+\]
+\end{lem}
+\begin{proof}
+The operator $W(a,b)$ is a sum of Pauli products with no local terms.
+Real singular value decomposition in the two Pauli planes,
+extending orthogonal changes of axes to rotations in three dimensions,
+diagonalizes it in a maximally entangled basis. Its eigenvalues are
+$\lambda_1,\lambda_2,-\lambda_2,-\lambda_1$ with
+$\lambda_{1,2}=2\sqrt{1\pm\sin(2a)\sin(2b)}$. This follows also
+by squaring $W$ and using anticommutation with a Pauli normal
+to the first plane. In particular $\lambda_1\le\topv$ and
+$\lambda_1+\lambda_2\le4$. The positive part of the right side has
+trace at most one. Indeed negative eigenvalues of $W$ need no
+weight, a single positive term is at most one, and the sum of
+the two possible terms is at most one. Complete this positive
+part to trace one by adding a multiple of $\I$. The resulting
+Bell-diagonal operator is a mixture of projectors obtainable from
+$T$ by Bob-only unitaries. Equivalently it is positive with both
+marginals $\I/2$, and the normalized Choi correspondence gives a
+unital completely positive adjoint. This construction is continuous
+by the positive-part formula, including at degeneracies.
+\end{proof}
+
+\subsection{Blocks and interpolation}
+One may take reflections on the original spaces. With all other
+operators fixed, the score is linear in one observable with a
+self-adjoint trace-class coefficient. Replacing the observable by
+the sign of that coefficient (one on the kernel) cannot decrease
+the score. Do this successively for all four observables. The state
+and its extractability do not change.
+
+For completeness let $P=(A_0+A_1)/2$ and $Q=(A_0-A_1)/2$.
+Then $PQ+QP=0$ and $P^2+Q^2=\I$. The absolute values commute
+with both operators. On the common nonzero part the signs
+anticommute and act as $\xx,\zz$ with multiplicity, since the sign
+of $P$ interchanges the two eigenspaces of the sign of $Q$.
+Spectrally decompose the angle $\arccos |P|$ on this multiplicity
+space. The kernels give commuting summands, which embed into the
+endpoint qubits in the appropriate eigenstates. Apply the same
+procedure to Bob. In arbitrary dimension one may first restrict
+to separable subspaces generated by measurement words on the
+supports of the reduced states. The bounded measurable families
+of completely positive adjoints used below act pointwise in this
+representation, with identities on multiplicities. Positivity at
+each matrix level and normalization lift from the fibers. Normality
+is automatic for adjoints with finite-dimensional domain. This
+proves the inequalities on the full input, including coherences
+between blocks. When restricting to reducing subspaces one may
+extend the maps to their orthogonal complements by constant preparation.
+
+Divide $[0,\pi/2]$ into $J$ equal intervals. Alice keeps her
+qubit. She sends one of the two neighboring grid points $a'$ with
+the linear interpolation probabilities for $a$. Bob applies
+$\mathcal D_{a',b}$ in his own block. The probabilities sum to one
+and have mean $a$. Since $\partial_a^2 W=-W$ and
+$\|W\|\le\topv$, Taylor's formula with the linear term canceled gives
+\[
+  \|\mathbb E W(a',b)-W(a,b)\|
+  \le\sqrt2\,\mathbb E (a'-a)^2\le c/J^2.
+\]
+Thus $J+1$ messages guarantee $L(2+\del)-kc/J^2$ by
+Lemma~\ref{local}. This also proves the sharp one-way guarantee in
+the limit of unlimited communication.
+
+\subsection{Retaining only the useful messages}
+For the fixed state, assign each symbol its overlap contribution
+minus half its probability. Choose $J=N$. The sum of these excesses
+is at least $2k\del/3$. Keep up to $M-1$ symbols with the largest
+positive excesses. The aggregate retained excess is at least the
+fraction $\min\{1,(M-1)/(N+1)\}$ of the original total. Merge all
+other outcomes into a single fallback message on which both
+parties prepare a fixed product state of overlap $1/2$. This
+produces a trace-preserving protocol, proving the first guarantee.
+
+If Alice's dimension is finite, there are at most $n$ two-dimensional
+blocks. Send the exact block index on selected blocks and use
+Lemma~\ref{local}. Commuting one-dimensional blocks have score at
+most two, so the sum of the positive two-dimensional excesses
+is at least $k\del$. The same selection with one fallback proves
+the second guarantee. In particular $n+1$ symbols suffice to reach
+the unrestricted line in this case.
+
+\subsection{Moving windows and angle-dependent slopes}\label{weighted}
+This subsection incorporates the moving-window argument of the
+internal review and gives a stronger weighted version.
+Let $0<h\le\pi/4$ and let $m\ge1$ be an integer. Put
+\[
+  I_h=[-h,\pi/2+h],\quad D(\theta)=|\cos\theta|+|\sin\theta|-1,
+  \qquad J_h=2-\pi/2+2(\sin h+1-\cos h-h).
+\]
+In particular $J_h=\int_{I_h} D(\theta)\,d\theta$.
+\begin{prop}
+If $2h(m-1)\le\pi/2$, the uniform moving window gives
+\[
+ \mathcal F_{m+1}(\beta)\ge \tfrac12+
+ mk\,\frac{\beta\sin h-2h}{\pi/4+h}.
+\]
+If $2hm(\sqrt2-1)\le J_h$, the weighted version gives
+\[
+ \boxed{\quad\mathcal F_{m+1}(\beta)\ge
+ \tfrac12+\frac{m(\beta\sin h-2h)}{2J_h}.\quad}
+\]
+The condition in the second assertion is unnecessary for $m=1$.
+Both bounds apply also with bounded sender dimension.
+\end{prop}
+\begin{proof}
+Lemma~\ref{local} holds at any real first angle $\theta$. The
+two nonnegative eigenvalues in either order are still given by
+the same expressions, their sum is at most four, and the larger
+is at most $2(1+D(\theta))$. Thus the positive-part proof also
+permits the slope $k_\theta=1/(4D(\theta))$ when $D(\theta)>0$.
+This is the largest possible slope in that operator inequality
+uniformly in $b$, since at $b=\pi/4$ the largest eigenvalue reaches
+the upper bound and the pullback of a projector is at most $\I$.
+At isolated zeros of $D$ we use $k$.
+
+For either density $p$ on $I_h$, let $P$ be its distribution
+function. With a single offset $v\in(0,1)$ take
+$\theta_j=P^{-1}((v+j)/m)$ for $0\le j<m$. Use respectively
+$p=1/|I_h|$ with slope $k$ and $p=D/J_h$ with slope $k_\theta$.
+The stated conditions ensure that consecutive centers are at
+least $2h$ apart, since each intervening interval has mass $1/m$
+and $p$ is bounded above. For $m=1$ no separation is needed.
+If $a\in[\theta_j-h,\theta_j+h)$, Alice keeps the qubit and sends
+$j$. Bob uses the channel of the lemma at $\theta_j,b$.
+Otherwise use a single fallback on which both prepare a fixed
+product state having overlap $1/2$.
+
+Average the excess over the uniform offset $v$. Each integrable
+center contribution summed over $j$ has expectation $m$ times
+its integral against $p$. In both constructions the density
+times the chosen slope is a constant $K$ almost everywhere.
+This product is bounded even at the weight singularities up to
+a null set. For each fixed $a$, the acceptable centers span
+$[a-h,a+h]$ up to endpoints, including for $a=0,\pi/2$.
+The averaged excess operator on the fiber is therefore at least
+\[
+ mK\int_{a-h}^{a+h}(W(\theta,b)-2\I)\,d\theta
+ =mK(2\sin(h)W(a,b)-4h\I).
+\]
+The spectral argument above and bounded integration apply also to
+coherent inputs. Some fixed offset achieves at least the mean for
+the given strategy, so shared randomness is unnecessary.
+Substitute $K=k/|I_h|$ or $K=1/(4J_h)$.
+\end{proof}
+When $m=M\ge2$ and $h=\pi/(4(M-1))$, the uniform windows tile
+the entire sender domain for every interior offset. No fallback is
+needed. This gives
+$\mathcal F_M(\beta)\ge \tfrac12+k(\beta\sin(h)/h-2)$.
+For fixed $m$ and $h=\sqrt\delta$, the weighted bound yields
+\[
+ \liminf_{\delta\downarrow0}
+ \frac{\mathcal F_{m+1}(2+\delta)-1/2}{\delta^{3/2}}
+ \ge \frac{m}{3(2-\pi/2)}.
+\]
+Only the lower constant is asserted. The uniform construction
+gives $8km/(3\pi)$ in its place. Finally at $\beta=2.01$ with
+one bit, the uniform choice $h=.0945$ gives a guarantee above
+$.50045437$. The weighted choice $h=.098368$ gives a guarantee
+above $.50075813706$. The file \texttt{window.py} certifies
+both roundings with rational Taylor bounds.
+
+\section{A family resisting short messages}
+Take $n$ equally spaced midpoints $a_i$ on
+$I=[\pi/12,\pi/4]$ of length $h=\pi/6$.
+Alice has $n$ qubit summands, each with its indicated angle.
+Bob has a central qubit of angle $\pi/4$ and four one-dimensional
+flags $(j,\epsilon)$ with $j=0,1$ and $\epsilon=\pm1$.
+On a flag his answer at input $l$ is $\epsilon(-1)^{jl}$.
+Choose the target $T$ to be the joint positive eigenprojector of
+the commuting reflections
+$\xx\otimes(\xx+\zz)/\sqrt2$ and $\zz\otimes(\xx-\zz)/\sqrt2$.
+It is maximally entangled, and target choice is immaterial by
+local unitaries.
+
+Choose $i$ uniformly. With probability $\nu$ place $T$ on Alice's
+$i$th qubit and Bob's central qubit. Otherwise choose a uniform
+flag and place the $\epsilon$ eigenstate of $A_j(a_i)$ on Alice's
+same qubit, with that flag on Bob. The product score is two since
+the Bell operator reduces to $2\epsilon A_j$. The central score
+is $2(\cos a_i+\sin a_i)$. Concavity makes its midpoint average
+at least its integral average $2\sqrt2\sin(h)/h=2+g$.
+With $\nu=\del/g$ this state therefore qualifies. We use it only
+for $\nu\le1/2$.
+
+\subsection{One instrument branch}
+Fix Alice's instrument. On Bob's four flags we may optimize the
+output independently for each symbol and flag. By linearity a
+pure output suffices, chosen after summing over all $i$ and hidden
+instrument outcomes. Keeping the original channel on the central
+qubit while making these replacements is valid on block-diagonal
+inputs. For symbol $m$ the resulting four outputs define unit
+vectors $\phi_1,\ldots,\phi_4$ on Alice's output qubit. Against
+the corresponding Bob output the target overlap of an unnormalized
+Alice vector $v$ is $|\langle\phi_j,v\rangle|^2/2$ by maximal
+entanglement. Importantly, these four rays depend only on $m$.
+
+For a fixed $i$, take a Kraus matrix $K$ of Alice's instrument
+restricted to that summand, with symbol $m$. Let
+\[
+ p=\tfrac12\tr K^*K,\qquad D=|\det K|\le p .
+\]
+Ignore zero matrices. The branch has probability $p$ on the central
+input and also on the uniform product mixture, since both Alice
+marginals are maximally mixed. Its central overlap contribution is at
+most $(p+D)/2$. Indeed before Bob's channel the unnormalized pure
+state has Schmidt coefficients the singular values of $K$ divided
+by $\sqrt2$. Its partial transpose on Alice has trace norm $p+D$.
+Bob's channel commutes with that transpose and contracts the trace
+norm of Hermitian matrices. The partial transpose of $T$ has operator
+norm $1/2$, proving the claim by duality.
+
+Write $\psi_1,\psi_2$ for the two eigenvectors of $A_0(a_i)$
+in sign order $+,-$, and $\psi_3,\psi_4$ for those of $A_1(a_i)$
+in the same order. Put $v_j=K\psi_j$ and
+$w_j=\phi_j\langle\phi_j,v_j\rangle$. The branch contributes
+$p/2-\ell$ on the product mixture, where
+\[
+ \ell=\tfrac18\sum_{j=1}^4\|v_j-w_j\|^2,\qquad
+ \sum_{j=1}^4\|v_j\|^2=4p .
+\]
+
+\begin{lem}\label{wedge}
+For each symbol $m$ there is a number $\theta_m\in I$, independent
+of $i$ and $K$, such that
+\[
+ \ell\ \ge\ \frac{D^2}{64p}\sin^2(a_i-\theta_m).
+\]
+\end{lem}
+\begin{proof}
+Write $[v,w]=|\det(v,w)|$. For each pair $j,l$,
+\[
+ \big|[v_j,v_l]-[w_j,w_l]\big|
+ \le\|v_j-w_j\|\|v_l\|+\|v_j\|\|v_l-w_l\|
+ \le\sqrt{32p\ell}.
+\]
+The two measurement axes have Bloch angle $2a_i$. Hence
+$[v_1,v_3]=[v_2,v_4]=D\sin a_i$ and
+$[v_1,v_4]=[v_2,v_3]=D\cos a_i$, using multiplicativity of
+determinants. Define
+\[
+ P=\sqrt{[\phi_1,\phi_3][\phi_2,\phi_4]},\quad
+ R=\sqrt{[\phi_1,\phi_4][\phi_2,\phi_3]},\quad
+ t=\sqrt{\prod_{j=1}^4\|w_j\|}.
+\]
+In each matching the geometric mean of the two projected
+determinants lies between them. Thus $t(P,R)$ is within Euclidean
+distance $8\sqrt{p\ell}$ of $D(\sin a_i,\cos a_i)$.
+If $(P,R)\ne(0,0)$, take the angle of this ray measured from
+the second axis, then project that angle into $I$. Distance to
+the original line is $D$ times the absolute sine of the angle
+difference. Clamping only decreases this quantity. If $(P,R)=(0,0)$,
+the same bound holds for every angle. This proves the lemma
+without dividing by any projected determinant.
+\end{proof}
+
+\subsection{From the angle estimate to the converse}
+Put $r=D/p\in[0,1]$ and $\gamma=\sin(h)/h$. By Lemma~\ref{wedge}
+and concavity of sine the excess per unit $p$ on the full mixture
+in summand $i$ is at most
+\[
+ \frac{\nu r}{2}
+ -\frac{(1-\nu)\gamma^2 (a_i-\theta_m)^2 r^2}{64}.
+\]
+Maximizing this quadratic over $0\le r\le1$ gives $f(a_i-\theta_m)$,
+where
+\[
+ t_0=\frac{4}{\gamma}\sqrt{\frac{\nu}{1-\nu}},\qquad
+ f(t)=\frac{\nu}{2}
+ \begin{cases}
+ 1-\tfrac12(t/t_0)^2,& |t|\le t_0,\\
+ \tfrac12(t_0/t)^2,& |t|>t_0 .
+ \end{cases}
+\]
+The probabilities $p$ sum to one over all branches at each $i$.
+The total gain is therefore at most
+$n^{-1}\sum_i\max_m f(a_i-\theta_m)$. This is at most $\nu/2$.
+For the other estimate, bound the maximum by the sum. Every
+positive superlevel set of $f$ is an interval. An interval of
+length $l$ contains at most $1+nl/h$ midpoints. Integrating
+the level counts yields, for each $\theta$,
+\[
+ \frac1n\sum_i f(a_i-\theta)
+ \le\frac{\nu}{2n}+\frac1h\int_{\mathbb R} f(t)\,dt
+ =\frac{\nu}{2n}+\frac{4\nu t_0}{3h}
+ =\frac{\nu}{2n}+\frac{32\nu^{3/2}}{3\sqrt{1-\nu}} .
+\]
+This proves the stated upper estimate. In the unrestricted case
+take arbitrarily large finite $n$. For $\del>g/2$ the trivial
+gain bound $1/2$ suffices for the order statement. The lower
+estimate has the claimed order since $N+1=O(\del^{-1/2})$ and
+$M-1\ge M/2$. This proves Theorem~\ref{main}.
+
+\section{The exact alphabet size in finite sender dimension}
+For a dimension bound $d$ the integer distinction between the last
+useful message and a fallback can be resolved exactly.
+
+\begin{thm}\label{finite}
+Let $2\le d<\infty$ be an integer, $n=\lfloor d/2\rfloor$,
+and $M\ge1$. The smallest one-way alphabet guaranteeing the full
+line $L$ at every score is
+\[
+ \boxed{\quad M_{\rm full}(d)=\lceil d/2\rceil .\quad}
+\]
+For $M\ge M_{\rm full}(d)$ we have $\Fb=L$. Below that size the
+right derivative at the local bound is exactly
+\[
+ \lim_{\del\downarrow0}\frac{\Fb(2+\del)-1/2}{\del}
+   = k\,\frac{M-1}{n}\qquad (1\le M<\lceil d/2\rceil).
+\]
+\end{thm}
+
+\begin{proof}
+First, the upper bound $L$ on the guarantee holds even with just
+a qubit on Alice. Use Alice's angle $\pi/4$. Mix the ideal central
+pair with the product input of a single Bob flag $(0,+)$ and
+the positive eigenstate of Alice's first observable. The product
+part has score two. Use the same Alice qubit in both components.
+The mixture cannot yield overlap above its linear interpolation
+even with unlimited communication.
+
+For sufficiency, if Alice has $r$ two-dimensional blocks and
+no one-dimensional block, transmit the block index with $r$
+symbols. Otherwise use $r+1$ symbols, reserving one for all
+one-dimensional blocks. Lemma~\ref{local} and constant preparation
+on the reserved branch prove the line. In either case the cost
+is at most $\lceil d/2\rceil$. For smaller alphabets the selection
+argument of Section~2 gives the asserted lower derivative bound,
+also valid trivially for $M=1$.
+
+For necessity fix $n$ distinct angles $a_i$ interior to $I$, which
+later approach $\pi/4$. Use the construction of Section~3 with
+these equally probable angles in place of its uniform grid. Set
+\[
+ G=\frac1n\sum_i \big[2(\cos a_i+\sin a_i)-2\big].
+\]
+For even $d$ use this construction as it stands, setting $\eta=0$.
+For odd $d$ mix in, with fixed probability $\eta=1/2$, an additional
+one-dimensional Alice summand with deterministic answers $+,+$.
+On that summand Bob receives either $(0,+)$ or $(1,+)$, equiprobably,
+using the \emph{same} flags as before. Both choices score two.
+In either case set $\nu=\del/[(1-\eta)G]$ for small $\del$.
+The score is precisely $2+\del$.
+
+Take a sequence $\del\downarrow0$ realizing the upper limit of
+the optimum gain divided by $\del$ for these states. Use optimal
+protocols on the finite-dimensional family. On each Alice qubit
+we need at most four Kraus matrices per message, by the rank bound
+for a two-qubit Choi matrix. One may restrict to the summands
+individually because the input is block diagonal. Use pure Bob
+outputs for each flag and message, as above. Include also the subnormalized output matrices on the one-dimensional
+summand when present, with their traces summing to one. All these
+parameters and the central channels can be taken to converge on a
+subsequence by compactness, padding with zero matrices as necessary.
+Since the gain is nonnegative and the entangled weight vanishes,
+the limiting protocol has zero loss on every product component.
+In particular $\ell=0$ for every limiting Kraus matrix.
+
+Call a message active if it has an invertible limiting Kraus
+matrix on some Alice qubit. Its four target rays must be distinct
+since they are the images under that matrix of four distinct input rays.
+Moreover, Lemma~\ref{wedge} forces $\theta_m=a_i$, so each
+active message can be invertible on at most one angle.
+A nonzero rank-one matrix cannot occur for an active message on
+any angle. It kills at most one of the four rays and maps the
+others to the same ray, contradicting zero loss.
+
+If $d=2n$ and $M<n$, at least one angle has no invertible
+matrix. Trace preservation on that angle requires a nonzero
+matrix for an inactive message. If $d=2n+1$ and $M\le n$, at
+least one message occurs with positive probability on the
+one-dimensional summand. The normalized Alice output on this message must attain overlap
+$1/2$ against each indicated Bob flag. This forces the output to
+equal the rank-one projector on each target ray. The rays therefore
+coincide, so this message too is inactive.
+Consequently in both cases at most $M-1$ angles can have any
+invertible limiting branch.
+
+The gain is at most $(1-\eta)\nu/(2n)$ times the sum of the
+absolute determinants of all qubit branches, using the central
+bound in Section~3 and dropping the product losses. In the limit
+the determinant sum is at most $M-1$, since on each contributing
+angle $\sum D\le\sum p=1$. The upper derivative bound for the
+worst guarantee is therefore $(M-1)/(2nG)$. This holds for every
+fixed choice of the distinct angles. Only now let them approach
+$\pi/4$, so $1/(2G)\to k$. This proves the claimed limit and
+strictly separates the smaller alphabets from the full line.
+\end{proof}
+
+\paragraph{Strict deficit at each interior score.}
+In fact, for $M<\lceil d/2\rceil$ the inequality $\Fb(\beta)<L(\beta)$
+holds throughout $2<\beta<\topv$. To see this, take the first angle
+equal to $\pi/4$ and the others distinct and sufficiently close to it
+that $(M-1)/(2nG)<k$. The argument above still applies at the
+endpoint, where the four input rays remain distinct. It gives a
+strict deficit at some $\beta_0\in(2,\beta)$. Mix that witness with
+$T$ on the first Alice qubit and the central Bob qubit, using weight
+$(\topv-\beta)/(\topv-\beta_0)$ on the witness. The same observables
+give score $\beta$ and no new dimensions are needed. Convexity of
+$\Em$ and affinity of $L$ preserve a strict deficit.
+
+For example, one bit attains the full guarantee up to sender
+dimension four. In dimensions five and six its initial slope is
+respectively one half and one third of the unrestricted slope.
+There is no bound on the receiver dimension in these guarantees.
+The converse already works with dimension six at the receiver.
+
+
+\section{Consequences}
+\begin{proof}[Proof of Corollary~\ref{comm}]
+Use the full grid $J=M-1$ without fallback to get
+$0\le L(\beta)-\Fm(\beta)\le kc/(M-1)^2$. Conversely take
+$\del=a/M^2$ for a sufficiently small fixed $a>0$. The unrestricted
+upper estimate of Theorem~\ref{main} then bounds the gain by
+$k\del/2$. For instance it suffices to take $a\le g/2$ and
+$32\sqrt{2a}/(3g^{3/2})\le k/2$. The deficit is at least
+$ka/(2M^2)$. A fixed-length $b$-bit message provides $2^b$ symbols.
+\end{proof}
+
+The deficit persists at any fixed interior score. Indeed fix
+$2<\beta<\topv$ and choose $\beta_0=2+a/M^2<\beta$ as in the
+proof for large $M$. Mix a strategy approaching $\Fm(\beta_0)$
+with an ideal one using correlated local flags and weight
+$(\topv-\beta)/(\topv-\beta_0)$ on the first. The resulting score
+is at least $\beta$. A protocol on this mixture restricts to a
+protocol with at most $M$ messages on each component, so the
+deficit at $\beta$ is at least this weight times the deficit at
+$\beta_0$, by affinity of $L$ and passage to the infimum.
+It follows that the deficit is $\Theta_\beta(M^{-2})$.
+The same reasoning with smaller $a$ shows strict deficit at each
+interior score for every finite $M\ge2$.
+
+\begin{cor}[Directional separation on the same states]
+There are finite-dimensional input states of CHSH score
+$2+\Theta(\nu)$ on which the optimal one-bit gains in the two
+directions have orders $\nu^{3/2}$ and $\nu$ respectively.
+\end{cor}
+\begin{proof}
+In the family of Section~3 use $n=\lceil\nu^{-1/2}\rceil$.
+The score excess of the displayed experiment is between $g\nu$
+and $(\topv-2)\nu$. The forward protocol and converse just proved
+sandwich the gain between positive constant multiples of
+$\nu^{3/2}$. In the reverse direction Bob reports whether his
+input is in the central qubit. On that branch Alice discards her
+index and both keep the qubits. On the other branch they prepare
+a fixed product state. The overlap is $1/2+\nu/2$, which is optimal
+even with unlimited communication since the remaining weight
+$1-\nu$ is separable. Bob's local dimension stays six.
+\end{proof}
+
+\paragraph{Example.}
+At score $2.01$ the grid bound gives $N=17$. Keeping one symbol
+and using one fallback therefore guarantees overlap at least
+$1/2+2k(0.01)/(3\cdot18)>0.5002235$. The weighted protocol of Section~\ref{weighted} raises this to
+more than $0.50075813706$. The message is sent only during extraction. This is
+a worst-case lower bound, with no assertion of numerical sharpness.
+
+The directional converse uses the fact that Bob cannot inform Alice whether
+his input lies in the flag sector. It makes no claim about
+interactive protocols with the same total number of bits.
+The protocol producing the lower guarantee uses every branch,
+including the fallback. The gain is an unconditional overlap
+on one copy under the stated operations. The selected symbol
+can depend on the state and measurements. The statement certifies
+the existence of suitable operations, without specifying a universal
+decoder given only a numerical Bell score.
+
+\paragraph{Order of optimization.}
+Corollary~\ref{comm} compares guarantees after taking the infimum
+over strategies at each score. It does not approximate the optimal
+unrestricted protocol separately on every input state.
+
+\begin{thebibliography}{9}
+\bibitem{B} C.-E. Bardyn, T. C. H. Liew, S. Massar, M. McKague and V. Scarani,
+\emph{Device-independent state estimation based on Bell's inequalities},
+\href{https://doi.org/10.1103/PhysRevA.80.062327}{Phys.\ Rev.\ A \textbf{80}, 062327 (2009)}.
+\bibitem{BW} R. Bhavsar, L. Wooltorton and J. Bae,
+\emph{Composable framework for device-independent state certification},
+\href{https://doi.org/10.1103/1j5f-qjhx}{PRX Quantum \textbf{6}, 040356 (2025)}.
+\bibitem{C} T. Coopmans, J. Kaniewski and C. Schaffner,
+\emph{Robust self-testing of two-qubit states},
+\href{https://doi.org/10.1103/PhysRevA.99.052123}{Phys. Rev. A \textbf{99}, 052123 (2019)}.
+\bibitem{V} X. Valcarce, P. Sekatski, D. Orsucci, E. Oudot, J.-D. Bancal and N. Sangouard,
+\emph{What is the minimum CHSH score certifying that a state resembles the singlet?},
+\href{https://doi.org/10.22331/q-2020-03-23-246}{Quantum \textbf{4}, 246 (2020)}.
+\bibitem{VV} F. Verstraete and H. Verschelde,
+\emph{Optimal teleportation with a mixed state of two qubits},
+\href{https://doi.org/10.1103/PhysRevLett.90.097901}{Phys.\ Rev.\ Lett.\ \textbf{90}, 097901 (2003)}.
+\bibitem{Goel} D. Goel,
+\emph{Every strict CHSH violation certifies linear-rate one-way distillation for memoryless devices},
+\href{https://hexagonmath.org/pdf/2612.01805v1}{Hexagon 2612.01805v1} (13 December 2026), preprint.
+\bibitem{Poll} A. M. Polloreno,
+\emph{Superadditivity of entanglement distillation with limited forward classical communication},
+\href{https://arxiv.org/abs/2611.40660}{arXiv:2611.40660} (2026), preprint.
+\end{thebibliography}
+\medskip
+{\small\color{soft}\textbf{Author contribution and use of AI.} Kirill Romashov initiated and
+directed this research. OpenAI ChatGPT was used extensively to
+develop proofs, write code, run calculations, search the literature,
+check arguments and draft the text. Independent mathematical review is requested. Priority has
+not been established.}
+\end{document}
+

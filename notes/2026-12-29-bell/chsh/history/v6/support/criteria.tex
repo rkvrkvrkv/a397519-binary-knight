@@ -1,0 +1,122 @@
+\section{Eliminating a whole family of responses}
+\label{sec:criteria}
+Let $\mu$ be a positive finite measure on a standard Borel space.
+Fix only Bob's jointly Borel responses $Y_b(\omega)$.
+In this section $z$ is initially a proposed scalar, and $H(X,Y)$
+is the spin-averaged generator. For a positive two-qubit matrix
+measure $\sigma$ on Bob's angle interval with trace mass one, define
+$p(\sigma)\in\mathbb R^2$ and $D(\sigma)\in\mathbb R$ by
+\begin{align*}
+ u(a)\cdot p(\sigma)&=\int\tr(W(a,b)\,d\sigma(b)),\qquad
+ u(a)=(\cos a,\sin a),\\
+ D(\sigma)&=z+\int\max_{X\in\mathcal C}
+       \int\tr(H(X,Y_b(\omega))\,d\sigma(b))\,d\mu(\omega),
+\end{align*}
+where $\mathcal C$ is the compact convex set of qubit channels.
+The maximum is measurable by continuity in $X$ and a countable dense
+test set. All integrands are bounded.
+
+\paragraph{Exact scalar test.}
+Jointly Borel responses on Alice's side completing the certificate
+at $z$ exist if and only if
+\begin{equation}\label{supporttest}
+                    D(\sigma)\ge \|p(\sigma)\|
+\end{equation}
+for every such $\sigma$. It suffices to check finitely supported
+$\sigma$. The test also works for a prescribed subset of Bob's
+angles by testing measures there, assuming the subset is Borel.
+
+Indeed a certificate gives $D(\sigma)\ge u(a)\cdot p(\sigma)$ for
+every $a$. Conjugating $\sigma$ by a fixed input Pauli on Alice
+flips either coordinate of $p$ independently and preserves $D$.
+This follows since spin averaging commutes with the input
+conjugation and composition with it permutes $\mathcal C$.
+Maximizing over angles and signs proves necessity.
+
+Conversely, fix $a$. Use the weakly compact convex set of
+$\mathcal C$-valued functions in the real Hilbert space of
+square-integrable Bloch data on $\mu$. It is norm closed by
+almost everywhere subsequential convergence, and bounded since
+$\mu$ is finite. Each certificate inequality against a fixed Bob
+label and a fixed state is weakly continuous affine in this variable.
+Consider finitely many of the inequalities. If they cannot be met
+simultaneously, strict separation of the compact convex image from
+the nonnegative orthant gives a convex combination with strictly
+negative supremum. The combined test is some finitely supported
+$\sigma$ and its supremum equals
+$D(\sigma)-u(a)\cdot p(\sigma)$. Indeed one may choose the first
+member of a countable dense set within $1/n$ of the pointwise
+maximum, then let $n$ increase. This contradicts
+\eqref{supporttest}. Compactness now gives all constraints at once.
+Their graph in the angle and weak function variables is closed,
+even when the Bob constraints form an uncountable intersection.
+The compact metrizable selection and jointly Borel realization
+argument of the audit, page 8, applies directly.
+
+\paragraph{An outer bound on occupied angles.}
+Now suppose $z=\beta_*$ and a full certificate has been found.
+Define
+\[
+ \mathcal A_Y=
+ \{u\in S^1\cap[0,1]^2:\ \exists\sigma,\quad D(\sigma)>0,\quad
+                                      p(\sigma)=D(\sigma)u\}.
+\]
+In every maximizing matrix measure the Alice angles of strictly
+positive conditional score lie in this set up to a marginal null
+set. If $\mathcal A_Y$ is finite, an optimum with at most
+$|\mathcal A_Y|$ Alice labels exists. For the analogous Bob test one
+can then restrict the opposite labels to this finite set. If both
+tests give finite sets, $z$ is real algebraic by finite-dimensional
+quantifier elimination for the original problem.
+
+To prove these statements disintegrate an optimal matrix measure
+$\rho$ over its Alice trace marginal, writing $\sigma_a$ for the
+conditional measure. This can be done by disintegrating the trace
+and carrying the matrix density along. Pairing the certificate
+with $\rho$ gives equality, since each Borel channel pair has
+nonpositive gain. Thus almost every $\omega$ has zero total gain
+and the integrated residual has zero conditional expectation for
+almost every $a$. For each such zero-gain pair the actual Alice
+response is conditionally optimal almost everywhere. Otherwise a
+single member of a countable dense set would strictly improve the
+overlap on a positive-measure Borel set, contradicting feasibility.
+Fubini's theorem applies to these bounded measurable conditional
+regrets. Consequently for almost every $a$,
+\[
+          D(\sigma_a)=u(a)\cdot p(\sigma_a)=\|p(\sigma_a)\|.
+\]
+The last equality follows from \eqref{supporttest}. Zero-score
+labels have $p=0$, so one can send all of them to any positive-score
+label without changing the mean score. This is local forgetting
+and preserves feasibility. When testing both sides, perform this
+operation successively, recomputing the conditional measures for
+the second test. No sufficiency for occupation of an individual
+angle in $\mathcal A_Y$ is asserted.
+
+\paragraph{Finite atomic dual ansatz.}
+If $\mu$ has $s$ atoms and no other part, at most $13s+3$
+support points of $\sigma$ suffice for both tests, including
+the definition of $\mathcal A_Y$. Indeed, keep two coordinates of
+$p$ and for each atom the constant and twelve linear coefficients
+of the affine function of Alice's Bloch data inside the maximum.
+This moment vector is a barycenter of elementary vectors from one
+angle and one density matrix. It belongs to their convex hull,
+even if the response functions are discontinuous. To see this,
+a barycenter lies in the closed convex hull. In its relative
+interior it belongs to the convex hull, by enclosing it in a
+simplex and approximating the vertices. At a relative boundary
+point a supporting hyperplane carries the distribution almost
+surely, reducing the affine dimension. Carath\'eodory's theorem
+now gives the stated bound.
+
+If Bob's responses and allowed angle set are semialgebraic in
+the unit-circle coordinates, \eqref{supporttest} is a real
+first-order test and $\mathcal A_Y$ is semialgebraic. In fact
+all channel constraints are Choi positivity and linear equalities,
+and the inner maxima are over compact semialgebraic sets.
+Whenever the certificate exists one can take semialgebraic
+Alice responses by minimizing the sum of squared Choi norms over
+each nonempty compact convex fiber, which gives a unique point.
+Thus in this ansatz each candidate set is finite or contains a
+nontrivial circular arc. The test does not assume or prove that
+the optimal dual admits a finite atomic ansatz.

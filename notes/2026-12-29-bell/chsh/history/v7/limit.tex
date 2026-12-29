@@ -1,0 +1,184 @@
+\section{An attained first-variation problem}
+\label{sec:limit}
+Keep the distance convention of Section~\ref{sec:patch}.
+Consider positive matrix measures $V$ off the four corners and
+positive price measures $q$ off the four individual endpoint labels.
+They are locally finite there and may have infinite total mass.
+Require
+\begin{equation}\label{weighted7}
+ \int r^2\,d\tr V+\int\tr(\Pi_-\,dV)+\int a_i^2\,dq(i)<\infty,
+\end{equation}
+where $a_i$ is distance to the nearer endpoint. Allow the center
+pair for now. Denote by $\mathcal R_f$ rigid lists that equal their
+dephased endpoint channels throughout some neighborhood of the
+endpoints, possibly depending on the list. Set
+\[
+             \mathcal B(V,q)=\inf_{X\in\mathcal R_f} B_X(V,q).
+\]
+This is well defined. Price differences vanish near endpoints.
+At a corner $A_X$ vanishes on the good parity space and has no
+couplings to its complement. For a frozen list, the linear terms
+in the displacement of $W$ are off-diagonal in parity, so that,
+in quadratic form order, near corners
+\[
+             -C(r^2 I+\Pi_-)\preceq A_X
+                  \preceq C(r^2 I+\Pi_-).
+\]
+This uses $2r\|v_+\|\|v_-\|\le r^2\|v_+\|^2+\|v_-\|^2$.
+We may equivalently test only continuous such lists. For a fixed
+freezing radius the region outside the joint corner squares has
+finite trace. Approximate each list in $L^1$ of those trace marginals
+plus the prices outside its strips, retaining the prescribed closed
+strips (shrink them first) and center. One proof uses Lusin's
+theorem on the remaining labels, followed by convex interpolation
+across gaps. The pairing errors tend to zero by uniform boundedness.
+
+\begin{thm}\label{tangent7}
+For $\eps=\kappa-P\downarrow0$, take arbitrary maximizing pairs
+$(Y_P,p_P)$. The measures $Y_P/\eps,p_P/\eps$ on the respective
+punctured spaces are vaguely precompact. Every joint cluster point
+$(V,q)$ satisfies \eqref{weighted7} and
+\begin{equation}\label{att7}
+ \boxed{\quad\mathcal B(V,q)=-u_c=\max_{\eqref{weighted7}}\mathcal B.\quad}
+\end{equation}
+There is no loss of the three weighted moments at the punctures.
+More precisely, for some absolute $\alpha\in(0,1)$, with
+$f(\eps)=[k_0-\Phi(\kappa-\eps)]/\eps$ and $0<s<s_0$,
+\begin{align}
+ &\int_{r\le s}\tr[(r^2 I+\Pi_-)\,dY_P]
+       +\int_{a_i\le s}a_i^2\,dp_P(i)
+ \le C\eps\,[s^\alpha+f(\eps)-u_c].\label{dini7}
+\end{align}
+Every maximizer in \eqref{att7} has operator and price contact
+with the fixed law of Section~\ref{sec:patch} on the punctured
+spaces. Any mass at the center pair is supported on $T$ and may
+be dropped.
+\end{thm}
+\begin{proof}
+Write $\delta_\eps=f(\eps)-u_c\ge0$, tending to zero. For any law
+of fixed-center responses the priced input gives
+\[
+ \langle \mathbb E K_X-I+k(u_c)D,Y_P\rangle
+             +\int(u_c-\mathbb E b_i)\,dp_P(i)\le\eps\delta_\eps .
+\]
+Apply Theorem~\ref{patch7}. If $N(s)$ denotes the left hand side
+of \eqref{dini7} divided by $\eps$, then
+\[
+ N(s)\le C_2\delta_\eps+C_2\int_{r>s}(s/r)\,d\eta_\eps,\qquad
+                   d\eta_\eps=r^2\,d\tr Y_P/\eps .
+\]
+The total mass of $\eta_\eps$ and the scaled second price moment
+are bounded by v6, Theorem 31, since its folded distances are
+comparable to ours. The mass of $N$ is also bounded, by the last
+inequality at a fixed small radius and the second moment bound
+outside. If $N$ is regarded as a cumulative distribution out to
+$r=\pi/4$, extended constantly above, then
+\[
+ \int_{r>s}(s/r)\,d\eta_\eps\le s\int_s^\infty N(v)v^{-2}\,dv.
+\]
+To see power decay one must retain the subtraction at the lower
+end. More precisely the upper bound is
+$s\int_s^\infty N(v)v^{-2}\,dv-N(s)$ by integration of
+$s/v$ against $dN(v)$ on $(s,\infty)$. Consequently, for
+$\rho=C_2/(1+C_2)<1$,
+\[
+ N(s)\le \rho\delta_\eps+\rho s\int_s^\infty N(v)v^{-2}\,dv .
+\]
+Choose $0<\alpha<1-\rho$. The function
+$C_3(\delta_\eps+s^\alpha)$ is a supersolution by
+$\rho/(1-\alpha)<1$, dominating $N$ for $s\ge s_0$ with $C_3$
+large. The supremum of the positive difference is bounded by
+$\rho$ times itself, proving \eqref{dini7}.
+
+Local mass bounds and a diagonal subsequence now give the asserted
+vague limits. Cutoffs and \eqref{dini7} imply \eqref{weighted7} and
+exclude loss of the weighted moments at the punctures. In this
+statement about $\Pi_-$ use a continuous cutoff supported near the
+corners, to avoid arbitrary tie conventions. The same proof gives
+convergence for continuous matrix tests bounded above and below by
+multiples of $r^2 I+\Pi_-$ near the corners and price tests vanishing
+quadratically. For a continuous frozen rigid list, its priced payoff
+at $(Y_P,p_P)$ is exactly
+\[
+           k_0+\eps B_X(Y_P/\eps,p_P/\eps).
+\]
+Here the integrands on deleted atoms give zero since the price difference
+vanishes, and corner states have good parity. The latter follows by
+testing against a minimizing law with dephased endpoint responses,
+as in Section~\ref{sec:first}. Passing to the limit gives
+$B_X(V,q)\ge-u_c$ for every such list, hence $\mathcal B\ge-u_c$.
+
+For the converse take any pair satisfying \eqref{weighted7}. Use the
+fixed optimal rigid law and freeze its responses exactly at their
+endpoint values on strips of radius $s$. This is an allowed random
+test. Its cost slack is nonnegative everywhere. The residual
+$L_s^f$ agrees with $L$ outside the strips and satisfies
+$L_s^f\succeq-C r^2 I$ on their union. Indeed the joint replacement
+has the same expansion as in Section~\ref{sec:patch} with $l=0$,
+with a possibly negative quadratic term, while the mixed bound
+$-Cab I$ holds by the same argument (the secondary terms disappear).
+For each fixed $s$ all integrals are absolutely convergent with
+bounds uniform over these frozen draws. Averaging gives
+\[
+ \mathcal B(V,q)\le -u_c-\langle L_s^f,V\rangle
+                  -\int(u_c-\mathbb E b_i^f)\,dq(i).
+\]
+Take $s\downarrow0$ using Fatou with the integrable lower bound
+just proved. At a literal endpoint the responses were unchanged.
+This gives the upper bound $-u_c$ and forces both contact
+integrals to vanish at equality. At the center pair the residual
+is $T-I+k(u_c)D$, strictly positive on $T^\perp$. Removing an
+atom proportional to $T$ changes no test.
+\end{proof}
+
+\subsection{Eliminating the unknown shrinking angular scale}
+The first variation can now be used in the reverse direction.
+\begin{thm}\label{modulus7}
+There is $\theta>0$ such that
+\[
+        0\le k_0-u_c\eps-\Phi(\kappa-\eps)=O(\eps^{1+\theta}).
+\]
+One may take $\theta=\alpha/(4+\alpha)$ with $\alpha$ in
+Theorem~\ref{tangent7}. In particular the excess $e(\kappa-\eps)$
+in Proposition~\ref{integral7} is $O(\eps^{1+\theta})$.
+\end{thm}
+\begin{proof}
+Use a cluster pair in Theorem~\ref{tangent7} and remove any ideal
+atom. Its weighted cumulative bound is $N(s)\le C s^\alpha$
+by \eqref{dini7} and continuous cutoffs. Drop the part $r\le s$,
+round each remaining label at distance $\le s$ to the nearest
+endpoint, and dephase inputs at all resulting endpoint labels.
+For prices retain only $a_i>s$. Denote these finite data by
+$V_s,q_s$. Their total masses are $O(s^{-2})$.
+
+Every rigid test on these data pulls back to a frozen test on
+the limiting pair. The price terms agree and the dropped matrix
+terms cost at most $C N(s)$ by the frozen estimate. On mixed
+pairs the response terms agree exactly. If $a\le s<b$, the
+change in the score term has quadratic form bounded in both
+signs by $C(s/r)(r^2 I+\Pi_-)$. Indeed the changed main coefficient
+is $O(a^2)$, the double secondary one $O(ab)$, and the term
+$O(a)$ between parities uses
+$2a\|v_+\|\|v_-\|\le(a/b)(b^2\|v_+\|^2+\|v_-\|^2)$.
+The same estimate holds in the other direction. Integrating gives
+$O(s^\alpha)$ by summing dyadic annuli, since $\alpha<1$. Thus
+\[
+              \inf_{\mathcal R} B_X(V_s,q_s)\ge -u_c-O(s^\alpha).
+\]
+Insert the finite data into \eqref{ray7} and use the quadratic
+estimate of Theorem~\ref{thm:price-projection}. For
+$s=\eps^{1/(4+\alpha)}$ all coefficients are admissible for small
+$\eps$, and the losses are $O(\eps s^\alpha+\eps^2 s^{-4})$.
+This proves the claim. Finally
+$0\le e(\kappa-\eps)\le2\eps[f(2\eps)-f(\eps)]$
+by the supporting line at $\kappa-\eps$.
+\end{proof}
+
+The theorem on cluster points is a weighted first variation.
+It gives no uniqueness of the angular distribution of $V$ or $q$
+and no finite total mass for those measures. It does rule out
+a separate contribution from an unresolved concentration at
+distance $O(\sqrt\eps)$ in the indicated test space. For example
+the unscaled trace in $c\sqrt\eps\le r\le C\sqrt\eps$ tends to
+zero for fixed $0<c<C$, by \eqref{dini7}. The atom at distance
+zero itself is excluded from that assertion.

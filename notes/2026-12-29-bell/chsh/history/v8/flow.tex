@@ -1,0 +1,79 @@
+\subsection{Which part of the angular derivative survives?}
+For a scalar function on the vertices let
+$\nabla f(a,b)=f_B(b)-f_A(a)$. In $L^2(\zeta)$ impose
+$f(c_A)=0$. This is a closed subspace since both centers have
+positive marginal mass. Then
+\begin{equation}\label{eq:poin8}
+     \int|\nabla f|^2\,d\pi\ge
+          \frac1{2(60001)^2}\int f^2\,d\zeta .
+\end{equation}
+In fact \eqref{eq:anchor8} gives
+$\pi(\partial S)\ge\zeta(S)/60001$ for sets omitting $c_A$.
+Integrate on superlevel sets of $f^2$ and apply Cauchy--Schwarz
+to $|f_B^2-f_A^2|$ using
+$\int |f_A+f_B|^2d\pi\le2\int f^2 d\zeta$.
+
+Let $\phi$ uniquely minimize $\int|\nabla f|^2d\pi$ with
+$f(c_A)=0,\ f(c_B)=1$ and denote this minimum by $G$.
+Existence and uniqueness follow from \eqref{eq:poin8} by closed
+range and projection. Clipping gives $0\le\phi\le1$.
+Integrate the cuts at levels in $(0,1)$, then apply
+Cauchy--Schwarz and \eqref{eq:cut8}. Testing
+the potential $1/3$ at exterior Bob labels and $2/3$ at exterior
+Alice labels gives the other bound:
+\[
+             (.0002)^2 n<G\le n/9 .
+\]
+
+Fix a maximizing list $X$ on this terminal input. On each edge
+let $j_X$ be the vector derivative with respect to the ordinary
+rotation angle of the Bob output in common coordinates, so the
+Alice derivative is its negative. Put $f_X$ for the conditional
+payoff. Then $|j_X|^2\le f_X(1-f_X)$. Indeed for a unit axis the
+infinitesimal generator takes the Bell vector into an orthogonal
+vector of norm $1/2$, and the off-diagonal density entry is bounded
+by the geometric mean of the two diagonal entries. The same
+argument works after spin averaging. Rotation of the exterior
+outputs at any bounded vertex speeds gives stationarity, whence
+\[
+ \int j_X\,\nabla f\,d\pi=(f(c_B)-f(c_A))b_X
+\]
+first for bounded $f$, then by approximation in $L^2$. The
+ordinary-angle derivative equals the v7 quaternion coefficient.
+Let $\Pi$ be orthogonal projection onto all gradients, coordinate
+by coordinate. The minimum-energy potential is orthogonal in
+gradient norm to functions vanishing at both centers. It follows
+that
+\begin{equation}\label{eq:current8}
+     \Pi j_X=\frac{b_X}{G}\nabla\phi,\qquad
+     |b_X|^2=G\|\Pi j_X\|_{L^2(\pi)}^2.
+\end{equation}
+In particular the v7 saddle may be taken over the right-hand
+side of \eqref{eq:current8}. The conductance factor is strictly
+positive uniformly, since $n\ge1/(2t)$. A zero saddle would
+require the derivative field to be orthogonal to
+all gradients for a common minimizing input, almost surely for
+each terminal law. A separating component cannot explain it.
+Contact and Jensen give the upper estimate
+\[
+ \mathbb E_\lambda |b_X|^2
+  \le G\int k_e\langle D\rangle
+                (1-k_e\langle D\rangle)\,d\pi
+  \le k_e(n-k_e)/9 .
+\]
+
+\paragraph{A mixed moment.}
+Let $A$ be the matrix coefficient of the linear part of Alice's
+center in $4F_X(\nu)$, $B$ the corresponding coefficient for Bob.
+The convention is $\tr(A^{\mathsf T} M)$ for the pairing.
+Thus $A$ depends on Bob's exterior responses only and $B$ on
+Alice's only. For a common orientation let
+$D_j v=e_j\times v$. The derivative components are
+$\tr(A^{\mathsf T}D_j)/4$ and $\tr(B^{\mathsf T}D_j)/4$.
+Since the derivatives sum to zero at a maximizing list,
+\[
+ 16 |b_X|^2=\tr(AB)-\tr(A^{\mathsf T} B).
+\]
+The crossed contraction $\tr(AB)$ must be retained. The usual
+dot-product moment on individual edges does not directly give
+both contractions.

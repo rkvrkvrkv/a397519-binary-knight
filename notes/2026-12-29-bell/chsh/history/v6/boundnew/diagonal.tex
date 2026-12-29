@@ -1,0 +1,376 @@
+\section{A probe that rules out asymmetric diagonal channels}
+\label{sec:diag-probe}
+We use the flag, center and intermediate labels of the v4 audit
+and a single intermediate pair at $a,\pi/2-a$. Put
+$h=\tan(a/2)$, $R=1/\sqrt2$, $L=(R(-1)^{jk})_{j,k=0,1}$,
+$O=L\oplus1$. The notation in this section is local.
+Call a list diagonal if its qubit linear parts are diagonal in
+$X,Z,Y$, all translations point along $Y$ (either sign), and the
+outputs on flag $(k,\epsilon)$ have Bloch vectors
+$d_k e_y+\epsilon x_k e_k$. No constraint couples the two parties,
+the two axes or the two reflected labels. We also allow any common
+change of the two output frames preserving the target.
+
+\begin{thm}
+For every $h\in[.0787,.1126]$ there is a state on these labels
+of CHSH score above $2.07269$ on which every product of diagonal
+lists has overlap at most $1/2$. At $h=.0957962$ the score exceeds
+$2.07272842$, and at the v5 first angle $h=.109707509007$ it exceeds
+$2.07271416$. Hence no dual made entirely of such products can
+be sharp, even allowing a measure of arbitrary finite mass.
+\end{thm}
+
+These are obstructions to a \emph{restricted channel ansatz}.
+The v5 unrestricted upper bound implies that each probe admits
+better extraction once the restriction is dropped.
+
+\paragraph{Data.}
+Use the one-row version of the state of the v4 audit,
+$q=1-p-m(1+r+n)$, $g=mn$, $C=R\cos w$, $D=R\sin w$.
+All decimals below are exact. In interval order use
+{\footnotesize\setlength{\arraycolsep}{2.5pt}
+\[
+\begin{array}{c|rrr}
+ h&p&b&m\\\hline
+{[.0787,.09]}&.55126754&.09069383&.14204332\\
+{[.09,.1]}&.559865&.08945&.137543\\
+{[.1,.1126]}&.57534165&.08900491&.12329481
+\end{array}\qquad
+\begin{array}{rrr}
+ r&n&\tan(w/2)\\\hline
+.14109049&.10613983&.06229786\\
+.164452&.122261&.0761044\\
+.18347578&.13281473&.0892672
+\end{array}
+\]}
+The score
+\[
+ \beta_\tau=\frac{2}{1+b}\left(\sqrt2 b+p+q+
+ m\left[\cos(a-w)+r(\cos a+\sin a)+n\cos(2a)\right]\right)
+\]
+is concave in $a$ on these intervals, so the two endpoint checks
+suffice.
+
+\paragraph{Scalar reduction.}
+Average the two flag responses in their local orders, the two intermediate
+channels in their local orders, and the center channel with its
+axis-swapped copy. For the last two operations, conjugate both input
+and output by the same axis permutation. This preserves complete
+positivity, even for reversal of orientation, by transposing both
+input and output in a suitable frame. The sign sums and the identity
+$L_{ij}^2=1/2$ show that the overlap is unchanged. More explicitly,
+in a pairing of diagonal plane arrays only the product of the two
+mean diagonal entries remains, since $L\operatorname{diag}(a,b)L$
+has both diagonal entries equal to $(a+b)/2$.
+
+Separate affinity now allows optimization over extreme points of
+the three reduced sets. A diagonal qubit map with entries $s,t,y$ and translation $d e_y$
+satisfies
+\[
+       1\pm y\ge \sqrt{d^2+(s\pm t)^2}
+\]
+by its two Choi blocks. These conditions are sufficient as well.
+At an extreme point both inequalities are tight. If, for example,
+the plus inequality is slack, vary $s+t$ alone in both directions.
+The other case uses $s-t$. Thus $y=st$ and
+$d^2=(1-s^2)(1-t^2)$. For the isotropic center use the section $s=t=u$ directly:
+$1-y\ge|d|$ and $1+y\ge\sqrt{d^2+4u^2}$.
+If the second inequality is slack vary $u$. If the first is slack,
+vary $(1+y,d,2u)$ along its ray. Its zero endpoint represents
+$(u,y,d)=(0,-1,0)$, which must be considered separately.
+
+\paragraph{The exceptional center.}
+At $u=0,y=-1,d=0$ the center is entanglement breaking.
+The center--center contribution is therefore nonpositive, and the
+flag--center terms cost at least $q/2$ in $(1+b)(4F_\tau-2)$.
+All rows involving a flag are separable. The only possible gains
+are at most $2m(r+n)<q/2$ in the other two rows.
+For all other extreme centers use $y=u^2$ and $d=\pm(1-u^2)$.
+Pure flag pairs have mean parameters $x$ and $\pm G(x)$ with
+$G(v)=\sqrt{1-v^2}$. In all three types, replacing translations by
+their absolute lengths only increases the objective.
+
+\paragraph{The polynomial test.}
+Use $(u_i,x_i,s_i,t_i)$ on party $i=A,B$ and put
+$d_i=G(s_i)G(t_i)$, $H_i=G(x_i)$.
+Write $(y_i,v_i)=(u_i^2,1-u_i^2)$ for the center last entry and
+translation in the remaining cases. Set
+$\operatorname{av}$ equal to the average over $i$, with $k$ the other
+party. Expanding $(1+b)(4F_\tau-2)$ gives the upper bound
+\begin{align*}
+ & b(2u_Au_B+y_Ay_B+v_Av_B-1)+p(Rx_Ax_B+H_AH_B-1)\\
+ &+q\operatorname{av}(v_i H_k+u_i x_k-1)
+  +m\operatorname{av}\big(d_i H_k+x_k(Cs_i+Dt_i)-1\big)\\
+ &+mr\operatorname{av}\big(d_i v_k+u_k(s_i+t_i)+y_k s_it_i-1\big)\\
+ &+g\big(d_A d_B-1+R(s_As_B-t_At_B)-s_At_As_Bt_B\big).
+\end{align*}
+
+When both $|u_i|\le e=1/2$ let $X,U,S,T$ be the root mean squares
+of $x_i,u_i,s_i,t_i$. The polynomial expression is bounded above by
+\[
+ -A X^2-B U^2-m K(S^2+T^2)+q UX+
+      mX(CS+DT)+mrU(S+T),
+\]
+where
+\begin{align*}
+ A&=p(1-R)+q(1-e^2)/2+m/2,\qquad B=q+mr-2be^2,\\
+ K&=1/4+r(1/2-e^2)-nR .
+\end{align*}
+Indeed the center term before weighting is
+$-(u_A-u_B)^2+2u_A^2u_B^2\le 2e^2 U^2$.
+Use $G(x)\le1-x^2/2$, $d_i\le1-(s_i^2+t_i^2)/2$ and
+$d_i H_k\le1-x_k^2/2-(s_i^2+t_i^2)/4$. In the joint term
+$d_i+|s_it_i|\le1$ handles both signs of the product. The remaining
+cross terms use Cauchy--Schwarz. Maximization over $S,T$ reduces the
+test to positivity of a two-dimensional Schur complement. It is
+strictly positive for all three probes.
+
+For the rest of the cube substitute
+\[
+ v=\frac{2z}{1+z^2},\quad G(v)=\frac{1-z^2}{1+z^2},
+ \qquad -1\le z\le1,
+\]
+for each of the six $x_i,s_i,t_i$ variables. Multiply by the six
+positive denominators. Together with the two unchanged center
+coordinates this is a polynomial of degree at most two in each of
+eight variables. Construct the tensor Bernstein coefficients from
+the values at $-1,0,1$ on each axis. The middle coefficient in one
+dimension is twice the middle value less half the sum of the endpoint
+values. Work in $\mathbb Q+\mathbb Q R$ through this transform,
+then round each coefficient up after multiplication by $10^{13}$.
+On bisection replace $(a,b',c)$ by
+$(a,(a+b')/2,(a+2b'+c)/4)$ and its right counterpart, rounding
+each mean up. These monotone operations preserve the upper bounds.
+Strict negativity of all coefficients closes a box. At depth four
+the four boxes wholly in the just-proved central region may also
+be closed. The first four splits alternate the center coordinates.
+The tested inputs have absolute coefficients below $2^{58}$, so
+all signed integer sums fit within 64 bits. The three runs visit
+450711, 376387 and 550615 boxes respectively, at maximum depths
+62, 55 and 62. Source and reconstruction are in \texttt{boundnew}.
+
+\subsection{A two-sided cost of symmetry breaking}
+We now give a quantitative consequence for arbitrary responses.
+Use the plane norm $\|M\|_p^2=\|M\|_{\rm F}^2/2$ and group the
+responses on each party into the following three vectors:
+\[
+ Z_F=(d_F,V),\qquad Z_C=(d_C,\sqrt2 P,Y_C),\qquad Z_I=(d_I,S,T,Y).
+\]
+Here $d$ is the mean translation for the type, the flag translation
+being the average of all four outputs. $V$ consists of the two
+half-difference columns, $P,Y_C$ are the central plane and last
+column, and $S,T,Y$ are the principal array, secondary array and
+mean last column as in the projection lemma of Section~9. Use the direct sum of
+Euclidean and plane norms. The type probabilities are
+\[
+ w_F=\frac{p+(q+m)/2}{1+b},\quad
+ w_C=\frac{b+(q+mr)/2}{1+b},\quad
+ w_I=\frac{g+m(1+r)/2}{1+b}.
+\]
+Project each three-vector onto the $Y$ axis, each plane array onto
+the span of $(e_0,e_1)$. Denote this orthogonal projection by $\Pi$,
+and the larger projection retaining arbitrary diagonal planes by
+$\Pi_d$. Define on each party
+\[
+ B_i=\sum_X w_X \|(1-\Pi)Z_{X,i}\|^2,\qquad
+ D_i=\sum_X w_X \|(1-\Pi_d)Z_{X,i}\|^2 .
+\]
+Local changes of output frame that preserve the target are allowed,
+with the same frames used for all types of a given product.
+
+\paragraph{Bilinear estimate.}
+For every product of lists,
+\[
+ 4(F_\tau-1/2)\ \le\
+ \min\left\{\sqrt{B_A B_B},\
+     \sqrt{D_A B_B}+\sqrt{B_A D_B}\right\}.
+\]
+Indeed $\Pi$ is physically realizable: average simultaneous input
+and output coordinate sign changes on the first two axes, fixing
+the last, then average in local label order as in the diagonal
+reduction. On flags one may directly prepare the projected outputs.
+The resulting overlap is at most $1/2$. Before projection the
+pairing on plane arrays is between one array and the image of the
+other by $M\mapsto OML$. The vector pairing uses $O$.
+Thus the retained and discarded parts are orthogonal in every
+cross term, as these maps preserve the retained subspaces.
+To make the normalization explicit, the flag--flag plane pairing
+has coefficient $R$, the flag--center pairing coefficient one
+on $V,P$, and the flag--intermediate pairing uses $V,CS+DT$.
+The center--center pairing is twice that on $P,P'$, the
+center--intermediate pairing uses $P,S+T$ and the joint pairing
+has coefficients $R,-R$ on the two corresponding arrays. The
+translation and last-column coefficients have modulus at most one.
+Every pairing therefore has operator norm at most one in the
+specified direct sums. Cauchy--Schwarz over the type pair
+probabilities gives the first bound. Furthermore the two discarded
+traceless diagonal planes pair to zero, since conjugation by $L$
+sends a traceless diagonal to a matrix with zero diagonal.
+Separating off the remaining parts gives the second bound.
+
+\paragraph{Consequences at equality.}
+Take a common dual at scalar $z=\beta_*$ in the normal forms of v5.
+Let $E$ be the products with at least one central translation of
+length at most $1/2$. Then $\mu(E)\le8z$ by the central trace test.
+For these three probes all products outside $E$ have nonpositive
+gain. To see this, use the low-order estimate of Section~5 of v4
+with $d=.9$. In that notation the required positive constants are
+\[
+ a'=(1-r(1+1/d))/2-nR,\quad A'=p(1-R)+q/4-m/(8a'),
+ \quad B'=q-b-mr(2d-1).
+\]
+All three satisfy $4A'B'>q^2$ by rational tests. Testing the
+dual on each probe now gives, for the same normalized restriction
+of the measure to $E$,
+\[
+ \mathbb E_E \min\{\sqrt{B_A B_B},
+       \sqrt{D_A B_B}+\sqrt{B_A D_B}\}
+ \ \ge\ \frac{\beta_\tau-z}{2z}> 6.19\cdot10^{-6}.
+\]
+The bound holds for every $h$ in the indicated interval. In fact
+for any one such $h$ there is a contact on a fixed maximizing state
+with $F_\tau>1/2+1.54\cdot10^{-6}$. The fraction of the restricted
+measure with strictly positive probe gain exceeds $3.09\cdot10^{-6}$,
+since the gain cannot exceed $1/2$. These claims follow by applying
+the dual directly to the probe before the bilinear estimate. One may
+take a pointwise minimum over common changes of output frame by
+compactness and continuity. In particular a product giving positive
+gain needs deviations on both parties and a genuinely nondiagonal
+component on at least one of them. For any fixed primal maximizer,
+almost every such product is also a contact on that maximizer.
+The two parties may differ arbitrarily inside the diagonal class
+without supplying this gain.
+
+\subsection{Which contacts can supply the missing gain?}
+Consider a hypothetical maximizing state in the two-row v5
+family. Its parameters below are free and need not equal the probe
+parameters. Assume $h_1\in[.0787,.1126]$ and put $C_i=R\cos w_i$,
+$D_i'=R\sin w_i$ with $0<w_i<\pi/4$. Call the flags ideal
+if their four output vectors are $\epsilon e_k$ on both parties,
+up to a common change of output frames preserving $O$.
+
+\paragraph{A perturbation at the flags.}
+Put $A=q+\sum_i m_i(C_i+D_i')$ and $K=2p(1-R)$.
+If $K>A$, no contact has ideal flags, independently of the
+remaining channels. Replace the ideal flag outputs on both parties by
+\[
+      \epsilon t e_k+\delta\sqrt{1-t^2}\,e_y
+      \qquad (\delta=1\text{ or }-1).
+\]
+Average the two choices of the common sign. The flag--flag term in
+$(1+b)(4F-2)$ increases by $K(1-t^2)/2$. The other terms lose
+at most $A(1-t)$, by the column norm bounds. Some fixed sign
+therefore gives a gain of at least $(K-A)^2/(2K)$ at $t=A/K$.
+If each actual output is within Euclidean distance $\xi$ of the
+ideal one, first changing to ideal outputs costs at most
+$(2p+q+\sum_i m_i)\xi$ by the triangle inequality in each pairing.
+Consequently a contact requires
+\[
+ \xi\ \ge\ \frac{(K-A)^2}{2K(2p+q+\sum_i m_i)} .
+\]
+For the v5 data this exceeds $.00027$.
+
+\paragraph{A second obstruction at ideal flags and centers.}
+Here we drop $K>A$ and require that the same output frames make
+both flags and both center channels ideal, with the centers the
+identity channels. Write $C=C_1$, $D=D_1'$, $r=r_1$, $n=n_1$,
+and assume $m_1>0$, $n_2=0$, $r_2>0$ and
+\[
+ r>\sqrt5\,n,\qquad 2n<(C-D)\big(r+(C+D)/4\big).
+\]
+Then every contact with these ideal flags and centers is diagonal
+on the first row. Both inequalities hold strictly at the v5 data.
+
+To prove it, a second-row intermediate channel with positive weight
+has the unique optimal response $I$ by the strictly positive
+diagonal coefficients in its objective. For one first-row label
+divide the local objective by $m_1/4$ after rescaling by $1+b$
+and using $4F-2$. Its dependence on the local map $(d,N)$ has form
+\[
+     \langle N,G\rangle_{\rm F}+2n\,d\cdot O\bar d',
+ \qquad
+ G=\operatorname{diag}(C+r,D+r,r)+2n E'
+\]
+in local axis order. Here $\bar d'$ is the opposite row's mean
+translation and $E'$ is the label average of the opposite linear
+parts multiplied by orthogonal matrices on each side, by the joint
+correlation formula. Testing antipodal inputs bounds each such
+linear part by $\sqrt{1-|d'|^2}$ in operator norm. Hence
+$\|E'\|_{\rm op}\le\sqrt{1-|\bar d'|^2}$. The perturbation is
+smaller than $r$, so $\det G>0$ and the least singular value is
+strictly greater than $n|\bar d'|$ by Cauchy--Schwarz.
+
+The proper polar factor $Q$ of $G$ strictly improves any other
+response. Indeed the linear gain is at least
+$\sigma_{\min}(G)(3-\tr(Q^{\mathsf T}N))$ by contraction.
+For extreme maps with singular values $\sigma,\tau,\sigma\tau$,
+\[
+ 3-\tr(Q^{\mathsf T}N)\ge 3-\sigma-\tau-\sigma\tau
+     \ge2(1-\sigma\tau)\ge2|d|.
+\]
+Convexity extends this to all channels. This pays the entire
+translation term, and for $d=0$ equality requires $N=Q$.
+In particular the two local first-row responses are rotations.
+
+Fix one party and denote these rotations in physical coordinates
+by $N_0,N_1$. Stationarity of the opposite center under infinitesimal
+output rotations forces $N_0+N_1$ symmetric: the other center terms,
+the flag contrasts and the second row all have symmetric linear
+coefficients at the common ideal frame. Stationarity of each opposite
+flag on its unit sphere requires the matrix with columns
+\[
+       K_j=(C N_j+D N_{\bar j})e_j
+\]
+to have zero last row and a symmetric plane block with equal diagonals.
+Indeed the two gradient columns from this row are proportional to
+$O(K_0,K_1)L$ and must be parallel to the respective coordinate
+axes, since the other contributions already are.
+
+Let $\theta_j$ be the rotation angle. Repairing one rotation by $I$
+improves the local diagonal objective by at least
+$4(r+D/2)\sin^2(\theta_j/2)$, since the sum of the two plane diagonal
+losses is at least $1-\cos\theta_j$. The loss against the joint
+term is at most $8n\sin(\theta_j/2)$ by the nuclear norm of $I-N_j$.
+This excludes a half-turn as $r>\sqrt5\,n$. Symmetry at the center
+now gives either two identities or rotations about a common unit
+axis $v$ with opposite skew parts of magnitude
+$s=\sin\theta_0=\sin\theta_1>0$. Put $d_j=1-\cos\theta_j$.
+Using Rodrigues' formula, with the orientation of $v$ chosen to fix
+the first skew sign, the two last-row conditions are
+\begin{align*}
+  (C d_0+D d_1)v_y v_0&=(C-D)s v_1,\\
+  (C d_1+D d_0)v_y v_1&=(C-D)s v_0 .
+\end{align*}
+Symmetry of the plane block gives
+$(C-D)(d_0-d_1)v_0v_1=0$.
+If a plane coordinate vanishes both vanish. Otherwise
+$d_0=d_1$, $v_0^2=v_1^2$ and
+$|\tan(\theta_0/2)|\ge(C-D)/(C+D)$.
+As $C^2+D^2=1/2$ this implies $\sin(\theta_0/2)\ge C-D$.
+For $v_0^2=v_1^2$ the repair estimate improves by replacing $D/2$
+by $(C+D)/4$, since each plane diagonal loss is at least
+$(1-\cos\theta_0)/2$. The assumed second inequality contradicts
+the joint loss bound. Only axes along $e_y$ remain.
+
+In that case the equal diagonals condition gives $d_0=d_1$,
+so the rotations have opposite angles. On each side the two
+plane arrays are $c I+s' X$ and $c I-s' X$ for the two-dimensional
+swap matrix $X$, a cosine $c$ and a signed sine $s'$.
+Since $LXL$ is traceless diagonal, the two joint plane pairings
+cancel. The joint last columns also stay fixed. Repairing both
+parties' rotations to identities leaves the joint term unchanged
+and strictly improves the other terms unless all rotations were
+already identities. This proves the claim.
+
+\paragraph{Meaning for exactness.}
+If $K>A$, a purported optimizer in this open parameter region is
+incompatible with an exact dual made of diagonal products and
+arbitrary products having ideal flags. With the second pair of
+inequalities alone one obtains the same conclusion for diagonal
+products and products with both ideal flags and ideal centers.
+Indeed every positive-weight product must be a contact, yet
+the probe at the first angle requires positive gain on a set of
+positive measure. This also applies to a fixed-list maximizer since
+the probe uses only the available labels and the fixed-list dual
+is attained. It does not rule out the state family with a more
+general dual.

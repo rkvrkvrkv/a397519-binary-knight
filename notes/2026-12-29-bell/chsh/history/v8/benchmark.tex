@@ -1,0 +1,141 @@
+\section{A symmetric input on which every optimum carries torque}
+\begin{thm}\label{positive8}
+On each side take one reflected pair of intermediate labels and
+one center. There is a state on these labels for which the
+canonical CHSH directions maximize the score even among arbitrary
+binary measurements, and at every fixed-center extraction maximum
+$|b_B|=|b_A|>0$. Consequently the exterior maximum with centers
+fixed cannot be reconstructed by adding any finite ideal mass.
+This is a fixed-state result. The input is not claimed to belong
+to $\mathcal N_s$.
+\end{thm}
+\paragraph{Input.}
+Put $r=4/3$, $\delta=(\sqrt{13}-2)/3$, so
+$\delta^2+r\delta=1$. Take $0<a<\pi/4$ with
+$\cos a-\sin a=\delta$ and $s=\cos a+\sin a=\sqrt{2-\delta^2}$.
+The two exterior labels $i=0,1$ are $a,\pi/2-a$.
+Place mass one at the center pair and mass $r$ on each of the
+two arms, uniform over the exterior bit, always with state $T$.
+Give total mass one to the four exterior pairs, uniformly.
+Their states have zero marginals and correlations in original axes
+\[
+ C_{ij}=\left[(-1)^{ij}
+ (e_i e_j^{\mathsf T}+(-1)^{i+j}e_{1-i}e_{1-j}^{\mathsf T})\right]
+ \oplus(-1).
+\]
+Here plane indices are $0,1$. These are orthogonal with determinant
+$-1$, hence Bell correlations. The bits implement the two CHSH
+reflections, and transposition exchanges the two parties.
+Flipping the Alice bit swaps her plane axes, changes
+the sign of Bob's second plane axis and flips both normal axes.
+In common coordinates the plane block $Q_{ij}$ of $C_{ij}O$ is a
+reflection. Write $\Pi_{ij}=(I+Q_{ij})/2$.
+
+\paragraph{A global CHSH proof.}
+Use the spaces of plane or normal vectors at the labels
+with norm squared given by the exterior average plus the
+center term. On the plane the joint operator $Q$ uses the average
+over the opposite exterior bit. It satisfies $Q^{\mathsf T}Q=I/2$
+and interchanges constant and mean-zero arrays by multiplication of
+the four matrices. In the constant and odd bases its form is
+$R\left(\begin{smallmatrix}0&V_0\\U_0&0\end{smallmatrix}\right)$
+with $U_0,V_0$ orthogonal, $R=1/\sqrt2$. Change the Alice odd
+basis by $U_0$ and the Bob odd basis by $V_0^{\mathsf T}$. The
+off-diagonal blocks are now both $RI$ and all center couplings stay
+unchanged. Self-adjointness below refers to this identification.
+On normal components the joint operator is minus projection
+onto constants. The full common-frame correlation operator $B$
+adds $r$ times the identity between center and constant
+exterior space in both directions and the identity at the center.
+Use
+\[
+ w=2\cos(2a)+2rs=2s/\delta,\qquad w_c=t+2rs,\qquad
+ D_0=\operatorname{diag}(wI_{\rm ext},w_c I_{\rm center}).
+\]
+Then $D_0\pm t B\succeq0$. On the plane eliminate the odd
+space, of diagonal $w$, and the center, of diagonal $w_c\pm t$.
+The worst remaining scalar is $w-4/w-r^2t^2/(2rs)=0$.
+On normal constants the scalars are
+$w+t-r^2t^2/(2rs)$ and $w-t-r^2t^2/(2rs+2t)$, both positive
+by $.53<\delta<.54$, $s>1.30$, $2.82<t<2.83$. The odd normal
+part is uncoupled.
+
+The CHSH sign matrix divided by $\sqrt2$ is orthogonal. Thus the
+score for arbitrary unit direction fields is at most $\sqrt2/t$
+times the product of the two $D_0$-weighted norms on the doubled
+spaces, i.e.\ $w+w_c$. Canonical directions attain this bound
+by direct substitution. For deterministic settings on just one
+side put zero vectors at those settings in the direction bound,
+since all marginals vanish. If both sides use them only at one
+exterior label each, scalar terms add at most $2/4$ on the shared
+block. Taking the arithmetic mean of the squared norms in the
+direction bound has already saved at least $2w/8>2/4$.
+In all remaining cases with deterministic settings on both sides
+the mass incident to a label with such a setting is at least
+$17/6$. Those blocks score at most two because one pair of settings
+commutes. Hence the score is at most $t(2+2r)-(t-2)17/6<w+w_c$,
+using $4.89<w<4.90$, $6.31<w_c<6.33$. Use convexity for binary
+effects and compress local observables to the diagonal blocks.
+
+\paragraph{Why vanishing torque forces a small payoff.}
+For a channel $(d,M)$ let $e=(3-\tr M)/4$. Removing the
+translation gives a unital channel by spin averaging. Write its
+rotation mixture in quaternion moments
+\[
+ M-I=2(V-eI+[h]_\times),\quad V\succeq0,\quad\tr V=e\le1 .
+\]
+Here $h$ is the mean scalar times vector part of the quaternions.
+Use an oriented basis and the same convention after conjugating
+Bob by $O$. Each arm loses $e$ per unit mass. If both central
+derivatives vanish, the two exterior means of $h$ are zero:
+an arm tested against a central rotation has mixed term
+$2r\,\bar h\cdot v$ in quaternion coordinates. At a maximum one
+central derivative vanishing implies both vanish by common
+output rotation.
+
+Write $L=(M-I)/2$ on each side and $p=e_Y^{\mathsf T}Ve_Y$.
+Compared with all identities the exterior joint payoff increases
+by two linear terms and a bilinear term. Each linear term is
+the corresponding average of $\tr(\Pi_{ij}V)$ since the common
+correlation is $2(\Pi_{ij}\oplus0)-I$. Both row and column
+averages of $\Pi$ have largest eigenvalue $(1+R)/2$. The
+linear contribution per side is therefore at most the average
+of $(1+R)(e-p)/2$.
+
+The bilinear part on the plane input columns of $L$ costs at most
+$R/2$ times the sum over both sides of their mean squared
+Frobenius norms, by $\|Q\|=R$. Testing antipodal inputs gives
+$|M e_j|^2+|d|^2\le1$, hence
+\[
+ \sum_{j=0,1}|L e_j|^2\le e+p-|d|^2/2 .
+\]
+The two translation terms from this bound absorb the joint
+translation pairing $\bar d_A\cdot\bar d_B/4$ since $R/4>1/8$.
+The remaining normal contribution is
+$-\overline{L_A e_Y}\cdot\overline{L_B e_Y}$. Its normal-normal
+part is nonpositive as $p-e\le0$. Under zero mean $h$ the plane
+parts cost per side at most the mean of $p(e-p)/2$ by positivity
+of $V$ and Jensen. Altogether the joint increase is bounded by the
+sum of the two averages of
+\[
+ \frac{1+R}{2}(e-p)+\frac R2(e+p)+\tfrac12 p(e-p)
+             \le (1/2+R)e .
+\]
+As $r>1/2+R$, no zero-torque optimum can beat all identities.
+
+\paragraph{An explicit instability.}
+Take exterior rotation quaternions of vector parts $\epsilon v_i$,
+$\epsilon u_j$ with positive scalar parts, where
+\[
+ v_0=(1,0),\quad v_1=0,\qquad
+ u_0=(-1/2,-1/2),\quad u_1=(-1/2,1/2)
+\]
+in the plane. The exterior Bell state relative to the target is
+a half-turn with axis spanning $\Pi_{ij}$. By quaternion
+multiplication the leading squared overlap is
+$\epsilon^2(v_i-u_j)^{\mathsf T}\Pi_{ij}(v_i-u_j)$.
+Its mean coefficient is $3/4+R$. The arm loss is $r\epsilon^2$.
+Thus the total gain has strictly positive second-order coefficient.
+Compactness gives a positive minimum torque norm over all optima.
+A small central rotation then gains linearly while the loss on
+any finite ideal mass is quadratic. \hfill$\square$

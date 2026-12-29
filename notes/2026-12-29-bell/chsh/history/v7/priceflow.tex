@@ -1,0 +1,112 @@
+\section{Transport of the prices by the input marginals}
+\label{sec:flow}
+A second variation in the channel parameters compares the two
+measures in the first variation. Define $d_*=c_0/8$ in this section.
+For a positive matrix input let $\pi_i$ be its trace marginal on side
+$i$ and $p_i$ the corresponding local price. In the tangent problem
+use $(V,q)$ and restrict each marginal to the nonendpoint labels.
+This restriction is essential, since a whole strip with one exact
+endpoint could have infinite mass.
+
+\begin{thm}\label{th:transport}
+For every maximizing pair at $P=\kappa-\eps$ sufficiently close
+to $\kappa$, on each side including the endpoints,
+\begin{equation}\label{traceprice7}
+ p_i\ll\pi_i,\qquad
+ \int\left|\frac{dp_i}{d\pi_i}-d_*\right|^2\,d\pi_i\le C\eps .
+\end{equation}
+For every maximizing tangent pair in Theorem~\ref{tangent7},
+\[
+ q_i\ll\pi_i,\qquad
+ \int\left|\frac{dq_i}{d\pi_i}-d_*\right|^2\,d\pi_i<\infty .
+\]
+In particular \emph{the tangent input has finite trace if and only
+if the tangent price is finite}. For a tangent pair with zero price,
+every sequence of nonendpoint labels approaching the corner is
+subject to this finite mass conclusion. For exact optimizers, the
+trace off the four corners is $O(\eps)$ if and only if the total
+price off the four endpoint labels is $O(\eps)$.
+\end{thm}
+\begin{proof}
+Use the rigid law at $u_c$ of Theorem~\ref{patch7}.
+Put $D_0=\mathbb E x^2g^2\ge(M-q_0)^2>0$. Work on Alice's side
+on a fixed small pair of endpoint neighborhoods and vary the
+responses on an arbitrary measurable subset $S$ of them. Use the
+dephased nearest endpoint response, in the same frame but with
+new translation length and contrast given for $a\in S$ by
+\[
+ g'=g\sqrt{1+\eta(a)x^2},\qquad
+ x'=x\sqrt{1-\eta(a)g^2},\qquad |\eta(a)|\le 1/2.
+\]
+Use the original law elsewhere. The changed mean cost is exactly
+$u_c+D_0\eta(a)$. With $\eta=0$ on $S$ this is one-sided freezing.
+On each changed pair the residual for zero tilt is bounded below
+by $-Cr^2 I$ by the mixed estimate in Section~\ref{sec:patch}
+when $a\le b$. When $b<a$ the identical comparison with $L(0,b)$
+costs $O(a^2+ab)$ by the same Schur complement calculation.
+For large $b$ boundedness suffices.
+
+On an exact corner with positive parity the derivative of the
+overlap in this tilt equals
+\[
+           \tfrac14\mathbb E[(g^2x^2-Rx^2g^2)/2]=d_*D_0.
+\]
+On a conditional density $\rho$ at a nearby pair its difference
+from this number is at most $C(b+\sqrt{\tr\Pi_-\rho})$.
+Indeed the tilt uses only the marked column of Alice and her
+translation. Compressing to positive parity removes the opposite
+transverse columns, and replacing the remaining Bob data by
+the rigid values costs $O(b)$ by the squares in
+Section~\ref{sec:patch}. Discarded diagonal and cross terms cost
+$O(\sqrt{\tr\Pi_-\rho})$ by Cauchy--Schwarz. This estimate with
+a larger constant covers all other Bob labels. Second derivatives
+are uniformly bounded. Thus the changed residual has expectation
+at least
+\[
+    d_*D_0\eta(a)-C\big(\eta(a)^2+r^2+\tr\Pi_-\rho\big).
+\]
+Outside $S$ the original residual and price slack are nonnegative.
+
+For actual optimizers use the priced inequality at the start of
+Theorem~\ref{tangent7} and its moment estimates, to get
+\begin{equation}\label{flow7}
+ \int_S\eta\,(d_*\,d\pi_i-dp_i)
+        \le C\left(\int_S\eta^2\,d\pi_i+\eps\right).
+\end{equation}
+One already has $0\le dp_i/d\pi_i\le1/8$ by \eqref{eq:pressure}.
+Choose $\eta$ a sufficiently small positive constant times
+$d_*-dp_i/d\pi_i$ and absorb the quadratic term. Outside the
+neighborhoods the marginal mass is $O(\eps)$ by v6, Theorem 31.
+This proves \eqref{traceprice7}.
+
+For a tangent optimizer, first take $S$ bounded away from endpoints.
+Any change of responses there, preserving centers, satisfies
+\[
+ \langle L_{\rm changed},V\rangle+
+        \int (u_c-\mathbb E b_i^{\rm changed})\,dq(i)\le0 .
+\]
+Indeed freeze at a still smaller radius and pass by Fatou as in
+Theorem~\ref{tangent7}. The changed rows have finite mass and
+finite price. The starting law has zero integrated slack.
+A price atom at a center is impossible by price contact.
+Setting the channel to identity on a set of zero marginal mass
+therefore proves absolute continuity away from endpoints. More
+generally shrink only the translations on $S$ by a factor $1-h$
+by mixing each channel with its spin conjugate. On priced labels
+the expected squared shift is $u_c$, and the loss of overlap is
+at most $h u_c/4$ per unit of trace by Cauchy--Schwarz with the
+opposite shifts. Apply this only on a full-price set of cost
+saturation and let $h\downarrow0$. This gives
+$0\le dq_i/d\pi_i\le1/8$ as well.
+Repeat \eqref{flow7} with $q_i$ and the finite moment sum
+\eqref{weighted7} in place of $\eps$, then exhaust the punctured
+neighborhoods. All remaining marginal masses are finite.
+
+Finally, on any set where the density differs from $d_*$ by less
+than $d_*/2$, its trace is bounded by $2/d_*$ times its price.
+On the complement use the squared deviation bound. The reverse
+estimate follows from the density upper bound. Summing over
+the two nonendpoint marginal sets counts each noncorner pair
+at least once and at most twice. This proves both conclusions.
+\end{proof}
+

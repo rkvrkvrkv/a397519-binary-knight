@@ -1,0 +1,112 @@
+\section{A five-dimensional lower bound on each local space}
+\label{sec:signs}
+\begin{thm}\label{dim-five}
+Every finite-dimensional binary CHSH strategy with extraction
+overlap $1/2$ and score at least $2.0726$ satisfies
+\[
+                         d_A\ge5,\qquad d_B\ge5.
+\]
+In particular its bipartite state cannot be realized on
+$\mathbb C^4\otimes\mathbb C^n$ for any finite $n$ with these
+two properties.
+\end{thm}
+
+\begin{proof}
+By the spectral sign argument at the end of Section~\ref{sec:bands},
+it suffices to consider reflections. Suppose $d_A\le4$.
+Theorem~\ref{bands} forces exactly one two-dimensional central block
+and two one-dimensional outer characters on Alice. To apply that
+theorem, discard inter-block coherences locally and embed the
+characters as eigenstates as in the reduction. These operations
+preserve score and cannot increase overlap. A one-dimensional
+character in the low band must have $A_0=A_1$, and one in the
+high band must have $A_0=-A_1$. Crucially, each has a fixed sign
+of $A_0$ in the physical representation.
+
+Assume both signs are positive. This entails no loss. Negating
+all four observables toggles both signs, and swapping $A_0,A_1$
+while negating $B_1$ toggles just the high sign. Negating $A_1$
+while swapping $B_0,B_1$ then allows the central angle to lie
+in $[0,\pi/4]$ by exchanging the two endpoint types. Thus the
+central Alice angle $a$ satisfies
+\[
+       \tfrac35(\sqrt2-1)\le \tan(a/2)\le\sqrt2-1.
+\]
+Use the full unfolded Bob angle $b\in[0,\pi/2]$, with no restriction
+on the number of labels. His endpoint characters may be embedded
+in qubit blocks. The score operators on Alice's two characters
+are $2(\cos b\,X\pm\sin b\,Z)$ on Bob, respectively.
+
+We construct a product of local channels. Here the original
+pullback $K=(\Lambda^*\otimes\Gamma^*)T$ is essential because
+the physical signs are known. We retain its one-body terms.
+Put $k=.645$, $z_0=2.0726$. We certify everywhere
+\begin{equation}\label{signed-res}
+             4K-2I+4k(z_0I-W)\succeq .002 I .
+\end{equation}
+This contradicts overlap $1/2$ at score at least $z_0$.
+
+\paragraph{Grid channels.}
+Use half-angle tangents $i/1000$ on Alice with
+$i=248,258,\ldots,408,415$ and $j/1000$ on Bob with
+$j=0,10,\ldots,410,415$. The Bob grid refers to the smaller
+angle $b$ or $\pi/2-b$, using both choices. The slight extensions
+past the relevant angle intervals are intentional.
+Write $\delta=2\arctan(.3)$, $C=\cos\delta$, $S=\sin\delta$.
+The two Alice characters prepare the pure Bloch vectors
+$O(C,\pm S,0)^{\mathsf T}$, respectively, in order $X,Z,Y$.
+On the qubit use the unitary rotation in the $X,Z$ plane through
+$\phi$ with $\tan(\phi/2)=(i/415-1)/4$.
+On Bob put $w=j/415$ and use the diagonal linear part
+$(r,t,y)$ with translation $d e_X$. For the lower half take
+\[
+                 (r,t,y,d)=(1,2w-w^2,2w-w^2,0).
+\]
+For the upper half write
+$u=2\arctan(.23(1-w))$, $v=2\arctan((1-w)/(1+w))$ and take
+\[
+          (r,t,y,d)=(\cos u\cos v,\cos u,\cos v,\sin u\sin v).
+\]
+These are dephasing and normal-form channels, respectively.
+
+\paragraph{Operator calculation.}
+Set $h=4kz_0-1-.003$. On the characters positivity with margin
+$.003$ is precisely
+\[
+ h+Cd\ge\sqrt{(Cr-8k\cos b)^2+(St-8k\sin b)^2}.
+\]
+On the qubit put $f=(\cos\phi+\sin\phi)/\sqrt2$ and
+$g=(\cos\phi-\sin\phi)/\sqrt2$. The residual after subtracting
+$.003 I$ is
+\[
+ h I+d(fX+gZ)\otimes I+yYY
+ +frXX+gtXZ+grZX-ftZZ-4k W(a,b).
+\]
+Indeed the transpose of Alice's rotation times $O$ has planar
+rows $(f,g)$ and $(g,-f)$. The file \texttt{supportnew/signs.py}
+checks the character inequalities directly and the four positive
+pivots of the qubit matrix by fraction-free Schur complementation.
+It uses the rational $.70710678$ for $1/\sqrt2$ in $f,g$ only.
+The error on each is below $2\cdot10^{-8}$ by squaring, so
+the error in operator norm is below $12\cdot10^{-8}$ by the
+six affected Pauli coefficients. The 86 character checks and
+1548 qubit checks use only Python integer and rational arithmetic.
+
+\paragraph{Interpolation.}
+At each actual angle independently mix the two adjacent grid
+channels with weights proportional to the sines of the distances
+to the opposite endpoints. Use Bob's chosen half throughout and
+keep each Alice character response fixed. These are legitimate
+local channels. The mean sine-cosine vector is scaled by a
+factor between $\cos(.01)$ and one, since the largest angular
+gap is at most $.02$. The mean score operator on each block
+is therefore $\lambda W$ with
+$1-\lambda\le\sin^2(.01)\le .0001$. By separate affinity
+the mean pullback is exactly the pullback for the two mixed
+channels. The remaining margin is at least
+\[
+ .003-12\cdot10^{-8}-4k(2\sqrt2)\cdot.0001>.002.
+\]
+This proves \eqref{signed-res}. Exchanging parties finishes
+the proof.
+\end{proof}

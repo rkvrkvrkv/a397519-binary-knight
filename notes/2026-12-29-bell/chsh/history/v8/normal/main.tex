@@ -1,0 +1,421 @@
+\section{A forced negative correlation between the two parties}
+\label{sec:v8negative}
+After a correction using the central channels, a joint statistic of
+the secondary and last columns has strictly negative correlation
+on an entire angle rectangle. The calculation
+uses the unrestricted CHSH game. There is no assumption of an
+endpoint atom in an optimal input, of equality in a price test,
+or of any diagonal, unitary or finite-support condition on the
+channels. Even the two center channels can be free.
+
+Use axes $X,Z,Y$, let $E=(e_X,e_Z)$, $R=1/\sqrt2$, $c=1-R$,
+$L=R\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$,
+$O=L\oplus1$, and $t=2\sqrt2$. Consider any finite positive measure
+$\mu$ of pairs of lists satisfying
+\begin{equation}\label{eq:v8freebound}
+        \int(K_X-I/2)\,d\mu(X)\succeq W-zI .
+\end{equation}
+Write $N=2(t-z)$ and $k=1/N$. At the actual threshold this measure
+exists by v6, with $k\le .66158060$. For a probability law on
+fixed-center lists satisfying the terminal inequality at slope $k$,
+use its own crossing $z=t-1/(2k)$ and divide the law by $k$.
+Then $N$ is its rescaled mass. All formulas also work on a finite
+grid containing the center and the two reflected labels at each
+tested angle, with both orders on the grid.
+
+Here is the notation for reading the tests directly from a draw.
+Use the linear maps $M_j$ and translations $d_j$ at a folded angle
+$a$, with reflection bit $j=0,1$ indicating $a,\pi/2-a$.
+On each side form the four arrays
+\[
+  d=(d_0+d_1)/2,\quad S=(M_0 e_X,M_1 e_Z),\quad
+  T=(M_1 e_X,M_0 e_Z),\quad y=(M_0+M_1)e_Y/2 .
+\]
+Here $T$ denotes an array of secondary columns. Use common output and plane coordinates by changing
+Bob's arrays to $(Od,OSL,OTL,Oy)$. At the center take two identical
+responses, giving arrays $(d^c,P,P,h)$. The inner product on plane
+arrays is $\langle U,V\rangle=\tr(U^{\mathsf T}V)/2$. Use the
+ordinary dot product on single columns and the sum on direct sums.
+With $v=.211$, $w=.199$, set
+\[
+ H_i(a)=(\sqrt R\,T_i(a),y_i(a)),\qquad
+ B_i=(wP_i/\sqrt R,vh_i),\qquad Z_i(a)=H_i(a)-B_i ,
+ \qquad i=A,B.
+\]
+
+\begin{thm}\label{thm:v8negative}
+For $0<k\le.66158060$ and \emph{every} pair of angles
+\[
+             .045\le\tan(a/2),\tan(b/2)\le .051
+\]
+one has
+\begin{align}
+ \frac1N\int\langle Z_A(a),Z_B(b)\rangle\,d\mu
+                  &<-.001,\label{eq:v8negative}\\
+ \frac1N\int\|H_A(a)-H_B(b)\|^2\,d\mu
+                  &>.020.\label{eq:v8difference}
+\end{align}
+The assertions remain valid with constants $.00047,.0192$
+for $0<k\le.6617$. This includes an optimal rigid law at $u_c$,
+since $k(u_c)\le k(.34224)<.6617$.
+\end{thm}
+
+\paragraph{Consequences.}
+No mixture of conditionally independent, identically distributed
+responses in these common coordinates can be sharp. Indeed at
+$a=b$ the conditional expectation of the first inner product
+would be a squared norm. More generally the closed convex hulls of
+the two families $\{Z_A(a)\}$ and $\{Z_B(b)\}$ in $L^2(d\mu/N)$
+are at distance at least $2\sqrt{.001}$ in the first range of
+the theorem. Every cross inner product is at most $-.001$ by
+bilinearity and continuity, and $\|U-V\|^2\ge-4\langle U,V\rangle$.
+Projection of zero onto the closed convex hull of the differences
+therefore gives a single unit vector in this Hilbert space
+separating all the responses by that margin.
+
+For a symmetrized terminal probability law,
+$\mathbb E H_A(a)=\mathbb E H_B(a)$ by the CHSH reflections,
+conjugation and exchange. In detail, averaging the two independent
+label flips with their input and output Pauli changes makes
+each mean plane array a scalar multiple of $E$ and the mean
+last column a multiple of $e_Y$. Exchange equates the scalars.
+Also $B_A=B_B=(wE/\sqrt R,v e_Y)$ deterministically.
+Thus at every equal angle in the interval the ordinary
+vector covariance, i.e.\ the expectation of the inner product
+after subtracting each mean, is less than $-.001$.
+Symmetry of the law is consistent with this result, whereas
+conditional independence with equal conditional means is impossible.
+The assertion concerns the joint response law. It does not itself
+imply that a maximizing state occupies the displayed rectangle.
+
+\subsection{Proof for arbitrary centers}
+Write $G$ for four times the tested overlap minus two.
+On the equal-parity line $XX=1,\ YY=-1$ in the folded chart,
+the score is $2\cos(a+b)$.
+On the ideal Bell vector with the opposite label central the
+score is $2(\cos a+\sin a)$ and similarly for $b$.
+Use the uniform reflected copies of the inputs from the v6
+projection lemma. The three payoffs are
+\begin{align*}
+ G_-&=d_A\cdot d_B+R\langle S_A,S_B\rangle
+                    -\langle H_A,H_B\rangle-1,\\
+ G_A&=d_A\cdot d_B^c+\langle S_A+T_A,P_B\rangle+y_A\cdot h_B-1,\\
+ G_B&=d_B\cdot d_A^c+\langle S_B+T_B,P_A\rangle+y_B\cdot h_A-1.
+\end{align*}
+The angles $a,b$ on the exterior arrays are suppressed. These
+identities follow also by multiplying the two main and secondary
+Hadamard sign tables. In particular $ZZ=1$ on the first vector
+and its two mixed plane correlations vanish. Put
+\[
+ G=G_-+v(G_A+G_B),\qquad
+ L_k=2(1+2v)+8k\big[\cos(a+b)+v(\cos a+\sin a+\cos b+\sin b)
+                         -(1+2v)\sqrt2\big].
+\]
+By \eqref{eq:v8freebound}, $\int G\,d\mu\ge NL_k$.
+
+For a single side write $s=\|S\|$, $j=\|T\|$.
+We use the qubit bounds
+\begin{align}
+ |d|&\le \sqrt{(1-s^2)(1-j^2)}
+                       \le1-(s^2+j^2)/2,\label{eq:v8channel}\\
+ p^2:=\|P\|^2&\le r^2,\qquad
+ |h|^2\le 2r^2-r^4,\qquad 2p^2+|h|^2\le 2r^2+r^4,
+ \qquad r^2=1-|d^c| .\label{eq:v8center}
+\end{align}
+For completeness, at an extreme qubit map with singular values
+$\sigma,\tau,\sigma\tau$ the two plane squared lengths sum to
+at most $\sigma^2+\tau^2$ and each is at most the larger squared
+singular value. Padding them to that sum within this cap gives
+a product of the two complementary squared lengths at least
+$(1-\sigma^2)(1-\tau^2)=|d|^2$. This proves the first bound on
+one label for extreme maps. Triangle and Cauchy--Schwarz extend
+it to mixtures by using the mean squared lengths, which dominate
+the squared lengths of the means. Another Cauchy--Schwarz
+combines the two reflected labels. The first center inequality
+follows from the same bound on one channel, the second from
+antipodal inputs, and the third is the Frobenius bound of v6,
+$\|M\|_{\rm F}^2\le 2r^2+r^4$.
+On the two centers the ideal payoff is at most $2r_A r_B$.
+Indeed the shift term is at most $(1-r_A^2)(1-r_B^2)$, and
+the linear term at most
+$r_A r_B\sqrt{(2+r_A^2)(2+r_B^2)}$. Subtract one and use
+$r_A^2+r_B^2\ge2r_A r_B$ and
+$\sqrt{(2+r_A^2)(2+r_B^2)}\le3$.
+It follows that
+\[
+             \int (r_A^2+r_B^2)/2\,d\mu\ge N .
+\]
+
+\paragraph{The first correlation.}
+Put $u=v-w$, $s_0=.93$ and
+\[
+ A_0=\min\left\{-\frac{v^2}c-\frac{u^2}{1-s_0^2},
+            \ cs_0^2-2vs_0-u,\ c-2v-2u\right\},
+ \qquad U_0=-2v-A_0+w^2/R+v^2<0 .
+\]
+We show pointwise
+\begin{equation}\label{eq:v8firstscalar}
+       G+\langle Z_A,Z_B\rangle\le U_0(r_A^2+r_B^2)/2 .
+\end{equation}
+The cross terms in $H$ cancel. Bound the shift and main
+pairings by half sums of squares. Also
+$\langle B_A,B_B\rangle\le\sum_i (w^2/R+v^2)r_i^2/2$.
+Indeed $w^2/R<2v^2$ and $w^2/R>v^2$, so maximizing
+$(w^2/R)p^2+v^2|h|^2$ under \eqref{eq:v8center} first uses
+$|h|^2=2r^2-r^4$ with $p^2=r^4$, and the resulting expression
+is bounded by $(w^2/R+v^2)r^2$.
+The remaining expression is bounded by the average of two terms
+pairing one exterior label with the \emph{opposite} center,
+\[
+ |d|^2+Rs^2-1+
+     2v[(1-r^2)|d|+sr-1]+2u jr .
+\]
+For $r=0$ this is nonpositive. For $r>0$ use \eqref{eq:v8channel}
+and divide by $r^2$. The desired upper bound $-2v-A_0$ follows if
+\[
+ [cs^2+(1-s^2)j^2+v(s^2+j^2)]l^2
+       -2(vs+uj)l-v(s^2+j^2)\ \ge\ A_0,\qquad l=1/r\ge1 .
+\]
+For $s\le s_0$ drop $v(s^2+j^2)(l^2-1)$ and complete both
+squares. For $s\ge s_0$ the quadratic is increasing on
+$l\ge1$ since $(c+v)s_0^2>v+u$. Set $l=1$.
+If $1-s^2\ge u$, the terms in $j$ together are at least $-u$
+and $cs^2-2vs$ is increasing. Otherwise $j=1$ minimizes the
+expression on $[0,1]$ and the result decreases with $s$.
+This proves the three branches of $A_0$.
+
+\paragraph{The squared difference.}
+Write $\rho=1-1/(1+R)$, $\gamma=1/[R(1+R)]$ and
+\[
+ V_0=-2v+v^2\max\left\{2+\frac1{c+v},
+             \ 2-\rho+\frac1{c-\gamma v^2}\right\}<0 .
+\]
+We claim
+\begin{equation}\label{eq:v8secondscalar}
+           G-\tfrac12\|H_A-H_B\|^2\le V_0(r_A^2+r_B^2)/2 .
+\end{equation}
+The two $H$ terms now give minus the mean of the squared
+norms. As before pair one exterior response with the opposite
+center. The resulting one-side bound is
+\[
+ -cs^2-(1+R-s^2)j^2-|y|^2
+       +2v\big[(1-r^2)|d|+sp+jp+|y|\,|h|-1\big].
+\]
+Complete the squares in $j,|y|$ to obtain the term
+$v^2[p^2/(1+R-s^2)+|h|^2]$. Since $1/(1+R-s^2)<2$,
+\eqref{eq:v8center} bounds the bracket by
+\[
+ \frac{r^4}{1+R-s^2}+2r^2-r^4
+              \le r^2(2-\rho r^2+\gamma r^2 s^2).
+\]
+Here we used the chord of the convex function
+$z\mapsto1/(1+R-z)$ on $[0,1]$. Use $p\le r$ and
+$|d|\le1-s^2/2$. For $r>0$ complete the square in $s/r$.
+The bound divided by $r^2$ becomes
+\[
+ -2v+v^2\left(2-\rho r^2+
+     \frac1{c+v(1-r^2)-\gamma v^2r^4}\right).
+\]
+The denominator is positive and concave in $r^2$, making
+the bracket convex. Its two endpoint values give $V_0$.
+For $r=0$ the undivided inequality follows directly.
+
+\paragraph{Closing the proof.}
+Integration and negativity of both constants yield the upper
+bound $U_0-L_k$ in \eqref{eq:v8negative} and the lower bound
+$2(L_k-V_0)$ in \eqref{eq:v8difference}. The function $L_k$
+decreases with $k$ and is separately concave in each angle on
+the rectangle. It suffices to evaluate the four corners at the
+largest permitted slope. The rational check in
+\texttt{normal/check.py} uses the half-angle formulas and an
+outward bracket of width $10^{-13}$ for $\sqrt2$. At $.66158060$
+it gives $U_0-L_k<-.001016$ and $2(L_k-V_0)>.02029$.
+At $.6617$ the corresponding bounds are $-.000473$ and $.019203$.
+This proves Theorem~\ref{thm:v8negative}. \hfill$\square$
+
+\subsection{A transverse equation on every occupied endpoint strip}
+There is a second way to force negative correlation near a commuting
+endpoint. This one assumes the first v6 equality and a specific
+atom of the input. Its starting estimate requires neither assumption.
+
+Take any symmetric, spin-averaged maximizing terminal input
+$\nu$ of deficit one, dephased on every exact endpoint input.
+Take any universal probability law at $k_e$ with identity centers,
+and apply the v6 projection symmetry, including exchange.
+Write $S_*=8k_e$. Let $\pi$ denote the trace measure on pairs with
+Alice at either endpoint, pushed onto Bob's folded angle $b$.
+In canonical folded coordinates the conditional input has form
+\[
+             (I+u(b)XX+v(b)XZ)/4 .
+\]
+Here $u,v$ are functions unrelated to the preceding constants.
+Endpoint dephasing, spin averaging and simultaneous complex
+conjugation give this form. At Bob's center use two identical
+responses and the corresponding reflected copies of the input.
+Set
+\[
+ \theta=u\cos b+v\sin b,\qquad \eta=u\sin b+v\cos b .
+\]
+Use the transformed arrays of Theorem~\ref{thm:v8negative} and
+write $C_{PQ}(a,b)=R\,\mathbb E\langle P_A(a),Q_B(b)\rangle$
+for $P,Q\in\{S,T\}$, $Y(a,b)=\mathbb E\, y_A(a)\cdot y_B(b)$.
+
+\begin{thm}\label{thm:v8transverse}
+For every folded $a$ one has the quantitative equation
+\begin{align}
+ \int\left|Y(a,b)+u C_{TT}(a,b)+v C_{TS}(a,b)
+                    -S_*\eta\sin a\right|\,d\pi(b)
+       \le S_*(1-\cos a)\int\theta\,d\pi .\label{eq:v8transverse}
+\end{align}
+Thus division by $\sin a$ gives a prescribed $L^1(\pi)$
+limit of the transverse pairings. No differentiability of any
+individual response is assumed. There is a second equation with
+the parties exchanged.
+\end{thm}
+\begin{proof}
+Project the above conditional density onto each $YY=\ell I$
+sector and normalize. Its two expectations on $XX,ZX$ are
+$u,\ell v$. The mass in each sector is $1/2$. Evaluate four
+times the positive residual
+$\mathbb E K-I+k_e(tI-W)$ at $(a,b)$ on these two states.
+The results have the form $A(a,b)\pm B(a,b)$ with
+\begin{align*}
+ A(a,b)&= S_*\sqrt2-3+\mathbb E[d_A(a)\cdot d_B(b)]
+               +u C_{SS}(a,b)+v C_{ST}(a,b)-S_*\theta\cos a,\\
+ B(a,b)&= Y(a,b)+u C_{TT}(a,b)+v C_{TS}(a,b)-S_*\eta\sin a .
+\end{align*}
+For example, the score on sector $\ell$ is
+$2[\theta\cos a+\ell\eta\sin a]$. Therefore $|B|\le A$
+pointwise, and $A(0,b)=0$ almost everywhere by contact.
+In a maximizing response draw replace only the two Alice
+endpoint channels by those at the two reflections of $a$.
+This still fixes the true center, and no draw can improve its
+overlap on $\nu$. After averaging, the first three response
+pairings in $A$ have therefore not increased in their integral
+over $\pi$. This leaves just the score difference, proving
+\eqref{eq:v8transverse}.
+\end{proof}
+
+\paragraph{Linear dependence test.}
+On the probability space of the law define, for every bounded
+Borel function $f$,
+\[
+ D_f=\int f(b)\big(\sqrt R\,[u(b)T_B(b)+v(b)S_B(b)],
+                    y_B(b)\big)\,d\pi(b).
+\]
+Then $D_f=0$ almost surely implies $\int f\eta\,d\pi=0$.
+Moreover
+\[
+ \liminf_{a\downarrow0}\frac{\mathbb E\|H_A(a)\|^2}{\sin^2 a}
+ \ge S_*^2\sup_{f:\ \mathbb E\|D_f\|^2>0}
+     \frac{|\int f\eta\,d\pi|^2}{\mathbb E\|D_f\|^2} .
+\]
+Indeed \eqref{eq:v8transverse} gives
+$\mathbb E\langle H_A(a),D_f\rangle/
+\sin a\to S_*\int f\eta\,d\pi$. Apply Cauchy--Schwarz at
+fixed $f$, then take the supremum, using zero for the empty family. On a finite strip support,
+let $G$ be the Gram matrix in $L^2$ of the displayed vector fields
+at its individual atoms, without their masses. The vector of
+$\eta$ values must lie in the range of $G$, and the supremum
+is $\eta^{\mathsf T}G^+\eta$, with $G^+$ the Moore--Penrose
+inverse. The positive atom masses are absorbed into the arbitrary
+coefficients $f$. This test can reject a proposed joint optimum
+from its responses on the occupied strip alone.
+
+\paragraph{Consequence if an endpoint meets the opposite center.}
+Suppose $p=\pi(\{\pi/4\})>0$. Then $u=v=R$ there. Indeed
+the endpoint contrast in the averaged overlap has magnitude
+at most one and points along the ideal marked axis by reflection
+symmetry. On this dephased pair the operator $4W k_e$
+has coefficient $S_*>1$ on the same axis, hence contact requires
+the score-two eigenspace. By \eqref{eq:v8transverse},
+\begin{equation}\label{eq:v8tau}
+ \left|\mathbb E\left[\langle T_A(a),E\rangle+
+                   y_A(a)\cdot e_Y\right]-S_*\sin a\right|
+       \le S_*(1-\cos a)\,\frac{\int\theta\,d\pi}{p}.
+\end{equation}
+This comparison controls the derivative at zero even when the
+center contact is only a small fraction of the endpoint mass.
+
+Assume in addition $u_c=u_e$, and take an optimal rigid law at
+that budget. At every equal pair of angles the minus-sector
+expectation used above gives
+\[
+ \mathbb E\langle H_A(a),H_B(a)\rangle
+      \le 2S_*\sin^2 a .
+\]
+In fact the mean shift plus main pairing is at most
+$R+c u_e$ by the two antipodal output bounds, Cauchy--Schwarz
+and the budget. This equals $3+S_*(1-\sqrt2)$.
+On the other hand the two mean $H$ fields are equal, and their
+inner product with $(E/\sqrt R,e_Y)$ is given by
+\eqref{eq:v8tau}. Thus the covariance $\mathcal C(a)$ of the
+two $H$ fields satisfies
+\begin{equation}\label{eq:v8negativeorigin}
+ \limsup_{a\downarrow0}\frac{\mathcal C(a)}{\sin^2 a}
+ \le 2S_*-\frac{S_*^2}{1+\sqrt2}<-1 .
+\end{equation}
+For the strict numerical inequality use $k_e>.66153$ from v7.
+Consequently negative correlation would have to persist
+arbitrarily close to the endpoint in this case. In particular
+laws with conditionally independent, identical first derivatives
+there cannot work if the fields vanish at zero and the derivatives
+exist in mean square. The estimate neither proves that the
+endpoint--center atom is present nor excludes genuinely correlated
+responses.
+
+\subsection{Two explicit inputs separating restricted response classes}
+The two pointwise inequalities above give actual states with only
+three qubit labels on each side. In contrast to a bound on how
+frequently an optimal law deviates from a symmetry, this version
+requires no prior knowledge of the optimal CHSH threshold.
+
+Fix $a=b=2\arctan(.048)$. Take the three reflected Bell tests
+defining $G_-,G_A,G_B$ with respective masses $1,v,v$, and put
+one more Bell test at the center pair of mass $-D_0/2$.
+Here $D_0$ is either $U_0$ or $V_0$ above. The same labels are
+used in every term. Normalize by $1+2v-D_0/2$. Explicitly each
+party has labels $a,\pi/2-a,\pi/4$. At the first two labels
+the four pairs are uniform, with the local reflected copies of
+the Bell state $XX=1,YY=-1$. Each arm uses its two equally
+weighted labels and the target Bell state, also used at the two
+centers. There is no extra label specifying the term.
+The score is
+\[
+ \frac{2\cos(2a)+4v(\cos a+\sin a)-D_0\sqrt2}
+                {1+2v-D_0/2} .
+\]
+\begin{cor}\label{cor:v8restricted}
+On the first state, of score greater than $2.073034$, every
+response law with
+$\mathbb E\langle Z_A(a),Z_B(a)\rangle\ge0$ has mean overlap
+at most $1/2$. This includes arbitrary mixtures of conditionally
+independent draws with the same conditional mean of $Z$.
+On the second state, of score greater than $2.075316$, every
+response law with $H_A(a)=H_B(a)$ almost surely has mean
+overlap at most $1/2$. In each case the bound is attained by
+matching pure preparations, and the fully unrestricted overlap
+is strictly greater than $1/2$.
+\end{cor}
+\begin{proof}
+The central gain in units $4F-2$ is at most $r_A^2+r_B^2$.
+Hence the additional term cancels the upper bound in
+\eqref{eq:v8firstscalar} or \eqref{eq:v8secondscalar}.
+Average the resulting inequality. The score bounds follow
+by rational substitution as in \texttt{normal/check.py}.
+The unrestricted assertion follows from the v6 universal
+upper bound on the threshold. All inputs have maximally mixed
+conditional marginals, so simultaneous spin averaging does
+not affect the argument.
+\end{proof}
+
+In the displacement problem this forces loss of the budget
+line for the first restricted family already from $u=.33981$
+and for the second from $u=.31712$. More explicitly, in either
+range there is no law in that family realizing the common
+operator bound $I-k(u)(tI-W)$ on these labels. Its value on
+the indicated probe would be strictly above $1/2$, since the
+crossing $t-1/[2k(u)]$ decreases with $u$ and at the stated
+left endpoint is already below the corresponding score.
+In particular both obstructions act strictly inside the known
+range of unrestricted randomized budget equality.

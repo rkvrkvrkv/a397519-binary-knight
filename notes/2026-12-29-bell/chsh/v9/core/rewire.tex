@@ -1,0 +1,69 @@
+\subsection{Counterexample to a general rule using only row sums}
+We now test whether the graph can be forgotten when the best
+row responses are allowed to move. The answer is negative even
+under the same fixed boundary conditions.
+\begin{prop}\label{pr:rewire9}
+Keep $x=4/5$, identity centers and the prescribed flags. Take
+two rows of mass $m_1=m_2=1$ before normalization, with
+$w_1=w_2=0$, $r_1=1,r_2=0$. Let $\lambda=10^{-7}$.
+Between rows use either $\lambda I_2$ or
+$\lambda\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$
+as the matrix of joint masses. The second choice has strictly
+larger optimal overlap, with the same boundary, row sums and
+total mass. The two rows can even have equal measurement angles
+if distinguished by private labels, so the scores also coincide
+in that case.
+\end{prop}
+\begin{proof}
+Work in unnormalized gain units. At zero joint mass the
+maximizers are identity on row one and a measure-and-prepare map
+on row two. Indeed the variable payoff at one bit and side is
+\[
+  \ell_i=\tfrac35 d_3+\tfrac45 R S_1+r_i\tr M ,
+\]
+averaged uniformly over the four local entries of a row.
+For row one the loss from identity is at least
+$.7(3-\tr M)$ because $3-\tr M\ge2|d|$ by the singular value
+form and convexity. For row two put
+$L=\sqrt{17}/5$, $s=4R/\sqrt{17}$ and $h=3/\sqrt{17}$.
+The two antipodal primary inputs should give the pure outputs
+$h e_3\pm s e_1$, attaining $L$. Their overlap in absolute
+amplitude is $h>0$.
+
+At these responses the joint gains for $11,22,12,21$ per unit
+edge mass are respectively
+$-2,-(1-R)s^2,Rs-1,Rs-1$. Thus the swap gains
+$\lambda[2Rs+(1-R)s^2]>.9\lambda$ over the diagonal before
+reoptimizing. We bound how much the diagonal can recover.
+In its true optimum the sum of the boundary losses is at most
+$8\lambda$ because each joint edge has gain in $[-2,2]$.
+Each individual entry therefore loses at most $32\lambda$.
+On row one
+$\|M-I\|_F^2\le2(3-\tr M)$, so the Bloch pair $(d,M)$ is
+within $.04$ of its reference in Euclidean norm.
+
+For row two put $e=\sqrt{32\lambda/L}<.002$.
+The mean infidelity of the two outputs against their prescribed
+pure states is at most $16\lambda/L$. Each is therefore at
+most $e^2$. In a Stinespring isometry write the two images as
+$p_\pm\otimes v_\pm+z_\pm$, with $p_\pm$ the ideal unit output
+vectors, $\|v_\pm\|\le1$ and $\|z_\pm\|\le e$. Orthogonality
+implies $h|\langle v_+,v_-\rangle|\le2e+e^2$. The channel
+image of the primary off-diagonal matrix unit has trace norm
+at most $(1+1/h)(2e+e^2)<8e$, by tracing the four outer
+products over the environment. Thus each transverse column has
+length at most $8e$, and the translation and primary column
+are each within $2e$ of their ideals by the pure-state trace
+distance bound. This proves the claimed reference at zero loss
+and gives distance less than $.04$ on row two as well.
+
+Every Bloch pair has norm at most $\sqrt3$. Each joint gain
+is a bilinear pairing by an orthogonal transformation minus one.
+Its change is at most $2\sqrt3(.04)$ per unit mass. The total
+possible recovery is thus below $.28\lambda$, strictly less
+than the advantage already attained by the swap. Dividing by the
+common total mass preserves strict ordering.
+\end{proof}
+This gives a direct failure of general row-sum elimination.
+It is not a new lower example for $z$. In particular the
+boundary was fixed throughout this comparison.

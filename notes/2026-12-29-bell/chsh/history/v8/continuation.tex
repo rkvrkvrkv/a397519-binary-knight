@@ -1,0 +1,63 @@
+\paragraph{Exact consequence for the unrestricted curve.}
+Put $s=1/(t-\beta)$ and $R(s)=s[1-\mathcal F(t-1/s)]$.
+By the central atom theorem we can write an optimal input
+as $(\nu+(s-n)\tau)/s$ for $\beta\ge2.07304$, with $\nu$
+of deficit one, no central pair and $n=\tr\nu\le1.318$.
+Symmetrize by exchange and spin averaging. Denote the class
+with just these constraints by $\mathcal G_{\rm sym}$.
+Every member has $m\le n\le1.318$. Therefore at
+\[
+ s\ge s_0=(13/8)1.318=2.14175
+\]
+the free game is \emph{exactly} the one with unitary centers.
+Write $Y$ for arbitrary exterior data and define
+\[
+ l_Y(\nu)=\langle I-K_{Y,I,I},\nu\rangle,\qquad
+ F_{Y,I,(u,v)}(\nu)-F_{Y,I,I}(\nu)
+          =2u\,b_Y(\nu)\cdot v+v^{\mathsf T}D_Y(\nu)v
+\]
+for a unit quaternion $(u,v)$ on Bob. Then
+\begin{equation}\label{eq:exactR8}
+ R(s)=\sup_{\nu\in\mathcal G_{\rm sym}}\inf_Y
+ \left[l_Y(\nu)-\lambda_{\max}
+ \begin{pmatrix}0&b_Y^{\mathsf T}\\
+ b_Y&D_Y-(s-n)I\end{pmatrix}\right],\qquad s\ge s_0 .
+\end{equation}
+Indeed after optimizing also over the exterior responses the
+first center can be gauged to the identity, and $q=|v|^2$.
+
+For $s>s_0$ all supporting laws are supported on unitary centers.
+They attain the optimal overlap almost surely on a symmetric
+optimizing input. With $q$ the infidelity of those two rotations
+and $m$ the arm mass of the rescaled input, comparison to matching
+one of the two rotations gives
+\[
+             \sqrt q\le \frac{m}{2(s-n)} .
+\]
+Indeed matching the cheaper arm loses at most $(m/2)\sqrt q$
+by the operator norm distance between the unit rank Choi
+projectors. For large $s$ the lower block of the matrix
+in \eqref{eq:exactR8} is strictly negative. At its top eigenvector
+\[
+ v=((s-n+\lambda)I-D_Y)^{-1}b_Y u,\qquad
+       s^2 q=|b_Y(\nu)|^2+O(1/s)
+\]
+uniformly by bounded mass and $\lambda=O(1/s)$.
+Since $R(s)=k_e-C_*/s+o(1/s)$ is concave, every supergradient
+$p_s$ satisfies $s^2p_s\to C_*$. Bound the supergradient by
+the secants from $s/r$ and to $rs$, first let $s\to\infty$,
+then $r\downarrow1$. A supporting line of slope $p$ for
+$\mathcal F$ gives supergradient $1-\mathcal F(\beta)-p/s$
+for $R$. By contact on the positive central atom this equals
+$\mathbb E q$. Consequently along \emph{every} choice of supporting
+laws and optimal symmetric inputs in this regime
+\[
+ \boxed{\quad C_*=\lim_{s\to\infty}s^2\mathbb E q
+        =\lim_{s\to\infty}\mathbb E|b_Y(\nu_s)|^2.\quad}
+\]
+The gauge here sets Alice's center to the identity separately
+in each draw. These laws are for the free problem at a finite
+score. No choice of a particular limiting law or limiting input
+is required. In particular $C_*>0$ is equivalent to a fixed
+positive fraction of draws having $\sqrt q\ge c'/s$ for some
+$c'>0$ uniformly at large $s$, by the uniform upper bound.

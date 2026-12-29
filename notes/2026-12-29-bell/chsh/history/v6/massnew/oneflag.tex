@@ -1,0 +1,291 @@
+\section{The exact nonlinear extraction curve with one flag}
+\label{sec:oneflag}
+We give a restricted CHSH model in which the initial slope and
+the slope of the chord to the ideal point are very different.
+On each party fix a central qubit at $c=\pi/4$ and just one
+scalar flag $f$ with deterministic outputs $(+1,+1)$. Allow all
+states for these fixed observables, including multiplicities
+and coherences. Each local channel can use its own label.
+Write $\mathcal F_1$ for the resulting guaranteed overlap.
+Local dephasing and discarding multiplicities retain the score
+and cannot increase extraction, so the infimum is the four-block
+problem. Put $t=2\sqrt2$ and $\delta=\pi/4$.
+
+\begin{thm}\label{thm:oneflag}
+In this model the threshold is $2$ and
+\[
+ \mathcal F'_{1,+}(2)=\tfrac14
+  <\frac1{2(t-2)}< \mathcal F'_{1,-}(t)=k_1 .
+\]
+The terminal slope $k_1$ is the unique root in $(.615,.616)$ of
+\begin{equation}\label{eq:oneflagslope}
+  2\arccos(3t/2-4k-1/(2k))+
+    \arccos(3-4k(t-2))=\delta .
+\end{equation}
+Numerically $k_1\simeq.61544303$. The full curve is strictly convex,
+continuously differentiable in the interior, and given by
+\begin{equation}\label{eq:oneflagcurve}
+ \mathcal F_1(v)=\max_{1/4\le s\le k_1}
+       \{s v+(1-L_s)/4\},\qquad 2\le v\le t ,
+\end{equation}
+where $L_s$ is determined by the unique solution below.
+The curve is strictly convex and continuously differentiable
+in the interior.
+This is a result on a restricted
+measurement family. It does not settle the corresponding equalities
+for unrestricted CHSH.
+\end{thm}
+
+\paragraph{Coordinates.}
+Write $U_\theta$ for the real plane rotation matrix of angle
+$\theta/2$, $|\theta\rangle=U_\theta|0\rangle$, and
+$S_\theta=(I\otimes U_\theta)|\Phi\rangle\langle\Phi|
+(I\otimes U_\theta)^\dagger$ where
+$|\Phi\rangle=(|00\rangle+|11\rangle)/\sqrt2$.
+Use $S_0$ as target. In suitable local real bases the score
+operators on the four blocks are
+\[
+ W_{cc}=t(S_0-S_\pi),\qquad W_{cf}=2Z,\qquad
+ W_{fc}=2 U_{-\delta}ZU_{-\delta}^\dagger,\qquad W_{ff}=2 .
+\]
+In fact the two marked directions on the central qubits were
+both $Oe_0$ in the original frames. After identifying the two
+real planes by the top Bell correlation, they become $Oe_0,e_0$
+at separation $\delta$. The original target is real maximally
+entangled, so real basis changes put it at $S_0$, with a common
+orthogonal change left to set the marked directions to $0,-\delta$.
+Acting by $-iY$ on one side interchanges the two nonzero CHSH
+eigenvalues, giving the bottom projector $S_\pi$.
+
+\subsection{An angular inequality for arbitrary local channels}
+The following estimate is useful for linking product and Bell inputs.
+Use a maximally entangled input with Bloch correlation $C$ and
+choose two marked pure input directions $u,v$. Put
+$\chi=\arccos(u^{\mathsf T}Cv)$ and assume $0\le\chi\le\pi/2$.
+Choose two pure comparison directions $x,y$ at the outputs.
+For two qubit channels with affine Bloch maps $X,Y$ define
+\[
+ \alpha=\arccos(x\cdot X(u)),\qquad
+ \alpha'=\arccos(y\cdot Y(v)),\qquad
+ d'=\arccos(x^{\mathsf T}O_0y),
+\]
+where $O_0$ is the target Bell correlation. Let $F$ be the
+overlap with this target on the maximally entangled input.
+\begin{lem}\label{lem:fourangles}
+For arbitrary trace-preserving qubit channels,
+\[
+            \alpha+\alpha'+d'+\arccos(2F-1)\ge\chi .
+\]
+\end{lem}
+\begin{proof}
+First use a target aligning the two output directions, $d'=0$.
+Assume $\alpha+\alpha'\le\chi$, since otherwise there is nothing
+to prove. Pull back the output Pauli observables along $x,y$
+to $\lambda I+a\cdot\sigma$ and $\lambda'I+a'\cdot\sigma$.
+Put $l=|\lambda|$, $l'=|\lambda'|$.
+These are contractions, giving $|a|\le1-l$ and
+$a\cdot u=\cos\alpha-\lambda$. Hence
+\[
+ |a-(a\cdot u)u|^2\le (1-l)^2-(\cos\alpha-\lambda)^2
+ \le \sin^2\alpha-2l(1-\cos\alpha)
+ \le (1-l)\sin^2\alpha .
+\]
+Thus $a/\sqrt{1-l}$ lies in the convex hull of the two unit
+spherical caps of radius $\alpha$ about $\pm u$. Indeed at its
+fixed perpendicular component take the two unit endpoints of the
+parallel chord. A zero denominator means $a=0$. Use the same
+argument for the second observable. Since the least separation
+between the two pairs of cap centers after applying $C$ is
+$\chi$, spherical triangle inequalities and bilinearity give
+\[
+ a^{\mathsf T}Ca'\le g\sqrt{(1-l)(1-l')},\qquad
+ g=\cos(\chi-\alpha-\alpha')\ge0 .
+\]
+The observed correlation $P=\lambda\lambda'+a^{\mathsf T}Ca'$
+therefore satisfies
+\[
+ P\le g+\frac{(\lambda+\lambda')^2}{4(1+g)} .
+\]
+For like signs use $\sqrt{(1-l)(1-l')}\le1-ll'$ and
+$1-g\le1/(1+g)$. Opposite signs give $P\le g$.
+
+Choose output eigenbases of the two observables. The aligning
+Bell target has support on $00,11$ with equal absolute amplitudes.
+The populations there are $(1+P\pm(\lambda+\lambda'))/4$.
+Bounding their coherence by the geometric mean gives
+\[
+ F\le\frac{1+P+\sqrt{(1+P)^2-(\lambda+\lambda')^2}}4
+ \le\frac{1+g}2 .
+\]
+The last step follows by squaring against $1+2g-P\ge0$.
+
+For a general target, rotate one output axis of that target
+through angle $d'$ to obtain an aligning target. The two Bell
+vectors have absolute inner product $\cos(d'/2)$ by the trace
+formula for a qubit unitary. The angles $\arccos\sqrt F$ of a
+fixed output density to the two pure targets differ by at most
+$d'/2$. Indeed purify the density, choose a unit environment
+vector maximizing its overlap with the first target times that
+vector, and apply the triangle inequality for absolute inner
+product angles with the same environment vector at the other
+target. Interchange the targets for the other direction.
+Use $2\arccos\sqrt F=\arccos(2F-1)$.
+\end{proof}
+
+\subsection{The supporting lines}
+For $1/4\le s\le k_1$ solve for nonnegative $\theta,\phi,d$
+with $\theta+2\phi+d=\delta$:
+\begin{equation}\label{eq:oneflagparam}
+ L_s=\sqrt{1+64s^2-16s\cos\phi}=8s-\cos d=2C_s-1,
+ \quad C_s=\sqrt{1+4t^2s^2-4ts\cos\theta}.
+\end{equation}
+At fixed $\theta$, the first equality has a unique solution:
+as $\phi$ increases from zero to $(\delta-\theta)/2$ the square
+root increases while $8s-\cos d$ decreases, with opposite
+endpoint signs. Thus the resulting $L_s$ decreases continuously
+with $\theta$, while $2C_s-1$ increases. At $\theta=\delta$,
+$L_s=8s-1$ and $C_s^2-16s^2=(4s-1)^2\ge0$.
+
+At $\theta=0$ one has $2C_s-1=4ts-3\le8s-1$ for
+$s\le s_0=1/[2(t-2)]$. For $s\ge s_0$, the angles making
+the first two expressions for $L_s$ separately equal to $4ts-3$
+are the two arccosines in \eqref{eq:oneflagslope} with $k=s$.
+They increase strictly from zero, and their weighted sum
+$2\phi+d$ crosses $\delta$ once in $(.615,.616)$.
+For instance this sum is below $.78$ at $.615$ and above
+$.79$ at $.616$, by the alternating cosine series through
+orders six and eight. Thus for $s_0\le s\le k_1$ this sum
+is at most $\delta$, so the actual $L_s$ at $\theta=0$ is at
+least $4ts-3$. This proves existence, uniqueness and continuity
+of the parameters. At $s=1/4$ one has $\theta=\delta$, and at
+$s=k_1$ one has $\theta=0$. All three angles are positive in
+the interior.
+
+Use the identity on Alice's center and $U_\theta$ on Bob's.
+At Bob's flag prepare $|-\phi\rangle$ and at Alice's flag
+prepare $|-\delta+\theta+\phi\rangle$. The minimum of
+$F_X-s\beta$ over each input block is as follows:
+\[
+ \begin{array}{c|ccc}
+  &ff&cf,fc&cc\\ \hline
+  \text{minimum}&(1+\cos d)/4-2s&(1-L_s)/4&(1-C_s)/2 .
+ \end{array}
+\]
+Indeed the cross-block minimization is linear on the Bloch
+ball, with vector equal to the pulled-back flag vector minus
+$8s$ times the marked vector, divided by four. On $cc$ the
+operator $S_{-\theta}-sW_{cc}$ has eigenvalues $(1\pm C_s)/2$
+in the span of $S_0,S_\pi$ and zero on its complement.
+Here $C_s\ge4s\ge1$ by \eqref{eq:oneflagparam}.
+The three minima coincide. This proves the lower bound
+in \eqref{eq:oneflagcurve}.
+
+\subsection{Matching states}
+Take an interior $s$. Define the acute angles
+\[
+ \eta=\arctan\frac{\sin\phi}{8s-\cos\phi},\qquad
+ \gamma=\arctan\frac{\sin\theta}{2ts-\cos\theta}.
+\]
+The minimizing inputs of the two cross blocks above have angles
+$\eta$ on Alice and $-\delta-\eta$ on Bob.
+The central minimum is attained by $S_\gamma$, as follows by
+minimizing $(1+\cos(\theta+\gamma))/2-st\cos\gamma$.
+Their marked directions relative to this Bell input have
+separation $\chi=\delta+2\eta+\gamma$.
+
+We verify $\chi\le\pi/2$. Since $C_s\ge4s$,
+\[
+ 4ts(\cos\theta-\cos\delta)\le(4s-1)^2,\qquad
+ \phi\le \frac{\delta(4s-1)^2}{8ts(1-\cos\delta)}
+       \le (4s-1)/2 .
+\]
+Here cosine lies above its chord, $2\phi\le\delta-\theta$,
+and the last estimate uses $s\le.616$.
+Also $\sin\eta=\sin\phi/L_s$ and
+\[
+ \sin(\delta-\gamma)
+ =\frac{2ts-\cos\theta-\sin\theta}{\sqrt2 C_s}
+ \ge\frac{4s-1}{C_s}
+ \ge\frac{2\sin\phi}{L_s}\ge\sin(2\eta)
+\]
+since $L_s\ge C_s$. Hence $\delta-\gamma\ge2\eta$,
+using $0\le\eta\le\phi\le\delta/2$.
+
+Put weights $p,q,q,b$ on $ff,cf,fc,cc$ respectively, where
+\[
+ p+2q+b=1,\qquad
+ p\sin d=q\sin(\phi+\eta)=2b\sin(\theta+\gamma).
+\]
+These positive weights specify a state $\rho_s$ using the
+minimizing inputs just described. To bound extraction by
+\emph{arbitrary} channels we may take pure outputs at the two
+flags by separate affinity. Compare Alice's central output to
+the target reflection of Bob's flag, and conversely.
+With these comparison directions Lemma~\ref{lem:fourangles}
+bounds below by $\chi$ the sum of the four angles
+$d',\alpha,\alpha',\lambda$, where $d'$ is the angular
+discrepancy between the flags and $\lambda=\arccos(2F_{cc}-1)$.
+The total overlap is
+\[
+ \frac{p(1+\cos d')+q(2+\cos\alpha+\cos\alpha')
+                +2b(1+\cos\lambda)}4 .
+\]
+For an upper bound decrease the four angles until their sum
+is exactly $\chi$. On this simplex cosine is concave since
+$\chi\le\pi/2$. By the equations for the weights its maximum
+is attained at
+\[
+       (d,\phi+\eta,\phi+\eta,\theta+\gamma).
+\]
+These are exactly the angles of the stated channels.
+Consequently at score
+$v_s=2p+4q\cos\eta+bt\cos\gamma$ the line of slope $s$
+attains equality.
+
+As $s$ decreases to $1/4$, the angles $\phi,d,\eta$ tend to
+zero while $\theta+\gamma$ tends to $\pi/2$, so $b\to0$ and
+$v_s\to2$. As $s$ increases to $k_1$, $\theta+\gamma\to0$
+while $d$ and $\phi+\eta$ stay positive, hence $b\to1$ and
+$v_s\to t$. Continuity supplies every intermediate score.
+The endpoint values are attained on the two flags and on the
+ideal pair respectively. Thus \eqref{eq:oneflagcurve} holds.
+
+For completeness, $s\mapsto v_s$ is strictly increasing.
+Supporting lines of increasing slopes have nondecreasing
+contact scores. If two interior slopes gave the same score,
+both channel constructions would maximize on the first witness.
+Equality in its four-angle problem forces the same four
+angles by strict concavity. The second construction has
+central angle $\theta'+\gamma$ on that witness and two cross
+angles $\phi'+\eta$, so $\theta'=\theta$ and $\phi'=\phi$.
+But $16s(\cos\phi-\cos d)=\sin^2d>0$ then determines $s$ uniquely.
+This also precludes an interior slope touching at either endpoint.
+Consequently the inverse function gives a continuous strictly
+increasing supporting slope at every interior score. By the
+secant inequalities it is the derivative. Its endpoint limits
+give the asserted one-sided derivatives, and the first line
+gives the threshold. This proves Theorem~\ref{thm:oneflag}.
+\hfill$\square$
+
+\paragraph{The first nonlinear term at the threshold.}
+The onset has a fractional-power correction:
+\[
+ \mathcal F_1(2+h)=\tfrac12+\frac h4+
+    \frac{3 h^{4/3}}{4[32(\sqrt2-1)^2]^{1/3}}+o(h^{4/3}).
+\]
+Put $s=1/4+\epsilon$ and $D=\delta-\theta=2\phi+d$.
+The bound on $\cos\theta-\cos\delta$ gives $D=O(\epsilon^2)$.
+Since $C_s=4s+(1-\cos d)/2$,
+\[
+ 4ts(\cos\theta-\cos\delta)
+  =16\epsilon^2-(C_s^2-16s^2)=16\epsilon^2+O(\epsilon^4).
+\]
+Hence $D\sim8\epsilon^2$. From
+$16s(\cos\phi-\cos d)=\sin^2d$ one has $\phi<d$ and
+$\phi/d\to1/\sqrt2$. Thus $d\sim8(\sqrt2-1)\epsilon^2$.
+The excess above $1/2+h/4$ in \eqref{eq:oneflagcurve} is the
+maximum of $\epsilon h-(1-\cos d)/4$. Maximizing slopes tend to
+$1/4$, and the subtracted term is asymptotic to
+$8(\sqrt2-1)^2\epsilon^4$. Bounding it above and below by
+arbitrarily close constant multiples of $\epsilon^4$ and
+optimizing the two quartics gives the displayed expansion.

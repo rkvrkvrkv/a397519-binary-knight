@@ -1,0 +1,265 @@
+\section{A finite dual measure at the exact threshold}
+\label{sec:finite}
+\begin{thm}\label{main}
+There is a positive finite Borel measure $\mu$ of mass at most $10^{8}$
+and jointly Borel pairs of local channels, with common parameter $\omega$,
+such that for \emph{every} $a,b\in[0,L]$, $L=\pi/2$,
+\[
+ zI-W(a,b)+\int H(a,b,\omega)\,d\mu(\omega)\succeq0,\qquad z=\beta_*.
+\]
+In particular $\mathcal F(z+h)\ge 1/2+10^{-8}h$ for $0\le h\le2\sqrt2-z$.
+\end{thm}
+
+Large channel displacements at rare labels can have little trace cost.
+We force strictly positive marginal probabilities, introduce their
+dual prices, and cancel these prices in a two-way comparison. At each
+scale the total cost of comparisons decays with the angular mesh.
+At the last step we charge the rare labels as a group, before
+dividing out their total probability.
+
+\input{mass/regular}
+
+\subsection{Positive marginals and contact}
+Fix $N$ distinct common angles $a_i=b_i$ and put $Q=\sqrt2$.
+Take $0<\epsilon<1/(100N)$. Maximize the CHSH mean $\beta$ over positive
+two-qubit blocks $\rho_{ij}$ of total trace one, subject to
+\[
+  \langle H^c,\rho\rangle\le0\quad\text{for all list pairs }c,\qquad
+  p_i=\sum_j\tr\rho_{ij}\ge\epsilon,\quad
+  p'_j=\sum_i\tr\rho_{ij}\ge\epsilon .
+\]
+The pairing sums traces of block products. This optimum $b_\epsilon$
+is attained and at most $z$ by the spin reduction. Uniform completely
+mixed blocks give feasibility.
+
+We first obtain an exact certificate on this grid with prices
+$r_i,r'_j\ge0$ and positive weights $t_\nu$,
+\begin{align}
+  (\lambda-r_i-r'_j)I-W_{ij}+\sum_\nu t_\nu H^\nu_{ij}
+      &\succeq0,\label{priced}\\
+  \lambda-\epsilon\sum_i(r_i+r'_i)&=b_\epsilon .
+\end{align}
+Each list pair in the sum has channels in the compact normal-form
+set and has some $U$ or $V$ at least $\epsilon_0$ of Theorem~\ref{amp}.
+First replace $b_\epsilon$ on the right by $b>b_\epsilon$.
+The maximum of the tests
+$b-\beta$, $\epsilon-p_i$, $\epsilon-p'_j$, $\langle H^c,\rho\rangle$
+has strictly positive minimum over trace-one positive blocks. By
+finite-dimensional minimax on the convex hull of these affine tests,
+some convex combination is strictly positive on all such blocks.
+Testing the uniform completely mixed state shows the coefficient of
+$b-\beta$ is positive. Divide by it to obtain \eqref{priced} with
+$\lambda=b+\epsilon\sum_i(r_i+r'_i)$. Decompose the complete lists into
+extremes and apply Theorem~\ref{amp}, deleting zero-$U$ pairs and
+rescaling the other small pairs. Tracing each block now gives
+\[
+  r_i+r'_j+\sum_\nu t_\nu D^\nu_{ij}\le\lambda,\qquad
+  \lambda\le b/(1-2N\epsilon).
+\]
+Summing diagonal blocks bounds the mass by $4N\lambda/\epsilon_0$.
+This preliminary bound may depend on $N$. The set of retained list
+pairs is contained in the compact set specified above, so compactness
+of its convex hull gives the asserted equality by taking
+$b\downarrow b_\epsilon$. Carathéodory reduction gives a finite sum.
+In particular $\lambda\le z/(1-2N\epsilon)<3$.
+
+Fix an optimal $\rho$. Pairing \eqref{priced} with $\rho$ gives a
+nonnegative number equal to
+\[
+ \sum_\nu t_\nu\langle H^\nu,\rho\rangle
+ -\sum_i\big(r_i(p_i-\epsilon)+r'_i(p'_i-\epsilon)\big)\le0 .
+\]
+Consequently each positive-weight list has zero total gain, and each
+residual annihilates its occupied block. Write $\int$ below for
+summation with weights $t_\nu$.
+
+\subsection{Regrets and a monotone function of the angle}
+Freeze one list pair $\nu$. For a label $i$ let $f_i(x)$ be the
+conditional spin-averaged overlap if Alice uses $x$ and Bob keeps
+his list. This has the form of Lemma~\ref{lem:regular} with
+\[
+ p=\mathbb E[O d'_j\mid i],\qquad
+ B=\mathbb E[O N_j C_{ij}^{\mathsf T}\mid i],
+\]
+where $C_{ij}$ is the Pauli correlation matrix of the normalized
+occupied block and $\|C_{ij}\|_{\rm op}\le1$ by testing two unit
+Pauli directions. Conditional probabilities are $\tr\rho_{ij}/p_i$.
+Since the list is a contact and any single entry may be replaced,
+$x_i$ is a maximizer. In particular
+$R_{ik}^\nu=f_i(x_i)-f_i(x_k)\ge0$. Use the analogous notation on Bob's
+side with transposed correlations and $O^{\mathsf T}$.
+
+Put $w_i(a)=\sum_j\tr(\rho_{ij}W(a,b_j))/p_i$.
+Test \eqref{priced} at $(k,j)$ against $\rho_{ij}$ and subtract its
+equality at $(i,j)$. After summing and normalizing this gives
+\[
+   \int R_{ik}\le w_i(a_i)-w_i(a_k)+r_i-r_k.
+\]
+Swapping $i,k$ cancels both prices. Each $w_i$ is sinusoidal with
+$|w_i'|,|w_i''|\le2Q$ by the CHSH norm bound for all real angles.
+Taylor's bound at both endpoints gives, for $a_k>a_i$,
+\begin{equation}\label{regret}
+ 0\le\int(R_{ik}+R_{ki})\le (a_k-a_i)(\psi_k-\psi_i),
+ \qquad \psi_i=w_i'(a_i)+2Q a_i .
+\end{equation}
+Thus $\psi$ on the ordered labels is nondecreasing and has total
+variation at most $V_*=4Q+2QL$. The same statement holds on Bob's side.
+No stationarity in the measurement angles is assumed.
+
+\subsection{Summing comparisons at all scales}
+Use the dyadic bisections of $[0,L]$ on each side, assigning ties to
+the right and including the last endpoint. Ignore empty cells and stop
+a branch at a singleton. For every link from a parent $P$ at depth
+$\ell$ to a nonempty child $C$ let
+\[
+  E_{PC}^\nu=\mathbb E_{i\in P,\,k\in C} R_{ik}^\nu .
+\]
+The two draws are independent, each with its own normalized marginal
+on its cell. It is the \emph{parent} that supplies the first,
+optimizing index. Let $E_\ell$ sum these quantities over both
+trees at depth $\ell$. Each parent has at most two children, and the
+oscillations of $\psi$ over the disjoint parents on one side sum to
+at most $V_*$. Hence by \eqref{regret},
+\[
+  \int E_\ell\le4LV_*2^{-\ell},\qquad
+  B_\nu=\sum_{\ell\ge0}2^{\ell/2} E_\ell^\nu,\qquad
+  \int B_\nu\le4LV_*/(1-2^{-1/2})<217 .
+\]
+These trees and their sampling probabilities are fixed before
+inspecting the generator $\nu$.
+
+\subsection{Stopping at rare labels}
+Fix one retained $\nu$. Take $e$ a unit vector along
+$m+n$, where $m=\sum p_i d_i$ and $n=\sum p'_j O d'_j$ (any unit
+vector if the sum vanishes). Define
+\[
+  \alpha_i=1-e\cdot d_i,\quad \alpha'_j=1-e\cdot O d'_j,\qquad
+  s=\sum p_i\alpha_i+\sum p'_j\alpha'_j=2-|m+n|.
+\]
+As $|m+n|\ge2m\cdot n$ for vectors in the unit ball,
+\[
+  s\le 2(1-m\cdot n)=8\sum_{ij}p_i p'_j D_{ij},
+  \qquad \int s\le8\lambda .
+\]
+This average uses independent marginals, allowed by the pointwise
+trace bound. Write $x_0=(e,0)$ on Alice's side and
+$x_0=(O^{\mathsf T}e,0)$ on Bob's side. On either side, omitting primes,
+\begin{equation}\label{distance}
+  2\alpha_i\le\|x_i-x_0\|^2=2\alpha_i+2(\sigma_i\tau_i)^2
+    \le4\alpha_i ,
+\end{equation}
+since $\sigma_i\tau_i\le U_i\le\alpha_i$ and $U_i\le1$.
+
+Set $r=.01$ and $\delta=.006$. Call a label high if $\alpha_i\ge\delta$.
+Let $A$ be the sum of $p_i\alpha_i$ over high labels on both sides,
+with primes on Bob's side. Then $0<A\le s$. Positivity uses both
+amplification and the strictly positive marginal floors. Call an index
+regular if the conditional mean of the opposite $\alpha$ given this
+index is at most $r$, using the actual joint state. At a regular label
+the vector in the payoff satisfies $|p|\ge1-r$ by taking the component
+along the reference direction. Also
+$\|B\|_{\rm F}^2\le\mathbb E[\|N_j\|_{\rm F}^2\mid i]\le3r$
+by Jensen and the normal form. Thus Lemma~\ref{lem:regular} gives
+\[
+ \|x_i-x_k\|^2\le C_R R_{ik},\qquad C_R=100,
+\]
+for a regular first index and \emph{any} second index. Every
+nonregular index has conditional mean of
+$\alpha\,\mathbf1_{\alpha\ge\delta}$ on the opposite side greater
+than $r-\delta$. Its side's total nonregular probability is therefore
+at most $A/(r-\delta)=250A$.
+
+Call a node heavy if its marginal probability exceeds $500A$.
+At least half the conditional mass of a heavy node is regular.
+If $500A\ge1$ then $1\le500s$. Otherwise both roots are heavy.
+For each heavy node $P$ let $m_P$ be the average channel over
+its regular indices with their renormalized probabilities.
+Then $\|m_{\rm root}-x_0\|^2\le8s$ by \eqref{distance}.
+For a heavy parent and a heavy child, Jensen and the curvature
+bound give
+\[
+  \|m_P-m_C\|^2\le 4 C_R E_{PC}^\nu .
+\]
+The factor four removes the two regularity conditionings using
+nonnegativity. Summing along the path to any heavy node by weighted
+Cauchy--Schwarz, using $c_*=\sum_{\ell\ge0}2^{-\ell/2}<3.42$, gives
+\[
+   \|m_P-x_0\|\le \sqrt{8s}+\sqrt{4c_* C_R B_\nu}.
+\]
+Every high label $k$ lies in a first nonheavy cell $C$ on its path,
+since its singleton has probability at most $A/\delta<500A$.
+Its parent $P=P(k)$ is heavy. By Jensen at $m_P$ with only the first
+index restricted,
+$\|x_k-m_P\|^2\le 2 C_R\,\mathbb E_{i\in P}R_{ik}$.
+Multiply by the marginal weight of $k$ and sum over all high
+labels on both sides. For each stopping cell extend the regret
+sum to all its members by nonnegativity. Its contribution is at
+most $2 C_R (500 A) E_{PC}^\nu$. Each stopping link is counted once.
+The total probability of the high labels is at most $A/\delta$.
+The triangle inequality in weighted $\ell^2$ on these labels and
+\eqref{distance} now give
+\[
+ \sqrt{2A}\le \Big(\sum_{\rm high}p_k\|x_k-x_0\|^2\Big)^{1/2}
+ \le \sqrt{A/\delta}\big(\sqrt{8s}+\sqrt{4c_* C_R B_\nu}\big)
+       +\sqrt{1000 C_R A B_\nu}.
+\]
+Divide by $\sqrt{2A}$. It follows that
+\[
+  1\le \sqrt{667s}+\sqrt{114000B_\nu}+\sqrt{50000B_\nu}
+    \le\sqrt{4000s+400000B_\nu}.
+\]
+The last step uses $667/4000+(\sqrt{114000}+\sqrt{50000})^2/400000<1$.
+Including the case $500A\ge1$, integration gives
+\[
+ \sum_\nu t_\nu\le4000(8\lambda)+400000(217)<10^8 .
+\]
+No inverse minimum marginal occurs in this estimate.
+
+\subsection{Passage to all angles}
+Drop the nonnegative prices in \eqref{priced}, enlarging its scalar
+to $z/(1-2N\epsilon)$. For fixed $N$ take $\epsilon\downarrow0$.
+The uniform mass bound and compactness give a dual at $z$ with mass
+at most $10^8$. Pad to exactly this mass with a pair of matched
+constant pure preparations ($H=0$).
+
+On a countable dense set of angles use the first $N$ labels and
+repeat the first one for unused entries. These measures live on a
+compact metrizable product $\Omega$ of channel sets. A weak limit
+along a subsequence satisfies every indexed inequality by continuity
+of the finite-coordinate integrands. It has finite mass $10^8$.
+To extend, use the set of fields in $L^2(\mu;\mathbb R^{12})$ taking
+values in the compact convex channel set almost everywhere. It is
+convex, norm closed and bounded, hence weakly compact and metrizable
+in this separable Hilbert space. For fixed opposite field, the
+integrated generator is weakly continuous affine in a field. All
+coefficients lie in $L^2$ by finite mass and boundedness.
+
+Choose an Alice field for every $a$ satisfying the inequalities
+against the original countable Bob fields. The graph is closed, with
+nonempty fibers by density and weak compactness. Make the choices
+Borel. Now choose a Bob field for each $b$ against \emph{all} chosen
+Alice fields. Again the graph is closed, even for this intersection.
+Each original Bob field still works at its angle, giving nonempty
+fibers everywhere by density. For either selection take successive
+finite covers of the compact field space by closed sets of diameter
+$\le 2^{-k}$ in a weak metric. At each stage keep the first set
+meeting the fiber jointly with all previous choices. For each
+history these tests are Borel by projection of compact sets, and
+the intersections determine a Borel limit.
+
+Weak and norm Borel sets coincide here, by separability and weak
+closedness of norm balls. Approximate each selected field with
+norm error $\le 2^{-k}$ from a fixed countable dense set of fields
+with Borel representatives, choosing the first suitable one.
+These approximants are jointly Borel. At each fixed angle the sum
+of $L^1$ distances of consecutive approximants is finite by
+Cauchy--Schwarz. Take their pointwise limit wherever it exists in
+the channel set, with a fixed channel elsewhere. This gives a
+representative for every angle, hence preserves every pairwise
+integral. There is no exchange of two simultaneous weak limits.
+
+Finally the mean overlap gain under $\mu$ normalized to probability,
+including an equiprobable choice of simultaneous spin flip, is at
+least $(\beta-z)/10^8$ on any strategy of score $\beta$. Its maximum
+over deterministic pairs of local channels is at least this mean.
+This proves Theorem~\ref{main}. \hfill$\square$

@@ -1,0 +1,205 @@
+\section{The mass inequality in terminal reconstruction is automatic}
+\label{sec:replacement}
+A conditional comparison with the identity channel supplies a
+second inequality alongside angular stationarity. Their combination
+eliminates the mass test in v6, Eq.~(9). We use the
+finite trace conclusion of v6, Theorem~16 first.
+As before, $t=2\sqrt2$, $c=\pi/4$, $D=tI-W$ and $k_e$ is the
+terminal slope.
+
+\begin{thm}\label{thm:replacement}
+Every terminal maximizing measure $\nu$ of normalized deficit one
+without a central pair has trace
+\[
+                   n<1.318<2k_e-.005.
+\]
+The same bound holds for every maximizing input in the price
+problem at any $0\le P\le\kappa$. In particular, if the chord to
+the threshold is exact, every threshold optimizer has central
+pair mass exceeding $.0038$.
+\end{thm}
+
+\begin{proof}
+Spin averaging preserves the score, total trace and prices and can
+only improve the maximizing objective. We work with this average.
+Let $k$ be the slope of a minimizing law with identity centers,
+symmetrized by v6, Section~9. Use $P=0$ in the unpriced
+case. The contact equations of v6, Section~19 give
+\[
+ \bar K=\mathbb E K_X,\qquad L=\bar K-I+kD\succeq0,\qquad
+ \langle L,\nu\rangle=0,\qquad k\ge k_e>.66153.
+\]
+The last strict bound follows from the lower endpoint and the chord
+inequality. Almost every draw maximizes the payoff minus its
+displacement cost on this fixed input with its fixed price measures.
+Indeed the expected loss plus cost realizes the infimum, by
+complementarity.
+
+In a fixed folded quadrant put $x=c-a$, $y=c-b$, with $a,b$
+the folded angles. Use $P_0=(XX+ZX)/\sqrt2$ and $R_0=(XX-ZX)/\sqrt2$ from v6, Section~16.1. On the sector $YY=\ell I$ write
+\[
+ U=W/t=\cos x\,A P_0+\sin x\,B R_0,\qquad
+ (A,B)=
+ \begin{cases}(\cos y,\sin y)&\ell=1,\\
+              (\sin y,\cos y)&\ell=-1.
+ \end{cases}
+\]
+For the column version exchange $x,y$ and, on the minus sector
+only, exchange $P_0,R_0$. These are the corresponding expressions
+after the local changes of frame in v6, Section~9. In all integrals a field
+in folded coordinates is pulled back on each quadrant.
+
+\paragraph{Conditional identity replacement.}
+Set $c_x=\cos x$, $s_x=\sin x$. On an arbitrary Borel set of
+noncentral rows replace Alice's responses by the identity. This
+does not increase displacement cost. The unpriced payoff cannot
+increase either, by optimality with the prices. In the conditional
+expectation over such a row, denoting normalized conditional trace
+pairing by $\mathbb E_x$, this gives
+\[
+  \mathbb E_x L(c,b)\le kt\,\mathbb E_x[U(a,b)-U(c,b)]
+                 = kt(1-c_x)\mathbb E_x U(a,b).
+\]
+Indeed $U(c,b)=c_x U(a,b)-s_x\partial_x U(a,b)$ and the angular
+derivative has conditional mean zero on every noncentral strip.
+All conditional assertions are up to trace-marginal null sets.
+
+On the sector in question $\bar K(c,b)$ is diagonal in $P_0$ by
+reflection at the center. Positivity of $L$ and of $\bar K$
+therefore gives
+\[
+ \frac{L(c,b)}{kt}\succeq J_x:=
+ m_+\frac{I+P_0}{2}+m_-\frac{I-P_0}{2},\qquad
+ m_-=\eta+A,\qquad \eta=.46540<1-1/(kt).
+\]
+One can take $m_+=\max(0,\eta-A)$. For the polynomial check below
+we take $m_+=\eta-A$ if $\ell=-1$ and
+$2.4142\tan(y/2)\le.596$, and zero otherwise. On this interval
+$\sin y\le .465383$, so this choice remains nonnegative.
+
+For any bounded Borel real function $\alpha_x$ and bounded Borel nonnegative
+$r_x$ of $x$ define on $x>0$
+\[
+ B_x=\alpha_x\cot x\,\partial_x U+
+           r_x\left(U-\frac{J_x}{1-c_x}\right),
+ \qquad B_x=0\quad(x=0).
+\]
+Then $\langle B_x,\nu\rangle\ge0$, with the analogous statement
+for $B_y$. These integrals exist as scalar pairings with the matrix measure. The nonnegative term
+$J_x/(1-c_x)$ is integrable by conditional replacement. For the
+derivative, use the sector expectation on each occupied block.
+Since $\langle R_0\rangle^2\le 2(1-\langle P_0\rangle)$ and
+$m_-\ge\eta$, Cauchy--Schwarz controls
+$|\langle R_0\rangle|/s_x$ by the same integral and the finite
+trace. This also justifies taking the limit from punctured strips.
+
+\paragraph{A common unital test.}
+Put $v=2.4142\tan(x/2)$, so $0\le v\le1$, and use
+$w=2.4142\tan(y/2)$ on Bob's side. Let
+\[
+ f(v)=1-\left(\frac{(1-h)^2}{1+h^2}\right)^2,\qquad
+ h=\frac{1-v}{1+.1716v}.
+\]
+Dephase each qubit with diagonal $(1,f(v),f(v))$ in main,
+secondary, last-axis order, and likewise on the other side.
+These are unital channels fixing the central responses since
+$0\le f\le1$ and $f(0)=1$. Denote their effect by $K_f$.
+Its coefficients on $(I,P_0,R_0)$ are
+\[
+ \left(\frac{1+\ell f(v) f(w)}4,\ 
+ \frac{(1+f(v))(1+\ell f(w))}{8},\ 
+ \frac{(1-f(v))(1-\ell f(w))}{8}\right).
+\]
+Take $\alpha_x,r_x$ to be the degree-five Bernstein polynomials
+in $v$ with the respective coefficient rows below divided by
+$10^5$, and use the same functions on columns.
+\[
+ \begin{pmatrix}
+ 62493&60899&14111&9579&-29132&-1541\\
+ 32793&28462&0&0&0&0
+ \end{pmatrix}.
+\]
+Off the central pair we have
+\begin{equation}\label{eq:replace-cone}
+ U+B_x+B_y\preceq
+ .708 I+\frac{41}{40}\big[K_f-I+1.957(I-U)\big].
+\end{equation}
+For reproducibility, the right side minus the left side is tested
+in \texttt{rigid/check.py}. In the coefficient order above
+the contribution of $-B_x$ is
+\[
+ \left(\frac{r_x(m_++m_-)}{2(1-c_x)},\ 
+ (\alpha_x-r_x)c_x A+\frac{r_x(m_+-m_-)}{2(1-c_x)},\ 
+ -\left(\alpha_x c_x^2/s_x+r_x s_x\right) B\right).
+\]
+The other contribution follows by the stated exchange.
+Substitute $\tan(x/2)=5000v/12071$ and the same for $y$.
+Clear the positive denominators, treating $x=0$ separately
+with $B_x=0$ and using symmetry for $y=0$. For the resulting
+triple $(H,Z,X)$ test $H\ge0$ and $H^2-Z^2-X^2\ge0$ by the
+integer Bernstein coefficients after bisection. The minus sector
+is split at $.596$ on each varying axis first. Including the
+one-variable tests, 19 leaves suffice with at most two further
+bisections. A second implementation, \texttt{rigid/independent.py},
+evaluates the displayed expressions directly over the rationals
+and recovers their Bernstein coefficients by tensor Lagrange
+interpolation. The positive clearing factor in a noncentral variable
+is
+\[
+ u^2(1+u^2)\big[(1+.1716v)^2+(1-v)^2\big]^2,
+ \qquad u=5000v/12071 .
+\]
+After clearing, degrees are at most $13$ on each axis for the
+triple and $26$ for the determinant. The second program uses
+degree $30$ with $31$ distinct positive nodes per varying
+coordinate, and verifies all $36$ polynomial tests on its own
+partition. Anticommutation gives \eqref{eq:replace-cone}.
+
+The unital test has zero price, so
+$\langle K_f-I,\nu\rangle\le-\Phi(P)\le-k_e$.
+Since $\langle I-U,\nu\rangle=1/t$, integration now gives
+\[
+ n\le\frac{1/t+(41/40)(1.957/t-k_e)}{1-.708}<1.318.
+\]
+Finally, if the chord is exact, every maximizing input at the
+threshold attains the terminal line. By the necessity argument
+of v6, Theorem~17, its central weight is
+$1-n/(2k_e)>1-1.318/1.32306>.0038$. Spin averaging preserves
+that weight.
+\end{proof}
+
+This leaves the payoff inequality $A(\nu)\le2k_e-n$ as the only
+test in v6, Eq.~(9). In particular the unavoidable
+lower bound on $A(\nu)$ from matching pure preparations is
+strictly positive. The mass argument does not bound the competing
+payoffs when the two center channels are allowed to vary.
+
+\begin{cor}\label{arm7}
+Every maximizing terminal measure has strictly positive mass $m_1$
+on pairs with exactly one central label. In fact, for
+$\eta=1-1/(t k_e)$ and $d=2k_e-n$,
+\[
+                 m_1-2d\ge\frac{\eta^2 m_1^2}{6n}>0 .
+\]
+\end{cor}
+\begin{proof}
+Contact with the terminal certificate gives conditional mean score
+at least $t-1/k_e=t\eta$ almost everywhere, since its effect is
+positive. Test the terminal optimizer by keeping the centers fixed
+and using, at every other angle $a$, the linear map and shift
+\[
+             M_a=sR\,\operatorname{diag}(\cos a,\sin a,0),
+          \qquad d_a=\sqrt{1-s^2}\,e_Y,\qquad 0\le s\le1 .
+\]
+These are channels by the two Choi tests and $|\cos a\pm\sin a|\le
+\sqrt2$. On one-center blocks their $4F-1$ is exactly $s$ times
+the score divided by $t$. Elsewhere the shift product is $1-s^2$,
+and the two-body contribution is at least $-s^2/2$ by the Frobenius
+norms and contractivity of the input correlation. Comparing with
+$F\le n-k_e$ gives
+\[
+         m_1-2d\ge s\eta m_1-\tfrac32(n-m_1)s^2.
+\]
+At $s=0$ we get $m_1\ge2d>0$. Now take $s=\eta m_1/(3n)$.
+\end{proof}
+

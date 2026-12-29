@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{12304A}
+\definecolor{sea}{HTML}{007669}
+\definecolor{muted}{HTML}{486272}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={CHSH extraction: technical audit and a tighter interval}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}CHSH \hspace{5pt}/\hspace{5pt} TECHNICAL AUDIT OF VERSION 3}
+\fancyhead[R]{\small\sffamily\color{sea}28 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Working note \enspace / \enspace External review pending}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\I}{\mathbb I}
+\newcommand{\av}{\mathbb E}
+\newcommand{\E}{\mathcal E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert_{\rm F}}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\st}{\mathsf T}
+\linespread{1.045}\raggedbottom
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Local singlet extraction from CHSH\\[3pt]
+Technical audit and a tighter interval\par}
+\vspace{3pt}
+{\sffamily\color{sea}KIRILL ROMASHOV RESEARCH PROJECT \quad / \quad SUPPLEMENT TO VERSION 3}
+\vspace{6pt}
+
+\lead{Question}
+For a bipartite state $\rho$ let $\E(\rho)$ be the largest overlap
+(supremum, squared fidelity) with a fixed maximally entangled two-qubit
+projector after two local trace-preserving quantum channels. Use one copy,
+no communication, no auxiliary entanglement and no postselection.
+With $Q=\sqrt2$, set
+\[
+ W=A_0\otimes(B_0+B_1)+A_1\otimes(B_0-B_1),\qquad
+ \beta_*=\sup\{\beta\in[2,2Q]:\inf_{\tr(\rho W)\ge\beta}\E(\rho)=1/2\}.
+\]
+The infimum ranges over the tensor product model, including the choice
+of binary measurements. We use the notation and analytical reductions of
+\emph{Rotations and joint blocks in local singlet extraction from CHSH}
+(R, the file \file{CHSH-Rotations-v3.pdf}).
+
+\lead{Result conditional on the analytical proofs and finite checks}
+\[
+ \boxed{\quad 2.07257562921671 < \beta_* < 2.07267090751767 .\quad}
+\]
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Construction & Strict lower bound & Strict upper bound\\
+\midrule
+R, reproduced & 2.07257437957314 & 2.07267147868470\\
+R with the unused $n=.021$ table & 2.07257482054814 & ---\\
+New parameters and estimates & 2.07257562921671 & 2.07267090751767\\
+\bottomrule
+\end{tabular}
+\end{center}
+The interval has width below $0.000095278301$, about $1.88\%$ smaller
+than the bracket in R. The unrestricted threshold is still unknown.
+The three general lower witnesses in the table have local dimension 14. The new upper bound
+uses exactly the same 28 pairs of channels as R with a smaller slope.
+
+\lead{Audit scope}
+I compared the three standalone PDFs with their archived copies,
+replayed the mathematical checks and examined the reductions. New
+implementations use polynomial bounds on the lower side and a direct
+matrix positivity test on the upper side. These implementations share
+the underlying channel construction and mathematical conventions with R.
+The sector calculation reuses the table from the earlier project note
+\emph{Joint intermediate blocks and the CHSH extraction threshold} (J).
+It is a dependent check. The program logs certify finite arithmetic only.
+No formal proof, external review, or finding of priority is claimed.
+
+\lead{How to read this note}
+Pages 2--4 specify the lower witness and changes to R.
+Page 5 gives the independent matrix test. Page 6 records consequences,
+limitations and the remaining review questions. It is intended to be
+read alongside R and its two companion papers.
+
+\newpage
+\section*{1 \quad The lower witness and the original reduction}
+Use Pauli axes $e_0,e_1,e_y$ in the order $X,Z,Y$. Set $R_0=1/Q$,
+$c=1-R_0$, $h_{jk}=(-1)^{jk}$ and
+$Oe_j=R_0\sum_k h_{jk}e_k$, $Oe_y=e_y$. The target $T$ has zero
+marginals in Bloch coordinates and correlation matrix $O$.
+A scalar flag $(i,\epsilon)$ answers input $k$ by $\epsilon h_{ik}$.
+Each side has four flags, a central qubit of angle $\pi/4$ and two
+pairs of qubits $(i,j)$, $i=1,2$ and $j=0,1$, of angle $a_i$ or
+$\pi/2-a_i$. The two observables at angle $a$ are $\cos a\,X\pm\sin a\,Z$.
+
+Divide the following integers by $10^{12}$ in the given order.
+\[
+\begin{array}{rrrr}
+p&b&m_1&m_2\\
+638254734560&91613056734&40219370597&33740293746\\[3pt]
+r_1&r_2&\tan(w_1/2)&\tan(w_2/2)\\
+89722993937&100270991858&92539019989&195148693923\\[3pt]
+\tan(a_1/2)&\tan(a_2/2)&n_1&n_2\\
+116468081142&220602494315&21661756141&0
+\end{array}
+\]
+Let $M=m_1+m_2$, $E=\sum m_i r_i$, $g=m_1n_1$, $q=1-p-E-M-g$.
+Draw the binary indices and signs uniformly, use both orders for
+unlike types, and divide all weights by $1+b$. With $\bar j=1-j$,
+the state is the following block-diagonal mixture.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Weight & Conditional input\\
+\midrule
+$b$ & $T$ on both central qubits\\
+$p$ & Flags $(k,\epsilon),(j,\epsilon h_{kj})$\\
+$q$ & Flag $(k,\epsilon)$ and central Bloch vector $\epsilon Oe_k$\\
+$m_i$ & Flag $(k,\epsilon)$ and qubit $(i,j)$ with vector\\
+& $\epsilon(h_{kj}\cos w_i\,e_j+h_{k\bar j}\sin w_i\,e_{\bar j})$\\
+$m_ir_i$ & $T$ on a center and qubit $(i,j)$\\
+$g$ & Qubits $(1,j),(1,k)$ with zero Bloch vectors and correlations\\
+& $h_{jk}e_j e_k^\st-h_{\bar j\bar k}e_{\bar j}e_{\bar k}^\st-e_y e_y^\st$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last correlation matrix has determinant $-1$ and is orthogonal.
+Its CHSH score is $2\cos(2a_1)$. The total score equals
+\[
+ \frac2{1+b}\left[Qb+p+q+\sum_i m_i
+ \big(\cos(a_i-w_i)+r_i(\cos a_i+\sin a_i)+n_i\cos(2a_i)\big)\right].
+\]
+Its value lies strictly between $2.0725756292167186216625$ and
+$2.0725756292167186216626$. The normalized weight of the last row is
+$g/(1+b)\simeq0.00079810533$. In particular $n_1$ specifies the joint weight relative to $m_1$ before normalization.
+
+\newpage
+\section*{2 \quad A tighter estimate for the two large orders}
+We give the changes to Section 2 of R. Work throughout with the excess
+$(1+b)(4F-2)$, averaging over both orders. In order A the flags are
+Bob's and the center and intermediate channels Alice's. Reverse for B.
+Write $x$ for the root mean square flag contrast, $G(x)=\sqrt{1-x^2}$,
+$M_A,M_B$ for central linear parts and $U=u^2=1-|d_c|$ for the central
+translation $d_c$. Use $x_0=.5$, $u_0=.925$, $d=.34$. The small-order
+and mixed-order proofs of R are unchanged. Suppose both $x>x_0$ and
+$u>u_0$. With $\Delta$ denoting a difference between orders, the
+subtractions in (J1) of R are
+\[
+ \tfrac p2\big(R_0(\Delta x)^2+(\Delta G)^2\big)
+       +\tfrac b2\norm{M_A-OM_B O}^2 .
+\]
+Keep also $\frac b2(\delta_A+\delta_B)$ with
+$\delta_P=2U_P+U_P^2-\norm{M_P}^2\ge0$. This is precisely the unused
+slack in the central pairing bound. Indeed the squared Frobenius
+norm of an extreme qubit channel is $\sigma^2+\tau^2+\sigma^2\tau^2$
+with $\sigma^2+\tau^2\le2U$ and $\sigma\tau\le U$.
+
+\lead{Separate error factors}
+In the notation of R let $s_0,t_0,H$ come from the linearly interpolated
+table \file{choice4142.json}, $y_0=s_0t_0$ in the first row. Split the
+difference between actual columns into the difference of the errors
+and the difference of the references $PD_0$, exactly as in R.
+Use Young's inequality with $\epsilon_T=.20$ on the transverse
+columns and $\epsilon_Y=.035$ on the $Y$ columns. In (J2) use
+\[
+ w'=4n_i t_0\max\{(1+\epsilon_T)R_0,(1+\epsilon_Y)s_0\}.
+\]
+The expansion of the center pairing gives coefficients $w'/(2t_0)$ and $w'/(2s_0t_0)$, respectively. They dominate the errors by construction. In detail the
+two needed terms are the side and label mean of
+\[
+ 2n_i\big((1+\epsilon_T)R_0|E_{j,\bar j}|^2+
+             (1+\epsilon_Y)|E_{j,y}|^2\big),\qquad
+ E_{j,l}=(N_j-PD_0)e_l .
+\]
+Here $P=OM_{\rm opposite}O$, $D_0=\operatorname{diag}(s_0,t_0,s_0t_0)$
+in local order and $N_j$ is the actual intermediate linear part.
+All other column and matrix tests in (J2) are unchanged.
+
+\lead{Reference vectors}
+For unit-ball vectors $v,w$ and $a,b'\in[0,1]$ one has
+\[
+ |av-b'w|^2\le (a-b')^2+|v-w|^2
+       +\tfrac14\big(1-|v|^2+1-|w|^2\big).
+\]
+In fact the exact expansion has $ab'|v-w|^2$ in place of the second
+term and a remainder $(a-b')[b'(1-|w|^2)-a(1-|v|^2)]$.
+For $a\ge b'$ use $b'(a-b')\le1/4$. The opposite case is symmetric.
+Use this inequality column by column on the two comparison matrices
+$M_A,OM_B O$. The transverse array takes a mean over two plane columns,
+whereas the $Y$ term uses one column. The sign of the principal-axis term in the joint row is positive,
+while the transverse and $Y$ pairings have negative signs. Their
+difference squares have coefficients $R_0/2$ and $1/2$, respectively,
+before the first Young split. The unchanged signed-square term is
+$-cs^2-(1+R_0)t^2$ after discarding nonpositive column deficits.
+
+\newpage
+\section*{3 \quad Paying for the references and checking the scalar bound}
+Write $a_T=1+1/\epsilon_T$, $a_Y=1+1/\epsilon_Y$,
+$C_M=g\max\{R_0a_T/2,a_Y\}$ and $D_P=3-\norm{M_P}^2$.
+The remaining reference cost, already multiplied by the row weight,
+is bounded by
+\[
+ \tfrac g2\big(R_0a_T(\Delta t_0)^2+a_Y(\Delta y_0)^2\big)
+ +\tfrac{C_M}2\left(\norm{M_A-OM_B O}^2+(D_A+D_B)/4\right).
+\]
+The table makes $s_0=t_0=1$ for $x\ge\chi=.91$ in row one.
+The squared Lipschitz constants of $t_0,y_0$ relative to $G$ are
+bounded by $16,25$. These tests use $(1-x^2)/x^2$ at the left endpoint
+times the squared maximal derivative on each cell. Clip each $x$ to
+$\tilde x=\min(x,\chi)$. Both absolute differences in the flag
+subtraction can only decrease. Since
+$|d\tilde x/dG|\ge G(\chi)/\chi$ along the clipped interval,
+the first term is covered if
+\[
+ p\big(1+R_0(1-\chi^2)/\chi^2\big)>g(16R_0a_T+25a_Y).
+\]
+The margin is above $0.0287$. For the second term,
+$D_P=(1-U_P)(3+U_P)+\delta_P$. The central subtractions pay for the
+matrix difference and the two $\delta_P$ terms since $b>C_M$.
+It remains to pay $C_M$ times the mean of $1-U_P$. The derivative
+of the scalar center expression with respect to $U$ is at least
+$4bu_0^2-E-qG(x_0)>C_M$. Thus setting $U=1$ pays for this remainder.
+The derivative margin before this payment exceeds $0.0641$ and
+$C_M<0.0258$.
+
+\lead{Finite verification}
+The functions $x,s_0,t_0,H$ are affine on each segment.
+In the scalar test of R,
+$K_i=\max\{(1-x^2)/H_i,D_i x+2r_i-2(1+R_0)n_i\}$ with
+$D_i=\sin(w_i)/Q$. Its coefficient in the base term is nonnegative.
+Test all four branch combinations after multiplication by the positive
+$H_1H_2$. Elevate numerator and denominator to the same Bernstein
+degree. The ratio is a convex combination of the coefficient ratios,
+with weights proportional to the positive denominator coefficients
+times the basis. Add the upper interval bound on the two quadratic
+corrections over the whole cell. The checker uses outward rounding
+on the $10^{-36}$ lattice and bisects inconclusive cells.
+
+For clarity, the two corrections are handled without cancelling any
+signed gradient products. For each of the two matrices of R, use
+lower bounds $a,d'$ for its diagonals and an upper bound $b'$ for
+the off-diagonal magnitude. Require $a,d'>0$ and $ad'>b'^2$.
+Writing $u,v$ for upper bounds on the absolute gradient entries at
+the reference pair, completing squares on absolute deviations gives
+the safe correction
+\[
+      (d'u^2+2b'uv+av^2)/(2(ad'-b'^2)).
+\]
+Take the larger correction in each row before summing the weighted
+terms. All 346 cells pass, with a final upper bound below $-4.46\cdot10^{-12}$
+and both matrix determinants above $0.00786$. A directed-decimal
+implementation using derivatives instead passes on 434 cells.
+As in R, constant preparation attains overlap $1/2$.
+The unused $n=.021$ data in R already pass the original argument
+with just the squared Lipschitz constants revised from $(17,28)$ to
+$(16,26)$. The latter table and the new table have different parameters.
+
+\newpage
+\section*{4 \quad Upper bound by testing matrix coefficients}
+Keep all eight channel families, probabilities and random signs of
+Section 3 of R. Replace the slope by $k=661589/10^6$.
+The target can be written as $4T=\I+YY+(XX+XZ+ZX-ZZ)/Q$. Let
+$\bar K$ be the averaged pullback of $T$.
+It suffices to show
+\[
+ 4(\bar K-\I+k(2Q\I-W))\succeq0.
+\]
+At least one fixed product channel attains the mean or better.
+The channel choices in each product depend only on their own local label.
+
+\lead{Signs and rotations}
+With reflection bits $j,l$ and independent uniform bits $r,d$,
+the two effective sine signs multiply to
+$(-1)^{rj+dl+rd+jl}=(-1)^{(j+d)(l+r)}$ in the small-angle frame.
+The common sign eliminates terms with one sine. If $C_A,C_B$ are the
+means of the two cosine parameters for each channel and
+$4J=s_0^A(s_0^B+s_1^B)+s_1^A(s_0^B-s_1^B)$, the rotating family
+contributes $C_A C_B-J/Q$ to the $YY$ coefficient of $4\bar K$
+and $-C_A C_B/Q+J$ to the $ZZ$ coefficient. These two signs are
+essential. All four reflected quadrants are covered by the shared
+frame identity, without communicating a reflection bit.
+
+\lead{Independent calculation}
+Starting from the eight sample rows, \file{upper\_direct.py} solves
+for the slopes of the natural cubic interpolants and rebuilds the
+rounded polynomials by Newton differences. It verifies all 336 channel
+conditions. On a $YY=\ell\I$ sector use $ZZ=-\ell XX$ and $XZ=\ell ZX$.
+Clear the two positive half-angle denominators. The resulting operator
+is $H\I+Z_0XX+X_0ZX$ with entries of bidegree at most $(15,15)$.
+Test its Bernstein coefficient matrices directly in $\mathbb Z[\sqrt2]$
+after clearing rational denominators.
+In particular, on each interval $p=1000\tan(a/2)/(Q-1)$ is affine
+in its local coordinate. The half-angle denominator is
+$10^6+(Q-1)^2p^2$. Multiplying every local channel entry of degree
+at most 13 by this quadratic gives degree at most 15.
+The direct test takes outer products of these univariate coefficient
+arrays and bisects alternating axes where necessary. The positive cone is characterized
+by $H\ge0$ and $H^2\ge Z_0^2+X_0^2$. Positive binomial factors are
+included in each stored matrix coefficient.
+
+One exceptional leaf uses the following rule. For the coefficients
+at indices $(13,15),(14,14),(15,13)$ write $A,B,C$. Verify
+$A,C,2A+B,2C+B\succeq0$. The associated terms reduce, up to a common
+nonnegative factor, to $Au^2+Buv+Cv^2$ for $u,v\ge0$. If $u\ge v$,
+this is $A(u-v)^2+(2A+B)v(u-v)+(A+B+C)v^2$, which is positive
+semidefinite. Interchange $A,C$ otherwise. This handles the common
+zero at the ideal corner.
+
+All 156 signed patch pairs pass on 4,775 rectangles, depth at most
+14. A second calculation using the determinant polynomial in the
+original checker passes with 405 and 294 leaves for the respective
+signs, including its scalar checks. Thus
+\[
+ \beta_*\le 2Q-500000/661589 < 2.07267090751767.
+\]
+
+\lead{Uniform consequence}
+Let $L=2.07257562921671$, $z=2Q-\beta$, and $\mathcal F(\beta)$
+denote the infimum on page 1. For every $2\le\beta\le2Q$,
+\[
+ \max\{1/2,1-kz\}\le\mathcal F(\beta)\le
+ \max\{1/2,1-z/[2(2Q-L)]\}.
+\]
+The left inequality follows from the operator test and constant
+preparation. For the right inequality use the witness up to $L$,
+then mix it with the ideal strategy using a shared classical label
+and ideal weight $(\beta-L)/(2Q-L)$. The score is at least $\beta$
+and overlap is bounded by the weighted optima on the two labels.
+The largest vertical gap occurs at $z=1/(2k)$ and is
+$1/2-1/[4k(2Q-L)]<0.000063028$.
+
+\newpage
+\section*{5 \quad Findings for the three source documents}
+\lead{Rotations and joint blocks}
+Both original numerical endpoints survived the audit. On the lower
+side I checked the state normalization, the two order assignments,
+the factors of $1/2$ in (J1), and the column deficits in (J2).
+The original small-order bounds and positive matrix tests passed.
+A separate Bernstein implementation gives 343 cells for the original
+$n=.02$ witness and 344 for $n=.021$ using the two revised constants.
+For the new witness, a supplementary search with four Kraus operators
+per qubit block, 64 random starts, two controls and 1,250 sweeps
+found no excess beyond numerical roundoff. This search is only a
+diagnostic.
+
+For the single-angle class the root enclosure, two contacts, corner
+and interior tests and remaining Bernstein tests replayed successfully.
+The value $2.07255182353178184965\ldots$ is specific to one common
+angle up to reflection with zero joint intermediate weight.
+I also solved the four contact equations in a separate high-precision
+calculation and checked both contacts and the score identity.
+The common-angle hypothesis is used in choosing the flag distribution.
+The algebraic hierarchy in R gives a convergent sequence. Its existence
+does not establish algebraicity of the unrestricted limit.
+
+\lead{Sector constraint}
+The archived table matches the table in J. Rebuilding the integer
+test gave zero failures for each test over all 71,994,000 pairs.
+Using its inequality with $B<2.072561100143$ and the new witness
+improves the necessary conditions. If $\E=1/2$ and
+$\beta\ge2.07257562921671$, then
+\[
+ \langle JP_-\rangle>0.00035094,\quad
+ \langle f(a)f(b)P_-\rangle>0.00011176,\quad
+ {\Pr}_{\rho}(0<|W|<2)>0.00035094 .
+\]
+Here $J$ indicates two intermediate labels, $P_-=(\I-YY)/2$,
+$f(a)=|\sin(4a)|$ and the spectral statement uses reflections.
+These bounds follow by dividing the score gap by $0.0414$ or $0.13$.
+The gap to the class excluding joint intermediate blocks exceeds
+$0.00001453075671$ by J's upper bound $2.07256109846$.
+
+\lead{One-way communication}
+I checked the angle interpolation, determinant argument for each
+instrument outcome and compactness argument for the finite alphabet.
+The claimed gain above $0.50075813706$ at score $2.01$ with one bit
+passes the rational window calculation. The communication theorem
+addresses a separate extraction model. The exact alphabet size
+$\lceil d/2\rceil$ concerns a dimension bound on the sender. These
+analytical statements were read and checked, without a separate
+formalization.
+
+\lead{Packaging and limitations}
+The main PDF inside \file{edge/build} is named \file{CHSH-Joint.pdf}.
+The other paper in \file{edge/parallel} has the same basename.
+An older \file{edge/plus/grow4\_check.log} ends with a failed test.
+The current checker and the direct calculation pass. Preserve the old
+log as exploration history and identify current outputs unambiguously.
+This note was prepared using OpenAI ChatGPT. The two main proofs still
+require an external reader, particularly the new reference-cost estimate.
+\end{document}

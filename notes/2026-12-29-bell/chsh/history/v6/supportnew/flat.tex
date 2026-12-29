@@ -1,0 +1,193 @@
+\section{A flat direction forced by infinite support}
+\label{sec:flat}
+We give a necessary alternative when one angle marginal is
+finite. This strengthens the quadrature method of Section~7 by
+allowing singular and switching best responses. The metric in
+the result is specified below. At unitary channels it matters.
+
+Use the notation $f_b,F,w_b,\rho_i(b),\eta$ of Section~7 for
+an optimizing measure with a finite Alice list of length $m$.
+Let $\mathcal M$ be the product of $m$ complex Stiefel manifolds
+of isometries $V_i:\mathbb C^2\to\mathbb C^2\otimes\mathbb C^2$.
+A point $V$ implements Alice channels by discarding the second
+factor, and we use $f_b(V),F(V)$ for the pullbacks.
+Let $G=U(2)\times U(2)^m$ act by
+$V_i\mapsto (R\otimes R_i)V_i$, and use the real Euclidean
+metric of the matrix entries. Both functions are invariant,
+since a common output rotation transfers to Bob and the
+environment rotations cancel. Set
+\[
+ \mathcal K'=\{V\in\mathcal M:\max_i(1-|d_i|)\ge 1/266\}.
+\]
+These tests suffice by the one-sided argument of Section~7,
+since all normal forms have Choi rank at most two.
+All of $\mathcal M$, including its part outside $\mathcal K'$,
+satisfies $F\le0$ for the original law.
+
+\begin{thm}\label{flat}
+If there is no optimum with both angle lists finite, then for
+\emph{every} optimum with a finite Alice list there is a
+$V_*\in\mathcal K'$ with $F(V_*)=0$ and a unit tangent vector
+$v\perp T_{V_*}(GV_*)$ such that
+\[
+              \liminf_{t\downarrow0}
+              \frac{-F(\Phi(tv))}{t^2}=0 .
+\]
+Here $\Phi$ is any smooth local chart from the tangent space
+with $\Phi(0)=V_*$ and differential the identity. The same
+conclusion holds with the two parties exchanged.
+\end{thm}
+
+In particular strictly positive lower limits for all the indicated
+directions suffice for exact finite support. There is no hypothesis
+on the number of contacts, differentiability of the conditional
+maxima, finiteness of the dual, or regularity of the angle marginal.
+This is a necessary alternative, not a proof that there is a finite
+first marginal or that the flat direction cannot occur.
+
+\subsection{Local estimates at a contact}
+Choose a smooth semialgebraic chart $\Phi$, for instance by local
+orthogonal projection to the tangent space and inversion.
+Write $u_b(h)=f_b(\Phi(h))$ and $U(h)=F(\Phi(h))$.
+On a small ball each function
+$u_b(h)+C|h|^2$ is convex with the \emph{same} constant $C>0$.
+Indeed for fixed Bob channel the objective is smooth with uniformly
+bounded second derivatives by compactness, and the pointwise maximum
+preserves convexity. The functions are uniformly Lipschitz there.
+At a contact $U(0)=0$ and $U\le0$.
+For each coordinate the sum of the two opposite one-sided derivatives
+of $u_b$ at zero is nonnegative by convexity after the correction.
+Both integrals of derivatives are nonpositive by dominated convergence
+and maximality of $U$. Hence for almost every $b$ each sum vanishes
+and the corrected convex function has a singleton subdifferential.
+This proves differentiability at zero and
+$\int \nabla u_b(0)\,d\eta=0$. The gradients are bounded and measurable
+by difference quotients. Thus
+\[
+ r_b(h)=u_b(h)-u_b(0)-\nabla u_b(0)\cdot h+C|h|^2
+ \quad\text{is convex and nonnegative},\qquad
+ 0\le\int r_b(h)\,d\eta\le C|h|^2 .
+ \tag{A}
+\]
+
+On the closed unit ball of directions $d$ consider
+$Q_b(t,d)=r_b(td)/t^2$ for $t>0$ small.
+For almost every $b$ this function extends continuously to
+$t=0$, jointly with $d$. To see this let $n=\dim\mathcal M$.
+At the $2n$ points $\pm 2\sqrt n\, e_j$ the limits as $t\downarrow0$
+exist in $[0,\infty]$ by one-variable semialgebraicity.
+Indeed the maximization over Bob's compact Choi set has a
+semialgebraic graph for each fixed conditional state.
+By Fatou's lemma and (A) the finitely many limits are finite
+almost surely. Convexity in $d$ bounds all $Q_b(t,d)$ on the ball
+of radius two by the maximum at those vertices, hence uniformly
+in sufficiently small $t$ for each such $b$. Nonnegativity and
+the elementary secant bounds give a common Lipschitz constant in
+$d$ on the unit ball for these $t$, possibly depending on $b$.
+The pointwise limits on that ball exist by semialgebraicity.
+A finite net now gives uniform convergence and continuity at zero.
+Choose a fixed small radius $t_0$ within the chart. Thus $Q_b$ is a
+measurable random element of $C([0,t_0]\times\overline B_1)$.
+Measurability follows from evaluations on a countable dense set.
+Its mean at any individual parameter is at most $C$ by (A)
+and Fatou. No integrable bound on its supremum is being assumed.
+
+The \emph{mean} functions $U(td)/t^2$ are uniformly Lipschitz in
+$d$ on the unit ball for all sufficiently small $t$. Indeed the
+averaged corrected functions are convex, bounded between $0$ and
+$4C$ on the ball of radius two, and we subtract $C|d|^2$.
+The same reasoning works on any fixed bounded ball of directions.
+This also shows that a flat direction is independent of the chosen
+smooth chart, since the corresponding directions differ by $O(t)$.
+
+\subsection{Positive quadrature with one-sided error}
+Suppose the theorem's conclusion fails for this optimizer.
+Every contact orbit is then isolated from other contact orbits,
+and near it on $\mathcal K'$ there is a quadratic upper bound
+$F(V)\le-\kappa\,\dist(V,GV_*)^2$ with some $\kappa>0$.
+Otherwise take a sequence approaching the orbit from outside it
+with quotient tending to zero. By invariance rotate a closest point
+to $V_*$. The normalized displacement has a subsequence converging
+to a unit tangent vector perpendicular to the orbit by first-order
+distance minimization. In chart coordinates the same limit holds
+because the differential is the identity. The uniform Lipschitz
+bound for the mean at the displacement scale gives the asserted
+flat direction, a contradiction. Compactness of the contact set
+now gives finitely many orbits. After decreasing $\kappa$ one
+has $U(h)\le-\kappa |h|^2$ whenever the point in $\mathcal K'$
+is sufficiently close and aligned to its nearest representative.
+
+Use (A) at each of these finitely many representatives. Denote by
+$H_b$ the finite vector consisting of $w_b$, all $u_b(0)$ and
+all first derivatives there. Fix $\varepsilon>0$. There exists
+a finite probability quadrature $\eta'$ preserving $\int H_b$
+exactly and satisfying simultaneously at all representatives
+and all parameters
+\[
+            \int Q_b(t,d)\,d\eta'
+               \le \int Q_b(t,d)\,d\eta+\varepsilon .
+ \tag{B}
+\]
+One may also preserve to prescribed absolute accuracy finitely
+many further bounded test integrals, by including them in $H_b$.
+
+Here are details ensuring that exceptional sets of small probability
+cause no problem. Restrict to a full-measure set on which all the
+continuity conclusions hold and the vector $H_b$ lies in the affine
+hull of its essential range. Its barycenter $h_0$ lies in the
+relative interior of the convex hull of these values. Otherwise a
+proper supporting hyperplane would carry the entire distribution
+almost surely. The relative interior of the closure of a convex
+set lies in the set, by approximation of simplex vertices. Thus
+finitely many fixed admissible points have moment convex hull
+containing a relative neighborhood of $h_0$. Their $Q_b$ are
+bounded on the compact parameter sets.
+
+For arbitrarily small $\delta>0$ restrict the original probability
+to a set of mass at least $1-\delta$ on which all families of
+$Q_b$ are uniformly bounded and equicontinuous, then normalize.
+Such a set exists by tightness of a probability law on the finite
+product of separable Banach spaces of continuous functions.
+The restricted mean of each $Q_b$ is at most the original mean
+plus $C\delta/(1-\delta)$ by nonnegativity. The restricted mean
+of the bounded $H_b$ differs from $h_0$ by $O(\delta)$.
+Mix in a law on the fixed points with weight $\sqrt\delta$
+to restore the exact moment $h_0$. This is possible since the
+required moment for the fixed points differs from $h_0$ by
+$O(\sqrt\delta)$ in its affine hull. The additional upper error
+in $Q_b$ tends uniformly to zero. On the union of the good set
+and these finitely many points, equicontinuity now permits replacing
+each parameter set by a sufficiently fine finite net. Match $H_b$
+and all net evaluations exactly by finite positive quadrature,
+using the finite-dimensional barycenter argument of Section~6.
+This proves (B).
+
+Take $\varepsilon<\kappa$. Matching the values and gradients
+and using (B) shows that the new mean at $\Phi(h)$ is at most
+$U(h)+\varepsilon |h|^2$. Thus it is nonpositive near all
+contact orbits after alignment. On the compact remainder of
+$\mathcal K'$ the original negative margin is uniform.
+Include a sufficiently fine finite net of values $f_b(V)$ there
+in $H_b$, using uniform continuity with respect to $V$ independent
+of the conditional state. The same procedure works with just this
+net if there are no contacts. Hence all tests pass for the finite
+law. Using the corresponding conditional states and merging any
+coincident angles preserves the score, because $w_b$ was matched.
+This proves Theorem~\ref{flat}.
+
+\paragraph{Metric caveat.}
+For Choi rank two, dilation distance modulo the environment
+unitary and Bloch distance are locally equivalent. Indeed if
+$J=AA^\dagger$ is the Choi factorization with two columns, at a
+fixed rank-two point choose two rows forming an invertible block.
+Fix this block to be the positive square root of the corresponding
+principal minor of $J$ by a right unitary. All other rows are
+then recovered smoothly from their mixed entries with these two.
+The channel map itself is smooth in the dilation.
+At rank one there is no such assertion. For instance appending
+an orthogonal Kraus component of amplitude $t$ to a unitary
+channel, rescaling the original Kraus operator by
+$\sqrt{1-t^2}$, can change its Choi matrix by order $t^2$.
+Hence the criterion with a quadratic gap in the dilation metric
+and Section~7 with its smoothness hypothesis are complementary
+at singular channels.

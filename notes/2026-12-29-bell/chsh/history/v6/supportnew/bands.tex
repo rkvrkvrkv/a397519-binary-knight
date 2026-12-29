@@ -1,0 +1,182 @@
+\section{Three necessary angle bands on each side}
+\label{sec:bands}
+Every maximizing measure must spread its mass over at least
+three distinct angles on \emph{each} side. In fact this holds
+at scores strictly below our lower endpoint. For Alice write
+$\alpha$ for the true angle,
+$a=\min(\alpha,\pi/2-\alpha)$,
+$x=\tan(a/2)/(\sqrt2-1)$ and $j$ for its reflection bit.
+Use $\beta_{\rm ang},b,y,l$ on Bob's side. A center tie can
+be assigned either bit. Probabilities below use the trace law.
+
+\begin{thm}\label{bands}
+For every feasible measure with score at least $z_0=2.0726$,
+each marginal satisfies
+\[
+ \Pr(j=0,\ x<3/5)\ge\frac{23}{298},\qquad
+ \Pr(j=1,\ x<3/5)\ge\frac{23}{298},\qquad
+ \Pr(x\ge3/5)\ge\frac{3}{79}
+\]
+in Alice notation. Moreover for \emph{each} $(i,h)\in\{0,1\}^2$,
+\[
+ \Pr(j=i,l=h,\ x<1,y<1)\ge\frac7{195},\qquad
+ \Pr(j=i,l=h,\ x<13/16,y<13/16)\ge\frac1{221}.
+\]
+\end{thm}
+In particular two labels on either side do not suffice, even
+with unrestricted opposite labels. In the reflection block model
+each local Hilbert space achieving such a feasible score must have
+dimension at least four. Each outer band costs at least one
+dimension and the central band contains only noncommuting blocks.
+
+\subsection{Operator tests}
+We use explicit channels on the two sides. If
+\[
+ R=4H+4k(z_0 I-W)
+   \succeq
+ \begin{cases}g I&\text{off }E,\\-d I&\text{on }E,\end{cases}
+\]
+then integration gives $\Pr(E)\ge g/(g+d)$ because the mean
+of $R$ is nonpositive. It suffices to test one outer band and
+one choice of reflection bits for each corner statement.
+Reflecting one angle exchanges its $X,Z$ axes and flips the
+sign of the opposite $Z$ axis in $W$, a change implemented by
+local input unitaries after adjusting the $Y$ signs. Exchanging
+parties also preserves the problem.
+
+In the local axis order $(e_j,e_{1-j},e_y)$ use a unital
+dephasing $\operatorname{diag}(1,A,A)$ followed by a rotation
+of the first two coordinates through $r$ (first axis toward
+second). Bob uses $(B,t)$ analogously.
+Set
+\[
+ \gamma=\pi/4-(-1)^l r-(-1)^j t,\qquad C=\cos\gamma,\quad S=\sin\gamma .
+\]
+For each $\ell=\pm1$ the two-dimensional residual has smaller
+eigenvalue $h-\sqrt{p^2+q^2}$, where
+\begin{align*}
+ h&=4kz_0-1+\ell AB,\\
+ p&=C(1+\ell AB)-8k\cos(a-\ell b),\\
+ q&=S(A+\ell B)-8k\sin(a+\ell b).
+\end{align*}
+To check signs, write $\chi=(-1)^{jl}$ and use Alice axes
+$(e_j,(-1)^l e_{1-j},(-1)^{j+l}e_y)$ and Bob axes
+$(\chi e_l,\chi(-1)^j e_{1-l},(-1)^{j+l}e_y)$.
+They restore the folded CHSH and Bell matrices. The two rotations
+acquire the displayed signs. Restricting to $YY=\ell I$ gives
+$ZZ=-\ell XX$ and $XZ=\ell ZX$, proving the formulas.
+
+\paragraph{Outer band.}
+Take $E=\{j=1,x<3/5\}$ and $k=.65$. Use
+$r=0$, $\tan(t/2)=.11(1-y)$,
+$B=2y-y^2$, $A=2x-x^2$ except that $A=1$ for
+$j=1,x\ge3/5$. The bounds hold with $g=.023,d=.275$.
+
+\paragraph{Corner boxes.}
+For $E=\{j=l=1,\ x<L,\ y<L\}$ use
+$A=x+D_jx(1-x)$ and $\tan(r/2)=T_j(1-x)$,
+with the same formulas on Bob replacing $x,j$ by $y,l$.
+The exact tests are
+\[
+\begin{array}{c|c|cc|cc|cc}
+ L&k&D_0&D_1&T_0&T_1&g&d\\ \hline
+ 1&.62&.93&1&.07&.23&.035&.94\\
+ 13/16&.618&.90&1&.049&.155&.003&.66
+\end{array}
+\]
+All these dephasings are channels since their multipliers lie
+in $[0,1]$. For $j=l=1$ the test off $E$ includes $x=L$ or
+$y=L$, including the entire relevant boundary for $L=1$.
+
+\paragraph{Central band.}
+Use $E=\{x\ge3/5\}$ and $k=.786$.
+Here average a common sign on both translations as in Section~1,
+so only the constant and two-body terms survive. Take an affine channel in the local frame with diagonal
+$(R_1,R_2,R_1R_2)$ and translation $D e_y$, where
+\[
+ R_1=\frac{1-u^2}{1+u^2},\qquad R_2=\frac{1-v^2}{1+v^2},
+ \qquad D=\frac{4uv}{(1+u^2)(1+v^2)}.
+\]
+The equality $D^2=(1-R_1^2)(1-R_2^2)$ gives two positive
+Choi blocks by the normal form calculation. Use $u=U(x)$
+and $v=1-x V(x)$ on Alice outside $E$, and $u=v=0$ on $E$.
+Bob uses his own $U,V$ at $y$ everywhere.
+The coefficients in ascending powers are
+\[
+ \begin{array}{c|rrr}
+ U_A&.295&.012&-.835\\
+ V_A&2.367&-2.2&1.718\\
+ U_B&.276&-.053&-.223\\
+ V_B&1.988&-1.35&.362
+ \end{array}
+\]
+Writing Bob's parameters with primes, the two-sector formulas
+in this case are
+\begin{align*}
+ h&=4kz_0-1+DD'+\ell R_1R_2R'_1R'_2,\\
+ p&=(R_1R'_1+\ell R_2R'_2)/\sqrt2-8k\cos(a-\ell b),\\
+ q&=(R_2R'_1+\ell R_1R'_2)/\sqrt2-8k\sin(a+\ell b).
+\end{align*}
+The bounds hold with $g=.015,d=.38$. This gives the remaining
+claim.
+
+\paragraph{Exact checks.}
+Run \texttt{supportnew/corners.py} and
+\texttt{supportnew/bands.py} with assertions enabled.
+The scripts use the polynomial helpers of \texttt{upper/positive.py}.
+They substitute the displayed rational formulas and
+$\tan(a/2)=(\sqrt2-1)x$, clearing the positive denominators
+separately on each axis. All resulting degrees are at most
+15 on each axis. For the relevant gap $r_0=g$ or $-d$ they
+test the cone $h-r_0\ge\sqrt{p^2+q^2}$ on every matrix Bernstein
+coefficient, with positive binomial scalings. Subdivision is by
+bisection. All signs are exact in $\mathbb Z[\sqrt2]$ after
+integer scaling. No exceptional corner rule is used.
+The three tests in \texttt{corners.py} have respectively 28,
+29 and 30 rectangular leaves, and \texttt{bands.py} has 34.
+The computations and the nonpositive mean of $R$ prove
+Theorem~\ref{bands}.
+
+\subsection{An outer noncommuting block and a dimension obstruction}
+In R's sector theorem write $J$ for both angles being outside
+$\{0,\pi/4,\pi/2\}$, $P_-=(I-YY)/2$, $K=5.2919430851$ and
+$B=2\sqrt2-4/K+2\sqrt2((\sqrt2-1)/12000)^2$.
+The angular penalty may be multiplied by
+$\mathbf1_{\{|W|> B-4/K\}}$. Indeed the same averaged overlap
+operator $L$ from that proof, including the independent local
+interpolations, is positive and commutes with $YY$ by the common
+translation sign average. In particular it commutes with
+$|W|$, which is scalar on each sector since
+$W^2=4(I+\sin(2a)\sin(2b)YY)$. Wherever $|W|\le B-4/K$ we have
+\[
+           L-\tfrac12 I+(K/8)(BI-W)\succeq0
+\]
+from $L\succeq0$ alone. Thus there is no need for either angular
+penalty there. This argument uses the absolute spectral value,
+since commutation with $W$ itself has not been assumed.
+
+When $x,y\ge3/5$ we have
+$\sin(2a),\sin(2b)>4/5$, by the half-angle formula and monotonicity.
+Consequently $|W|\le6/5<B-4/K$ on $P_-$. For feasible score
+$\beta\ge2.0726$, R's sharpened inequality gives
+\[
+ \left\langle JP_-\mathbf1_{\{\min(x,y)<3/5\}}\right\rangle
+ \ \ge\ \frac{\beta-B}{.0414}>.00093961.
+\]
+At $\beta\ge2.07261202678387644$ the last lower bound improves
+to $.001230112$. Thus an outer band on at least one side must
+contain a nonendpoint angle with positive total nonendpoint mass.
+That side needs two dimensions in the indicated outer band,
+two in the middle and at least one in the opposite outer band.
+Hence for finite-dimensional binary reflections
+\[
+               \min(d_A,d_B)\ge4,\qquad \max(d_A,d_B)\ge5 .
+\]
+In particular dimension $4\times4$ is impossible at these scores.
+The same obstruction holds for finite-dimensional binary
+contractions on the original spaces. Keep the state fixed and
+optimize each observable in turn with the other three fixed.
+The objective is linear on the Hermitian contraction ball and
+attains a maximum at a reflection by the spectral sign rule.
+After one pass all four are reflections, the score has not
+decreased, and extractability of the state is unchanged.

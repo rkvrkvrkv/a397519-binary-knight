@@ -1,0 +1,102 @@
+\section{No separating component at a terminal optimum}
+\label{sec:graph8}
+Regard the two copies of the angle interval as disjoint. The
+centers are $c_A,c_B$. An edge measure $\pi$ gives mass to pairs
+oriented from Alice to Bob. Write $\pi(\partial S)$ for the mass
+with exactly one endpoint in a Borel set $S$, $\pi(S,S)$ for the
+internal mass and $\zeta=\pi_A+\pi_B$ for the vertex measure.
+Here $\pi$ is the trace measure of a terminal optimizer $\nu$
+without a central pair, $n=\pi(\text{all})$ and deficit one.
+
+\begin{thm}\label{thm:cut8}
+For every terminal optimizer, without requiring exchange symmetry,
+\begin{align}
+ \pi(\partial S)&\ge .0002\,n+k_e-1.87110/t
+       &&\text{if $S$ separates the centers},\label{eq:cut8}\\
+ 6\pi(\partial S)&\ge .0002\,\pi(S,S)
+       &&\text{if $S$ omits at least one center}.\label{eq:anchor8}
+\end{align}
+The first bound also holds with $k_z$ replacing $k_e$ for
+unrestricted minimizers with $\gamma\ge.46540$ in the preceding
+section, after removing the central pair and dividing by $h$.
+Each individual terminal arm has mass exceeding $.0002n$.
+\end{thm}
+
+\paragraph{The asymmetric certificate.}
+Keep the replacements $B_x,B_y$ from the preceding section.
+Use $\eta=.46540$, $b_0=.596$. On the first party fix the identity
+at the exact center. On the second omit that center. Use the same
+two-channel construction as in the arm certificate, with
+different controls on the parties and mixing probabilities
+$.668548,.331452$. Here are all Bernstein controls in millionths.
+The first two rows apply on both parties. The last eight are in
+order $p_1,p_2,q_1,q_2$ for the first party, then the second.
+\[
+\begin{array}{c|rrrrrrr}
+ \alpha&272948&258495&-68690&11494&-23&&\\
+ r&139026&110279&0&0&0&&\\ \hline
+ p_1&95482&44390&78474&107324&208185&238250&242524\\
+ p_2&800537&638200&494543&468742&426242&626975&564143\\
+ q_1&99479&65058&114424&268292&468224&670845&999967\\
+ q_2&817378&742150&613473&637589&849373&989487&999999\\ \hline
+ p_1&0&2022&19407&110522&274665&199253&230954\\
+ p_2&543223&540457&409008&488282&659568&512026&478310\\
+ q_1&0&863&10289&178494&351533&662591&999971\\
+ q_2&542238&586641&491234&548405&517408&671741&999989
+\end{array}
+\]
+Denote the corresponding spin-averaged effect by $K^{12}$. With
+the first argument on the first party one has
+\begin{equation}\label{eq:oriented8}
+ K^{12}-I+1.87110(I-U)-B_x-B_y\succeq .0002 I
+\end{equation}
+on the entire punctured domain just specified, including the first
+center. Use the axes, effect formula and denominator clearing of
+the preceding section. The integer certificate \texttt{connection.py}
+tests both orders of the intervals separated at $.596$,
+including all four rectangles on the minus sector off the arms.
+The scalar and determinant tests use 21 Bernstein leaves of depth
+at most four. Folding is valid on each individual edge as the
+main and secondary columns follow the label and both translation
+signs change together. Exchange gives the reverse orientation
+with \emph{the same} $B_x+B_y$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cut8}]
+For \eqref{eq:cut8} give all vertices in the part containing
+$c_A$ the first-party rule for Alice and the second-party rule
+for Bob. Reverse those roles on the other side of the cut.
+Use the same mixture index everywhere. The actual effects on
+internal pairs satisfy \eqref{eq:oriented8}. On crossing edges
+not both central one of the two orientations is applicable as
+a comparison. The actual effect loses at most $I$ relative to
+it. Both centers are identities. Integrate and use
+$\langle B_x+B_y,\nu\rangle\ge0$ and the fixed-center test
+$\langle K-I,\nu\rangle\le-k_e$. For unrestricted inputs use
+the chord comparison with $k_z$ instead.
+
+For the local bound we need only $B_x\preceq5I$. When $v\ge1/2$
+use $\cot x\le2.5$ and drop the negative term. For $v\le1/2$
+one has $|\alpha|\le.273$, $r\le.14$, $r\ge.036$ by
+$r=(1-v)^3[.139026(1-v)+.441116v]$.
+In a normalized sector state put $z_-=\langle(I-P_0)/2\rangle$.
+Then $|\langle R_0\rangle|\le2\sqrt{z_-}$ and
+$\langle J_x\rangle\ge\eta z_-$. Completing the square in
+$\sqrt{z_-}$ bounds the expectation of $B_x$ by
+\[
+ .273+.14+\frac{.273^2}{.46540\cdot .036}<5,
+\]
+using $(1-\cos x)\cot^2x\le1$. The exact center gives zero.
+
+Now take a maximizing terminal response law and replace only the
+vertices in $S$ by the common asymmetric rule with its first
+party chosen to allow any center present. The old law has mean
+conditional payoff $1-k_e\langle D\rangle$ almost everywhere
+by contact. On internal edges the increase is at least
+$.0002+\langle B_x+B_y\rangle$ by \eqref{eq:oriented8} and
+$k_e>1.87110/t$. On crossing edges the loss is at most one.
+The sum of the $B$ terms over all vertices in $S$ integrates
+to a nonnegative number, by conditional replacement on each
+side. Its crossing portion is at most $5\pi(\partial S)$.
+Thus the total increase is at least
+$.0002\pi(S,S)-6\pi(\partial S)$. It cannot be positive.
+\end{proof}

@@ -1,0 +1,1443 @@
+\newcommand{\shortname}{Local singlet extraction from CHSH}
+\newcommand{\longname}{Rotations and joint blocks\\[3pt]in local singlet extraction from CHSH}
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,longtable,array,calc,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}\shortname}
+\fancyhead[R]{\small\color{soft}Supplement 3 \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Kirill Romashov, working draft prepared with ChatGPT},pdftitle={\shortname}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy}\longname\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Research draft for independent verification}
+\end{center}
+\begin{abstract}
+We study the least CHSH score beyond which deterministic local
+extraction from a single copy guarantees singlet overlap exceeding
+$1/2$. We prove
+\[
+  2.07257437957314 < \beta_* < 2.07267147868470 .
+\]
+The lower endpoint uses a state in local dimension 14 with positive
+weight on simultaneous intermediate blocks. The upper endpoint uses
+rotations with correlated signs in an ensemble of 28 product channels.
+With one common intermediate angle up to reflection and no simultaneous
+intermediate pairs, we identify the exact algebraic threshold and the
+whole optimal curve. Two different intermediate angles already beat
+that threshold without joint intermediate weight. We also obtain a
+convergent finite algebraic hierarchy for the unrestricted threshold.
+The exact unrestricted value remains open.
+\end{abstract}
+
+\paragraph{Scope.}
+Let $\rho$ be a bipartite density operator in the tensor product model,
+and $W=A_0\otimes(B_0+B_1)+A_1\otimes(B_0-B_1)$ the CHSH operator for
+binary measurements. Let $\mathcal E$ be the supremum of the overlap
+with a maximally entangled two-qubit projector over pairs of local
+quantum channels acting on $\rho$. No prior auxiliary entanglement,
+communication or discarded outcomes are allowed. The channels may
+depend on the strategy. Write $\mathcal F(\beta)$ for the infimum of
+$\mathcal E$ over all scores at least $\beta$ and all dimensions, and
+$\beta_*=\sup\{\beta:\mathcal F(\beta)=1/2\}$.
+Putting $b_{\rm low}$ equal to the exact score of
+Section~\ref{sec:joint}, for $2\le\beta\le2\sqrt2$ we obtain
+\[
+ \max\{1/2,1-.6615895(2\sqrt2-\beta)\}
+ \ \le\ \mathcal F(\beta)\ \le\
+ \max\left\{1/2,1-\frac{2\sqrt2-\beta}{2(2\sqrt2-b_{\rm low})}\right\}.
+\]
+The upper estimate on $\mathcal F$ uses locally tagged mixing with
+an ideal pair. The two sides of the threshold interval differ by less
+than $10^{-4}$. Previously published reference points include the
+example near $2.05$ of Valcarce et al.~\cite{V} and the guarantee above
+$(16+14\sqrt2)/17$ of Kaniewski~\cite{K}.
+
+\paragraph{Reading guide.}
+This is a supplement to the enclosed \emph{CHSH-Threshold v2}.
+We use its qubit lemmas and extraction conventions. Below we first
+give the obstruction and its extension with joint pairs, then the
+universal channel construction, the exact restricted theorem and the
+finite hierarchy. All references to the original numbered sections in
+the restricted theorem concern v2. Each section resets local parameter
+symbols. The small parameter $n$ in Section~\ref{sec:joint} denotes
+a weight ratio. Files named in the text are in the verification bundle.
+
+% This section can be included in the CHSH manuscript or compiled with
+% \documentclass{article}\usepackage{amsmath,amssymb}\begin{document}
+% ... \end{document}.  It refers to the two qubit lemmas of the manuscript.
+\section{Several intermediate angles force a higher threshold}
+\label{sec:multistar}
+The restriction to a single pair of complementary intermediate angles
+changes the threshold even if the state has zero weight on all
+intermediate--intermediate pairs.
+\begin{center}
+\begin{tabular}{rrll}
+Angle pairs & Local dimension & Strict lower bound & Certified leaves\\
+\hline
+2&14&2.072559517694&287\\
+3&18&2.072560604875&449\\
+6&30&2.072561031260&1003\\
+12&54&2.072561084549&2400
+\end{tabular}
+\end{center}
+Each row is an explicit example with optimal singlet extraction overlap
+$1/2$.  The two-angle-pair example already exceeds $2.072552$, the
+upper bound in Section~6 of \emph{CHSH-Threshold v2}.  The last row
+gives the stronger inequality $\beta_*>2.07256108454958$.
+We give details including the uniform check over all extraction channels.
+
+\paragraph{The state.}
+Use the two in-plane Bloch axes $e_0,e_1$ of $X,Z$ and the remaining
+axis $e_y$ of $Y$. Put $h_{ij}=(-1)^{ij}$,
+$O e_i=\sum_j h_{ij}e_j/\sqrt2$ and $Oe_y=e_y$.
+The target $T$ is the maximally entangled projector with correlation
+matrix $O$ and zero local Bloch vectors.  It is locally unitarily
+equivalent to the singlet.  On each side use four one-dimensional flags
+$(i,\epsilon)$ with outputs $\epsilon h_{ik}$ on input $k$,
+a central qubit of angle $\pi/4$ and $n$ pairs of intermediate qubits
+$(\ell,j)$ of respective angles $a_\ell,\pi/2-a_\ell$ for $j=0,1$.
+A qubit observable at angle $a$ on input $k$ is
+$\cos a\,X+(-1)^k\sin a\,Z$.
+
+For each row of the table, the exact data $(p,b,(m_\ell),(r_\ell),(t_\ell))$
+are the corresponding integers from \texttt{data.py} divided by $10^{14}$.
+Define
+\[
+ w_\ell=2\arctan t_\ell,\qquad
+ \tan a_\ell=\frac{\sin w_\ell+r_\ell}{\cos w_\ell+r_\ell},\qquad
+ M=\sum_\ell m_\ell,\quad E=\sum_\ell m_\ell r_\ell,\quad q=1-p-M-E.
+\]
+Here $0<w_\ell,a_\ell<\pi/4$. The weights below are divided by $1+b$.
+Draw all unspecified indices $i,j\in\{0,1\}$ and signs
+$\epsilon\in\{-1,1\}$ independently and uniformly.  Use equal weights
+for the two party orders.  Write $\rho_v$ for a qubit of Bloch vector $v$.
+\begin{itemize}
+\item Weight $b$ gives $T$ on the central pair.
+\item Weight $p$ gives flags $(i,\epsilon),(j,\epsilon h_{ij})$.
+\item Weight $q$ gives flag $(i,\epsilon)$ and central $\rho_{\epsilon O e_i}$.
+\item Weight $m_\ell$ gives flag $(i,\epsilon)$ and intermediate
+$(\ell,j)$ in the state with Bloch vector
+$\epsilon(h_{ij}\cos w_\ell\,e_j+h_{i,1-j}\sin w_\ell\,e_{1-j})$.
+\item Weight $m_\ell r_\ell$ gives $T$ on the central and
+intermediate $(\ell,j)$ qubits.
+\end{itemize}
+The last two components have scores $2\cos(a_\ell-w_\ell)$ and
+$2(\cos a_\ell+\sin a_\ell)$.  The score of the full strategy is
+\[
+ \beta=\frac{2}{1+b}\left(\sqrt2 b+p+q+
+ \sum_\ell m_\ell\sqrt{(\cos w_\ell+r_\ell)^2+(\sin w_\ell+r_\ell)^2}\right).
+\]
+
+\paragraph{Reduction to scalar variables.}
+Every channel restricts to a channel on each local summand.
+We explain the modification of the scalar reduction of Section~5 of
+\emph{CHSH-Threshold v2}, using its two qubit lemmas.
+On one side let $d+Nz$ be the central channel and
+$u=\sqrt{1-|d|}$.
+On the other side let $b_i+\epsilon v_i$ be the flag outputs,
+$x^2=\frac12\sum_i|v_i|^2$, $x\ge0$, and
+$g_j=\sum_i h_{ij}v_i/\sqrt2$, $y=|g_j|$, $z=|g_{1-j}|$.
+Then $y^2+z^2=2x^2$ and $y,z$ interchange under $j\mapsto1-j$.
+For each intermediate channel on the first side take numbers
+$s,t\in[0,1]$ bounding the lengths of its columns along $e_j,e_{1-j}$.
+They can be chosen so the translation has length at most
+$\sqrt{(1-s^2)(1-t^2)}$ and the linear part has trace norm at most
+$S=s+t+st$.  Indeed by the extreme-channel lemma and linearity it
+suffices to consider singular values $\sigma,\tau,\sigma\tau$ with
+$1\ge\sigma\ge\tau\ge0$ and translation length
+$\sqrt{(1-\sigma^2)(1-\tau^2)}$. Increase the two column lengths,
+keeping both at most $\sigma$, until their squares sum to
+$\sigma^2+\tau^2$. This is possible by the variational principle and
+increases the product to at least $\sigma\tau$.
+
+Put $c=1-1/\sqrt2$, $d_0=0.37$,
+$L=2b+(d_0-1)E$, $B=b-2d_0E$ and
+\[
+ G(S)=\max_{0\le v\le1}(vS-d_0v^2)
+     =S-d_0+\frac{[2d_0-S]_+^2}{4d_0}.
+\]
+Suppress $\ell$ on $r,C=\cos w_\ell/\sqrt2,D=\sin w_\ell/\sqrt2,s,t,S$
+within each summand.  For any extracted overlap $F$, the quantity
+$(1+b)(4F-2)$ is bounded by the mean over the two orders and $j$ of
+\begin{align*}
+ &Lu^2-Bu^2(1-u^2)-pcx^2
+  +q\big((1-u^2)\sqrt{1-x^2}+R-1\big)\\
+ &\qquad+\sum_\ell m_\ell\left(
+ \sqrt{(1-x^2)(1-s^2)(1-t^2)}+Cys+Dzt-1+rG(S)\right),
+\end{align*}
+where either $R=ux$ or $R=(y+z)/2$ is valid.
+For clarity, the central qubit lemma gives
+$\|N\|_{\rm F}^2\le3u^2$ and squared column sum at most $2u^2$
+on any two orthogonal unit inputs. Cauchy--Schwarz on the central
+pair then gives the averaged excess $2u^2-u^2(1-u^2)$.
+The flag biases have mean of norm at most $\sqrt{1-x^2}$. The normalized
+Hadamard matrix is orthogonal, giving the averaged flag-pair excess
+$-cx^2$. The flag--central contrast term is bounded by $ux$ via the
+column bound or by $(y+z)/2$ via contractivity after changing basis.
+The flag--intermediate contrast terms are bounded separately by
+$Cys+Dzt$. Finally, writing $u'$ for the opposite central variable,
+the central--intermediate excess is bounded by
+$-(u')^2+vS$ with $v=\min(1,\sqrt2 u')$ by the trace norm inequality.
+Since $v^2\le3(u')^2-2(u')^4$, this is at most
+$(d_0-1)(u')^2+2d_0(u')^2(1-(u')^2)+G(S)$.
+The first two terms can be exchanged between the orders since
+they involve only the central variable. This gives $L,B$ above.
+
+\paragraph{Small variables.}
+Take $u_0=0.935$, $x_0=0.56$.
+Use $R=ux$ and
+$G(S)\le(1+1/d_0)(s^2+t^2)/2$, by $vst\le(s^2+t^2)/2$
+and $v(s+t)-d_0v^2\le(s+t)^2/(4d_0)$.
+Let
+\[
+ \alpha_\ell=\tfrac12(1-r_\ell(1+1/d_0)),\qquad
+ A=pc-\sum_\ell\frac{m_\ell}{8\alpha_\ell},\qquad
+ A'=pc+\frac M2-\sum_\ell\frac{m_\ell}{8(\alpha_\ell-x_0^2/4)}.
+\]
+Use $\sqrt{(1-s^2)(1-t^2)}\le1-(s^2+t^2)/2$, complete squares
+in $s,t$ and average over $j$. Since $C^2+D^2=1/2$ and both $y^2,z^2$
+average to $x^2$, the result is at most
+\[
+ -\left(A+\tfrac q2(1-u^2)\right)x^2+qux-
+   \left(q-L+B(1-u^2)\right)u^2.
+\]
+If $x\le x_0$, use $\sqrt{1-x^2}\le1-x^2/2$ also in each intermediate
+summand. The extra term $-x^2/2+x^2(s^2+t^2)/4$ permits replacing
+$A$ by $A'$. The checker confirms that all denominators and
+$A,A',B,q-L$ are positive. For $u\le u_0$ it checks that four times
+the product of the bracketed terms at $u_0$ exceeds $q^2$.
+For $u\ge u_0$ and $x\le x_0$, $qv-A'v^2$ is increasing up to
+$v=x_0/u_0$ where it is less than $q-L$, so use $v=x/u$.
+In the remaining region take $R=(y+z)/2$. The partial derivative of
+the original bound with respect to $u$, divided by $u$, is at least
+$2(L-B)+4Bu_0^2-2q\sqrt{1-x_0^2}>0$. Set $u=1$.
+
+\paragraph{Exact balancing and elimination of the intermediate variables.}
+For each $\ell$ at fixed $x\in[x_0,1]$ define
+\[
+ g=1-x^2,\qquad h=Cx+r,\qquad k=Dx+r,\qquad
+ f(s,t)=hs+kt+rst+\sqrt{g(1-s^2)(1-t^2)}.
+\]
+When $g\le(h+r)(k+r)$ set $s_*=t_*=1$, $H=h+r$, $K=k+r$.
+Otherwise set
+\[
+ A_0=g-r^2,\quad
+ H=\sqrt{g\frac{A_0+h^2}{A_0+k^2}},\quad
+ K=\sqrt{g\frac{A_0+k^2}{A_0+h^2}},\quad
+ s_*=\frac{kr+hK}{A_0},\quad t_*=\frac{hr+kH}{A_0}.
+\]
+In this second branch $A_0>0$,
+$H(1-s_*^2)=K(1-t_*^2)$ and
+$Hs_*=h+rt_*$, $Kt_*=k+rs_*$. Both optimizers are positive
+and strictly below one, since if both were at least one then
+$g=HK=(h/t_*+r)(k/s_*+r)\le(h+r)(k+r)$.
+In both branches the two stationarity equations hold and
+$HK\ge g$. Arithmetic--geometric mean bounds the radical in $f$
+by $[H(1-s^2)+K(1-t^2)]/2$, with equality at the indicated pair.
+Writing $v=(s-s_*,t-t_*)^{\mathsf T}$ yields
+\[
+ f(s,t)\le f_*-
+ \tfrac12 v^{\mathsf T}
+ \begin{pmatrix}H&-r\\-r&K\end{pmatrix}v,\quad
+ f_*=\begin{cases}
+ h+k+r & g\le(h+r)(k+r),\\
+ \big(hkr+\sqrt{g(A_0+h^2)(A_0+k^2)}\big)/A_0 & \text{otherwise}.
+ \end{cases}
+\]
+
+Allocate the central contrast coefficient to the intermediate pairs
+by $q_\ell=q m_\ell/M$. Subtract
+$m_\ell(Cs_*-Dt_*)(y-z)/2$ in each summand. Its mean over $j$
+is zero because the chosen optimizers depend only on $x$ and $\ell$.
+With $U=q_\ell+m_\ell(Cs+Dt)$ and
+$V=m_\ell(C,-D)v$, the adjusted terms obey
+\[
+ U(y+z)/2+V(y-z)/2
+ \le x\sqrt{U^2+V^2}\le x\big(U+V^2/(2q_\ell)\big).
+\]
+The checker verifies $s_*+t_*\ge2d_0$ and the positive definiteness of
+\[
+ \begin{pmatrix}H&-r\\-r&K\end{pmatrix}
+ -\frac r{d_0}I_2
+ -\frac{xM}q\begin{pmatrix}C^2&-CD\\-CD&D^2\end{pmatrix}.
+\]
+Indeed $[2d_0-S]_+^2\le2\|v\|^2$ since $S\ge s+t$. Consequently
+the quadratic loss absorbs both $r[2d_0-S]_+^2/(4d_0)$ and the
+contrast penalty $xV^2/(2q_\ell m_\ell)$. Collecting terms, it suffices to check
+\[
+ P(x)=2b-pcx^2+q(x-1)+\sum_\ell m_\ell(f_{*,\ell}(x)-1-r_\ell)<0
+ \qquad (x_0\le x\le1).
+\]
+
+\paragraph{Exact check.}
+The standalone files \texttt{check.py} and \texttt{data.py} use integer
+interval endpoints scaled by $10^{23}$ with outward division and
+integer square roots. The derivative of $f_*$ on the interior branch is
+$Cs_*+Dt_*-xH(1-s_*^2)/g$ by stationarity. On the corner branch it
+is $C+D$. At a transition the formulas for $s_*,t_*$ tend to one
+and the two derivatives agree. For each box $[l,h']$ the verifier
+uses the midpoint $y$ rounded down to the grid, evaluates an interval
+for $P(y)$, encloses the derivative on the box, and tests
+$P(y)+([l,h']-y)P'([l,h'])<0$.  If the branch test is inconclusive,
+it takes the hull of the two relevant ranges. Simultaneously it tests
+the displayed positive definiteness and optimizer sum condition.
+It bisects inconclusive boxes. The maximum depth is 20 for all four
+rows. In the last row the score belongs to
+\[
+ 10^{-23}[207256108454958260759874,207256108454958260759921].
+\]
+Constant local preparation attains overlap $1/2$, proving equality.
+Mixing the example with an ideal pair and marking the two alternatives
+by locally orthogonal flags also yields the corresponding upper chord
+on the worst-case extraction curve.
+
+\section{A certified obstruction with simultaneous intermediate qubits}
+\label{sec:joint}
+We now give a different fourteen-dimensional example. It has
+\[
+  2.0725743795731427346851<\beta<2.0725743795731427346853,
+  \qquad \mathcal E=1/2.
+\]
+It uses the preceding construction with $n_{\rm pairs}=2$, except
+that $a_i$ are independent parameters and there is a new row of weight
+$m_1 n$ with $n=.02$. Put $n_1=n,n_2=0$, $q=1-p-E-M-m_1 n$.
+The twelve integers below, in order, are the
+parameters below multiplied by $10^{12}$. Their order is
+\[
+(p,b,m_1,m_2,r_1,r_2,\tan(w_1/2),\tan(w_2/2),
+\tan(a_1/2),\tan(a_2/2),n_1,n_2).
+\]
+\begin{gather*}
+637811550318,\ 91716413512,\ 39030841797,\ 34869851107,\ 85306603605,\ 99146763587,\\
+91535945210,\ 191053335344,\ 114833852896,\ 216693329987,\ 20000000000,\ 0.
+\end{gather*}
+Draw $j,k$ independently uniformly and use qubits $(1,j),(1,k)$.
+For $\bar j=1-j$, the nonzero correlations are $h_{jk}$ on
+$e_j\otimes e_k$, $-h_{\bar j\bar k}$ on $e_{\bar j}\otimes
+e_{\bar k}$ and $-1$ on $e_y\otimes e_y$. Local means vanish.
+The correlation matrix is orthogonal of determinant $-1$, so these
+are maximally entangled states. Their CHSH score is $2\cos(2a_1)$
+by substitution. The total score is
+\[
+ \frac{2}{1+b}\left[\sqrt2 b+p+q+
+ \sum_i m_i\{\cos(a_i-w_i)+r_i(\cos a_i+\sin a_i)+n_i\cos(2a_i)\}\right].
+\]
+All bounds below concern the excess $(1+b)(4F-2)$.
+The constant strategy attains zero.
+
+\subsection{Accounting for the two orders}
+Use the preceding scalar reduction with $R=1/\sqrt2$, $c=1-R$.
+In order $A$ the intermediate and central channels are Alice's,
+the flag variables are Bob's. Order $B$ reverses the parties.
+Subscripts on $x,u$ refer to orders. We always take the arithmetic
+mean of the two order bounds. Set $G_x=\sqrt{1-x^2}$.
+For clarity write $M_A,M_B$ for central Bloch linear parts,
+$N_j$ for an intermediate Bloch linear part in the current order,
+and $P=O M_{\rm opposite} O$. The index $i$ is suppressed in
+$C,D,r,s,t,N_j$ and $\nu=n_i$.
+
+We may take extreme qubit maps on all blocks, since fixing one side
+makes the objective linear on the other. The central Frobenius
+bound improves to $2u^2+u^4$. Indeed for the singular values
+$\sigma,\tau,\sigma\tau$ of the preceding lemma,
+$\sigma\tau\le 1-\sqrt{(1-\sigma^2)(1-\tau^2)}=u^2$
+and $\sigma^2+\tau^2\le2u^2$. The resulting central excess is
+bounded by the mean of $2u^4$. Retain the following three
+\emph{subtractions} from the mean bounds for flags and centers:
+\[
+ \frac{pR}2(x_A-x_B)^2,\quad
+ \frac p2(G_{x_A}-G_{x_B})^2,\quad
+ \frac b2\|M_A-OM_B O\|_{\rm F}^2.                 \tag{J1}
+\]
+They follow by completing squares in the flag contrast, flag bias
+and central trace pairings, respectively. For example, orthogonality
+of $R(h_{ij})$ bounds the flag contrast product by $R x_Ax_B$.
+
+Put $S_j=N_je_j$, $T_j=N_je_{\bar j}$, $Y_j=N_je_y$.
+In arrays indexed by the two actual in-plane axes use the norm
+squared equal to the mean of squared column lengths. The joint row's
+main term is $R$ times the inner product of the two $S$ arrays,
+after applying $O$ on the outputs and $R(h_{jk})$ on the column
+indices on Bob's side. The transverse term is $-R$ times the same
+pairing of the $T$ arrays indexed by $\bar j,\bar k$. This is an
+orthogonal change of coordinates on the arrays. The remaining
+linear term is the negative inner product of $Y_{Aj},O Y_{Bk}$
+averaged over independent $j,k$. The translations contribute at
+most the mean squared translation length. A first bound for this
+row's excess is the mean of $R(s^2+t^2)$, since the squared
+translation plus $|Y_j|^2$ is at most one by testing the two
+opposite pure inputs along $e_y$.
+
+Call an order small when $x\le x_0=.5$ or $u\le u_0=.925$.
+First suppose at least one order is small. Use the first joint
+bound and the scalar reduction of the preceding section with
+\[
+ d=.34,\qquad L=2b+(d-1)E,\quad B=2b-2dE,\qquad
+ \alpha_i=\tfrac12(1-r_i(1+1/d))-R n_i .
+\]
+Thus $L u^2-Bu^2(1-u^2)$ is the new central term. Define $A,A'$
+as before with these $\alpha_i$. The bound for a small order is
+$-\gamma x^2$, where, with $U=1-u_0^2$,
+\[
+ \gamma=\min\left\{A+qU/2-\frac{q^2}{4(q-L+BU)},
+ A'-q u_0/x_0+(q-L)(u_0/x_0)^2\right\}>0 .
+\]
+The first term follows by maximizing a quadratic in $u$ when
+$u\le u_0$. For $u>u_0$ and $0<x\le x_0$, the second follows
+by minimizing $A'-qz+(q-L)z^2$ over $z=u/x\ge u_0/x_0$.
+The $x=0$ case follows directly.
+For a large order in this case we show below an upper bound
+$m_1 n(2+2R)$. The first subtraction in (J1) suffices because
+\[
+ \gamma x_0^2\,pR/(pR+\gamma)>m_1 n(2+2R).
+\]
+Indeed minimize $\gamma x_{\rm small}^2+pR(x_{\rm small}-x_{\rm large})^2$
+over the first argument. In all large-order bounds, the derivative
+with respect to $u^2$ is positive after using $(y+z)/2$ for the
+flag--central term. Twice a lower bound is
+$2(L-B)+4Bu_0^2-2qG_{x_0}$ here, and
+$8bu_0^2-2E-2qG_{x_0}$ in the next case. This latter expression
+is a conservative bound from $2bu^4-Eu^2$.
+Thus we set $u=1$ only in the scalar upper estimate after all
+coupling costs have been accounted for. The actual channels remain
+unchanged. The two contrast choices are $ux$ in a small order
+and $(y+z)/2$ in a large order.
+
+\subsection{The negative pairings when both orders are large}
+In this case keep the trace pairing $\langle N_j,P\rangle_{\rm F}$
+in the central--intermediate term. Its excess is at most this
+pairing minus the opposite central $u^2$. The latter term alone
+can be exchanged between the orders in the mean.
+
+For each $i,x$ use reference values $s_0,t_0,H$ from
+\texttt{anchor20.json}, by linear interpolation of each column.
+All grid entries have denominator $10^{12}$ and columns in order
+$x,s_{01},s_{02},t_{01},t_{02},H_1,H_2$. Here and below $s,t$
+remain the actual padded lengths. Set $y_0=s_0t_0$ and
+$D_0=\operatorname{diag}(s_0,t_0,y_0)$ in the local axis order
+$(e_j,e_{\bar j},e_y)$. Write $E_{j,l}=(N_j-PD_0)e_l$.
+Only the first angle has a joint row. For it, as functions of $G_x$,
+$t_0,y_0$ have Lipschitz constants $\sqrt{17},\sqrt{28}$:
+the checker bounds the squared $x$ derivatives times $1-x^2$
+by $17x^2,28x^2$ on each segment.
+
+Use the identity $-\langle v,v'\rangle
+=-(|v|^2+|v'|^2)/2+|v-v'|^2/2$ for the transverse and $Y$
+pairings. The resulting signed squares and translation terms,
+after bounding the main pairing by the mean squares, give at most
+the mean of
+\[
+ -c s^2-(1+R)t^2.
+\]
+To see this put $L_s=s^2-|S_j|^2$, $L_t=t^2-|T_j|^2$, which are
+nonnegative. Then $|Y_j|^2=(\sigma\tau)^2+L_s+L_t$ by the
+Frobenius identity, and squared translation is
+$1-s^2-t^2+(\sigma\tau)^2$. Substitution leaves the extra
+nonpositive terms $-(1+R)L_s-cL_t$.
+
+For the difference squares put $\epsilon=.065$, $\eta=.2$.
+Separate the difference of the errors $E$ from the difference
+of the references, with factors $1+\epsilon,1+1/\epsilon$.
+The error cost within the joint row is at most the mean of
+\[
+ 2(1+\epsilon)\big(R|E_{j,\bar j}|^2+|E_{j,y}|^2\big).
+\]
+In the reference cost, Bob's reference matrix on the transverse
+array is transformed on both sides by $O$, and $Oe_y=e_y$.
+The two matrices compared are therefore $O M_B O$ and $M_A$,
+with different scalar multipliers. Separate multiplier differences
+from matrix differences with factors $1+\eta,1+1/\eta$.
+Each matrix is a contraction. The transverse array norm squared is
+half the squared Frobenius norm on the two plane columns. The
+$Y$ term uses the remaining column. Consequently the reference
+cost after multiplication by the weight is at most
+\[
+ \frac{m_1 n}{2}(1+1/\epsilon)
+ \big[(1+\eta)(17R+28)(G_{x_A}-G_{x_B})^2+
+ (1+1/\eta)\|M_A-OM_B O\|_{\rm F}^2\big].
+\]
+This is covered by the last two subtractions in (J1).
+
+To pay for the errors set $w'=4(1+\epsilon)\nu t_0\max(R,s_0)$.
+The checker ensures $0\le w'\le r$. Bound the fraction $r-w'$ of
+the central trace by the trace norm $s+t+st$. For the fraction
+$w'$ expand, for $(d_l)=(s_0,t_0,y_0)$,
+\[
+ 2\langle N_j,P\rangle_{\rm F}
+ \le\sum_l\big(d_l+|N_j e_l|^2/d_l-|E_{j,l}|^2/d_l\big).
+\]
+The two needed negative squares have sufficient coefficients by
+the choice of $w'$. Compared with $r(s+t+st)$ the extra terms are
+at most
+\[
+ \frac{w'}2\left(
+ \frac{(s-s_0)^2}{s_0}+\frac{(t-t_0)^2}{t_0}+
+ \frac{(st-y_0)^2}{y_0}\right)
+ +\tfrac12(K_s L_s+K_t L_t),                       \tag{J2}
+\]
+where $K_s=w'(1/y_0-1/s_0)$ and $K_t=w'(1/y_0-1/t_0)$.
+Here we used $\sigma\tau\le st$.
+
+\subsection{The remaining scalar check}
+Use the balancing of the preceding section with references
+$s_0,t_0$ and $q_i=q m_i/M$. The terms with column lengths, after
+division by $m_i$ and omission of the constant $xq/M$, are bounded by
+\[
+ x(Ca+Db')+\frac{x M}{2q}
+       (C(a-s_0)-D(b'-t_0))^2,\qquad
+ a=|S_j|,\quad b'=|T_j|.
+\]
+This uses the zero-mean adjustment proportional to $y-z$ for
+each fixed order. The absolute value inside the square is at most
+$C+D\le1$ before squaring. Replacing $a,b'$ by $s,t$ thus frees
+at least $F_s(s-a)+F_t(t-b')$ with
+$(F_s,F_t)=x(1-M/q)(C,D)$.
+The checker ensures $F_s\ge K_s$ and $F_t\ge K_t t_0$.
+This covers $K_s L_s/2$. When $F_t\ge K_t$ it also covers
+$K_t L_t/2$ entirely. Otherwise the latter costs at most an
+additional $K_t(t-t_0)^2/2$, by expanding
+$(t-t_0)^2-(b'-t_0)^2$.
+Let $K'=0$ in the first case, $K'=K_t$ otherwise. Either
+choice is valid when the stronger test passes.
+
+Write $K=\max\{(1-x^2)/H,Dx+2r-2(1+R)\nu\}$.
+On $0\le s,t\le1$ the radical term is at most
+$[H(1-s^2)+K(1-t^2)]/2$. Define
+\[
+ f=Cxs+Dxt+r(s+t+st-1)-1+
+ \tfrac12[H(1-s^2)+K(1-t^2)]-\nu(cs^2+(1+R)t^2).
+\]
+Set $g=\nabla_{s,t}f(s_0,t_0)$ and define
+\[
+ \begin{pmatrix}a_0&b_0\\b_0&d_0\end{pmatrix}=
+ \begin{pmatrix}H+2c\nu&-r\\-r&K+2(1+R)\nu\end{pmatrix}
+ -\frac{xM}q\binom{C}{-D}(C,-D).
+\]
+Two positive definite tests suffice. Their entries $(a,b',d')$
+are as follows:
+\begin{align*}
+ &a_0-r/d,\quad b_0,\quad d_0-r/d,\\
+ &a_0-w'(1+t_0)/s_0,\quad |b_0|+w'/s_0,\quad
+ d_0-w'(1+1/s_0)/t_0-K'.
+\end{align*}
+The first applies to a large order paired with a small one.
+The replacement of the crude joint term by the negative terms
+in $f$ costs at most $(2+2R)\nu$ per unit of $m_i$.
+The remainder $r[2d-(s+t+st)]_+^2/(4d)$ is bounded using
+$s_0+t_0\ge2d$ as in the preceding section.
+The second test is for two large orders. In (J2) use
+$|st-y_0|\le t_0|s-s_0|+|t-t_0|$. This gives the second matrix
+on absolute deviations, with the displayed off-diagonal magnitude
+taken with a minus sign.
+
+For each test the quadratic correction above $f(s_0,t_0)$
+is bounded by completing squares, giving
+\[
+ D_{\rm cost}=\frac{d'g_1^2+2|b'g_1g_2|+a g_2^2}
+                   {2(ad'-(b')^2)} .
+\]
+Finally \texttt{proof.py} verifies on $[.5,1]$
+\[
+ 2b-pcx^2+q(x-1)+
+ \sum_i m_i\left[f_i(s_{0i},t_{0i})+\max D_{{\rm cost},i}\right]<0.
+\]
+This supplies both bounds used above. Integer intervals have
+denominator $10^{23}$ with outward rounding. On each subinterval
+the expression without the costs is enclosed by a midpoint evaluation
+plus an interval enclosing its derivative times displacement. At a
+switch of $K$ take the hull of both possible derivatives. The costs
+are enclosed on the full interval. All 388 final intervals pass.
+No numerical optimality assumption enters this test.
+
+\section{An upper threshold for CHSH extraction without
+communication}\label{an-upper-threshold-for-chsh-extraction-without-communication}
+
+For a bipartite density operator on a tensor product and two binary
+measurements on each side, write
+
+\[
+W=A_0\otimes(B_0+B_1)+A_1\otimes(B_0-B_1),
+\qquad \beta=\operatorname{tr}(\rho W).
+\]
+
+Here each observable is the difference of the two effects of its
+measurement. Let \(\Xi\) be the supremum of the overlap with a fixed
+maximally entangled two-qubit state after two local trace-preserving
+quantum channels. The overlap is the expectation of the target
+projector. With \(Q=\sqrt2\) and \(k=6615895/10^7\) we obtain
+
+\[
+\Xi\ \ge\ \max\{1/2,\,1-k(2Q-\beta)\}.
+\]
+
+In particular the threshold of guaranteed overlap strictly greater than
+\(1/2\) satisfies
+
+\[
+\boxed{\displaystyle
+\beta_*\le 2\sqrt2-\frac{1000000}{1323179}
+=2.07267147868469728370593802412381710\ldots .}
+\]
+
+This is a universal upper bound. Whether it is sharp remains open. The
+construction extends the ensemble of §4 of \emph{CHSH-Threshold v2} with
+a pair of rotations with contraction and a modified system of weights.
+Two additional bits in the finite average allow the rotations to help on
+pairs of intermediate angles. Each entry in the average is a fixed
+product of local channels, with no communication, postselection or need
+for randomness when using the best entry for a given strategy.
+
+\subsection{Reduction}\label{reduction}
+
+Use the Pauli axes \(X,Y,Z\) and the observables
+\(A_i=\cos(\alpha) X+(-1)^i\sin(\alpha) Z\) with the analogous rule at
+angle \(\gamma\) for Bob. Both angles range from \(0\) to \(\pi/2\).
+This parametrization entails no loss in the guarantee. As in §3 of
+\emph{CHSH-Threshold}, any self-adjoint contraction \(A\) dilates to the
+reflection with rows \((A,\sqrt{I-A^2})\) and \((\sqrt{I-A^2},-A)\) on a
+doubled space. The same embedding works for both settings. For two
+reflections the half-sum and half-difference anticommute and their
+squares sum to \(I\). Their absolute values commute with both
+reflections. On the common complement of their kernels the signs give
+two anticommuting reflections, equivalent to \(X,Z\) with multiplicity
+by identifying the two eigenspaces of one using the other. The absolute
+values give cosine and sine of an angle by the spectral theorem. On each
+kernel one can embed the remaining reflection into the appropriate Pauli
+observable at the endpoint. A bounded measurable family of qubit
+channels gives a channel on the original space by acting pointwise in
+the adjoint picture with identities on the multiplicities, then
+compressing through the embedding. Complete positivity and unitality
+hold pointwise, and the adjoint is normal since its domain is finite
+dimensional. Spectral calculus lifts the operator inequality below
+without any assumption that the input state is diagonal in the angle
+variables.
+
+Write \(j=\mathbf1_{\alpha>\pi/4}\), \(l=\mathbf1_{\gamma>\pi/4}\) and
+let \(a=\min(\alpha,\pi/2-\alpha)\), \(b=\min(\gamma,\pi/2-\gamma)\).
+Set \(H=(X+Z)/Q\). The change of frame
+
+\[
+U=H^j X^l,\qquad V=X^j H^l
+\]
+
+conjugates the CHSH operator at \(a,b\) to that at \(\alpha,\gamma\) and
+preserves the target projector \(T=(I+YY+(XX+XZ+ZX-ZZ)/Q)/4\). This
+projector is maximally entangled. It is the product of the commuting
+stabilizer projectors for \(X\otimes H\) and \(Z\otimes(X-Z)/Q\) with
+both signs positive, and each marginal is maximally mixed. Its choice
+entails no loss because output unitaries can be absorbed into the
+channels. Here juxtaposition denotes a tensor product in the Pauli
+expansions. Indeed, with \(e_0=X,e_1=Z\), the two main axes \(X\) go to
+\(e_j,(-1)^{jl}e_l\), the two secondary axes \(Z\) to
+\((-1)^l e_{1-j},(-1)^{j(1-l)}e_{1-l}\), and both \(Y\) axes acquire
+sign \((-1)^{j+l}\). This frame is used only to compute the operator
+inequality. Each physical channel below uses only its own angle.
+
+\subsection{The local channels and their
+average}\label{the-local-channels-and-their-average}
+
+Use the four ordered pairs of families \((A_i,B_i)\) and their
+reversals, with \(i=1,2,3,4\). In this section these labels denote
+channels independently of the earlier observables. Each of the two
+orders has weight \(w_i/(2M)\), with
+
+\[
+M=10^9,\qquad(w_1,w_2,w_3,w_4)=(82486882,245287445,276254287,395971386).
+\]
+
+For each order also average over a uniform common sign \(\eta=\pm1\).
+
+For pairs 2 through 4 use the diagonal affine maps of §3 of the original
+manuscript. They multiply the main axis \(e_j\), the secondary axis
+\(e_{1-j}\) and \(Y\) by \(R,Z,Y_a\) respectively and translate by
+\(\eta\tau\) along \(Y\). Bob uses \(l\) and his own parameters. After
+permuting the axes to place the translation last and reordering the
+basis, twice the unnormalized Choi matrix has two blocks. Their diagonal
+entries are \(1\pm Y_a+\eta\tau\) and \(1\pm Y_a-\eta\tau\), with
+off-diagonal \(R\pm Z\) up to sign. Complete positivity therefore
+follows from \(1\pm Y_a\ge 0\) and
+\((1\pm Y_a)^2-(R\pm Z)^2-\tau^2\ge0\), proved for the given data below.
+The common sign cancels single translations. The frame change gives the
+same product of translations because the two \(Y\) axes have the same
+sign.
+
+For pair 1 a channel has two sets of real coefficients \((c_h,s_h)\)
+with \(h=0,1\). For a unit vector \(e\) and a sign \(\sigma\), define
+its Bloch action by
+
+\[
+D_e(c,s,\sigma)v=(e\cdot v)e+c\bigl(v-(e\cdot v)e\bigr)-\sigma s(e\times v).
+\]
+
+This is a CPTP channel whenever \(c^2+s^2\le1\). In fact it rotates the
+perpendicular plane and contracts it isotropically by
+\(\sqrt{c^2+s^2}\). The contraction is a convex combination of the
+identity and the rotation through \(\pi\) about \(e\). The case of zero
+radius follows directly.
+
+In this first pair also average over two independent uniform bits
+\(r,d\). Alice uses \(e_j\) and Bob uses \(e_l\). Use the following
+indices and signs, with \(\oplus\) addition modulo two.
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Party & Index & Sign \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Alice & \(h=j\oplus d\) & \(\eta(-1)^{rj}\) \\
+Bob & \(g=l\oplus r\) & \(\eta(-1)^{dl+rd}\) \\
+\end{longtable}
+
+In the small-angle frame the product of the effective rotation signs
+acquires the factor \((-1)^{jl}\), thus becomes \((-1)^{hg}\). The pair
+\((h,g)\) is uniform on the four possibilities. Terms with one sine
+vanish after averaging \(\eta\). Put
+
+\[
+C_A=(c^A_0+c^A_1)/2,\quad C_B=(c^B_0+c^B_1)/2,\quad
+J=\frac{s^A_0s^B_0+s^A_0s^B_1+s^A_1s^B_0-s^A_1s^B_1}{4}.
+\]
+
+In the small-angle frame \(D_X\) takes \(Z\) to \(cZ+\sigma sY\) and
+\(Y\) to \(cY-\sigma sZ\). It follows that the averaged pullback \(K_1\)
+of \(T\) for this order satisfies
+
+\[
+4K_1=I+(C_A C_B-J/Q)YY+
+\frac{XX+C_B XZ+C_A ZX-C_A C_B ZZ}{Q}+J ZZ .
+\]
+
+The exact integer test in \texttt{frame\_check.py} checks this formula
+in all four physical quadrants by testing the origin and four unit
+parameter vectors on each side. This suffices by separate affinity in
+the two parameter lists.
+
+\subsection{Sector inequalities}\label{sector-inequalities}
+
+For a fixed order in pair 2, 3 or 4 set
+
+\[
+P_0=\tau_A\tau_B,\quad P_y=Y_aY_b,\quad P_{xx}=R_a R_b,\quad
+P_{xz}=R_a Z_b,\quad P_{zx}=Z_a R_b,\quad P_{zz}=Z_a Z_b.
+\]
+
+For pair 1 set
+
+\[
+(P_0,P_y,P_{xx},P_{xz},P_{zx},P_{zz})=
+(0,C_A C_B-J/Q,1,C_B,C_A,C_A C_B-QJ).
+\]
+
+In the following expressions use the averages of these six quantities
+over all orders and families. Let \(K\) denote the corresponding
+averaged pulled-back target. In the small-angle frame, \[
+W=2(\cos a\cos b\,XX+\cos a\sin b\,XZ+\sin a\cos b\,ZX-\sin a\sin b\,ZZ).
+\] In each sector \(YY=tI\), \(t=\pm1\), one has \(ZZ=-tXX\) and
+\(XZ=tZX\). Write \(c_a=\cos a\), \(s_a=\sin a\) and similarly at \(b\).
+The operator \(K-I+k(2QI-W)\) is \(L_0I+L_z XX+L_x ZX\) there, with
+
+\[
+\begin{aligned}
+L_0&=(1+P_0+tP_y)/4+2Qk-1,\\
+L_z&=(P_{xx}+tP_{zz})/(4Q)-2k(c_a c_b+t s_a s_b),\\
+L_x&=(P_{zx}+tP_{xz})/(4Q)-2k(s_a c_b+t c_a s_b).
+\end{aligned}
+\]
+
+Since \(XX,ZX\) anticommute and square to \(I\), it suffices to prove
+\(L_0\ge0\) and \(L_0^2-L_z^2-L_x^2\ge0\). Both are symmetric in \(a,b\)
+because \(L_x\) changes by the factor \(t\) on exchange. The check below
+proves both conditions on the full square. Taking expectations gives the
+line in the theorem for the average, hence for at least one of the 28
+fixed choices of local channel pair. Product preparation independently
+gives \(1/2\).
+
+\subsection{Exact coefficients}\label{exact-coefficients}
+
+All data are in \texttt{grow4\_check.py}. Each of the eight rows in
+\texttt{samples\_data} is read in the order
+\(A_1,A_2,A_3,A_4,B_1,B_2,B_3,B_4\). Divide each entry by \(M\). The
+first twelve entries give \(u_0,\ldots,u_{11}\), the remaining eleven
+give \(v_1,\ldots,v_{11}\). Supply \(u_{12}=v_{12}=0\) and \(v_0=1\). At
+the knots
+
+\[
+(0,4,12,26,46,78,115,182,269,392,540,750,1000)/1000
+\]
+
+in the coordinate \(x=\tan(a/2)/(Q-1)\) take natural cubic splines of
+\(u,v\). Express each piece in the cubic Bernstein basis for its affine
+local coordinate \(z\in[0,1]\). On the last piece multiply its
+coefficient of \(3z^2(1-z)\) by \(1999/2000\). Round the four
+coefficients of every piece to multiples of \(10^{-10}\). All rounding
+is to the nearest, breaking ties toward even. At internal knots take the
+interval to the right.
+
+Using these modified cubics put \(w=1-x\), \(f=u/w\), \(g=v/w\),
+\(A=1+u^2\), \(B=1+v^2\), \(\delta=180/10^9\) and \(m=1-\delta w^2\).
+Cancel the common factor at \(w=0\). Let \([F]\) mean the polynomial
+interpolating \(F\) at the twelve local nodes
+
+\[
+(0,203,794,1726,2923,4288,5712,7077,8274,9206,9797,10000)/10000
+\]
+
+followed by rounding each ordinary power coefficient in \(z\) to a
+multiple of \(10^{-16}\).
+
+For pair 1, with \(\epsilon=(-1)^h\), use
+
+\[
+c_h=1-w^2\left[\delta+\frac{2m(g+\epsilon f)^2}{AB}\right],\qquad
+s_h=w\left[\frac{2m(g+\epsilon f)(1-\epsilon uv)}{AB}\right].
+\]
+
+For the other pairs use
+
+\[
+\begin{aligned}
+R&=1-w^2[2f^2/A+\delta],& Z&=1-w^2[2g^2/B+\delta],\\
+Y_a&=1-w^2[2(f^2+g^2)/(AB)+\delta],&\tau&=w^2[4fg/(AB)].
+\end{aligned}
+\]
+
+The rounded polynomials themselves define the channels. Their signs are
+certified directly.
+
+\subsection{Reproducing the
+certificate}\label{reproducing-the-certificate}
+
+Run these three commands from this directory in Python 3.11 or later
+with assertions enabled. Only the standard library is needed.
+
+\begin{verbatim}
+python3 frame_check.py
+python3 grow4_check.py
+python3 grow4_audit.py
+\end{verbatim}
+
+The first spline checker works in \(\mathbb Z[\sqrt2]\) after clearing
+denominators. All channel coordinates can use \(D=2\cdot10^{22}\). Write
+\(p=1000x\) and \(N=10^6+(Q-1)^2p^2\) on the first piece under
+consideration, and \(N'\) analogously for the other. The three sector
+polynomials are multiplied by the common positive factor
+\(32\cdot10^7\cdot(2MD^2)NN'\). They have bidegree at most \((15,15)\),
+so their determinant has bidegree at most \((30,30)\). For each sign a
+nonnegative Bernstein coefficient array proves nonnegativity because
+every basis function is nonnegative. Subdivide inconclusive boxes into
+four equal children and repeat. The checker uses exact de Casteljau
+halving. Over all intervals there are 336 univariate tests for the
+channel conditions. For each sector there are 78 interval pairs and two
+bivariate tests per pair.
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+Sector & Bivariate signs & Certified leaves & Maximum depth \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(+1\) & 156 & 261 & 4 \\
+\(-1\) & 156 & 228 & 3 \\
+\end{longtable}
+
+The following extra sign test is useful at the ideal corner, where the
+residual vanishes to second order. On any square of bidegree \((d,d)\),
+\(d\ge2\), allow the single Bernstein coefficient \(b_{d-1,d-1}\) to be
+negative if both \(b_{d-2,d}\) and \(b_{d,d-2}\) are at least
+\(4|b_{d-1,d-1}|\). Here the coefficients have common scaling and
+multiply the normalized Bernstein basis. Indeed the central basis
+product is \(2d/(d-1)\le4\) times the geometric mean of the neighboring
+basis products. The two positive terms cover the negative one by the
+arithmetic-geometric mean inequality. The same test applies after affine
+subdivision.
+
+The separate implementation \texttt{grow4\_audit.py} reads the integer
+table from \texttt{grow4\_check.py}. It solves for first derivatives
+instead of second derivatives, uses Newton interpolation, then
+substitutes \(z=(a+(a+1)y)/(2^d(1+y))\) on each relevant dyadic
+interval. Nonnegative ordinary coefficients after clearing the
+denominator prove the sign on \(y\ge0\), with the endpoint covered by
+continuity. In these ordinary coordinates one negative monomial
+coefficient is allowed when each of the two neighboring coefficients at
+exponent offsets \((1,-1)\) and \((-1,1)\) is at least its absolute
+value. The same geometric-mean argument applies directly to the
+monomials. The independent check gives 346 univariate leaves. The two
+checkers share the mathematical reduction. The searches for the
+coefficients and the spacing of the original floating-point grid are
+unnecessary for verification.
+
+\section{The exact CHSH extraction curve with one intermediate angle and
+no simultaneous intermediate
+blocks}\label{the-exact-chsh-extraction-curve-with-one-intermediate-angle-and-no-simultaneous-intermediate-blocks}
+
+We resolve the restricted problem from §§5--7 of
+\emph{CHSH-Threshold}. Its certificate is \texttt{exact\_star.py}.
+It runs with the Python standard library. The source of all numerical enclosures is integer arithmetic.
+The approximate values in this exposition aid identification of the
+solution.
+
+\subsection{Result}\label{result}
+
+Let \(Q=\sqrt2\), \(R=Q/2\) and \(c=1-R\). Work in the measurement
+convention of §§2 and 5, with \(e_0,e_1,e_y\) the Bloch axes of
+\(X,Z,Y\). A qubit of angle \(a\) uses observables
+\(\cos a\,X\pm\sin a\, Z\). A central qubit has \(a=\pi/4\). A flag
+\((i,\epsilon)\) returns \(\epsilon h_{ik}\) on input \(k\), where
+\(h_{ik}=(-1)^{ik}\). An intermediate qubit \(j=0,1\) has angle \(a\) or
+\(\pi/2-a\) respectively. Define \(Oe_i=R\sum_j h_{ij}e_j\) and
+\(Oe_y=e_y\). Write \(T_{\rm Bell}\) for the maximally entangled
+projector with correlation matrix \(O\).
+
+In the class \(\mathcal A\) there is a single common \(a\in[0,\pi/4]\)
+up to reflection. Allow any multiplicities, any coherences and any state
+having zero weight on pairs of intermediate qubits. With arbitrary local
+CPTP maps to qubits, deterministic and without communication, let
+\(\mathcal F_{\mathcal A}(\beta)\) be the infimum of optimal overlaps
+with \(T_{\rm Bell}\) for CHSH score at least \(\beta\). Then
+
+\[
+\mathcal F_{\mathcal A}(\beta)=\max\{1/2,1-k(2Q-\beta)\},\qquad
+\beta_*(\mathcal A)=2Q-\frac1{2k}
+\]
+
+for \(2\le\beta\le 2Q\). An exact definition of the real algebraic
+number \(k\) follows below. In particular
+
+\[
+2.0725518235317818496492738<\beta_*(\mathcal A)<2.0725518235317818496492739.
+\]
+
+Local dimension ten suffices to attain the threshold. This gives a
+strict improvement of the previous unrestricted lower bound. The upper
+guarantee uses the common angle and the support restriction.
+
+\subsection{Defining system}\label{defining-system}
+
+Use four unknowns \(k,h,d,s\). They belong to the closed box of sup
+radius \(10^{-45}\) about the following rational center, in order.
+
+\begin{verbatim}
+0.661484770300984089638144349421405547149837556176946669463545
+0.170379986403572154829359215765990075526850580376903943792032
+0.032533373542339707501357635182102250029424020466448911705016
+0.805409506908903706330070550443059591629158420649851933048045
+\end{verbatim}
+
+Define the following auxiliary variables, taking positive square roots.
+
+\[
+\begin{aligned}
+r&=3-8k(Q-1),& v&=(1-r)/c-r^2,\\
+x&=r-d,& X&=r+v/d,\\
+M&=8kQ-3,&\lambda&=v/(v+d^2),\\
+c_a&=(1-h^2)/(1+h^2),&s_a&=2h/(1+h^2),\\
+t&=\frac{4-8k(Q-c_a-s_a)/\lambda}{1+s}-1,&
+T&=\sqrt{(1-x^2)(1-s^2)(1-t^2)},\\
+A&=8kc_a-R[\lambda xs+(1-\lambda)X],&
+B&=8ks_a-R[\lambda xt+(1-\lambda)X],\\
+C&=\frac{RA}{M+\lambda T},& D&=\frac{RB}{M+\lambda T},\\
+e&=\frac{sT/(1-s^2)-xC}{1+t},&
+P&=\frac{C(1-s)+D(1-t)+xT/(1-x^2)}{2(X-x)},\\
+p&=P/c,\quad q=2PX-C-D,& b&=(q+1-2e-PX^2)/2.
+\end{aligned}
+\]
+
+The four equations are
+
+\[
+\begin{aligned}
+A^2+B^2&=(M+\lambda T)^2,\\
+tT/(1-t^2)&=xD+e(1+s),\\
+P(X-x)^2+x[C(1-s)+D(1-t)]+e(3-s-t-st)&=T,\\
+s_a(QC+e)&=c_a(QD+e).
+\end{aligned}
+\]
+
+To certify the root let \(f\) be the four left sides minus right sides,
+\(z_0\) the center, \(\rho=10^{-45}\) and \(J\) an interval enclosure of
+\(Df\) on the box. The checker uses forward differentiation and interval
+Gauss--Jordan elimination to obtain a rational matrix \(W\)
+approximating an inverse. Its role is simply to pass the following row
+tests, with the absolute values taken as upper bounds.
+
+\[
+|(Wf(z_0))_i|+\rho\sum_j |(I-WJ)_{ij}| < \rho/1000.
+\]
+
+Consequently \(z\mapsto z-Wf(z)\) maps the box into itself and is a
+strict contraction. The same tests imply invertibility of \(W\) since
+\(WDf(z)\) is invertible. This proves existence and uniqueness in the
+box. The equations with their positive square roots are semialgebraic
+over the rationals, so their isolated solution has real algebraic
+coordinates. The checker verifies the signs of the weights and all
+needed denominators, \(0<x<X<1\), \(0<s,t,\lambda<1\) and \(0<s_a<c_a\).
+In particular \(C^2+D^2=1/2\) and we may write \(QC=\cos w\),
+\(QD=\sin w\).
+
+\subsection{The state and its two
+contacts}\label{the-state-and-its-two-contacts}
+
+Use the five rows of §5, now with unnormalized weights \((b,p,q,1,e)\)
+and total \(N_b=b+p+q+1+e\). The angle is \(a=2\arctan h\). The central
+pair gets \(T_{\rm Bell}\), the two flags are
+\((i,\epsilon),(j,\epsilon h_{ij})\), and a flag \((i,\epsilon)\) paired
+with a central qubit has opposite Bloch vector \(\epsilon Oe_i\). A flag
+paired with intermediate qubit \(j\) has opposite Bloch vector
+\(\epsilon Q(h_{ij}C e_j+h_{i,1-j}D e_{1-j})\). The last row is
+\(T_{\rm Bell}\) on a central and an intermediate qubit. Use independent
+uniform signs and indices before the stated assignments, and both orders
+equally when types differ. This has score
+
+\[
+\beta=2\frac{Qb+p+q+Q(Cc_a+Ds_a)+e(c_a+s_a)}{N_b}.
+\]
+
+Consider product channels with parameters \((y,u,z)\in[0,1]^3\). Use
+identity on central blocks, flag outputs
+\(\sqrt{1-y^2}e_y+\epsilon y e_i\), and diagonal entries \(u,z,uz\) in
+axes \(e_j,e_{1-j},e_y\) on intermediate qubit \(j\), with translation
+\(\sqrt{(1-u^2)(1-z^2)}e_y\). These channels are CPTP by the qubit Choi
+test, since \((1\pm uz)^2-(u\pm z)^2=(1-u^2)(1-z^2)\). One can also
+reverse the translations and the flag \(e_y\) components simultaneously.
+For this state either choice gives the same overlap \(F\). Put
+\(T(y,u,z)=\sqrt{(1-y^2)(1-u^2)(1-z^2)}\) and \(S=u+z+uz\). Direct
+evaluation gives
+
+\[
+\begin{aligned}
+J(y,u,z)&=N_b(4F-2)\\
+ &=2b-Py^2+q(y-1)+T(y,u,z)+y(Cu+Dz)-1+e(S-1)\\
+ &=T(y,u,z)-P(X-y)^2-y[C(1-u)+D(1-z)]-e(3-S).
+\end{aligned}
+\]
+
+At \((X,1,1)\), \(J=J_y=0\). At \((x,s,t)\), \(J=0\) by equation three
+and all three first derivatives vanish by the definitions of \(P,e\) and
+equation two. These contacts determine both directions of the proof.
+
+\subsection{Lower bound on the
+threshold}\label{lower-bound-on-the-threshold}
+
+We need \(F\le1/2\) for every local extraction. Apply the scalar
+reduction of §5, equations for \(J\) there, with \(m=1\), \(c_0=c\),
+\(C_*=C\), \(D_*=D\) and \(d_0=0.48\). All bounds are homogeneous in the
+five weights, so the change of normalization only changes the positive
+factor on \(4F-2\). In particular, the reduction allows arbitrary local
+channels and unequal flag contrasts. For clarity the scalar cutoff tests
+used here are recorded below.
+
+Set \(L_0=2b+(d_0-1)e\), \(B_0=b-2d_0 e\), \(\alpha=1/2-e(1+1/d_0)/2\),
+\(A_0=P-1/(8\alpha)\), \(u_0=.935\), \(x_0=.55\), \(\xi=x_0/u_0\) and
+\(A_1=P+1/2-1/[8(\alpha-x_0^2/4)]\). The checker verifies all positive
+denominators and
+
+\[
+\begin{aligned}
+4(A_0+q(1-u_0^2)/2)(q-L_0+B_0(1-u_0^2))&>q^2,\\
+q-2A_1\xi&>0,\qquad q-L_0-q\xi+A_1\xi^2>0,\\
+2(L_0-B_0)+4B_0u_0^2&>2q(0.836)>2q\sqrt{1-x_0^2}.
+\end{aligned}
+\]
+
+As in §5 these handle small central channel parameter, small flag
+contrast, and monotonicity in the remaining region, respectively. In the
+last region use the zero-mean balancing term with affine function
+\(C-D+r_0(y-X)\) of the flag contrast \(y\), where
+
+\[
+r_0=\frac{C(1-s)-D(1-t)}{X-x}.
+\]
+
+For the two flag lengths \(Y_1,Y_2\) with \(Y_1^2+Y_2^2=2y^2\), subtract
+this affine function times \((Y_1-Y_2)/2\). The subtraction averages to
+zero on exchanging the indices. The resulting linear terms are bounded
+by \(y(U+V^2/(2q))\), where \(U=q+Cu+Dz\), \(V=C(u-1)-D(z-1)+r_0(X-y)\).
+Indeed Cauchy--Schwarz gives \(y\sqrt{U^2+V^2}\) and \(U\ge q\). The
+residual \(V\) is zero at both contacts.
+
+It now suffices to prove \(H\ge T(y,u,z)\) on the unit cube. In the
+linear branch define
+
+\[
+H=P(X-y)^2+y[C(1-u)+D(1-z)]+e(3-S)-yV^2/(2q).
+\]
+
+For \(S\le2d_0\) also check the quadratic branch obtained by subtracting
+\(e(2d_0-S)^2/(4d_0)\) from \(H\). This is precisely the change from
+\(G(S)=S-d_0\) to \(S^2/(4d_0)\) in §5.
+
+At the corner \(y\ge7/8=:v_0\), \(a'=1-u\le1/32=:w_0\),
+\(f'=1-z\le w_0\), only the linear branch applies. As in §7 the
+inequality \(V^2\le 3(C^2a'^2+D^2f'^2+r_0^2(X-y)^2)\) gives
+
+\[
+H\ge(P-h_0r_0^2)(X-y)^2+B_Ca'+B_Df',\quad
+B_j=v_0j+e(2-w_0/2)-h_0 j^2 w_0,\quad h_0=3/(2q).
+\]
+
+The coefficients are positive and \(B_CB_D>1-v_0^2\), whence
+\(H\ge2\sqrt{(1-v_0^2)a'f'}\ge T(y,u,z)\).
+
+On the cube of sup radius \(.001\) about \((x,s,t)\) only the linear
+branch applies. Put \(F_2=H^2-T(y,u,z)^2\). Since
+\(H-T(y,u,z)=-J-yV^2/(2q)\) in this branch, \(F_2\) and its first
+derivatives vanish at the center. The checker shifts both polynomials
+\(H,F_2\) to this center. It bounds \(H\) and each Hessian entry of
+\(F_2\) by the constant coefficient plus or minus the sum of absolute
+nonconstant coefficients times \(.001\) to their total degree.
+Positivity of \(H\) and all three leading principal minors of the
+Hessian proves the claim on this cube by convexity.
+
+Elsewhere, use the integer Bernstein check below. Start on \([0,1]^3\),
+bisect all axes simultaneously and accept if every tensor Bernstein
+coefficient of the polynomial is nonnegative. Skip boxes entirely in
+either preceding neighborhood for the linear branch, and those whose
+lower corner has \(S>2d_0\) for the quadratic branch. The results are
+
+\begin{longtable}[]{@{}lllrrr@{}}
+\toprule\noalign{}
+Branch & Polynomial & Degree & Accepted & Skipped & Maximum depth \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Linear & \(H\) & \((3,2,2)\) & 35 & 1 & 5 \\
+Linear & \(F_2\) & \((6,4,4)\) & 492 & 6 & 11 \\
+Quadratic & \(H\) & \((3,2,2)\) & 7 & 1 & 1 \\
+Quadratic & \(F_2\) & \((6,4,4)\) & 38 & 5 & 3 \\
+\end{longtable}
+
+This proves optimal overlap \(1/2\). More generally replacing \(b\) by
+any \(b'\ge0\) gives optimal overlap \(1/2+[b'-b]_+/(2N_{b'})\). Indeed
+the central coefficient in the §5 reduction is nonnegative, extra
+central weight has overlap at most one, and preparation or the contact
+\((X,1,1)\) attains the stated value.
+
+\subsection{Upper bound and identification of the
+score}\label{upper-bound-and-identification-of-the-score}
+
+For any given common angle \(a'\), write \(H_a=\tan(a'/2)\),
+\(c'=\cos a'\), \(s'=\sin a'\). Use the above product channels with
+parameters \((y,u,z)\) and \((Y,1,1)\) in proportions \(\ell,1-\ell\),
+averaging also the two simultaneous signs. This averaging proves
+existence of a deterministic pair of channels with at least the mean
+overlap. It removes the translation terms that are odd in the sign.
+Measuring the direct sum labels first leaves all CHSH expectations
+unchanged. Denote the two-point average by bars, and let
+\(\tau=\ell T(y,u,z)\).
+
+The block tests from §6, now without any decimal relaxations, are
+
+\[
+\begin{aligned}
+\bar y&\ge r, & c\overline{y^2}&\le1-r,\\
+\mathcal N&=(8kc'-R\overline{yu})^2+(8ks'-R\overline{yz})^2 \le (M+\tau)^2,\\
+\ell[4-(1+u)(1+z)]&\le8k(Q-c'-s'),&
+8ks'&\ge\bar z+\overline{uz}.
+\end{aligned}
+\]
+
+They imply \(F\ge 1-k(2Q-\beta)\) on every allowed block pair after
+averaging. For two flags and a flag with a central qubit the tests are
+the first line. For a flag and an intermediate qubit the worst Bloch
+vector is obtained by the two-dimensional Euclidean norm in the second
+line. For an intermediate and a central qubit the two commuting
+reflections of §6 give the last line. The central pair itself satisfies
+the bound by its spectrum and \(2Qk>1\).
+
+For \(.385\le H_a\le Q-1\) take \(\ell=0\) and \(Y=.80957\). For
+\(0\le H_a\le .066\) take \(\ell=1\), \(y=.80804\), \(u=y-8k(1-c')\),
+\(z=8ks'/(1+u)\). The final test then holds by equality and the
+penultimate follows from \(y\ge r\). For \(.066\le H_a\le .385\),
+interpolate \(\delta,u\) linearly in \(H_a\) using
+
+\begin{center}\small\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lrrrrrrrrrrr}\toprule
+$H_a$&.066&.070&.120&.150&$h$&.190&.240&.290&.330&.365&.385\\\midrule
+$10^5\delta$ & 1310 & 1310 & 2075 & 2714 & $10^5d$ & 3890 & 6300 & 10900 & 19000 & 35500 & 60000\\
+$10^4 u$ &7465&7500&7830&7980&$10^4s$&8090&8000&7500&6800&5500&5000\\\bottomrule
+\end{tabular}\end{center}
+
+Set \(y=r-\delta\), \(Y=r+v/\delta\), \(\ell=v/(v+\delta^2)\) and
+\(z=(4-8k(Q-c'-s')/\ell)/(1+u)-1\). Both moment inequalities and the
+penultimate test hold by equality. The final test reduces to
+\(8k(Q-c')+\bar u-3\ge0\).
+
+At \(H_a=h\) the two channels are exactly the contacts. Moreover
+\(\mathcal N=(M+\tau)^2\) by equation one. The worst Bloch direction in
+the norm test is \((QC,QD)\). Thus all five rows of the state saturate
+the averaged affine bound. Since both contact overlaps are \(1/2\), the
+state has score \(2Q-1/(2k)\).
+
+For the sign check a double zero is essential. On either interpolation
+interval incident to \(h\), keep the weights and \(C,D\) fixed but vary
+\(a'\). The unnormalized averaged excess over the affine bound,
+multiplied by four, satisfies the identity
+
+\[
+\begin{aligned}
+&\ell J(y,u,z)+(1-\ell)J(Y,1,1)
+  -N_b[2-8k(Q-\beta(a')/2)]\\
+&=M+\tau-QC(8kc'-R\overline{yu})-QD(8ks'-R\overline{yz}).
+\end{aligned}
+\]
+
+Here \(\beta(a')\) is the state score with the measurement angle
+changed. The identity follows by summing the five tests and using the
+exact moment and penultimate equalities. Its left derivative and right
+derivative at the knot both vanish. The overlap derivatives vanish by
+the contact conditions on \(J\), including the derivative of the weights
+since both \(J\) values are zero. The score derivative vanishes by
+equation four. At the knot \((A,B)=(M+\tau)(QC,QD)\). The chain rule now
+gives zero first derivative of \((M+\tau)^2-\mathcal N\) along either
+segment as well as zero value.
+
+The checker clears positive denominators on each segment and tests
+\(\mathcal N\le(M+\tau)^2\) via
+
+\[
+4M^2\tau^2-(M^2+\tau^2-\mathcal N)^2
+= [(M+\tau)^2-\mathcal N][\mathcal N-(M-\tau)^2]\ge0.
+\]
+
+For the high interval \(\tau=0\) it checks the original test directly.
+On the two segments incident to \(h\) use a parameter starting at \(h\).
+The first two powers, hence also the first two Bernstein coefficients of
+the cleared polynomial, vanish exactly by the identity. All other
+Bernstein coefficients pass strict lower tests. The low interval has
+\(z\ge0\) directly from its formula including the endpoint zero. This
+proves all block tests. A tagged mixture of the threshold state with a
+central ideal pair stays in \(\mathcal A\) and attains the affine
+branch. The threshold state alone suffices below the knot since the
+definition uses score at least \(\beta\).
+
+\subsection{Arithmetic and the limit of this
+argument}\label{arithmetic-and-the-limit-of-this-argument}
+
+The checker encloses real quantities by closed intervals with endpoints
+in \(10^{-80}\mathbb Z\), rounding outwards with integer division and
+integer square roots. The one-variable tests use the power-to-Bernstein
+transform \(b_j=\sum_{i\le j}a_i\binom ji/\binom ni\). For the tensor
+tests store \(\binom nj b_j\) per axis. The initial matrix entries for
+\(j\ge i\) are \(\binom{n-i}{j-i}\). For a half split the left matrix is
+\(2^{n-j}\binom{n-i}{j-i}\) for \(j\ge i\) and the right matrix
+\(2^j\binom ij\) for \(j\le i\), all other entries zero. The common
+positive factor \(2^n\) is harmless. Since all three matrices have
+nonnegative entries, the initial componentwise lower power coefficients
+suffice. The only exact cancellations used in the polynomial tests are
+proved above.
+
+For multiple angles the probability law of the flag parameter has to be
+chosen consistently on a given block across its partners. Here that law
+depends on the common angle. Pairs of two intermediate blocks would also
+require additional operator tests. Neither extension follows from this
+certificate.
+
+\section{An algebraic hierarchy for the unrestricted threshold}
+Here we allow all pairs of intermediate blocks. We give an exact
+limit with a certified error bound. This does not imply that the
+limit itself is algebraic or identify a finite optimizer.
+
+For $N\ge2$ let $b_N$ be the maximum score among block-diagonal
+states with at most $N$ qubit labels per party, arbitrary local
+angles in $[0,\pi/2]$, and extraction overlap exactly $1/2$.
+Only the label pairs and the qubits need be retained. Write
+$\operatorname{sinc}(t)=\sin(t)/t$.
+\begin{thm}
+The numbers $b_N$ are nondecreasing real algebraic numbers and
+\[
+ b_N\le\beta_*\le b_N/\operatorname{sinc}^2\!\left(\frac{\pi}{4(N-1)}\right),
+ \qquad
+ 0\le \beta_*-b_N\le\frac{\sqrt2\,\pi^2}{24(N-1)^2}.
+\]
+In particular $\beta_*=\lim_N b_N$. Each term admits a finite
+real-polynomial optimization problem with a dual certificate for
+strictly excluded scores.
+\end{thm}
+
+\paragraph{Finite problem.}
+Use positive semidefinite $4$-by-$4$ matrices $\rho_{ij}$ with
+traces summing to one. The local cosines and sines are nonnegative
+coordinates on unit circles. Maximize $\sum_{ij}\operatorname{tr}
+(\rho_{ij}W_{ij})$ subject to
+\[
+ \sum_{ij}\operatorname{tr}\big(\rho_{ij}
+ (\Lambda_i^*\otimes\Gamma_j^*)(T)\big)\le1/2
+ \quad\text{for all qubit channel lists }\Lambda,\Gamma .
+\]
+These are exactly the relevant channels. Restriction to a summand
+gives a channel and any list extends by first reading the label.
+Constant preparation gives the reverse inequality for the supremum.
+Use real and imaginary parts of the Choi matrices, with positive
+semidefiniteness by all principal minors and partial trace equal to
+identity. This gives a first-order formula over the real algebraic
+numbers. Compactness gives attainment, and real closed field
+quantifier elimination gives algebraicity of the endpoint. Zero
+blocks allow padding.
+
+\paragraph{The converse including unattained infima.}
+For a general strategy use the qubit reduction in the upper bound.
+Let $\Delta=\pi/(2(N-1))$. Independently on each side choose a
+uniform offset in $(0,\Delta)$ and round each angle to the nearest
+point of the shifted lattice of spacing $\Delta$. The interval of
+length $(N-1)\Delta$ rounds to at most $N$ distinct labels using a
+fixed half-open tie convention. Representatives just outside the
+angular range are valid. Fold them in by conjugating the local
+qubit by a Pauli to change the sign of the appropriate axis.
+For each fixed offset the operation that retains the label and
+qubit and forgets the multiplicity is a local channel, by the
+spectral construction in the upper bound. In particular it cannot
+increase extractability. For each fixed angle the rounding error
+is uniform on $[-\Delta/2,\Delta/2]$ up to endpoints. Both the
+sine and the cosine have expectation equal to their original
+value times $\operatorname{sinc}(\Delta/2)$. Independence and
+bilinearity give the original score times
+$\operatorname{sinc}^2(\Delta/2)$ on average. Select one offset
+pair achieving at least this score.
+
+If the original infimum at a score is $1/2$, apply this argument
+to a minimizing sequence and pass to a convergent subsequence of
+the padded finite data. The overlap maximum is continuous, as a
+maximum over a fixed compact set of channel lists. The limiting
+finite example has overlap $1/2$. Taking the supremum over such
+scores proves the multiplicative estimate. Finally
+$1-\operatorname{sinc}^2(t)\le t^2/3$ in the range used here,
+by $\sin t\ge t-t^3/6$, and $\beta_*\le2\sqrt2$.
+
+\paragraph{Dual form.}
+For fixed finite angle lists, consider the convex hull of all arrays
+$K_{ij}=(\Lambda_i^*\otimes\Gamma_j^*)(T)$. It is compact, and at
+most $16N^2+1$ arrays suffice by Carath\'eodory's theorem. For any
+real $z$, absence of a state of score at least $z$ with overlap
+$1/2$ is equivalent to existence of a single element $\bar K$ of
+this hull and a number $\lambda>0$ with
+\[
+    \bar K_{ij}-\tfrac12 I-\lambda(W_{ij}-z I)\succ0
+      \qquad\text{for all }i,j .
+\]
+Indeed, minimize over the state simplex of positive blocks the
+maximum of $z-\beta$ and the supremal overlap minus $1/2$.
+Absence gives a strictly positive minimum by compactness.
+The finite-dimensional bilinear minimax theorem interchanges
+this minimum and maximization over the convex hull of these
+payoffs. The resulting payoff is a convex combination with
+coefficients $\theta,1-\theta$. The case $\theta=0$ is impossible
+by testing a product state. If $\theta=1$, perturb slightly into
+the interior while retaining the strict margin. Divide by
+$1-\theta$ and test a state on a single eigenvector. The converse
+follows by averaging. This dual quantifies over complete lists,
+so a given label uses the same channel for every remote partner.
+The lists and the certificate may depend on the full fixed angle
+data. The quantifiers for $b_N<z$ are therefore universal over
+angle lists followed by existential over the certificate.
+This finite characterization is computationally expensive.
+We have not evaluated its sequence to the precision of the
+explicit analytic constructions above.
+
+\section{A rotation obstruction to large joint weights}
+Consider one intermediate pair of angles as in the multi-angle example,
+with weights $p,b,m,mr$, and add weight $mn$ on intermediate pairs
+with independent uniform $i,j$. Thus $q=1-p-m(1+r+n)$.
+Their maximally entangled conditional states have the three correlations
+$h_{ij}$ on $e_i\otimes e_j$, $-h_{1-i,1-j}$ on
+$e_{1-i}\otimes e_{1-j}$, and $-1$ on $e_y\otimes e_y$.
+Use identity extraction on the central and intermediate qubits and
+flag vectors $\sqrt{1-x^2}e_y+\epsilon x e_i$.
+Write $R=1/\sqrt2$, $C=R\cos w$, $D=R\sin w$.
+Rotate each intermediate qubit of index $j$ about its main axis by
+the proper rotation
+\[
+ e_{1-j}\mapsto\cos\theta_j\,e_{1-j}+\sin\theta_j\,e_y,\qquad
+ e_y\mapsto\cos\theta_j\,e_y-\sin\theta_j\,e_{1-j}.
+\]
+Use angles $(\theta,0)$ on Alice, $(\gamma,-\gamma)$ on Bob.
+With $a=(1+\cos\theta)/2$ and $d=\cos\gamma$,
+the change in $(1+b)(4F-2)$ divided by $m$ is exactly
+\[
+ (xD+2r)\frac{a+d-2}{2}
+ +n(1+R)\left(1-ad+\frac{\sin\theta\sin\gamma}{2}\right).
+\]
+Indeed the main-axis correlations stay fixed. For the other two
+joint terms the cosine products average to $ad$, while the
+sine products carry the reflected Hadamard matrix
+$R\left(\begin{smallmatrix}-1&1\\1&1\end{smallmatrix}\right)$,
+giving the displayed positive cross term.
+Taking $\gamma=\theta/\sqrt2$ gives quadratic coefficient
+$((3+4R)n-xD-2r)/4$. Hence a strict positive coefficient precludes
+optimality of the indicated identity strategy.
+For an explicit stronger test take $x=1$,
+$(\cos\theta,\sin\theta)=(3/5,4/5)$ and
+$(\cos\gamma,\sin\gamma)=(4/5,3/5)$. Then
+\[
+ (1+b)(4F-2)=
+ 2b-(1-R)p+m\left(C+\tfrac45D-1+\tfrac85r-2n+\tfrac35 n(1+R)\right).
+\]
+The four candidate parameter lists in \texttt{rotation.py} have
+$n=0.08,0.10,0.12,0.15$. Using lower alternating Taylor sums for
+both trigonometric functions proves $F>0.50016$ for all four,
+regardless of the choice of measurement angle. This calculation
+only rules out the listed candidates as zero-gain examples.
+
+\begin{thebibliography}{9}
+\bibitem{K}
+J. Kaniewski,
+\emph{Analytic and nearly optimal self-testing bounds for the
+Clauser--Horne--Shimony--Holt and Mermin inequalities},
+\href{https://doi.org/10.1103/PhysRevLett.117.070402}
+{Phys.\ Rev.\ Lett.\ \textbf{117}, 070402 (2016)}.
+\bibitem{CKS}
+T. Coopmans, J. Kaniewski and C. Schaffner,
+\emph{Robust self-testing of two-qubit states},
+\href{https://doi.org/10.1103/PhysRevA.99.052123}
+{Phys.\ Rev.\ A \textbf{99}, 052123 (2019)}.
+\bibitem{V}
+X. Valcarce, P. Sekatski, D. Orsucci, E. Oudot, J.-D. Bancal and
+N. Sangouard,
+\emph{What is the minimum CHSH score certifying that a state
+resembles the singlet?},
+\href{https://doi.org/10.22331/q-2020-03-23-246}
+{Quantum \textbf{4}, 246 (2020)}.
+\bibitem{B}
+R. Bhavsar, L. Wooltorton and J. Bae,
+\emph{Composable framework for device-independent state
+certification},
+\href{https://doi.org/10.1103/1j5f-qjhx}
+{PRX Quantum \textbf{6}, 040356 (2025)}.
+\end{thebibliography}
+\medskip
+{\small\color{soft}\textbf{Author contribution and use of AI.} Kirill Romashov initiated and
+directed this research. OpenAI ChatGPT was used extensively to
+develop proofs, write code, run calculations, search the literature,
+check arguments and draft the text. Independent mathematical review is requested. Priority has
+not been established.}
+\end{document}

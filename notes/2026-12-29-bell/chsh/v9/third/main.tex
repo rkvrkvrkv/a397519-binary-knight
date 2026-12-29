@@ -1,0 +1,296 @@
+\section{Compulsory entanglement on score-losing interior pairs}
+\label{sec:st9}
+The question here is whether all genuinely two-sided quantum
+correlations can be placed on arms, with the remaining pairs
+separable. A stronger exclusion holds. Even after discarding all
+separable blocks and all blocks whose conditional CHSH score
+reaches two, a quantitative amount of entanglement must remain
+strictly inside the square.
+
+Use the folded angles $a,b\in[0,c]$, $c=\pi/4$. Put
+\[
+ t=\sqrt8,\qquad x=c-a,\quad y=c-b,\qquad
+ r=.41421356238,\qquad v=\tan(x/2)/r,\quad w=\tan(y/2)/r .
+\]
+Let $\Omega$ be the set given by
+\begin{equation}\label{eq:st9band}
+ 1/32\le v,w\le 1-2^{-16},\qquad \max(v,w)\ge 35/64.
+\end{equation}
+Both angles are strictly intermediate there, since
+$r(1-2^{-16})<\sqrt2-1<r$. Each original angle is folded by
+taking the smaller of it and its complement in $\pi/2$, using
+the usual local Pauli changes. In particular $YY$ is unchanged.
+Let $\pi$ denote trace mass on labels and $\rho_{ab}$ the conditional
+density, with all statements on pairs understood before any optional
+merging of folded copies. Write
+\[
+ \theta=-\tr(YY\rho_{ab}),\qquad
+ B=\tr(W\rho_{ab}),\qquad
+ E=\Omega\cap\{\theta>0,\ \rho_{ab}\text{ entangled}\}.
+\]
+
+\begin{thm}[Interior pairs, computer-assisted]\label{thm:st9}
+Write $k=1.871119/t$. Every labelled input of score $\beta$
+and best overlap $F_\rho$ satisfies
+\begin{align}
+ 4[1-k(t-\beta)-F_\rho]
+ &\le\int_E \min\{.11,3\sin(2a)\sin(2b)\}\,\theta\,d\pi
+ \label{eq:st9main}\\
+ &\le\min\left\{.11\int_E\theta\,d\pi,\
+                      3\int_E(2-B)\,d\pi\right\}.\notag
+\end{align}
+Every pair in $E$ has $B<2$. In particular the threshold on
+inputs with $\pi(E)=0$ is bounded above by
+\[
+            t-1/(2k)<2.072615462114.
+\]
+For every unrestricted minimizing measure at $z=\beta^*\le\beta<t$,
+\[
+  \pi(E)\ge\int_E\theta\,d\pi>.00004351(t-\beta),\qquad
+  \int_E(2-B)\,d\pi>.00000159(t-\beta).
+\]
+At the threshold the first bound gives $\pi(E)>.00003288$.
+These conclusions require no condition on the right derivative,
+no assumed central atom and no hypothesis on the number of labels.
+\end{thm}
+
+\begin{proof}
+The main point is to test \emph{two} lowest eigenvalues counted
+across the sectors. Let $K$ be a mean product extraction effect,
+defined below, and let
+\[
+      A=4(K-I)+4k(tI-W).
+\]
+On sector $YY=\ell I$ write $A$ as
+$H_\ell I+Z_\ell P+X_\ell Q$, where
+$P=(XX+ZX)/\sqrt2$, $Q=(XX-ZX)/\sqrt2$ anticommute. Set
+$m_\ell=H_\ell-\sqrt{Z_\ell^2+X_\ell^2}$. The certificate gives
+\begin{align}
+ H_-&\ge0,\qquad m_+\ge0,\qquad m_++m_-\ge0,\label{eq:st9cone}\\
+ m_-&\ge-\I_{\Omega}\min\{.11,3\sin(2a)\sin(2b)\}.\notag
+\end{align}
+Consequently the two lowest eigenvalues of $A$ have
+nonnegative sum, including when both come from the minus sector.
+There is an orthonormal eigenbasis of real sector vectors,
+each maximally entangled. Indeed in either sector the real
+two-by-two coefficient matrix is a scalar times an orthogonal
+matrix. A separable density has overlap at most $1/2$ with each
+of these vectors, hence pairs nonnegatively with $A$.
+For any density, writing $d=\max(0,-m_-)$, we have
+$A\succeq d YY$. This proves the first inequality on integrating,
+since the optimum dominates the mean. This argument needs
+no prior spin averaging of the input.
+
+With $u=\sin(2a)\sin(2b)$ the top sector scores are
+$2\sqrt{1\pm u}$. Thus for $\theta>0$,
+\[
+ B\le (1-\theta)\sqrt{1+u}+(1+\theta)\sqrt{1-u}
+   \le 2-\theta u,
+\]
+using concavity and $\sqrt{1+u}-\sqrt{1-u}\ge u$.
+This proves the second inequality and strict score loss.
+Finally $F_\rho\le 1-k_z(t-\beta)$ on a minimizing input by
+convexity, where $k_z=1/[2(t-z)]$. Insert the verified lower
+bound $z>2.07261682935828$. The numerical statements follow by
+rational bracketing of $t$ and, for the mass at $z$, by
+$z<2.072661312$.
+\end{proof}
+
+\begin{cor}\label{cor:st9terminal}
+For every terminal optimizer of deficit one in v6,
+Theorem~16, the same entangled set has
+$\int_E\theta\,d\pi>.00004351$ and
+$\int_E(2-B)\,d\pi>.00000159$, now for the unnormalized
+trace measure.
+\end{cor}
+\begin{proof}
+Both central channels in our test are identities. Hence the
+terminal maximizing property gives
+$\int\tr[(I-K)\rho_{ab}]\,d\pi\ge k_e\ge k_z$.
+Use the proof of Theorem~\ref{thm:st9} with left side
+$4(k_e-k)$ in \eqref{eq:st9main}.
+\end{proof}
+
+\subsection{The interior certificate}
+
+Use a common index $i\in\{1,2\}$ of probabilities
+$.4465061090,.5534938910$ and a common uniform sign. For each
+local argument $v$, take the four numbers $p_1,p_2,q_1,q_2$
+given by cubic interpolation in \texttt{third/repaired.txt}.
+After the header the 193 data rows, divided by $10^{10}$,
+correspond to $j/192$ in order starting at $j=0$. On cell
+$[j/64,(j+1)/64]$ use rows $3j$ to $3j+3$ inclusive. With
+$C(p)=(1-p^2)/(1+p^2)$ and $S(p)=2p/(1+p^2)$, put
+\[
+ l=C(p_i),\quad f=C(q_i),\quad g=lf,\quad h=S(p_i)S(q_i).
+\]
+The linear channel is diagonal $(l,f,g)$ in main, secondary,
+last-axis order. Its translation is $\pm h e_Y$. Real parameters
+of either sign are allowed by the two Choi identities
+$(1\pm g)^2-(l\pm f)^2=h^2$ and $|g|\le1$.
+At the exact center both channels are identities. At reflected
+labels exchange the two planar axes. Under either angle fold,
+the conjugations exchanging the appropriate Pauli axes and
+negating both last axes preserve the Bell projector and the
+mean effect. Consequently only the common index and sign are
+shared in the mixture. Each field uses its own local argument.
+
+Set $\kappa=kt$, use primes for Bob, and let
+$(A_+,B_+)=(\cos y,\sin y)$,
+$(A_-,B_-)=(\sin y,\cos y)$. Substitution in the target effect
+and the score, with $ZZ=-\ell XX$ and $XZ=\ell ZX$, gives
+\begin{align*}
+ H_\ell&=4\kappa-3+\mathbb E(hh'+\ell gg'),\\
+ Z_\ell&=\tfrac12\mathbb E[(l+f)(l'+\ell f')]-4\kappa\cos x\,A_\ell,\\
+ X_\ell&=\tfrac12\mathbb E[(l-f)(l'-\ell f')]-4\kappa\sin x\,B_\ell .
+\end{align*}
+The expectations are over the two common indices. In addition
+to the first three tests of \eqref{eq:st9cone}, we test
+$m_-\ge-.11$, $m_-\ge-3(\cos x-\sin x)(\cos y-\sin y)$
+and $m_-\ge0$ outside \eqref{eq:st9band}.
+On the physical interval the second test suffices for the
+weighted bound since $\cos x+\sin x\ge1$.
+
+\paragraph{Verification by convexity.}
+The standalone verifier \texttt{third/verify.py} uses only integers
+and rationals. A positive common clearing factor on each axis
+is proportional to
+\[
+   (1+r^2v^2)\prod_{i=1,2}(1+p_i(v)^2)(1+q_i(v)^2).
+\]
+For each cell take degree-26 Bernstein coefficients in its local
+unit coordinate after clearing, using the coefficient of
+$z^j$ in degree $n$ at Bernstein index $i$ equal to
+$\binom{i}{j}/\binom{n}{j}$. All denominator coefficients are
+positive. Ratios of the coefficients, using the same index on
+one axis for all channel and trigonometric components, give
+control vectors. The actual data are convex combinations with
+weights proportional to Bernstein basis times denominator
+coefficient. The triples and the extra weighted right side
+are therefore simultaneous convex combinations of their values
+on pairs of control vectors. Each of the tested inequalities
+defines a convex set in these data. In particular the sum condition
+is $H_++H_-\ge\|(Z_+,X_+)\|+\|(Z_-,X_-)\|$. It is checked
+by two squarings with sign checks, only if $m_-\ge0$ was not
+already certified. Midpoint subdivision uses de Casteljau's
+rule on cleared coefficients.
+
+For speed outside the central cell pair, each univariate
+control ratio is rounded down to a multiple of $10^{-18}$.
+The rounded absolute values are checked at most three. A product
+therefore changes by at most $7\cdot10^{-18}$. The checker uses
+twice the triples and includes the weighted term in a separate
+test. The sum of the absolute multipliers of such products in
+any one scalar is less than $100$ since $1<\kappa<2$.
+The error allowance is $10^{-14}$ for each scalar before
+squaring, downward for the scalar terms and upward in absolute
+value for vector components. The half-square outside the first
+cell pair closes in 2082 leaves, including a bisection. The
+condition $m_-\ge0$ near the endpoints is checked separately
+in 67 leaves, retaining the right half of the last cell ten
+times on one axis, hence covering $v\ge 1-2^{-16}$ or its
+exchange. The other excluded strips coincide with grid lines.
+
+\paragraph{The cell pair at the ideal corner.}
+Rounding is omitted. The minus test is positive by control
+coefficients. In local cell coordinates $s,u\in[0,1]$ put
+$t_0$ equal to the smallest univariate denominator coefficient.
+Scale the plus triple by twice the product of clearing factors
+divided by $t_0^2$, retaining the common integer normalization
+used in the program. Denote the scaled entries by $q,z,f_0$.
+Coefficient comparison yields
+\[
+ q+z\ge12\cdot10^{-6}(s^2+u^2),\quad
+ q-z\ge21.937904,\quad |f_0|\le .002510 su.
+\]
+Here the Bernstein coefficients of $s^2$ and $su$ are
+$i(i-1)/(n(n-1))$ and $ij/n^2$ respectively. Since
+$s^2+u^2\ge2s^2u^2$, the determinant is nonnegative.
+This separate argument handles the exact zero at the ideal
+corner without any tolerance.
+
+\subsection{Checks on the inherited structural bounds}
+\label{sec:st9audit}
+The new interior test above can be used without the central-mass
+and cut certificates. Here are the scope and checks of those
+earlier results. The source notes are
+\texttt{measures/central-atom.md}, \texttt{measures/exterior-and-cuts.md}
+and \texttt{convex/Off-Center.md} in the independent archive.
+Their arithmetic was rerun separately with
+\texttt{third/audit/replay.sh}. These are replays of the original
+programs. The additional analytical checks below concern where a
+slope restriction, a sign or an implicit global label could enter.
+
+\paragraph{Unrestricted central mass.}
+With the finite supporting law of v6, the normalization by the
+positive slope $p$ gives residual
+$R=ZI-W+\int(K_X-I/2)\,d\mu$ of zero pairing at the optimizer,
+with $\mu$ of mass $1/p$. This argument includes the threshold
+by choosing a positive supporting slope there. Convexity at $t$
+and the v6 affine lower bound give $p\le.66158060$ and
+$z\le Z\le t-2500000/3307903$. The unnormalized law cannot
+simply be treated as a probability. In the notation of the first
+note, the ideal-pair test gives
+$H+\int|D-D'|^2/4\le s=A-1.51153$ by exchange symmetry.
+For the weight $w_0=|D||D'|$, with $u=1-|D|$ and $u'=1-|D'|$,
+\[
+ \int (1-w_0)=A+H+\tfrac12\int(u-u')^2\le A+2s.
+\]
+The weight is introduced only on a nonnegative integrand
+when reducing a marked score-two product-state probe to its
+weighted cost. This is justified by the separable overlap bound,
+independently for each draw. With $V,P$ from that note, expanding
+the weighted arm estimate gives
+\[
+ 2(A+2s)+H+P+2(s-H)+\sqrt{8P(s-H)}+\sqrt{18VH}
+ \le 2A+6s+P+\sqrt{(8P+18V)s}.
+\]
+This checks the use of $H$ only once. The repeated rational
+checks give an upper bound $3.737$ in units $2-4K$ on the arms
+and $5.37$ on the full square. Hence the lower comparisons
+$.40tI-W$ on arms and $.25tI-W$ elsewhere apply without a
+lower bound on $p$. Sector kernels are at most real lines,
+because the score in each sector is traceless and the residual
+is real and symmetric after projection. This concerns sector
+compressions. It does not imply absence of inter-sector coherences.
+
+The row replacement uses the same draw at the actual center,
+independently of the other label. Its conditional inequality
+holds on arbitrary Borel subsets of the original rows. The
+derivative is taken with respect to the measurement angle. No
+channel derivative is needed. The potentially singular term after
+division by $1-\cos x$ has finite integral by that conditional
+inequality, and the complementary derivative term is controlled
+by Cauchy--Schwarz using the coefficient $m_-\ge.4$ of the
+negative $P$ line in the replacement test. The 31-leaf certificate
+therefore gives, with $h=t-\beta$, exterior mass less than
+$1.32113 h$. On the central pair the unique positive score
+line selected by the reflected residual is the target.
+The separate 15-leaf exterior test gives mass greater than
+$1.20808 h$. Thus at the threshold the central Bell atom has
+mass in $(.00146,.087)$.
+
+\paragraph{Arms, cuts and the restricted class.}
+The 38-leaf arm test and the nine-leaf two-role test were also
+replayed. In the latter, role one is assigned to Alice on the
+part containing her center and to Bob on the opposite part.
+It depends on only one local vertex. On crossing edges the
+two replacement operators cost at most two each and
+$K-I\succeq-I$, accounting for the denominator $5.0001$.
+This gives separating mass $>.0000248h$ after removing the
+central pair. The positive-sector interior arm mass from the
+former test is $>.000052h$ in the note's original coordinates.
+
+For the restriction of nonpositive total off-center excess,
+the interval test in the last note closes in 25422 leaves.
+The chord error uses a divisor of four for entries of
+\emph{half} the Hessian. At the origin the exact cancellations
+are $1-x_0=(1-1/\sqrt2)x_0^2$ and
+$(1+x_0)d'(0)=4$ in its angle variable. In the attaining
+mixture the marked endpoints and the central block must use
+the same local labels throughout. The corner square completion
+with $q(1-1/\sqrt2)=1/x_0$ then gives the claimed restricted
+threshold $2+(1-x_0)(t-2)/(3-x_0)$. This restriction concerns
+net excess. The interior theorem instead forces a loss on a
+specific entangled part of that exterior. In particular any
+exterior excess must pay for that loss as well.

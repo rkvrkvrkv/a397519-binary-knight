@@ -1,0 +1,251 @@
+\section{A stricter endpoint for the exact constrained formula}
+\label{sec:qprobe}
+Here $t_c=u_c$ and $G_t$ and $B_t$ are the randomized value and the line in the
+quaternion supplement. Write $Q=\sqrt2$, $R=1/Q$, $c=1-R$.
+For a state $\tau$ constructed below, put
+\[
+ T_\tau=1-\frac{2(\beta_\tau-2)}{c(2Q-\beta_\tau)} .
+\]
+\begin{thm}
+The equality range for the line satisfies
+\[
+             t_c<T_\tau<0.34373669717671 .
+\]
+For $t\ge T_\tau$, every $2<v<2Q$ satisfies $G_t(v)<B_t(v)$.
+Already three test states on one seven-angle list on each side
+obstruct a common ensemble attaining the line.
+\end{thm}
+The number $2.07263711522814210$ below is a restricted probe score.
+It is not asserted to be a lower bound on the unrestricted threshold.
+
+\paragraph{Why a single probe suffices.}
+Use the endpoint and ideal states giving the upper envelope in
+the quaternion supplement, on the same lists as $\tau$. Endpoint
+labels are qubits, with scalar flags represented by the two
+eigenstates of their main axes. If $G_t=B_t$ throughout the score
+interval, every convex mixture of these three states admits a
+budget-feasible ensemble with nonnegative mean of
+$F-B_t(\beta)$. The admissible vectors of three payoffs and all
+label costs form a compact convex set before intersecting with
+the budget constraints, by taking the convex hull of the compact
+image of list pairs. Minimax therefore gives a single feasible
+ensemble passing all three tests.
+
+The ideal test forces unit overlap almost surely, so the two
+central channels are matching unitary channels. For example, trace
+singular value and the qubit estimates of v5 give
+$4F_{\rm ideal}-2\le U_A^2+U_B^2$, with $U=1-|d|$.
+The norm bound $\|M\|_{\rm F}\le\sqrt{2U+U^2}$ extends by convex
+decomposition since the right side is concave and increasing in
+$U$, and $U$ is concave in the channel.
+Equality at $F_{\rm ideal}=1$ forces zero translations and linear
+parts of squared Frobenius norm three. These are proper rotations
+by complete positivity, and their correlations match.
+Choose the output frames to make both centers identity channels.
+By the endpoint sum of squares, in almost every draw the two
+flag arrays in the common frame coincide and have orthogonal
+columns of common length $x\in[0,1]$. The flag biases have length
+$G(x)=\sqrt{1-x^2}$. Write the common contrast array as $xJ$
+and the central plane as $P=(e_0,e_1)$. At zero contrast choose
+any orthonormal $J$.
+
+We prove that \emph{every} product with these properties has
+$F_\tau<1/2$. Since $B_t(\beta_\tau)\ge1/2$ for $t\ge T_\tau$,
+the three tests are incompatible. This also excludes a sequence
+of equality budgets converging to $T_\tau$: the same compact
+payoff-and-cost set would give a limiting feasible ensemble.
+Convexity in score and the upper envelope then exclude equality at
+even one interior score for these budgets.
+
+\paragraph{The state.}
+Use the two-row state from the v4 audit, with all the following
+entries divided by $10^{12}$:
+\[
+\begin{array}{rrrr}
+p&b&m_1&m_2\\
+619585359250&90356232819&62386135069&31751218245\\
+r_1&r_2&\tan(w_1/2)&\tan(w_2/2)\\
+129987597051&105113780268&82911130573&214231363371\\
+\tan(a_1/2)&\tan(a_2/2)&n_1&n_2\\
+104232336746&238595096550&72015885741&0
+\end{array}
+\]
+Here $m=m_1$, $n=n_1$, $g=mn$, $q=1-p-\sum_i m_i(1+r_i+n_i)$,
+$C_i=R\cos w_i$, $D_i=R\sin w_i$. The score formula in that audit gives
+\[
+  2.07263711522814210<\beta_\tau<2.07263711522814211 .
+\]
+
+\paragraph{Reduction.}
+We bound $(1+b)(4F_\tau-2)$. The center, flag and center--flag
+terms together are
+\[
+  2b-pcx^2+q(x-1)-\tfrac12 qx\|J-P\|_p^2,
+\]
+using the half-Frobenius inner product on plane arrays as in v5.
+It suffices to consider extreme intermediate channels by separate
+affinity. For a label in row $i$ write $s,u$ for the padded
+principal and secondary lengths as in the anisotropic v5 proof,
+using $u$ in place of the local variable $t$.
+Set $L_s=s^2-|S_j|^2$ and $L_u=u^2-|T_j|^2$ for their deficiencies.
+Within each row average uniformly over parties and labels.
+
+For $0\le x\le .55$ discard the last subtraction and use the
+crude joint bound $gR(s^2+u^2)$ of v4. The trace bound and
+$\sqrt{(1-s^2)(1-u^2)}\le1-(s^2+u^2)/2$ give a row bound per unit
+$m_i$ equal to
+\[
+ G-1-r_i+(x C_i+r_i)s+(xD_i+r_i)u+r_i su
+       -\tfrac12(G-2n_iR)(s^2+u^2).
+\]
+The check maximizes these quadratics on the entire plane.
+
+\paragraph{Transfer with a single flag direction.}
+For $.55\le x\le1$ the starting scalar expression is
+$2b-pcx^2+q(x-1)+\sum_i m_i f_i$, with the row means understood:
+\[
+ f_i=x(C_i s+D_i u)+r_i(s+u+su-1)-1
+      -n_i(cs^2+(1+R)u^2)+G\sqrt{(1-s^2)(1-u^2)} .
+\]
+The following costs modify row one only. In this paragraph omit
+the row index. In common coordinates let $S_i,T_i$ be the two
+plane arrays, now indexed by party as on page 3 of the v4 audit.
+One can equivalently evaluate column estimates in each local
+frame since the opposite center is identity. Expanding the negative
+secondary pairing yields the error cost $2mnR\|\partial T\|_p^2$
+as in v5, with $\partial T=(T_A-T_B)/2$. The last-column pairing
+similarly contributes $mn\mathbb E_{jk}|Y_{Aj}-Y_{Bk}|^2/2$.
+These are the only positive difference terms left after bounding
+the principal pairing by its mean square. Define
+$\mu_T=2nR$, $\mu=2n$, and choose arbitrary scalar references
+$u_*,h\in[0,1]$ at the common $x$.
+
+For the principal column transfer take $\eta=.81$.
+For a principal output $S_j$ of length at most $s$ and unit
+directions $J_j,P_j$, the elementary estimate
+\[
+ J_j\cdot S_j\le(1-\eta)s+\eta P_j\cdot S_j+
+       \frac{\eta}{2(1-\eta)}\|J_j-P_j\|^2
+\]
+follows from $\|J_j-\eta P_j\|^2=(1-\eta)^2+
+\eta\|J_j-P_j\|^2$ and concavity of square root.
+The remaining flag subtraction has coefficient
+$q'=q-m\eta C/(1-\eta)>0$. Write the secondary pairing as
+\[
+ \langle J,T_i\rangle_p=\langle P,T_i\rangle_p+
+    \langle J-P,T_i-u_*P\rangle_p-\tfrac12 u_*\|J-P\|_p^2 .
+\]
+Only the \emph{mean} error occurs in the middle term after averaging.
+Completing its square against $q'x\|J-P\|_p^2/2$ costs at most
+$m^2 D^2\|\bar T-u_*P\|_p^2/(2q')$.
+Since $mD^2/(2q')<\mu_T$, adding the difference cost gives at
+most $m\mu_T$ times the mean squared secondary error. No assumption
+that $J=P$ is used.
+
+\paragraph{A sharper last-column bound.}
+Take $0\le\theta<1/4$ separately on each cell and put
+\[
+ \rho=\mu(1-\theta),\quad
+ \nu=\frac{2\mu\theta(1-\theta)}{1-2\theta},\qquad
+ \Lambda=\mu\theta\left(1+\frac1{1-4\theta}\right).
+\]
+The last-column estimate in v5 now works with these constants,
+without a reference cost or a central deficiency cost. Indeed
+$e_{ij}=Y_{ij}-h e_y$ uses the same last axis in both orders.
+For $w_{ij}=e_{ij}\cdot e_y$ one has
+\[
+ \theta\,\mathbb E_{ij}w_{ij}^2
+ \le \tfrac12\mathbb E_i\mathrm{Var}_j(w_{ij})
+     +|\mathbb E_{ij} e_{ij}|^2
+     +\frac{\nu}{\mu}\mathbb E_{ij}(w_{ij})_+^2 .
+\]
+To verify it, take $a,b'$ to be the two label means and apply
+\[
+ \theta\frac{a^2+(b')^2}{2}
+ \le \frac{(a+b')^2}{4}
+       +\frac{\nu}{2\mu}\left(a_+^2+(b')_+^2\right).
+\]
+For $a\ge0\ge b'$ the difference is
+$(a+(1-2\theta)b')^2/[4(1-2\theta)]$.
+The other cases follow by exchange or equal signs. Apply Jensen to
+the positive parts. The perpendicular estimate and projection
+inequality of v5 are unchanged, with the rotations fixed to identity
+in the local frames. The averaged last-column square is thus charged
+by the row cost
+\[
+ \rho(|Y|^2+h^2-2h z_Y)+2\Lambda(s-z_S)
+      +\nu\big((su-h)_+^2+(1-h)(L_s+L_u)\big),
+\]
+where $z_S,z_T,z_Y$ are the three local column pairings with the
+identity. In particular, $h$ is independent of $u_*$.
+
+\paragraph{Trace and arithmetic tests.}
+Set $A=r+\eta x C-2\Lambda$, $B=r+xD-2\mu_T u_*$,
+$C'=r-2\rho h$, $P_*=\rho+\nu(1-h)$.
+The v5 signed trace bound applies with
+$A,B\ge |C'|$ and $\rho+C'\ge0$.
+Check $A-|C'|\ge 2(P_*-(1+R)n)$ and set
+\[
+ \omega=\left[P_*-\mu_T-cn-\tfrac12(B-|C'|)\right]_+ .
+\]
+The unused nonnegative principal coefficient $(1-\eta)xC$
+may be evaluated at $s$. The secondary padding loss is at most
+$\omega(2-s^2-u^2)$ as in v5. Thus it suffices to add to $f_1$
+\[
+       \mu_T(u-u_*)^2+\rho(su-h)^2+\nu(1-h)^2+
+                    \omega(2-s^2-u^2).
+\]
+For $.55\le x<.83$ take $\theta=0$, $u_*=u_{01}$ and
+$h=s_{01}u_{01}$ with the reference entries of the supplied table.
+Here $\omega=0$ and the original two-variable matrix test applies
+without any flag drift term. It uses
+$|su-h|\le u_{01}|s-s_{01}|+|u-u_{01}|$.
+For $x\ge.83$ the second row references have both reached one.
+Use the direct radical test of v5 for the first row, now with
+piecewise affine $h,u_*$ and a cellwise constant $\theta$.
+For large $x$ the reference choice deliberately permits a loss
+even at $s=u=1$. In detail, for $x\ge.926$ take $\theta=.207$ and
+\[
+ d=\frac{2\mu(1-\theta+R)-2r-xD+.000005}
+          {2\mu(R+(1-\theta)(1-2\theta))},
+ \qquad u_*=1-d,\qquad h=1-(1-2\theta)d .
+\]
+This is the least quadratic cost at $s=u=1$ on the indicated
+affine orientation margin. No optimality of the choice is needed.
+
+On a cell with left endpoint below $.873$ the parameter $\theta$
+is zero. From $.873$ to $.914$ take five times the difference
+between the cell midpoint and $.873$, and above this range take
+$.207$. Each verifier uses its own partition. Neither continuity
+of the auxiliary references nor a shared choice between cells is
+required because both orders have the same $x$.
+The exact data are in \texttt{qprobe/tuned.json} and the remaining
+reference assignments are in \texttt{qprobe/verify.py}. Run that
+script with its adjacent \texttt{arith.py} and assertions enabled.
+The initial range uses 550 interval cells. The remaining range
+closes on 433 final cells at outer depth at most eight, including
+472 radical coefficient checks. Both the unsquared upper comparison
+and the squared comparison are checked by integer Bernstein
+subdivision. A second path in \texttt{qprobe/crosscheck.py} uses
+directed decimals, 1100 initial cells, 528 final ternary cells and
+125 successful trivariate radical checks. The two paths share the
+input state and the analytic reduction. This proves strict negativity
+for every contrast including both endpoints. \hfill$\square$
+
+\paragraph{An alternative for unrestricted equality.}
+Suppose a sharp unrestricted normalized ensemble has
+$K\succeq I/2+\lambda(W-zI)$ at $z=\beta_*$. Let $a_F,b_F$ denote
+the two root mean square endpoint translation lengths in one draw.
+If $z\le\beta_\tau$, at least one inequality below is strict:
+\[
+ \lambda\le\frac1{2(2Q-z)},\qquad
+ \mathbb E a_F b_F\ge 1-\frac{4\lambda(z-2)}c .
+\]
+Indeed both equalities would force perfect extraction on the ideal
+block and saturation of the endpoint estimate. Equality in
+$\sqrt{1-a_F^2}\sqrt{1-b_F^2}\le1-a_F b_F$ forces $a_F=b_F$
+almost surely. Thus the endpoint sum of squares again vanishes,
+and the probe has overlap strictly below $1/2$, contradicting the
+operator inequality. This alternative does not presume that the
+unrestricted threshold belongs to either subinterval of the
+current bracket.

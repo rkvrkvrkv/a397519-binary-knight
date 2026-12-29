@@ -1,0 +1,316 @@
+\section{Endpoint normal equations and an obstruction from rotations}
+\label{sec:price-normal}
+Here is another test for $u_c=u_e$. It applies to the actual CHSH
+game, including a continuum of labels. It does not assume that
+the terminal optimal state has finite support. Its main use is
+to reject proposed simultaneous optimizers using the fields
+induced by the \emph{other} labels, before solving a new qubit
+optimization.
+
+Put $R=1/\sqrt2$, $c=1-R$ and
+$L=R\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+Absorb $O=\operatorname{diag}(L,1)$ into Bob's output vectors.
+Write $E_A=E=(e_0,e_1)$ and $E_B=EL$. Work with a finite positive
+spin-averaged measure $Y$ on angle pairs, symmetric under the
+reflection group of v6 and exchange. Denote by $\pi$ its trace measure.
+Dephase every endpoint input in its marked basis. Assume the
+part with \emph{both} labels endpoints is $m\xi$, where $\xi$
+is the four-pair probability in v6. The mass $m$ may be zero.
+The needed symmetry concerns the input measure. Individual
+response lists have no symmetry requirement.
+
+In the priced game maximize $F_X(Y)-\int |d_i|^2\,dp(i)$
+with identity centers. Let $P_F$ be the combined endpoint price,
+distributed equally on the four labels. Interior prices may be
+arbitrary. For a side $i=A,B$ let $\pi_i$ be the trace measure
+restricted to pairs where exactly side $i$ has an endpoint,
+pushed to the opposite folded angle $a$. In its canonical
+small-angle frame let $(u_i(a),v_i(a))$ be the correlations of the
+marked input with the opposite main and secondary axis, respectively.
+These are conditional expectations, hence $u_i^2+v_i^2\le1$.
+At a central opposite label use a duplicated, uniformly reflected
+central label with the same identity response. For the other side
+write $\bar d,S,D$ for its mean shift and main and secondary
+column arrays in the common output frame. Thus in physical input
+order $S=(M_0e_0,M_1e_1)$ and $D=(M_1e_0,M_0e_1)$.
+Define the two exterior fields
+\[
+ b_i=\int \bar d\,d\pi_i,\qquad
+ V_i= R\int(u_i S+v_i D)L\,d\pi_i .
+\]
+Indeed the contribution of these pairs to $4F_X(Y)-\tr Y$ is
+$\bar d_i\cdot b_i+\langle S_i,V_i\rangle_p$, with endpoint
+data on side $i$ and $\langle A,B\rangle_p=\tr(A^{\mathsf T}B)/2$.
+This follows by summing the two Hadamard signs, or by the projection
+lemma of v6. Endpoint dephasing removes all other input coefficients
+in this formula. Write
+\[
+ B_i= R\int (|u_i|+|v_i|)\,d\pi_i,\qquad
+ B_i\le \pi_i(\text{all}),\qquad \|V_i\|_p\le B_i .
+\]
+
+\begin{thm}\label{thm:price-normal}
+Suppose an optimal response has rigid endpoint data
+\[
+ d_{ij}=g n,\qquad S_i=xJ_i,\qquad
+ J_A=J,\quad J_B=JL,\quad g=\sqrt{1-x^2},
+\]
+where $(J,n)$ is orthogonal. If $0<x<1$ there are real $h_A,h_B$
+such that, on each side,
+\[
+ \boxed{\quad V_i=h_i x J_i,\qquad
+ b_i=(h_i-cm+4P_F)g n,\qquad \lambda_i:=Rm+h_i\ge0 .\quad}
+\]
+They satisfy
+\begin{align}
+ h_A+h_B&\ge 2cm-8P_F,\qquad
+ \lambda_A\lambda_B\ge R^2m^2,\label{eq:price-plane}\\
+ \prod_{i=A,B}\big(\lambda_i+4P_F+t\lambda_i\big)
+ &\ge m^2(1+Rt)^2
+ \quad\text{for }t=g^2/(2x^2),\ g^2/x^2 .\label{eq:price-tilt}
+\end{align}
+For every $x\in[0,1]$ one has the contrast bound
+\begin{equation}\label{eq:price-cap}
+              (2cm-8P_F)x\le B_A+B_B .
+\end{equation}
+\end{thm}
+\begin{proof}
+With all other labels fixed, each endpoint is a free choice of
+two Bloch vectors $r_{ij,\pm}=d_{ij}\pm s_{ij}$ in the closed ball,
+where $s_{ij}$ denotes its main column. At the proposed response
+these are unit vectors. In units of $4F_X$ and averaging over the
+two labels on each side, the gradient in the shift and column
+coordinates is
+\[
+ D_i^0=(m-4P_F)g n+b_i,\qquad
+ C_{ij}^0=Rm x J_{ij}+V_{ij}.
+\]
+In fact the two-sided corner contribution is
+$m[\bar d_A\cdot\bar d_B+R\langle S_A,S_B L\rangle_p]$,
+and the cost in these units is $2P_F$ times the sum over
+sides of the mean squared shifts. The ball normal equations are
+\[
+ D_i^0\pm C_{ij}^0=\lambda_{ij,\pm}(g n\pm xJ_{ij}),
+ \qquad \lambda_{ij,\pm}\ge0 .
+\]
+When $gx\ne0$, the common $D_i^0$ belongs to the intersection
+of $\operatorname{span}(n,J_{ij})$ for both $j$, hence is parallel
+to $n$. All four multipliers on this side are therefore a single
+$\lambda_i$. This proves the two field equations. Flipping the
+sign of every endpoint shift on both sides preserves the corner
+and costs. Optimality gives $g n\cdot(b_A+b_B)\ge0$, proving the
+first inequality of \eqref{eq:price-plane} and then
+\eqref{eq:price-cap} in the open interval.
+
+For any tangent perturbations of the unit vectors denote the
+first variations of shifts and columns by $d'_{ij},s'_{ij}$.
+Using a smooth normalized path for each vector, the second
+variation gives
+\begin{align*}
+ \sum_i\left[(\lambda_i+4P_F)\av_j|d'_{ij}|^2+
+                \lambda_i\|S'_i\|_p^2\right]
+ \ \ge\ 2m\left[\bar d'_A\cdot\bar d'_B+
+                    R\langle S'_A,S'_B L\rangle_p\right].
+\end{align*}
+The terms with $\lambda_i$ follow from $r\cdot r''=-|r'|^2$.
+Rotate the plane about $n$ on each side at independent speeds.
+The determinant condition for these two speeds yields the
+second inequality of \eqref{eq:price-plane}. For a common unit
+$w\perp n$, take the tangent
+$d'_{ij}=w$, $s'_{ij}=-(g/x)(w\cdot J_{ij})n$, permitting a
+different overall speed on each side. Its two mean squared
+norms are $1$ and $g^2/(2x^2)$. Instead take $d'_{ij}=n$ and
+$s'_{ij}=-(g/x)J_{ij}$ for the ratio $g^2/x^2$. In each case
+$S'_B=S'_A L$ before the speed factors. This proves
+\eqref{eq:price-tilt}.
+
+When $x=1$ the normal equations give $b_i=0$ and
+$V_{ij}=(\lambda_{ij}-Rm)J_{ij}$ with $\lambda_{ij}\ge0$.
+Here the two multipliers for a given $j$ coincide, since
+$D_i^0$ must be parallel to both columns and hence zero.
+Use the rigid path $d_{ij}=\tau n$,
+$S_i=\sqrt{1-\tau^2}J_i$. The coefficient of $\tau^2$ in
+the objective in the same units is
+$cm-4P_F-\tfrac12\sum_i\langle J_i,V_i\rangle_p$.
+Its nonpositivity proves \eqref{eq:price-cap}.
+At $x=0$ this bound is automatic and the normal equations
+require $\operatorname{rank} V_i\le1$.
+\end{proof}
+
+\paragraph{Application to the first equality in v6.}
+If $u_c=u_e$, any rigid law attaining $u_c$ is a terminal
+certificate at $k_e$. Take a maximizing terminal measure and
+symmetrize it, then dephase the endpoint factors. These operations
+preserve the deficit and cannot lower the minimized loss, since
+the pulled-back responses are admissible with unchanged centers.
+The dephased corner part must be $m\xi$. Indeed the rigid
+certificate has positive residual on the score-minus-two
+eigenspace, and equality of the integrated loss forces zero
+mass there. Symmetry and spin averaging give the asserted
+four weights and signs. Almost every draw of the law therefore
+satisfies Theorem~\ref{thm:price-normal} for this fixed measure
+at $P_F=0$. In particular, if $m>0$ then
+\[
+ \operatorname*{ess\,sup} x
+       \le \frac{B_A+B_B}{2cm} .
+\]
+A lower bound on this essential supremum is
+$(1-u_e)/.808831$, by $\mathbb E x^2=1-u_e$ and the
+v6 spread theorem. The test only uses the one-endpoint
+conditional states and the double-endpoint mass.
+
+\paragraph{A restriction on tilted rotations.}
+If
+\[
+             V_i=a_i E_i+ e_y z_i^{\mathsf T},\qquad a_i>0
+                    \quad(i=A,B),
+\]
+then a rigid optimal response requires $z_A=z_B=0$.
+For $x=0$ both arrays have excessive rank. For $0<x<1$
+the Gram matrix $a_i^2 I+z_i z_i^{\mathsf T}$ must be scalar.
+At $x=1$, the normal equations say
+$V_i=J_i H_i$ with invertible real diagonal $H_i$.
+Consequently
+\[
+        E^{\mathsf T}J=a_A H_A^{-1}=a_B L H_B^{-1} L .
+\]
+Conjugating a diagonal matrix by $L$ yields a diagonal matrix
+only for a scalar diagonal. Again both Gram matrices are scalar.
+For example, consider opposite channels whose main column is
+a common multiple of its ideal direction at each folded angle,
+and whose secondary column has the same planar coefficient on
+both reflected labels, with an additional component along
+$e_y$. If the integrated planar coefficients are positive on
+both sides, the two weighted sums of transverse components
+must vanish separately on each side. A single tilted contributing
+row with no cancellation is impossible. Several tilted rows
+can in principle cancel.
+
+\paragraph{A concrete test on the v6 probe.}
+For the state in the section on the stricter endpoint of the
+constrained formula, discard its central pair and use the weights
+before division by $1+b$. Then $m=p$ and
+$B_A+B_B=q+\sum_i m_i R(\cos w_i+\sin w_i)$.
+Equation~\eqref{eq:price-cap} at zero price forces
+$x<.966518$ in every rigid response that is optimal among
+\emph{unrestricted} fixed-center responses on this input.
+The rational check is in \texttt{price/check.py}.
+This calculation does not assume that the probe itself is a
+maximizing terminal input.
+
+
+\subsection{Which labels can carry prices?}
+The reflection group preserves the folded angle. Symmetrizing a
+strictly interior price therefore leaves it in the interior.
+Here is a necessary local test, valid without the rigidity
+assumption, for a maximizing pair $(Y,p)$ at any $0<P\le\kappa$.
+Let $\mu_i$ be the marginal of $\pi=\tr Y$ on side $i$ and use
+conditional probabilities for its opposite labels. Take a minimizing
+law for $k_\mu+P b_\mu$ in v6 and put $b=b_\mu$ and
+$b_j(a)=\mathbb E|d_j(a)|^2$ on the opposite side.
+Then $b>0$. Indeed comparison with the rigid certificate at
+$u_c>0$ excludes $b=0$ for $P<\kappa$, and at $\kappa$ we
+choose that rigid certificate. Almost every draw maximizes
+the priced overlap, and $b_i(a)=b$ at $p_i$-almost every label.
+Here $p_i$ denotes the price measure on side $i$.
+The price satisfies the measure inequality
+\begin{equation}\label{eq:pressure}
+ 8\,dp_i(a)
+ \ \le\
+ \left(\int\sqrt{b_j(a')/b}\,d\pi(a'|a)\right)d\mu_i(a)
+ \ \le\ d\mu_i(a).
+\end{equation}
+In particular the contribution of the opposite center on the
+right of the first inequality is zero.
+
+There is a stronger test. For a fixed draw and a noncentral
+label $a$ on side $i$, decompose the conditional payoff in
+units $4F-1$ as $\tau+C$, with
+\[
+  \tau=d_i(a)\cdot\int d_j(a')\,d\pi(a'|a)
+\]
+in common output coordinates. The remaining correlation term
+$C$ is linear in $M_i(a)$. Put $q=|d_i(a)|^2$ and
+$\omega=dp_i/d\mu_i$. Then for almost every draw and
+$\mu_i$-almost every such label,
+\begin{equation}\label{eq:pressure-draw}
+             C\ge0,\qquad
+             8\omega q+\frac{q}{2-q}C\le\tau .
+\end{equation}
+For an endpoint with dephased input one may replace $q/(2-q)$
+by $q/(1-q)$ for $q<1$. These bounds restrict the original
+two-sided maximizers, with no restriction to diagonal channels.
+
+\begin{proof}
+The price charges no set of zero marginal mass. Otherwise set
+the corresponding responses to identity in every draw to save
+strictly positive cost on that set. Here we used the saturation
+$b_i=b>0$ and the equality of the averaged priced value.
+The center also carries no price. For a fixed maximizing draw
+one can vary the response conditionally at a single side. Any
+failure of optimality on a positive-measure set would yield
+an improvement on a Borel subset using one of countably many
+dense choices of a constant replacement channel. Thus the local
+objective $\tau+C-4\omega q$ is maximal almost everywhere.
+Replacing $M_i$ by zero with the same shift proves $C\ge0$.
+Reducing $d_i$ toward zero while preserving $M_i$ is possible
+by mixing with the spin conjugate. Its one-sided derivative
+gives $8\omega q\le\tau$. Average at labels of positive price
+and use Cauchy--Schwarz on the random shifts to get
+\eqref{eq:pressure}.
+
+For the stronger derivative we prove a fact about a single
+qubit channel $(d,M)$ with $q=|d|^2$. The direction
+\[
+        (\dot d,\dot M)=\left(-d,\frac{q}{2-q}M\right)
+\]
+belongs to the tangent cone of channels. Take four times the
+normalized Choi state. In a basis fixed by simultaneous
+two-qubit spin reversal it is $A+B$, where $A$ is real symmetric
+with trace four and $B$ is purely imaginary Hermitian,
+$B^{\mathsf T}=-B$ and $B^2=qI$. Indeed the two-body coefficients
+are spin-even, the only one-body term is the output shift, and
+the two-spin antiunitary squares to the identity so admits a
+fixed orthonormal basis. Spin averaging gives $A\succeq0$.
+For any unit vector $\psi$ in the kernel of $A+B$,
+\[
+ \psi^{\mathsf T}A\psi=0,\qquad
+ \langle A^2\rangle_\psi=q,\qquad
+ \langle A\rangle_\psi\ge q/2 .
+\]
+To see the last step, diagonalize $A$ by a real basis change
+with eigenvalues $\alpha_j$. The complex numbers
+$\alpha_j\psi_j^2$ sum to zero. Hence each
+$\alpha_j|\psi_j|^2\le\langle A\rangle_\psi/2$.
+Multiply by $\alpha_j$ and sum, using $\tr A=4$.
+Consequently the derivative $\gamma(A-I)-B$ for
+$\gamma=q/(2-q)$ compresses to a positive semidefinite
+matrix on the kernel. This suffices for tangency. For instance,
+add a fixed positive multiple $\delta(I-A-B)$ to the derivative.
+It now compresses to a positive definite matrix there and
+retains the partial trace constraint. A sufficiently short
+step is positive by the Schur complement. Let $\delta$ decrease
+to zero in the directional inequality for the objective.
+This proves \eqref{eq:pressure-draw}.
+
+At a dephased endpoint write $s$ for the marked column.
+For $q<1$ the directions $(-d,\gamma s)$ with $\gamma=q/(1-q)$
+satisfy
+\[
+ (d\pm s)\cdot(-d\pm\gamma s)
+       =-q+\gamma |s|^2\pm (\gamma-1)d\cdot s .
+\]
+On a unit boundary vector $d\pm s$ one has
+$\pm d\cdot s=(1-q-|s|^2)/2$. The displayed expression is
+$-(1+\gamma)(1-q-|s|^2)/2\le0$. These are exactly the tangent
+conditions for the two balls. The objective derivative gives the
+endpoint assertion.
+\end{proof}
+In particular, at positive-price labels the first upper bound
+in \eqref{eq:pressure} can be reduced by
+$\mathbb E[q C/(2-q)]/b$. A measure carrying only endpoint
+prices exists along the chord if $u_c=u_e$, by mixing
+a maximizing terminal measure with the priced corner optimizer.
+The local inequalities above do not by themselves remove
+all interior prices in the absence of that equality.
+

@@ -1,0 +1,38 @@
+\paragraph{One-sided mass bound.}
+For two finite lists of lengths $m,n$ carrying any feasible
+certificate at a positive scalar $z$, there exists one of mass
+at most $1064 z\min(m,n)$. In particular the other list can be
+arbitrarily long. This is a separate application of the
+differential inequality of Theorem~\ref{amp}.
+
+Assume $m\le n$. Split into extreme lists as before.
+For each product with $0<\max_i U_i\le1/266$ on Alice's side,
+multiply both leading singular values of all Alice channels and
+of the Bob channels with $V_j<1/64$ by four, following the flow,
+and replace every other Bob channel by the completely depolarizing
+channel. Along the flowing coordinates $d^2\ge 1-16(\sigma^2+\tau^2)
+\ge 1-32/64=1/2$, using the original singular values on the right.
+On every flowing pair the new generator dominates $256H$.
+
+For a replaced column the new generator is $-I/4$. The original
+one satisfies
+\[
+ 4H\preceq-G(U,V) I,\quad
+ G(U,V)=V+(1-V)U-\sqrt{U(2+U)V(2+V)}.
+\]
+On $0\le U\le1/266$, $1/64\le V\le1$, this is minimized at
+$U=1/266$, $V=1/64$. Indeed $\partial_U G<0$ in the interior.
+In $\partial_VG=1-U-(1+V)\sqrt{U(2+U)/(V(2+V))}$ the subtracted
+quantity is largest at these same endpoints and is less than
+$.51$. Direct rational squaring gives $G(1/266,1/64)>1/256$.
+Thus the same domination applies after replacement. Divide
+the coefficient by $256$ and repeat. Replaced columns remain
+depolarizing and satisfy the same comparison at each step.
+The process terminates since a nonzero leading singular value on
+Alice's side grows geometrically until the threshold is passed.
+If all Alice translations are unit the generator was nonpositive
+and can be dropped. Summing the trace tests on Alice's labels
+against any one Bob label gives the claimed mass bound because
+one of those tests charges more than $1/1064$ to each remaining
+product.
+

@@ -1,0 +1,121 @@
+\subsection{Application and two independent failure modes}
+\begin{cor}\label{cor:x9}
+Take the certified witness of Section~\ref{lo9:section}. Keep
+identity centers and the specified flag outputs at contrast $x$.
+Regardless of the isolated second row, the four identities in the
+first row maximize over \emph{all} channels in that row if and
+only if $x\ge x_*$. Here $x_*$ is the positive root of
+\[
+ [xC+2r-2(1-R)n][xD+2r-2(1+R)n]=1-x^2,\quad
+ .9278669523089968<x_*<.9278669523089969 .
+\]
+They are unique maximizers for $x\ge x_*$. Already at $x=9/10$
+they maximize among all unital channels but lose to a nonunital
+perturbation. Neither this local loss nor this local optimality
+compares the total overlap to $1/2$.
+\end{cor}
+\begin{proof}
+Both factors are positive and increasing for $0\le x\le1$.
+The signed comparison and the region condition are checked with
+rationals in \texttt{core/constants.py}. At $x=.92786$ the left
+side of \eqref{eq:region9} is below $.90$ and it decreases
+thereafter. Apply Theorem~\ref{th:cof9}. At $.75$ the hypotheses
+and conclusion test of Theorem~\ref{th:rotation9} hold strictly
+and improve as $x$ increases.
+\end{proof}
+Together with Corollary~\ref{lo9:counter} this separates two
+possible errors. A diagonal optimum can be unstable to rotations,
+and even global stability to unital channels does not imply
+stability to translations. The latter is a statement with
+boundary responses held fixed.
+
+\section{Consequences at the two ends of the interval}
+\subsection{Every exact optimizer has a competing response}
+\begin{prop}\label{prop:central9}
+On every minimizing block input at the threshold there exists a
+maximizing list whose overlap on the central ideal test alone
+is greater than $.99574$. Its total overlap is $1/2$.
+On a spin-, conjugation- and reflection-averaged minimizing input
+the best response at either center, with a maximizing opposite
+list held fixed, is unique and extreme.
+\end{prop}
+\begin{proof}
+Use a finite threshold law symmetrized as above. Write
+$u=1-|d_A|$, $v=1-|d_B|$ at the centers, $s=(u+v)/2$,
+and $f=F_X(\tau)$ on the ideal central test. By the Frobenius
+bounds and the reverse triangle inequality,
+\[
+  2f-1\le(u^2+v^2)/2-|d_A-d_B|^2/4\le s^2 .
+\]
+The calculations reviewed in Section~\ref{sec:st9audit} give
+$\int s\,d\mu<1.518$ and the ideal-pair test requires
+$\int(2f-1)d\mu\ge2(t-z)>1.51153$.
+If $f\le .99574$ almost surely then
+$2f-1\le s\sqrt{2(.99574)-1}$, a contradiction.
+Contact gives the total payoff. If the original input has not
+been spin averaged, include the two legal spin choices as
+individual draws. Each must maximize almost surely, and the
+ideal test is unchanged.
+
+For uniqueness apply Corollary~\ref{up9:disk}. An exceptional
+disk requires a nonzero mass of rank-one correlations whose
+left axes lie on the same line. Such a line must be planar,
+since real spin-averaged correlations have no mixed normal terms
+and each occupied edge has strictly positive score by the
+sector support estimate. At Alice's center the conditional
+distribution is invariant under both reflections. On the Alice
+input these act, up to signs, by exchanging $X,Z$ and by
+negating $Z$. Neither of the two lines invariant under the
+second transformation is invariant under the first. The same
+holds at Bob's center in his physical axes. The center marginals
+are positive, so this rules out the disk at both centers.
+\end{proof}
+The same reasoning implies that an exceptional disk on an
+intermediate label can only preserve $X$ or $Z$, and then
+every rank-one neighbor has that same axis. In particular any
+two noncollinear rank-one directions rule it out.
+
+\subsection{Why neither fixed certificate can be exact}
+The verified lower example has only matched preparations on
+its occupied blocks as optimal responses in the flag model.
+Here is the argument. Use the strict comparisons in
+\texttt{lower/proof.md} and the audited tables. If both orders
+are large, the final scalar comparisons are strict. In a mixed
+case the remaining large order has a strict comparison after
+the payment from the small order. For two small orders the
+bound $-\gamma x^2$ forces both flag contrasts zero.
+At $x=0$ the small-$u$ bound is strictly negative unless
+$u=0$; in the other small regime the endpoint bound is
+$L_0-q<0$. These use the notation and constants of Section 3
+of the appendix. Thus both centers prepare pure states.
+All edges now have separable outputs except possibly the
+joint first-row edges. To exclude compensation there, retain the
+small-regime estimate before completing squares: when $x=u=0$
+on both sides, the remaining quadratic terms are bounded by
+$-\sum_i m_i a'_i\mathbb E_j(s_{ij}^2+t_{ij}^2)$
+in each order with $a'_i>0$. Hence every occupied row also
+prepares a pure state. All outputs have to match on every edge
+of positive weight, and the support is connected through the
+flags and centers. This proof applies first to extreme lists;
+independent decompositions of any optimal list must give
+maximizing extreme pairs almost surely, hence the same conclusion
+on occupied states. If scalar flags are realized as qubit
+eigenstates, a channel mapping both eigenstates to the same pure
+state is a constant preparation.
+
+This contradicts Proposition~\ref{prop:central9} for an exact
+threshold optimizer, regardless of how its measurement angles
+are retuned while retaining the indicated distinct labels.
+For the original angles one can see strict nonoptimality already
+by changing the half-angle tangents to
+$.109147613384549$ and $.232281744337239$ without changing any
+state or channel. Rational subtraction of the score formulas
+gives an increase greater than $6\cdot10^{-26}$ and a score above
+$2.07261682935828667562384436665$. This rounding effect is
+negligible for the scientific gap. The stronger point is that
+the input has the wrong set of maximizing responses.
+On the other side Theorem~\ref{up9:rankthm} excludes the full-rank
+fields of the upper construction at an exact terminal optimum.
+Thus both particular constructions have strict slack. We have
+not excluded a change of weights or states on the same labels,
+nor shown that a finite number of labels suffices.

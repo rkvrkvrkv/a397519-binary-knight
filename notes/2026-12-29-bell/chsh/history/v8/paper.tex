@@ -1,0 +1,124 @@
+\newcommand{\shortname}{CHSH curvature and central channels}
+\newcommand{\longname}{Curvature and central channels in CHSH extraction}
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,longtable,array,calc,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}\shortname}
+\fancyhead[R]{\small\color{soft}Research supplement 8 \quad 29 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Kirill Romashov, working draft prepared with ChatGPT},pdftitle={\shortname}}
+\setlength{\emergencystretch}{2em}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy}\longname\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Working paper prepared with ChatGPT for independent verification}
+\end{center}
+\begin{abstract}
+We continue the earlier CHSH papers v6 and v7. We prove that
+every optimizing input on a finite interval near the ideal score
+has an atom at the exact pair of central angles. Every terminal
+optimizer connects the two centers across every measurable cut,
+with a uniform lower bound and a Poincaré inequality.
+The curvature is controlled by the gradient component of a vector
+of rotation derivatives. We prove an exact regime of unitary
+centers and identify the curvature from every sequence of supporting
+laws there. A symmetric Bell example has nonzero torque at every
+fixed-center maximum even with globally optimal CHSH measurements.
+We also derive response constraints, a sharp purity inequality,
+an exact local test and a one-sided form of the full criterion.
+The sign beyond nonnegativity in the unrestricted curvature
+problem and the exact threshold remain unresolved.
+\end{abstract}
+
+\paragraph{Setting and dependencies.}
+We study one copy with local trace-preserving channels, no
+communication, postselection or extra shared entanglement.
+The fidelity is the overlap with a maximally entangled projector.
+Use the block reduction and all-angle duality of v6. The best
+guaranteed overlap at score at least $\beta$ is $\mathcal F(\beta)$.
+Write $z=\beta_*=\max\{\beta:\mathcal F(\beta)=1/2\}$,
+$t=2\sqrt2$, $c=\pi/4$, $R=1/\sqrt2$ and
+$O=R\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)\oplus1$.
+With axes in order $X,Z,Y$, target $4T=I+YY+R(XX+XZ+ZX-ZZ)$
+and local angles in $[0,\pi/2]$, use $D=tI-W$ and
+\[
+ W=2(\cos a\cos b\,XX+\sin a\cos b\,ZX+
+              \cos a\sin b\,XZ-\sin a\sin b\,ZZ).
+\]
+Here $XX=X\otimes X$, etc. A list $X'$ consists of Borel local
+channels, one for each label on each side. The spin-averaged
+pullback of $T$ is $K_{X'}$. Its expectation against a positive
+matrix measure $\nu$ is $F_{X'}(\nu)$. The label $c$ is the
+center on either side. The central atom $\tau$ has state $T$ at
+$(c,c)$. Use common Bloch coordinates for channels $(d,M)$ by
+sending Bob's data to $(Od,OMO^{\mathsf T})$. The notations
+for scalars, arrays and local angles are local to each section.
+
+\paragraph{Two questions.}
+Let $k_e=\mathcal F'_-(t)$ and $k_z=1/[2(t-z)]$.
+By v6, $k_e$ is the least slope of a probability law on
+fixed-center lists (identity channels at both centers) satisfying
+$\mathbb E K_X\succeq I-k_eD$ simultaneously at all labels.
+The set of such laws is $\Lambda$. A terminal optimizer $\nu$
+has no central pair, $\langle D,\nu\rangle=1$, and
+$\inf_{X\ {\rm fixed}}\langle I-K_X,\nu\rangle=k_e$.
+We use spin-averaged inputs and, where specified, reflection
+and exchange symmetry. The symmetric optimizers form $\mathcal N_s$.
+All statements about non-spin-averaged inputs concern properties
+preserved by averaging or recovered by positivity.
+
+The expansion of v7, Theorems 12--13, is
+\[
+ \mathcal F(t-h)=1-k_e h+C_*h^2+o(h^2),\qquad
+ C_*=\min_{\nu\in\mathcal N_s}\max_{\lambda\in\Lambda}
+             \mathbb E_\lambda |b_X(\nu)|^2 .
+\]
+Here $b_X$ is the derivative vector for the ordinary rotation
+angle of Bob's central output. A positive value excludes the
+straight chord $k_e=k_z$. Zero alone does not establish it.
+In the budget notation of v7 put $\kappa=1/(8\sqrt2)$,
+$k(u)=1/[2(t-2)]+\kappa(1-u)$, $k_c=k(u_c)$, with $u_c$
+the last displacement budget admitting the rigid line. The
+second question is the joint test $k_c=k_e=k_z$ of v7,
+Theorem 15. We retain the bounds from v6 without changing
+their certificates:
+\[
+ 2.07261202678387644<z\le 2\sqrt2-\frac{2500000}{3307903}
+                           <2.07266131178251 .
+\]
+\input{field/main}
+\input{graph}
+\input{flow}
+\input{polar}
+\input{continuation}
+\input{benchmark}
+\input{normal/main}
+\input{saddle/main}
+\input{single}
+\end{document}

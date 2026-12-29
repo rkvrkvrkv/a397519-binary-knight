@@ -1,0 +1,17 @@
+# Notes on the computational record
+
+All exact certificates are in the Python sources. The log recheck.log is a clean run. Run recheck.py from the archive or its own folder. The angular certificates use integer sign checks on polynomials after clearing positive denominators. In independent.py a separate rational construction checks each of 24 residual coefficients per two-branch certificate on interpolation grids of up to 58 by 58 nodes. The cut test uses asymmetric weights 668548 and 331452 in millionths. The original independent checker omitted the extra cosine on the radius contribution to the plane coefficient. It was corrected to (alpha-radius) cos x and verified against both complete tensors. Interpolation verifies the formulas, while positivity is established by Bernstein subdivision. The scalar cut estimate uses r(.5) = .036258875 and r decreasing up to that point. All assertions must be enabled.
+
+## Discovery
+
+The recovered numerical objective search.py uses the closed formulas for the two sectors, with a squared positive-part loss on the worst eigenvalue at each grid point. A local search may be run with --fit and SciPy installed. Search output is never a certificate. These were the important unsuccessful and successful steps.
+
+- A common pair of channel profiles from the interior-arm proof is insufficient for the asymmetric extension. Both orientations need to share the two replacement multipliers, but the channel profiles can differ.
+- In the first search, fixing the two weights to one half left violations around 0.00003 near the endpoints. Starting with a single nearly deterministic profile also left a violation in the minus sector. These are failed searches, not lower bounds.
+- Allowing the common mixing weight to move gave an interior certificate. Refinement used a grid of 70 equally spaced values of v, with added points near 0, the switch at .596 and 1. The accepted margin is .0002 after rounding the controls to millionths. search.log records the starting point, final candidate and the effect of replacing its weights with equal ones. This recovered script documents the search objective, not the exact original path of every iteration.
+- saddle/probe.py is an exploratory evaluation on the earlier quaternion law and the older dimension-14 witness. Supply the directory containing the extracted v6 and quat subdirectories from the nested v6 archive as its single argument. The skew vectors in probe.log are not the torque of a proven saddle. The diagnostic files normal/single.py and normal/covariance.py require SciPy. normal/random_cross.py is a stochastic consistency check with a fixed seed. No numerical experiment decides the sign.
+- The scalar tests of the restricted-input section use outward rational bounds for square roots. The proof of the global CHSH optimum in the example includes deterministic assignments as well as nondegenerate directions. The independent odd-coordinate identifications there matter. The earlier uncorrected symmetry claim Q=Q^T is false.
+
+## Dependencies
+
+See the previous archive for the v6 and v7 reductions. The main dependencies are v6 Sections 9 and 16 for symmetry and terminal optimality, v7 Theorem 9 and Corollary 10 for mass, v7 Theorems 12 and 13 for the curvature saddle, and v7 Theorem 15 for its two-equality interpretation. The marked compactness step in the finite-multiplier theorem uses the proof in v7. There is no claim of external peer review or priority.

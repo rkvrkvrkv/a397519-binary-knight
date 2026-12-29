@@ -1,0 +1,561 @@
+\section{A reduction of unrestricted terminal curvature to relative rotations}
+\label{sec:terminal-curvature}
+Here $c=\pi/4$, $t=2\sqrt2$, $k=k_{\rm end}$ and $D=tI-W$.
+Keep the notation for $T,\tau,\mathcal N,\mathcal E$ and the quaternion
+coordinates from v6, Section~16. We address the possibility
+that the terminal chord fails. The fixed-ray expansion requires care because as $h\downarrow0$ the optimal state at $t-h$
+can change its labels and need not retain any atom at the central pair.
+The following compression removes that difficulty up to cubic error.
+
+Use positive, spin-invariant matrix measures $\nu$ of deficit
+$\langle D,\nu\rangle=1$, with zero mass at $(c,c)$ and
+$n=\tr\nu\le M$. Denote their set by $\mathcal P_M$. We may impose
+the finite reflection symmetries of v6, Section~9 as well.
+Below, impose them on $\mathcal P_M$ and denote by $\mathcal N_s$
+the corresponding members of $\mathcal N$. Given off-center Borel
+lists $Y$, set
+\[
+  a_Y(\nu)=F_{Y,\id,\id}(\nu)-n+k .
+\]
+Use the vector $b_Y(\nu)$ from the relative-rotation formula in
+v6, Section~16. Changing Bob's central response to the
+quaternion $(\sqrt{1-|v|^2},v)$ adds
+$2 b_Y(\nu)\cdot v+O_M(|v|^2)$. This definition applies even when
+$a_Y(\nu)>0$.
+
+\begin{thm}\label{thm:compressedcurvature}
+For some absolute $M>10$ and every larger fixed $M$, as $h\downarrow0$,
+\begin{equation}\label{eq:curvminimax}
+ \mathcal F(t-h)=1-kh+
+ h\inf_{\nu\in\mathcal P_M}\sup_Y
+     \left\{a_Y(\nu)+h|b_Y(\nu)|^2\right\}
+ +O_M(h^3).
+\end{equation}
+In particular the full problem through order two needs only
+identity-center responses and a three-dimensional first derivative.
+A positive lower bound of order $h$ on the inner game would rule
+out a straight terminal interval of any length.
+\end{thm}
+
+\begin{proof}
+\emph{The supporting law.}
+Write $f(h)=\mathcal F(t-h)-1+kh$. Convexity and
+v6, Theorem~17 give $0\le f(h)=O(h^2)$, and
+$0\le p_h=O(h)$ for any subgradient, by comparison at $0,2h$.
+There is an all-angle probability law of channel lists with
+spin-averaged effect $\bar K_h$ and
+\[
+ L_h=\bar K_h-I+k_hD+e_h I\succeq0,\qquad
+ k_h=k-p_h,\qquad e_h=hp_h-f(h)=O(h^2),\quad e_h\ge0 .
+\]
+Indeed the affine minorant holds on every finite grid, so minimax
+and the finite-mass extension apply as in v6, Theorem~15.
+At scores below the left endpoint of the extraction curve the
+minorant is at most $1/2$. Average the law by the finite symmetries.
+Take an attaining symmetric measure $\rho_h$ as in
+v6, Theorem~17. Its score is exactly $t-h$ by
+$k_h>0$, and $L_h$ annihilates its densities almost everywhere.
+In particular, changing the local angles and rotating the local inputs
+on Borel sets cannot increase its score, since the altered tests pull back
+to Borel lists. The conditional score derivative in each local angle
+therefore vanishes, including at the endpoints by signed Pauli
+changes. These statements concern the unrestricted optimum.
+
+\emph{A bound at the changing center.}
+Write $x=a-c$, $y=b-c$, and use $P_0,R_0$ and the two $YY$ sectors
+as in the proof of v6, Theorem~16. Let $\pi_h$ be the
+trace measure, and let $\delta$ be the conditional mean of $D$.
+Throughout this proof $C$ denotes absolute finite constants, allowed
+to increase. Testing $\bar K_h(a,c)$ on $T$ gives infidelity
+at most $e_h+k_h t(1-\cos x)$. By the Bloch norm identity in
+v6, Theorem~15 the mean squared distance between the
+response at $a$ and the opposite central response in the common
+frame is at most eight times that bound. The same applies at $c$.
+Hence
+\[
+ \big(\mathbb E\|X_a-X_c\|^2\big)^{1/2}\le C(|x|+h)
+\]
+and likewise on Bob's side. These single-party differences require
+no identity-center hypothesis.
+
+In either sector write $L_h=H I+S P_0+V R_0$, where
+$H\ge k_ht-1\ge 1/2$ for small $h$. The $R_0$ coefficient
+of $\bar K_h$ vanishes at $x=0$ in both sectors and at $y=0$
+in the plus sector, by the same two reflections as in
+v6, Theorem~16. The single and double differences in the
+Bloch formula, using Cauchy--Schwarz, now yield
+\[
+ |V_+|\le C(|x|+h)(|y|+h),\qquad |V_-|\le C(|x|+h).
+\]
+Here the explicit $W$ terms also obey the bounds. Contact and the
+anticommutator with $R_0$ give the same estimates with an extra
+factor two for $|\langle R_0\rangle|$ in occupied sectors.
+
+For $x\ne0$ multiply $W+\cot x\,\partial_a W$ by $|\sin x|$.
+The resulting sector coefficients on $R_0$ are
+$t\,\operatorname{sgn}(x)\sin y$ and
+$-t\,\operatorname{sgn}(x)\cos y$. In the plus sector the mean
+deficit is at least $t(1-\cos y)$, and in the minus sector it is
+at least $t-2$. Therefore, after integrating on any Alice strip
+$S$ and using conditional stationarity,
+\begin{equation}\label{eq:momentstrip}
+ \int_S |x|\,d\pi_h
+ \le C\int_S (|x|+h)\big(\delta+h\sqrt\delta\big)\,d\pi_h .
+\end{equation}
+Indeed move the term $|\sin x|\delta$ to the right, and use
+$|\sin x|\asymp |x|$ and concavity of the square root to combine
+sectors. At $x=0$ the left integrand is zero. The same inequality
+holds for $y$. Dividing as measures on $|x|>h$ and using
+$\int\delta\,d\pi_h=h$ gives
+\[
+ \pi_h\{|x|>h\}=O(h),\qquad
+ \int_{|x|\le h} x^2\,d\pi_h=O(h^3).
+\]
+The second assertion uses \eqref{eq:momentstrip} directly on
+$|x|\le h$, followed by $x^2\le h|x|$.
+
+\emph{Compression.}
+Merge every label $|x|\le h$ into $c$, and similarly on Bob's side.
+Extraction cannot increase. The score changes by $O(h^3)$ because
+both first-order Taylor terms integrate to zero by stationarity,
+and the Hessian is uniformly bounded. On the merged square
+the minus sector is unoccupied, since
+$W_-=O(h)$ there and $k_ht$ stays strictly above one.
+In the plus sector $|V_+|=O(h^2)$ and $S<0$ bounded away from
+zero since $\bar K_h$ is an effect with coefficient at most $1/2$
+in absolute value, while $k_ht\cos x\cos y\to kt>1$.
+For an occupied sector $H^2=S^2+V_+^2$ and
+$\langle P_0\rangle=-S/H=1-O(h^4)$. Here the top $P_0$ line is
+$T$. The integrated central block commutes with $P_0$ in this
+sector by reflection symmetry and reality, so replacing it by
+its trace times $T$ costs $O(h^4)$ in trace norm.
+The resulting state has deficit $d=h+O(h^3)$ and is of the form
+$d\nu+(1-dn)\tau$, with $\nu\in\mathcal P_M$ by the tail bounds.
+Replacing $d$ by $h$ costs $O_M(h^3)$. Conversely every such
+mixture at $h$ has score $t-h$. This proves the claimed restriction
+of states up to cubic error.
+
+\emph{Uniform center optimization.}
+For each of these states the baseline payoff with matched centers
+is $1-hn+h E_0(\nu)$. A competing list reaching this baseline has
+$q=O_M(h^2)$ by the matched-center estimate of
+v6, Theorem~15. Replacing its central linear parts by
+independent random rotations of the given means and deleting the
+translations costs at most $hnq+q^2=O_M(h^3)$, as in the
+specified-ray calculation. Some unitary pair does at least as well
+as that average. Gauge the first center to the identity.
+For the remaining quaternion $|v|^2=q=O_M(h^2)$ for a competitive
+unitary pair. Its payoff minus $1-kh$ is
+\[
+ h a_Y(\nu)+2h b_Y(\nu)\cdot v-|v|^2+O_M(h^3).
+\]
+Completing the square gives an upper bound and $v=h b_Y(\nu)$
+gives the reverse bound uniformly, proving \eqref{eq:curvminimax}.
+\end{proof}
+
+\subsection{The global quadratic coefficient}
+Let $\Lambda$ denote all probability laws in v6~(6)
+at $k$, with identity centers, on standard probability spaces and
+jointly Borel representatives. For $\lambda\in\Lambda$ let $Y$
+denote its responses off the center. For $\nu\in\mathcal N_s$
+define
+\[
+  \mathcal B(\nu,\lambda)=\mathbb E_\lambda |b_Y(\nu)|^2 .
+\]
+The following result uses the entire family of laws. In particular
+the largest torque at a lone maximizing list in the specified-ray
+bound can be replaced by a mean square over universal optimal laws.
+
+\begin{thm}\label{thm:global-curvature}
+The two extrema below are attained and
+\[
+ \boxed{\displaystyle
+ \lim_{h\downarrow0}\frac{\mathcal F(t-h)-1+kh}{h^2}
+ =\min_{\nu\in\mathcal N_s}\max_{\lambda\in\Lambda}
+         \mathcal B(\nu,\lambda).}
+\]
+If every symmetric maximizing terminal measure has nonzero torque
+with positive probability under at least one such law, the terminal
+linear interval has length zero. If the coefficient vanishes, there
+is a single symmetric optimizer with zero torque almost surely
+under \emph{each} universal law. This latter conclusion still
+allows an exceptional maximizing list or an unbounded quotient
+along near-maximizers in v6~(10).
+\end{thm}
+
+\paragraph{Switching a best response.}
+On any labelled finite-mass measure with fixed centers, suppose
+that $(P,Q)$ and $(P',Q)$ both maximize the fixed-center overlap.
+Their derivatives under rotation of Bob's center coincide.
+Indeed at either maximum a common infinitesimal output rotation
+of all Alice noncentral responses gives derivative zero. The same
+holds for Bob's noncentral responses. In the common frame, applying
+the same rotation to \emph{all} responses on both sides preserves
+every payoff. The two central derivatives therefore sum to zero.
+Alice's central derivative is unchanged by the switch since $Q$
+and both centers are unchanged. This argument also applies with
+arbitrary Borel refinements of the labels and no regularity of
+the maximizing lists.
+
+\begin{proof}[Proof of Theorem~\ref{thm:global-curvature}]
+\emph{Lower bound and continuity at moving labels.}
+Take a sequence realizing the lower limit and near-minimizers
+$\nu_j$ of \eqref{eq:curvminimax} within $o(h_j)$ in the inner
+game. Their masses are bounded, and $a_Y(\nu_j)\le C h_j$ for
+every $Y$. Pass to a weak limit $\nu'$ on the compact square.
+Its deficit is one. The inequality $a_Y(\nu')\le0$ holds first for
+continuous lists with identity centers and then for all Borel
+lists with those centers by marginal $L^1$ approximation. At
+$(c,c)$ the loss of such lists is at most the deficit there
+divided by $t$. Elsewhere the mean loss under any $\lambda\in\Lambda$
+is at most $k$ times the deficit. Since $k>1/t$, the central
+block of $\nu'$ must be proportional to $T$. Thus
+$\nu'=\nu+m\tau$ with $\nu\in\mathcal N_s$ and $m\ge0$.
+This choice of $\nu$ is made before choosing a law.
+
+Fix $\lambda\in\Lambda$ and a bounded measurable real vector
+$w=w(\omega)$ on its probability space. Write its channel fields
+as $P(a),Q(b)$ in the weakly compact metrizable convex set of
+channel-valued fields in $L^2(\lambda;\mathbb R^{12})$.
+We claim that along the chosen subsequence
+\begin{equation}\label{eq:markedlimit}
+  \mathbb E_\lambda w\cdot b_Y(\nu_j)
+       \longrightarrow \mathbb E_\lambda w\cdot b_Y(\nu).
+\end{equation}
+The fields need not be continuous. Lift the Alice label to
+$(a,P(a))$ and let $\Gamma$ be the compact closure of this graph.
+The fiber at $c$ is the singleton identity, by the mean square
+center estimate of v6, Theorem~16. On any subsequence
+take a further weak limit $\widehat\nu$ of the lifted measures
+on $\Gamma$ times Bob's interval. Its projection is $\nu'$.
+For \emph{all} fixed-center Borel lists on these new labels the
+overlap is at most $\tr\widehat\nu-k$ because continuous tests pull back
+to the original labels, and again one uses marginal approximation.
+
+For a lifted Alice label $(a,U)$ use either response $U$ or
+the original field $P(a)$, keeping $Q(b)$ on Bob's side.
+Both laws obey v6~(6) at every pair, since the
+integrated effect for each fixed $Q(b)$ is weakly continuous
+in $U$. Jointly measurable representatives exist by the
+$L^2$ construction of v6, Section~3. The two laws
+therefore achieve the last bound in expectation, so both lists
+are maximizing simultaneously almost surely. By the switching
+argument the two central derivatives coincide almost surely.
+The projected derivative uses $\nu'$ and equals that for $\nu$,
+since the derivative on $\tau$ vanishes.
+
+To justify passage of the derivative itself, choose a continuous
+cutoff $0\le\zeta_r\le1$ equal to one at $c$ and supported on
+$|b-c|<r$. Use infinitesimal Bob output rotations with quaternion
+vector $\epsilon\zeta_r(b)w$ instead of rotating the center alone.
+The expected derivative on $\nu_j$, divided by two, differs from
+the left side of \eqref{eq:markedlimit} by $O(\sqrt{h_j})$,
+uniformly in $r$. In fact the difference uses only rotations
+off center. For either sign of $\epsilon$ those lists still
+satisfy $a_Y(\nu_j)\le C h_j$, whereas the unrotated mean of
+$a_Y$ is nonnegative by v6~(6). Taylor's remainder
+is uniformly $O(\epsilon^2)$, so take $|\epsilon|=\sqrt{h_j}$.
+In the differentiated integrand replace $Q(b)$ by the identity
+on the support of the cutoff at expected cost $O(r)$, by the
+mean square bound. This new integrand is continuous on the
+lifted space since its only response dependence is a bounded linear
+functional of $U$ paired with the fixed mark $w$.
+Pass to the lifted limit and then let $r\downarrow0$.
+Bounded convergence and the switching assertion give
+\eqref{eq:markedlimit}. The subsequence argument proves the claim
+even when the initial lifted sequence has several limit points.
+
+Take $w=b_Y(\nu)$. Since $\mathbb E_\lambda a_Y(\nu_j)\ge0$,
+the inner supremum divided by $h_j$ is at least
+$\mathbb E_\lambda(2w\cdot b_Y(\nu_j)-|w|^2)$.
+This proves the lower limit is at least
+$\sup_{\lambda\in\Lambda}\mathcal B(\nu,\lambda)$ for the
+\emph{same} $\nu$.
+
+\emph{Upper bound from almost matched centers.}
+Fix now any $\nu\in\mathcal N_s$. Take the supporting laws from
+the proof of Theorem~\ref{thm:compressedcurvature} along an upper
+limit sequence. Their mean central infidelities satisfy
+$\mathbb E q\le e_h=O(h^2)$ by the central test. Test the laws
+on $(1-hn)\tau+h\nu$. The mean overlap is at least
+$\mathcal F(t-h)$. On samples with $q>\sqrt h$ the overlap is
+at most $1-kh$ for sufficiently small $h$ by the matched-center
+estimate. On the other samples replace the central maps by
+independent rotation mixtures as before. The total expected
+error there is at most $\mathbb E(hnq+\sqrt h\,q)=o(h^2)$.
+Gauge the first rotation to the identity, retaining the relative
+quaternion $(s,v)$ for the second. Since $a_Y(\nu)\le0$, the
+excess is at most
+\[
+  2h|b_Y(\nu)|\,|v|-(1-C h)|v|^2
+  \le h^2 |b_Y(\nu)|^2/(1-C h).
+\]
+Here the bound is global in the quaternion, using the exact
+quadratic formula. The rotation mixtures may be selected
+measurably, for instance by compact selection from convex
+decompositions with at most ten summands.
+
+Make both centers identities after this estimate, using the
+identity lists everywhere on discarded samples. Call the resulting
+law $\lambda_h$. Its effect satisfies v6~(6) up to
+a uniform $O(h)$ error in operator norm. Indeed translation removal costs $O(\mathbb E q)$, the expected norm
+of the rotated center's difference from identity is
+$O(\sqrt{\mathbb E q})$ by the random-rotation estimate, and
+discarding costs $O(h^{3/2})$. The initial law itself has the
+displayed supporting inequality with $k_h\le k$ and $e_h=O(h^2)$.
+We have shown
+\[
+ \limsup_{h\downarrow0} f(h)/h^2
+ \le \limsup \mathbb E_{\lambda_h}|b_Y(\nu)|^2 .
+\]
+
+\emph{Compactness with a mark.}
+For clarity, any sequence of identity-center probability laws
+satisfying v6~(6) up to uniformly vanishing error
+admits a law in $\Lambda$ with $\mathcal B(\nu,\lambda)$ at least
+the last upper limit. Use a subsequence realizing it and carry the
+bounded vector mark $w_h=b_Y(\nu)$.
+Keep both parties' responses on a countable dense set containing
+$c$. Also keep the averages of Alice's responses over each
+positive-measure cell of every refining dyadic partition,
+using the fixed trace marginal $\alpha$ of $\nu$ on $b=c$.
+If this marginal is zero the assertion is immediate.
+Pass to a weak limit of the joint laws of these countably many
+compact coordinates and the mark. Call the limiting mark $w$.
+
+The limiting cell fields satisfy the same subdivision identities.
+Viewed in the Hilbert space of square integrable random responses,
+their step functions converge in $L^2(\alpha)$ since successive
+differences are orthogonal and the norms are bounded. Along a
+subsequence they converge in the Hilbert norm at $\alpha$-almost
+every angle. Keep these limiting fields on that Borel set,
+excluding $c$ which has zero $\alpha$ mass. They obey the
+operator inequalities against every dense Bob coordinate by
+averaging the original inequalities over each cell and using
+uniform continuity of $W$. Their values at dense Alice angles
+can supersede those coordinates. Elsewhere keep the original
+dense fields for extension. Extend Alice against the dense Bob
+coordinates, retaining all prescribed fields, then extend Bob
+against all chosen Alice fields, as in v6, Section~3.
+This gives a law in $\Lambda$ with the mark retained.
+
+Finally $b_Y(\nu)$ is an integral of bounded linear functions
+of Alice responses against $\alpha$, with bounded measurable
+coefficients determined by the conditional correlations.
+Approximate these coefficients in $L^1(\alpha)$ by dyadic step
+functions. For each such function the integral paired with
+the mark passes to the limit by the finite cell identities.
+Thus
+\[
+ \mathbb E\, w\cdot b_Y(\nu)
+    =\lim\mathbb E\, w_h\cdot b_Y(\nu)
+    =\lim\mathbb E|w_h|^2=\mathbb E|w|^2
+\]
+where the sequence expectations use their original laws.
+The square inequality gives the desired bound, and the same
+compactness applied to a maximizing sequence proves attainment
+of the supremum for each fixed $\nu$. Combining the upper bound
+for every $\nu$ with the lower bound for the previously selected
+one proves the theorem, including attainment of the minimum.
+\end{proof}
+
+\subsection{One law suffices for the curvature test}
+The preceding order of play permits the law to depend on the terminal
+measure. In fact there is a simultaneous test.
+
+\begin{thm}\label{thm:curvsaddle}
+Writing $C_*$ for the quadratic coefficient just obtained,
+\[
+ C_*=\max_{\lambda\in\Lambda}\min_{\nu\in\mathcal N_s}
+           \mathbb E_\lambda |b_Y(\nu)|^2 .
+\]
+There are a saddle law $\lambda_*$ and a saddle measure $\nu_*$.
+With the \emph{single} bounded mark $w=b_Y(\nu_*)$ one has
+\[
+  \mathbb E_{\lambda_*} w\cdot b_Y(\nu)\ \ge\
+   \mathbb E_{\lambda_*}|w|^2=C_*
+   \qquad(\nu\in\mathcal N_s).
+\]
+Thus a positive coefficient is equivalent to strict separation by
+one marked law, a linear test on input measures.
+\end{thm}
+
+\begin{proof}
+Use the compact convex set $K$ of symmetric spin-invariant measures
+of mass at most $10$, deficit one and $a_Y\le0$ for every $Y$,
+allowing weight at the central pair. Here $a_Y$ uses the formula
+above including any central weight. Compactness in the weak topology
+follows by first imposing continuous tests and then using marginal
+approximation. As above, removing the central block gives a member
+of $\mathcal N_s$ and leaves the torque unchanged. Conversely all
+of $\mathcal N_s$ are present.
+
+\emph{Uniform continuity on $K$.}
+We show that for any two weakly convergent sequences
+$\mu_j^1,\mu_j^2$ in $K$ with the same limit $\mu$ and arbitrary
+$\lambda_j\in\Lambda$,
+\begin{equation}\label{eq:uniformtorque}
+ \mathbb E_{\lambda_j}
+   |b_Y(\mu_j^1)-b_Y(\mu_j^2)|^2\ \longrightarrow\ 0 .
+\end{equation}
+Here the laws themselves can vary, extending the argument of
+\eqref{eq:markedlimit}. Use the difference inside the norm
+as a bounded mark $w_j$. Pass to any subsequence realizing the
+upper limit.
+
+For each of the two states refine the labels as follows.
+Give Bob the additional bit $z=\mathbf1_{b=c}$ and give Alice
+the additional matrix
+\[
+ U_j(a)=\mathbb E[\mathbf1_{b=c}\, C_{ab}\mid a],
+\]
+where $C_{ab}$ is the Pauli correlation matrix of the conditional
+density, and the conditional mean uses its trace law. These
+are deterministic local refinements, chosen separately for the
+two states. Pass to further weak limits of both refined states
+on the compact spaces of labels $(a,U)$ and $(b,z)$, with
+$U\in[-1,1]^9$. In each limit $z=1$ implies $b=c$ but the
+converse can fail. The conditional identity
+$U=\mathbb E[z C_{ab}\mid a,U]$ persists by testing against
+continuous functions of $(a,U)$, with correlations now computed
+in the refined state. For arbitrary Borel responses fixing all
+Alice labels at $a=c$ and fixing Bob only at $z=1$, the inequality
+$a_Y\le0$ still holds in the limit. Indeed it holds before the
+limit by pullback, and continuous tests suffice by approximation
+keeping identities on the specified closed subsets.
+
+Use the marked compactness construction in the previous proof,
+now retaining the following coordinates on one probability space.
+Keep both parties' dense coordinates including $c$, the mark,
+and Alice's response averages over cells of the refined label
+space for each of the two states, using its own trace marginal
+at step $j$. For each state use refining finite partitions
+of mesh tending to zero with boundaries null for its limiting
+marginal, obtained by rectangular cuts avoiding the countably
+many atoms in each coordinate (relative boundaries in the compact
+space). Keep cells of positive limiting mass, hence eventually
+positive mass. Subdivision identities persist since all cell
+masses converge and omitted cells have vanishing total mass at
+each fixed level. The same orthogonal-differences argument gives
+limiting response fields for almost all refined Alice labels
+in each state. Against each dense Bob coordinate they satisfy
+v6~(6), since the score oscillation inside a cell tends uniformly
+to zero. At $a=c$ these fields equal the identity by the central
+mean square bound. Use the usual dense extension for a common
+nominal Alice field $P(a)$, and extend Bob against this field
+and \emph{both} collections of refined fields. The original dense
+Bob coordinates work against all of them, so weak compactness
+and the same Borel selection apply. On exceptional refined labels
+use $P(a)$.
+
+For each refined state the limiting response and the nominal
+response are therefore both optimal almost surely, with the
+same Bob list. The derivative on $z=1$ is the same for the two
+responses by the switching argument, treating precisely this
+set as Bob's center. With the nominal response the derivative
+on $z=0,b=c$ vanishes separately by stationarity, since these
+labels are free. The normalized derivative on $z=1$ is consequently
+$b_Y(\mu)$ in both refined problems.
+
+Finally the expected pairing of $w_j$ with each normalized derivative
+passes to its refined limit. Indeed the derivative on $z=1$
+divided by two integrates a fixed bilinear function of Alice's
+linear response and $U_j$ against the full Alice marginal.
+Replace $U_j$ by a representative matrix in each cell with error
+bounded by a constant times the mesh. The paired integral now
+passes to the limit by the marked cell coordinates, then the
+mesh can tend to zero. Both limiting pairings coincide.
+Their difference is the upper limit in \eqref{eq:uniformtorque},
+which proves the assertion. In particular the functions
+$\mathcal B(\cdot,\lambda)$ are uniformly equicontinuous on the
+compact metrizable $K$, by boundedness and the sequential criterion.
+
+\emph{Attainment for the law.}
+The family of these functions is convex by sampling an additional
+independent bit. By uniform boundedness and equicontinuity its
+closure in $C(K)$ is compact. Every function in the closure is
+dominated on $K$ by one actual law. To see this take a uniformly
+approximating sequence and a countable dense family of states
+in $K$. Carry a separate bounded mark $b_Y(\mu)$ for each of these
+states and the cell averages from the marked compactness argument
+for each central strip. One can use the same nominal Alice field
+for all states by taking averages for a \emph{single} finite
+marginal dominating all their strip marginals, for example their
+sum with weights $2^{-i}$. The integrable correlation coefficients
+now include Radon--Nikodym derivatives and are still approximable
+in $L^1$. Central atoms contribute zero and can be dropped.
+The square inequality from that argument gives domination on the
+countable family, hence on $K$ by continuity.
+
+Apply compact convex minimax to evaluation $(\mu,g)\mapsto g(\mu)$
+on $K$ times this closure, since each $g$ is convex and evaluation
+is linear in $g$. Domination replaces the maximizing function by
+an actual law, giving the asserted saddle and the reverse order.
+Finally differentiate its quadratic functional along
+$(1-s)\nu_*+s\nu$ at $s=0+$ to obtain the marked inequality.
+\end{proof}
+
+\subsection{Eliminating the unknown optimum from the torque test}
+The saddle statement has an equivalent certificate with finitely
+many auxiliary lists. The base law is still an all-angle terminal
+law at the true $k$. The certificate does not require the support
+or even a sample of an optimal input. For any fixed $M>10$ put
+\[
+ L_{\lambda,w}(\nu)
+  =2\mathbb E_\lambda w\cdot b_Y(\nu)-\mathbb E_\lambda |w|^2
+\]
+for a bounded random vector on the space of $\lambda$.
+\begin{cor}\label{cor:auxcurvature}
+One has
+\[
+ C_*=\sup_{\lambda,w,\{p_i,Y_i\}}
+ \inf_{\nu\in\mathcal P_M}
+ \left[L_{\lambda,w}(\nu)+\sum_{i=1}^{m}p_i a_{Y_i}(\nu)\right],
+\]
+where $\lambda\in\Lambda$, $m<\infty$, $p_i\ge0$ and $Y_i$
+are Borel lists with identity centers. In particular a strictly
+positive lower bound for this affine expression certifies
+failure of the terminal chord. It suffices to use marks that are
+finite linear combinations of entries of Alice's linear responses
+at finitely many angles, with vector coefficients.
+\end{cor}
+\begin{proof}
+Test on the saddle input and complete the square for the upper
+bound. For the reverse fix $\delta<C_*$. The saddle law and
+its mark give $L_{\lambda,w}\ge C_*$ on $\mathcal N_s$.
+The saddle mark is an $L^2$ integral of bounded linear functions
+of Alice responses against the Alice trace on the Bob central
+strip. It is in the closed span of the indicated coordinate
+functions, by testing against their orthogonal complement.
+Approximation therefore keeps $L_{\lambda,w}>\delta$ uniformly
+there by the mass bound.
+
+Lift Alice to the compact weak graph closure $\Gamma$ used in
+\eqref{eq:markedlimit} for this law and Bob to the closure of
+$(b,\mathbf1_{b=c})$. Consider all positive spin-invariant measures
+on the product of these spaces with mass at most $M$, deficit one
+and symmetric angular projection. This is compact and convex.
+Use the lifted field for Alice and the nominal one for Bob.
+The marked functional using only the Bob bit $1$ for the
+derivative is continuous on these measures, since this bit is
+continuous and the pairing with the mark is weakly continuous.
+Impose all inequalities $a_Y\le0$ for continuous lifted lists
+fixing Alice at $a=c$ and Bob at bit $1$. These tests are continuous
+and suffice also for Borel lists by approximation. On their
+common feasible set the angular projection is a member of
+$\mathcal N_s$ plus a central multiple of $\tau$. The switching
+argument and stationarity on the free Bob label $b=c$ with bit
+zero give the same marked value as on that projection. Hence
+this value is strictly above $\delta$.
+
+By compactness, finitely many tests suffice to exclude a marked
+value at most $\delta$. Map the compact convex set to the vector
+of marked value minus $\delta$ and those finitely many test
+values. Strictly separate its image from the closed negative
+orthant. The separating coefficients are nonnegative, and the
+coefficient on the first coordinate is positive because an
+ordinary optimal input lifted by the original graph and bit
+satisfies all tests. Divide by that coefficient and pull the
+auxiliary lists back to ordinary labels. This proves the claimed
+inequality for every $\nu\in\mathcal P_M$ and completes the proof.
+\end{proof}

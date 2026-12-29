@@ -1,0 +1,75 @@
+\begin{abstract}
+We recheck the enclosure from the parallel branch
+and show that neither fixed construction is extremal. In every
+threshold optimizer, some entangled pairs use two genuinely
+intermediate settings even though the conditional CHSH score
+on these pairs is below two. We prove a spectral gap for
+transport of Bloch vectors and a rank and uniqueness alternative
+for optimal extraction channels. For a class of networks with
+fixed boundary responses a local instability criterion is
+globally exact. An explicit state inside the numerical gap
+invalidates a diagonal shortcut. The exact unrestricted threshold
+remains open.
+\end{abstract}
+
+\paragraph{Problem.}
+We use one copy, deterministic local trace-preserving quantum
+channels, no communication, postselection or ancillary entanglement.
+The figure of merit is overlap with the Bell projector $T$, without
+taking its square root. Let $\mathcal F(v)$ be the infimum of the
+best overlap over realizations scoring at least $v$. Define
+$z=\beta_*=\max\{v:\mathcal F(v)=1/2\}$.
+The enclosure at the precision relevant here is
+\[
+ \boxed{\quad 2.07261682935828<\beta_*<2.07266125466431 .\quad}
+\]
+The endpoints are rounded outwards. The width is $0.00004442530603$.
+Both have strictly stronger versions below with the same displayed digits.
+
+\paragraph{Model and dependencies.}
+We use the labelled-qubit reduction, finite supporting measure and
+terminal game of the archived v6, with the qualifications of v7
+and v8. The local labels are angles in $[0,\pi/2]$. In axes
+$X,Z,Y$ write $c=\pi/4$, $R=1/\sqrt2$, $t=2\sqrt2$,
+$O=R\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)\oplus1$,
+$4T=I+YY+R(XX+XZ+ZX-ZZ)$ and $D=tI-W$ with
+\[
+ W=2(\cos a\cos b\,XX+\sin a\cos b\,ZX+
+              \cos a\sin b\,XZ-\sin a\sin b\,ZZ).
+\]
+Pauli products indicate tensor products. The ideal central
+atom $\tau$ is $T$ at $(c,c)$. A list means a Borel pair of
+local channel fields, each depending only on its own label.
+Spin averaging removes local Bloch vectors. Simultaneous complex
+conjugation and the CHSH reflections preserve the game.
+A channel acts by $v\mapsto d+Mv$ on Bloch vectors. Denote the
+spin-averaged pullback by $K_X$ and its integrated overlap by
+$F_X(\rho)$. Averaging response lists is a proof device since
+one deterministic draw does at least as well on a fixed input.
+
+\paragraph{Two slopes.}
+The terminal slope $k_e=\mathcal F'_-(t)$ is the least $k$
+for which there is a probability law on lists with identity
+centers and $\mathbb E K_X\succeq I-kD$ on every label pair.
+In particular $k_z=1/[2(t-z)]\le k_e$. Equality would make
+the curve affine from $z$ to $t$. A different finite positive
+law at the actual threshold satisfies
+\[
+ zI-W+\int(K_X-I/2)\,d\mu(X)\succeq0.
+\]
+It need not be a probability. Contact holds on every threshold
+optimizer, in the sense of almost every occupied edge and
+almost every maximizing draw after integration. We do not
+assume $k_z=k_e$ or atomicity of the entire measure.
+
+\paragraph{How to read this supplement.}
+Sections~\ref{lo9:section} and \ref{up9:main} audit the two
+enclosures. Sections~\ref{up9:rank}, \ref{sec:st9} and
+\ref{sec:gap9} give unrestricted necessary conditions.
+Sections~\ref{sec:allrot9} and \ref{sec:cofactor9} prove exact
+tests under specified boundary conditions.
+Proposition~\ref{prop:central9} and
+Corollary~\ref{cor:strong9} concern unrestricted minimizers.
+The numerical tables and the full lower appendix are part of the proof.
+All results here are working results for independent
+review. No external priority or peer-review claim is made.

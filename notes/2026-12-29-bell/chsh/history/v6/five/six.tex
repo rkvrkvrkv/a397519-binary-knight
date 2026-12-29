@@ -1,0 +1,178 @@
+\subsection{Excluding local rank five even with an unrestricted partner}
+\label{rank6}
+We strengthen the dimension test by exploiting the physical sign
+of a one-dimensional block. This step uses the full extraction
+effect, including its one-body terms. Put $z_0=2.0726$,
+$\kappa=.6602008$.
+
+\begin{thm}\label{six}
+If either reduced state has rank at most five, then
+\[
+  \mathcal E(\rho)\ \ge\
+   \max\{1/2,\ 1/2+.0007+\kappa(\beta-z_0)\}.
+\]
+Thus any strategy with $\beta\ge2.07154$ and $\mathcal E=1/2$
+has local ranks at least six on both sides. For $\beta\ge z_0$
+and $\mathcal E=1/2$, the sum of eigenvalues beyond the largest
+five in \emph{each} reduced state exceeds $3.4\cdot10^{-8}$.
+\end{thm}
+
+\begin{proof}
+Compress to the support of Alice's reduced state. Extend channels
+back by any fixed preparation on the complement. This preserves
+the extraction optimum, and the compressed observables are binary
+contractions. Take spectral signs as above. Bob may use arbitrary
+angles, including a direct integral, by the local dilation and
+reduction. If Alice has no block in the central band of
+Theorem~\ref{bands}, its central-band test gives overlap at least
+$1/2+.015/4+.786(\beta-z_0)$, sufficient whenever the proposed
+line exceeds $1/2$. Otherwise at least two dimensions belong to
+that band. One of the two outer bands has dimension at most one.
+Negating $A_1$ and interchanging $B_0,B_1$ exchanges the two bands.
+Negating all four observables reverses both endpoint signs.
+Thus we can take the high outer band to be empty or a single
+character with $(A_0,A_1)=(1,-1)$. Its score operator on Bob is
+$2(\cos b\,X-\sin b\,Z)$.
+
+We prove the stronger statement allowing arbitrarily many other
+Alice blocks throughout both the low half and the high central
+band. Keep the actual Alice angle $a$ unfolded. A high-half
+qubit therefore satisfies $\tan((\pi/2-a)/2)\ge.6(\sqrt2-1)$.
+A low endpoint may be embedded as either eigenstate. We give
+an ensemble of three product lists with mean pullback $\bar K$
+satisfying on every allowed pair
+\[
+        4\bar K-2I+4\kappa(z_0I-W)\succeq .0028 I .
+\]
+This implies the claimed overlap. The ensemble only certifies
+the existence of a deterministic pair for the state at hand.
+
+\paragraph{Exact table and channels.}
+Use $\mathcal G=\{0,4,\dots,412,415\}$,
+$\mathcal H=\{248,252,\dots,412,415\}$. The tangent of half the
+folded angle is $i/1000$ on Alice and $j/1000$ on Bob.
+Use $\mathcal G$ except on high-half Alice qubits, where we use
+$\mathcal H$. The small extension past $\pi/4$ is intentional.
+Start with low-half Bob. Set $\xi=i/414.21356$ for low Alice,
+$\xi=2-i/414.21356$ for high Alice and $\eta=j/414.21356$.
+The denominator in these polynomial coordinates is exact and
+is independent of the trigonometric grid.
+
+Write $D(u)=((1-u^2)/(1+u^2),2u/(1+u^2))$.
+For row $j$ put $D_j(x)=D((1-x)(a_j+b_jx+c_jx^2+d_j f_j(x)))$,
+where $f_j(x)=(x-1)_+$ for rows $0,1,5,6$ and $x^3$ otherwise.
+The table entries are divided by $10^7$.
+\[
+\begin{array}{c|rrrr}
+j&a_j&b_j&c_j&d_j\\ \hline
+0&914622&1297298&-1365580&-247359\\
+1&9875311&-10275161&2028269&998219\\
+2&917821&1237260&2373060&-754526\\
+3&9988904&-11800939&5885345&-588472\\
+4&458097&763759&4393498&-2442464\\
+5&6629225&-3010465&4232899&3638522\\
+6&10131130&-3623487&2275398&2531517\\
+7&5802706&4644481&-1927137&-1937334\\
+8&9997646&-5393878&377699&-986994
+\end{array}
+\]
+
+With probability $\lambda=u^2/(1+u^2)$, $u=1.6800346$, use
+$(P,p)=D_0(\xi)$, $(R,r)=D_1(\xi)$,
+$(B,b')=D_2(\eta)$, $(H,h)=D_3(\eta)$, $(g,t)=D_4(\eta)$.
+The following arrays give the translation followed by three
+linear columns in order $X,Z,Y$:
+\begin{align*}
+ A&=((0,pr,0),(P,0,0),(0,PR,0),(0,0,R)),\\
+ B_{\rm map}&=((td,-gd,0),(gB,tB,0),(-tBH,gBH,0),(0,0,H)),
+      \quad d=b'h .
+\end{align*}
+The high character prepares $e_Z$. These are normal-form
+channels, with Bob's plane rotated after a translation $-d e_Z$.
+
+With the remaining probability use a uniform sign $\epsilon$
+and rows $5,6,7,8$ in place of $0,1,2,3$ respectively.
+Use diagonal parts $(P,R,PR)$, $(B,H,BH)$, translations
+$\epsilon pr e_Y,\epsilon b'h e_Y$ and character output
+$w e_Z+\epsilon v e_Y$, $(w,v)=D(.6541622)$.
+The diagonal Choi conditions hold by $P^2+p^2=1$ and the three
+analogous equalities. Simultaneous sign averaging removes the
+one-body terms in this second family only.
+
+\paragraph{Reflection without communication.}
+Let $U=\operatorname{diag}(-1,1,-1)$, and let $V$ send
+$(x,z,y)$ to $(-z,-x,-y)$. These are proper rotations satisfying
+$U^{\mathsf T}OV=O$. Acting on both inputs transforms the score
+at $(a,b)$ to that at $(a,\pi/2-b)$, preserving the high character.
+Conjugating Alice's first map by $U$ leaves it unchanged and
+conjugating her second map reverses its sign index, also on the
+character. For high-half Bob conjugate his low-half first response
+by $V$. In the second family conjugate his response at index
+$-\epsilon$ by $V$ when the sampled sign is $\epsilon$.
+The resulting average is exactly the joint conjugate, with the
+sign reindexed. Alice's choice never depends on Bob's angle.
+
+\paragraph{Arithmetic and interpolation.}
+In \texttt{five/six.py} a pair of columns $a_i,b_j$ contributes
+$a_i^{\mathsf T}O b_j$ to the coefficient of $\sigma_i\otimes\sigma_j$
+of $4K-I$, with $\sigma_0=I$ for the translation column.
+On the character only this column exists on Alice.
+For the sign-averaged family only the constant and two-body
+coefficients survive. With $1/\sqrt2$ replaced by
+$.70710678118654$ in $O$ only, the residual minus $.00296 I$
+passes exact positive pivot tests on $15540$ four-dimensional
+and $105$ two-dimensional matrices. Every column has norm at
+most one. The error in the contraction matrix is below
+$2\cdot10^{-14}$ in operator norm by squaring, hence the total
+error is bounded by $32\cdot10^{-14}$.
+
+Independently mix adjacent responses on each side inside each
+list using weights proportional to the sine of the distance
+to the opposite end of the grid interval. The maximal angular
+spacing is $.008$. The averaged score operator is a multiple of
+the original one, with multiplier in $[\cos^2(.004),1]$, also
+for the single character. The mean pullback is exact by separate
+affinity. Thus the remaining margin is at least
+\[
+ .00296-32\cdot10^{-14}-4\kappa(2\sqrt2)(.004)^2>.0028.
+\]
+The bound at $2.07154$ follows from $.0007>.00106\kappa$.
+
+\paragraph{Tail estimate.}
+Project the larger local space under test onto its top five
+eigenvectors, with omitted weight $\delta$. The normalized
+projected state has trace distance at most $\sqrt\delta$ from
+the original, by projecting a purification. Its score with the
+compressed observables is at least $\beta-4\sqrt2\sqrt\delta$.
+An extraction on this subspace extends locally by measuring
+the projection and preparing a fixed output on failure. The
+failure contribution is nonnegative. At $\beta\ge z_0$ this gives
+\[
+ \mathcal E\ge(1-\delta)(.5007-4\sqrt2\,\kappa\sqrt\delta)>1/2
+       \qquad(0\le\delta\le3.4\cdot10^{-8}).
+\]
+Exchange the parties to obtain the same restriction on Bob.
+\end{proof}
+
+
+\paragraph{Consequences for exact support searches.}
+In the physical reflection decomposition, choose either outer
+band and one of its two allowed scalar signs. Let $m$ be the
+total trace in this band on noncommuting qubits or on the
+\emph{other} scalar sign. Extend the preceding channels arbitrarily
+to these excluded labels. On them the residual is bounded below
+by $-2-4\kappa(2\sqrt2-z_0)>-4$ by positivity of the effect.
+Consequently any state of overlap $1/2$ and score $\beta\ge z_0$
+satisfies, for each such choice,
+\[
+ m\ \ge\ \frac{.0028+4\kappa(\beta-z_0)}{4.0028}.
+\]
+In particular at the lower witness score $m>.000707$.
+For a realization with only six local dimensions this forces
+exactly two dimensions in each of the three bands. Each outer
+band is either a noncommuting qubit or two scalar characters of
+opposite sign. The middle band is one qubit. To use the statement
+for reduced rank six, compress and choose reflections first.
+Thus a six-by-six search at the threshold reduces to three angles
+per party with these endpoint rules. This does not exclude that
+case or force an unrestricted optimizer to have finite rank.
