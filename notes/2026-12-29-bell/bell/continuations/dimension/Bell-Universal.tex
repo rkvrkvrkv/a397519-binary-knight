@@ -1,0 +1,1289 @@
+\newcommand{\shortname}{Schmidt thresholds with doubly logarithmic input counts}
+\newcommand{\longname}{Sharp Schmidt thresholds with binary outcomes\\[3pt]and doubly logarithmic input counts}
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}\shortname}
+\fancyhead[R]{\small\color{soft}Working paper \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Kirill Romashov, working draft prepared with ChatGPT},pdftitle={\shortname}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy}\longname\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Research draft for independent verification}
+\end{center}
+
+\begin{abstract}
+For every integer $R\ge2$ we construct a rational Bell inequality
+with binary outcomes and $O(1+\log\log R)$ inputs per party.
+Its local bound is zero and its quantum maximum is one.
+Every positive score certifies Schmidt number at least $R$.
+At each score $0\le S\le1$, the optimal guarantee for squared
+fidelity of local extraction of the maximally entangled state
+of rank $R$ is exactly $S+(1-S)/R$. The sum of absolute
+probability coefficients is $O(R)$, matching a universal lower
+bound in order. The proof uses a sequence of tests at increasing
+ranks to control the last Schmidt amplitude. An arithmetic
+decomposition into overlapping sets of prime-power factors
+extends the construction to every rank, including prime ranks.
+The constants are large and the estimates are asymptotic.
+\end{abstract}
+
+\section{The problem and main result}
+
+Suppose a Bell score has local bound zero and quantum maximum
+one. We ask that its first positive value already certify
+a given Schmidt number and that its unit value identify the
+corresponding maximally entangled state. How small can we keep
+both the number of inputs and the coefficients?
+
+We use bipartite tensor-product strategies with arbitrary local
+binary effects. Schmidt number at most $r$ means membership
+in the trace-norm closed convex hull of pure states of Schmidt
+rank at most $r$. The score coordinates are the probabilities
+of outcome one on either party and the joint probabilities of
+$(1,1)$. The coefficient sum is the sum of the absolute values
+of their coefficients, with like terms collected.
+
+Write $\Phi_R=R^{-1/2}\sum_{j=1}^R\ket{j,j}$. For a purification
+$\psi$ of a shared state, let $J$ act by local isometries on the
+devices and by identity on the purifying space. Let $\Pi_R$
+project onto $\Phi_R$ on the two distinguished output registers,
+tensored with the full residual space. The extracted squared
+fidelity is $\|\Pi_R J\psi\|^2$.
+
+\begin{thm}\label{everyrank}
+For every integer $R\ge2$ there is a rational binary Bell score
+$S$ with local bound zero, quantum maximum one attained on
+$\Phi_R$, $O(1+\log\log R)$ inputs per party, and coefficient
+sum $O(R)$. Every strict violation certifies Schmidt number
+at least $R$. For every strategy with $0\le S\le1$ there are
+local isometries such that
+\[
+                      \|\Pi_R J\psi\|^2\ge S+(1-S)/R .
+\]
+This guarantee is sharp at each score in the interval.
+One may take all ideal joint probabilities rational.
+\end{thm}
+
+The general construction is a state self-test. We make no
+claim of identifying all auxiliary measurements jointly or of
+obtaining a facet. The first-violation assertion is stronger
+than what follows from the fidelity guarantee alone. For example,
+a squared fidelity slightly above $1/R$ alone would not certify
+Schmidt number $R$ when $R>2$.
+
+\paragraph{Context.}
+Robust tests from four projections for maximally entangled
+states of odd dimension were given by Man\v{c}inska, Prakash and
+Schafhauser~\cite{mps}. Vol\v{c}i\v{c}~\cite{vol} gave
+four-binary-input self-tests for maximally entangled states in
+every dimension, and a constant-sized self-test for any single
+binary projective measurement. Related approaches to testing
+many entangled pairs include the quantum linearity test of
+Natarajan and Vidick~\cite{NV}. The issue here is the simultaneous
+control of the strict Schmidt threshold, the input count, and
+the probability coefficients. No claim of priority is made.
+The proof is self-contained. The four-input building block is
+a specialization of a construction in our companion draft
+\emph{From the first violation to the quantum optimum}.
+We give a shorter estimate sufficient for this application.
+The script \texttt{universal\_check.py} checks finite examples
+of the arithmetic decomposition, the label intervals and the
+endpoint estimates. The proofs do not rely on these checks.
+
+\subsection{Scale and noise}
+
+For any score as above the sum of absolute joint-probability
+coefficients is at least $4(R^2-1)/R$, even if a constant term
+and additional outcome coordinates are permitted. To see this
+consider the isotropic states
+\[
+           \rho_\nu=(1-\nu)|\Phi_R\rangle\langle\Phi_R|
+                                   +\nu I/R^2 .
+\]
+At $\nu=R/(R^2-1)$ the state is the uniform mixture of the
+projectors onto $\operatorname{vec}(I-uu^*)/\sqrt{R-1}$ over
+complex unit vectors $u$. Indeed
+$\mathbb E uu^*=I/R$ and
+$\mathbb E(uu^*)^{\otimes 2}=(I+\mathsf{Swap})/(R(R+1))$.
+The latter follows by normalizing a vector of independent
+standard complex Gaussians and using independence of its length
+and direction. Take partial transpose on the second tensor
+factor and expand the claimed mixture. Thus all these components
+have rank $R-1$. Their average score is at most zero.
+
+Under white noise of fraction $\nu$ each joint probability
+changes by at most $\nu/4$. This is the covariance estimate
+on $\Phi_R$ for the two local effects, since each variance is
+at most $1/4$. Marginals do not change. A unit loss therefore
+requires at least the asserted coefficient sum. Conversely the
+$O(R)$ estimate in Theorem~\ref{everyrank} guarantees a positive
+score for white-noise fractions below $c/R$ with some absolute
+$c>0$. This gives the optimal order for that noise model.
+Our constants are far too conservative to infer useful
+experimental tolerance from this result.
+
+\subsection{Convention and proof outline}
+
+Use a common projective dilation for all inputs. For example,
+an effect $E$ is the compression to the first copy of the
+projection with diagonal blocks $E,I-E$ and both off-diagonal
+blocks $\sqrt{E(I-E)}$. The initial embedding is independent
+of the setting, so the local isometries obtained below can be
+composed with it. For each input $P$ let $P_A,P_B$ denote
+the projections for outcome one. We suppress tensor identities.
+Every use of a same-setting difference is observable through
+$\|(P_A-P_B)\psi\|^2=\langle P_A+P_B-2P_A P_B\rangle$.
+
+The construction first tests several factors on a vector
+selected by an extra binary marker. It then compares the means
+of the last Schmidt amplitudes at increasing divisors of a given
+rank. This is especially simple for powers of two. For a general
+integer the needed divisors may be absent. We split the target
+into comparable parts having the required divisors and use
+additional binary settings to join them coherently.
+
+\section{A marked four-input test}\label{fourproof}
+
+Fix $n\ge2$ and take four binary inputs with outcome-one
+projections $P_1,\ldots,P_4$ on either party. Set
+\[
+ t=\tfrac1{2n},\  h=\tfrac t4,\  a=n,\ 
+ L=1+h/n,\  c=n+L-t,\  b=n+2,\quad
+ (h_X,h_Y)=
+ \begin{cases}(h,0)& n\text{ even},\\(0,h)&n\text{ odd}.\end{cases}
+\]
+Use weights $w=(a+h_X,a-h_X,-c-h_Y,-c+h_Y)$ and write
+\[
+ X=(a+h_X)P_1+(a-h_X)P_2,\quad
+ Z=(c+h_Y)P_3+(c-h_Y)P_4+tI,\quad C=X-Z .
+\]
+On any vector $\xi$ put
+\[
+ M_\xi=2\sum_{u=1}^4\|(P_{u,A}-P_{u,B})\xi\|^2,\qquad
+ E_\xi=\tfrac12(\|C_A\xi\|^2+\|C_B\xi\|^2),\qquad
+ F(\xi)=\langle C_A\xi,C_B\xi\rangle+5b^2 M_\xi .
+\]
+By polarization and $\|(C_A-C_B)\xi\|^2\le2b^2 M_\xi$,
+\begin{equation}\label{polar}
+             E_\xi+4b^2M_\xi\le F(\xi)\le E_\xi+5b^2M_\xi .
+\end{equation}
+
+\subsection{Two weighted projections}
+
+We give details of the robustness argument. The same calculation serves both $X$ and $Z$, with their respective scalar offsets removed. In this calculation let $A>0$, $0\le e\le A/4$, $p=A+e$, $q=A-e$, and
+\[
+ H=pP+qQ,\qquad D=pP-qQ .
+\]
+As $2(H-AI)$ is a sum of two unitary reflections with weights $p,q$, the spectrum of $H$ is in $\mathcal I=[0,q]\cup[p,2A]$. Put
+\[
+ d(x)=\frac{ex}{x-A},\qquad
+ f(x)^2=x(2A-x)\left(1-\frac{e^2}{(x-A)^2}\right),\quad f(x)\ge0 .
+\]
+At $e=0$ take $d=0$ and omit the subtracted fraction everywhere. With $U=D-d(H)$ one has
+\begin{equation}\label{two}
+ HU=U(2AI-H),\qquad U^2=f(H)^2 .
+\end{equation}
+Indeed $HD+DH-2AD=2eH$ and $D^2=2AH+2eD-H^2$. Use $d(x)+d(2A-x)=2e$. Conversely, given $H$ and self-adjoint $U$ satisfying \eqref{two} with this spectrum, $D=U+d(H)$ obeys the two identities for $D$, and $(H+D)/(2p),(H-D)/(2q)$ are projections by addition and subtraction.
+
+In the original spectral coordinate the two reflections and their stopping sets (the zeros of $f$) are
+\begin{equation}\label{stops}
+\begin{array}{c|c|c}
+ &r(x)& \text{stopping set}\\ \hline
+ X&2a-x&0,\ 2a,\ [a\pm h_X]\\
+ Z&2a+2L-x&t,\ 2c+t,\ [a+L\pm h_Y]
+\end{array}
+\end{equation}
+Square brackets mean the two points occur only when the corresponding $h$-parameter is nonzero. We use $f_X,d_X,f_Z,d_Z$ for the functions with the proper offsets, so for $Z$ they are evaluated at $x-t$.
+
+\subsection{The ideal path}
+
+We order the $n$ labels of $\Lambda$ by the formula
+\[
+ x_{2j}=2a-2jL,\qquad x_{2j+1}=2(j+1)L,\qquad 0\le \text{index}<n .
+\]
+They are within $2h$ of $2n,2,2n-2,4,\ldots$ respectively and hence are separated by at least one. The first is a stop of $X$. Consecutive edges alternate $Z,X$, starting with $Z$. The last is $a+h$ for even $n$ and $a+L-h$ for odd $n$, hence is a stop of the unused reflection there. These are the only stops on the path. Indeed the unperturbed integer labels are all even, the active central stop is at the final even label before perturbation, and the other center is odd. Every label belongs to both allowed spectra, and the distance from an endpoint of an edge to any stop of the edge's own type is at least one.
+
+Take both $\widehat X$ and $\widehat Z$ diagonal with these entries. For each type take its $\widehat U$ to exchange the endpoints of every edge of that type with modulus $f$ for the pair, and to vanish on the unpaired labels. By \eqref{two} this gives the four real projections. The two parties using them on $\Phi_n$ attain zero loss. All probabilities are rational. Each projection has rational diagonal and real off-diagonal entries supported on its own edges with rational squared moduli. Different edge types have disjoint support off the diagonal.
+
+
+\begin{lem}\label{both}
+For any vector $\xi$, local isometries with joint action $J$
+and a residual vector $\omega$ of norm $\|\xi\|$ satisfy
+\[
+ \|J\xi-\Phi_n\otimes\omega\|,\qquad
+ \|JP_{u,A}\xi-\widehat P_{u,A}(\Phi_n\otimes\omega)\|
+                   \ \le\ 10^{10}n^2\sqrt{F(\xi)}
+\]
+for all four inputs, with the same estimates for Bob.
+\end{lem}
+The proof is given in Appendix~\ref{appendix}.
+
+\subsection{Adding a marker}\label{lcm}
+
+In a larger test a binary input $Q$ will serve as a marker.
+For this paragraph let $\chi=Q_A Q_B\psi$, $\eta=\psi-\chi$,
+$v=\|(Q_A-Q_B)\psi\|^2$. Put $A_i=P_{i,A},B_i=P_{i,B}$.
+Define
+\begin{align*}
+ D_A&=\sum_i w_i A_i-tQ_A,\qquad D_B=\sum_i w_i B_i-tQ_B,\\
+ h_*&=\sum_i \langle A_i(I-Q_B)+(I-Q_A)B_i\rangle,\qquad
+ L_n=\langle D_A D_B\rangle+b^2(12M_\psi+24h_*+130v).
+\end{align*}
+This is an observable expression with coefficient sum $O(n^2)$.
+Write $E_D=(\|D_A\psi\|^2+\|D_B\psi\|^2)/2$. Then
+\begin{equation}\label{mark}
+ L_n\ge E_D+b^2(9M_\psi+24h_*+127v),\qquad
+ E_\chi+3b^2 M_\chi\le 2L_n.
+\end{equation}
+Indeed $\|(D_A-D_B)\psi\|^2\le5b^2(M_\psi/2+v)$ proves
+the first estimate by polarization. For the second,
+$\sum_i(\|A_i\eta\|^2+\|B_i\eta\|^2)\le h_*+4v$.
+For Alice split $\eta$ as
+$(I-Q_B)\psi+(I-Q_A)Q_B\psi$, orthogonal even after
+applying $A_i$. Reverse the roles for Bob. Consequently
+$M_\chi\le3M_\psi+6(h_*+4v)$. Also
+$\|Q_A\eta\|^2+\|Q_B\eta\|^2=v$. The five-term
+Cauchy--Schwarz estimate on $D_A\eta,D_B\eta$ thus gives
+$E_\chi\le2E_D+5b^2(h_*+5v)$, as needed.
+
+\section{Testing a product of dimensions}\label{uniformsection}
+
+Take $m\ge1$ groups at dimensions $n_i\ge2$. Use four inputs
+in each group with its own weights, and a common marker $Q$.
+The marked penalties $L^{(i)}$ are those of \eqref{mark}.
+No commutation between groups on the same device is assumed.
+
+\subsection{One more input for each product}
+
+For inputs $P,P'$ in different groups and a new input $T$ for
+their product, write bars for complements. Let
+\begin{align*}
+ K={}&\sum_{U=P,P',T}\|(U_A-U_B)\psi\|^2+
+ \sum_{U=P,P'}\langle T_A\overline U_B+\overline U_A T_B\rangle,\\
+ G={}&\langle P_A P'_B+P'_A P_B-2T_A\rangle+30K .
+\end{align*}
+We have
+\begin{equation}\label{binaryjoint}
+ G\ge K+\|(P_A P'_B-T_A)\psi\|^2+
+          \|(P'_A P_B-T_A)\psi\|^2 .
+\end{equation}
+Indeed $\|T_A\overline P_A\psi\|\le2\sqrt K$ by moving
+$\overline P_A$ to Bob, and
+$\|\overline P_A T_A T_B\psi\|\le2\sqrt K$
+by removing $T_A$ on $T_B\psi$. Splitting by $T_B$ gives
+\[
+ |\langle\overline P_A\psi,T_A\psi\rangle|
+ \le\|\overline P_A T_B\psi\|\,
+         \|\overline P_A T_A T_B\psi\|
+    +\|T_A\overline P_A\psi\|\,\|T_A\overline T_B\psi\|
+ \le4K .
+\]
+Also $|\langle P_A\psi,T_A(I-P'_B)\psi\rangle|\le3K$ by
+writing $P_A=I-\overline P_A$ and inserting $T_A$ in the
+first factor of the subtracted term. Consequently
+$\operatorname{Re}\langle P_A P'_B\psi,T_A\psi\rangle
+\ge\langle T_A\rangle-7K$. Exchange $P,P'$ and expand the
+squares to prove \eqref{binaryjoint}. On either side
+$\|[P,P']\psi\|\le4\sqrt G$ by transferring the second
+projection of each product to the opposite party and comparing
+both products to $T_A$.
+
+Add one such test for each of the 16 pairs of basic inputs from
+each pair of distinct groups. Write
+\[
+  a_i^2=L^{(i)}/n_i^2,\quad
+  g_{ij}^2=g_{ji}^2=\sum_{\text{16 pairs of }i,j}G,\quad
+  U_*=m^2\sum_i a_i^2+m\sum_{i<j}g_{ij}^2 .
+\]
+Take nonnegative square roots. With the marker this uses
+$1+4m+16\binom m2$ inputs on each side. The coefficient sum
+of $U_*$ is $O(m^3)$, and $U_*=0$ on the product of the
+individual ideal strategies with $Q=I$ and $T=PP'$. Both
+$U_*$ and the joint marker probability vanish for all-zero
+answers.
+
+\begin{lem}\label{productbound}
+Let $N=\max n_i$, $T_*=\prod_i n_i$ and $\chi=Q_A Q_B\psi$.
+There are local isometries with joint action $W$ such that
+\[
+ \|(I-\Pi_{T_*})W\chi\|,\qquad
+ \|(W P_A-\widehat P_A W)\chi\|
+                  \ \le\ 10^{26}N^5\sqrt{U_*}
+\]
+for every basic projection $P$, and likewise for Bob.
+The ideal operators act on the corresponding individual output
+factors.
+\end{lem}
+
+\subsection{A gap for the ideal binary projections}
+
+Write $\widehat P_u$ for the four ideal projections for answer one.
+For a vector $\xi$ with two distinguished $\mathbb C^n$ factors
+and arbitrary ancillary space, let $\Pi_n$ project onto $\Phi_n$
+on those factors. We will use
+\begin{equation}\label{uniformgap}
+ \|(I-\Pi_n)\xi\|\le
+ 10^3 n\left(\sum_{u=1}^4
+       \|(\widehat P_{u,A}-\widehat P_{u,B})\xi\|^2\right)^{1/2}.
+\end{equation}
+By vectorization and reality, write $\xi$ as a matrix $D$ of
+ancillary vectors. The expression in parentheses is
+$e^2=\sum_u\|[\widehat P_u,D]\|_2^2$ in the Hilbert--Schmidt
+norm. The desired subspace is that of scalar matrices with a
+common ancillary vector on the diagonal.
+
+Use the label order of Section~\ref{fourproof}. The separation of
+the eigenvalues of $\widehat X$ gives
+\[
+ \sum_{\ell\ne j}\|D_{\ell j}\|^2
+       \le\|[\widehat X,D]\|_2^2\le 9 n^2 e^2 .
+\]
+For the edge $(j-1,j)$, $1\le j<n$, take $P$ to be the first
+projection in the pair of its type. We have
+\[
+ |P_{j-1,j}|\ge \tfrac1{10}\sqrt{j/n},
+ \qquad |P_{j-1,j-1}-P_{jj}|\le 4|x_{j-1}-x_j|/n .
+\]
+Indeed for an $X$ edge the smaller spectral value in the pair
+is $j L$ and for a $Z$ edge it is $(j+1)L-t$ after removing
+the offset. These values are at least $j$ and at most the
+respective center $A$. The distance from the center is at least
+one on a skewed edge. Thus $f^2\ge jn/2$ in \eqref{two}, and the
+off-diagonal entry has modulus $f/(2p)$ with $n\le p\le2n$.
+For the diagonal difference use $(x+d(x))/(2p)$ in the coordinate
+without offset. On these paired labels $|d|\le2$ since
+$h\le1/(4(n-1))$, and the separation is at least one.
+
+Each of these two rows has only the indicated off-diagonal entry.
+The $(j-1,j)$ entry of $[P,D]$ therefore gives, on summing,
+\[
+ \sum_{j=1}^{n-1}\frac jn\|D_{j-1,j-1}-D_{jj}\|^2
+ \le 200(e^2+16\|[\widehat X,D]\|_2^2/n^2)
+ \le 30000 e^2 .
+\]
+Compare every diagonal entry to the last by weighted
+Cauchy--Schwarz. The total multiplier is
+$\sum_{\ell=0}^{n-2}\sum_{j>\ell}^{n-1} n/j=n(n-1)$.
+Together with the off-diagonal estimate this proves
+\eqref{uniformgap}.
+
+\subsection{Simultaneous extraction by local isometries}
+
+We prove Lemma~\ref{productbound}. By \eqref{mark}, in group $i$
+one has $F(\chi)\le6n_i^2 a_i^2$ and for every basic input $P$,
+\begin{equation}\label{markedsmall}
+       \|(P_A-P_B)\chi\|,\quad
+       \|P_A(\psi-\chi)\|,\quad
+       \|P_B(\psi-\chi)\|\ \le a_i .
+\end{equation}
+For inputs $P,P'$ in distinct groups $i,j$, on either party,
+\begin{equation}\label{markedcomm}
+           \|[P,P']\chi\|\le4g_{ij}+a_i+a_j
+\end{equation}
+by \eqref{binaryjoint} and subtraction of the contribution on
+$\psi-\chi$. Apply Lemma~\ref{both} separately to each group.
+The state and each single projection in group $i$ have errors
+at most
+\[
+                     \delta_i=3\cdot10^{10} N^3 a_i
+\]
+in comparison with the actions on $\Phi_{n_i}$ times a residual
+of norm $\|\chi\|$.
+We can regard the local isometries as unitaries
+$V_i$ from one common enlarged device to $\mathbb C^{n_i}\otimes K_i$.
+Indeed enlarge the device by an unused infinite-dimensional space
+of sufficiently large Hilbert dimension, enlarge all residual
+spaces similarly, and map the unused domain onto the orthogonal
+complement of each image. Extend the projections by zero.
+Write $P^\natural$ for each ideal projection pulled back by
+$V_i$, so that
+\[
+                      \|(P^\natural-P)\chi\|\le 2\delta_i
+\]
+on its party. Write $\Pi^{[i]}$ for the joint pullback of $\Pi_{n_i}$.
+
+With matrix units $E^{(i)}_{ab}$ on the device pulled back by
+$V_i$, define a local isometry column
+\[
+ W_i=\frac1{\sqrt{n_i}}\sum_{a,b=1}^{n_i}
+          \ket b\otimes\ket a\otimes E^{(i)}_{ab}.
+\]
+The first new register is an output, the second an auxiliary flag.
+In the $V_i$ coordinates this just transfers the $n_i$-dimensional
+factor to the output and creates a fresh maximally entangled
+vector between the flag and the vacated factor. In particular
+$W_iP^\natural=\widehat P_{\rm out}W_i$ exactly. On the other
+party let $\widetilde W_i$ be the column with the same register
+order and the other party's matrix units $E^{(i)}_{ba}$ in
+place of $E^{(i)}_{ab}$. This too is an isometry. These
+columns agree on $\operatorname{ran}\Pi^{[i]}$, and hence
+\begin{equation}\label{columntransfer}
+ \|(W_i-\widetilde W_i)\chi\|\le 2\delta_i .
+\end{equation}
+Columns are compared after identifying their output registers.
+Products act on the remaining device and leave all earlier
+registers untouched. Registers are always returned to a fixed
+order. With this convention opposite-party columns commute.
+
+We need a bound on interchanging two columns on the same party.
+Suppose $U$ is any contraction column on Alice and $\widetilde U$
+a corresponding contraction column on Bob, with
+$\|(U-\widetilde U)\chi\|\le r$. Suppose also that for every
+input $P$ of group $i$, $\|[U,P_A]\chi\|\le\lambda$.
+Then
+\[
+   \|(P_A^\natural-P_B^\natural)U\chi\|
+      \le \lambda+5\delta_i+2r .
+\]
+In fact the Alice discrepancy on $U\chi$ costs at most
+$2\delta_i+2r$ by replacing $U$ with $\widetilde U$. The Bob
+discrepancy costs at most $2\delta_i$ by direct commutation.
+Use \eqref{markedsmall} for the remaining consistency error.
+By \eqref{uniformgap},
+\[
+ \|(I-\Pi^{[i]})U\chi\|\le2\cdot10^3 N(\lambda+5\delta_i+2r).
+\]
+In $W_iU\chi$ one can now replace $W_i$ by $\widetilde W_i$
+at twice this cost, commute past $U$, and undo the replacement
+by \eqref{columntransfer}. Thus
+\[
+ \|[W_i,U]\chi\|\le 3\cdot10^4 N(\lambda+\delta_i+r).
+\]
+First take $U=P'_A$ in group $j$, with $\widetilde U=P'_B$.
+By \eqref{markedcomm} the right-hand side is bounded by
+$10^8 N (\delta_i+\delta_j+g_{ij})$. Then interchange $i,j$
+in this estimate, and take $U=W_j$ with $r=2\delta_j$ in the
+column argument. This proves, on either side,
+\begin{equation}\label{columncomm}
+ \|[W_i,W_j]\chi\|\le
+      10^{13} N^2(\delta_i+\delta_j+g_{ij}).
+\end{equation}
+Using whole isometry columns here avoids a further loss from
+summing errors over matrix units.
+
+
+Apply $W_1,\ldots,W_m$ in this order on both parties and let
+$W$ denote the joint isometry. Let $W^{[i]}$ put $W_i$ first
+on both sides and otherwise keep this order. Then
+\begin{equation}\label{columnorder}
+ \|(W-W^{[i]})\chi\|\le 3\cdot10^{13}N^2 D_i,\qquad
+ D_i=\sum_{j<i}(\delta_i+\delta_j+g_{ij}).
+\end{equation}
+Here is the telescoping detail. On one side ignore later isometries
+and factor out all the other party's isometries on the left.
+In $W_iW_{i-1}\cdots W_1\chi$ transfer $W_1,\ldots,W_{i-2}$
+to the other party, in that order, by \eqref{columntransfer}.
+This gives
+\[
+   \widetilde W_1\cdots\widetilde W_{i-2} W_i W_{i-1}\chi .
+\]
+Exchange $W_i,W_{i-1}$ by \eqref{columncomm}. Move the
+rightmost opposite-party column through the two same-party
+columns, return it to its original side on $\chi$, and exchange
+it with $W_i$. Repeat. Every preceding column is transferred at
+most twice and exchanged once, each time directly on $\chi$.
+For $i=1,2$ the empty steps are omitted. Apply this to both
+parties to get \eqref{columnorder}.
+
+Under $W^{[i]}$ the $i$th output pair is within $\delta_i$ of
+the subspace with that pair in state $\Phi_{n_i}$, because
+that pair was extracted first. The projections onto those
+subspaces commute, with product $\Pi_{T_*}$. Hence
+\[
+ \|(I-\Pi_{T_*})W\chi\|^2
+ \le \sum_i(\delta_i+3\cdot10^{13}N^2 D_i)^2
+ \le 10^{50} N^{10} U_* .
+\]
+Indeed $\sum_i D_i^2\le3m(m\sum_i\delta_i^2+\sum_{i<j}g_{ij}^2)$
+by Cauchy--Schwarz. To intertwine $P$ in group $i$, factor
+out the entire opposite-party isometry. On its own side put
+column $i$ first. On $P\chi$ this costs at most the bound
+in \eqref{columnorder} plus $2a_i$, by transferring $P$ to
+the opposite side. Replace $P$ by $P^\natural$ at cost
+$2\delta_i$ and intertwine exactly. Return to the original
+order on $\chi$. The total cost is at most
+$6\cdot10^{13}N^2 D_i+2a_i+2\delta_i\le10^{26} N^5\sqrt{U_*}$.
+This proves Lemma~\ref{productbound}.
+
+\section{The marker and the last Schmidt amplitude}
+\label{endpointsection}
+
+We record how local isometries on a selected vector give a sharp
+curve for unconditioned strategies. This construction never
+requires postselection in evaluating the Bell score.
+
+\begin{lem}\label{flag}
+Suppose $s=\|\chi\|^2$, $\chi=Q_A Q_B\psi$, and $S=s-x$
+for $x\ge0$. Suppose there are local isometries with joint
+action $W$ and a target dimension $R\ge2$ such that
+\[
+      \|(I-\Pi_R)W\chi\|^2\le x/4,\qquad
+      \|(Q_A-Q_B)\psi\|^2\le x/4 .
+\]
+Then local isometries $J$ on the original state give
+$\|\Pi_R J\psi\|^2\ge S+(1-S)/R$.
+\end{lem}
+\begin{proof}
+On the marker-one subspace use the corresponding local
+isometry of $W$, adding a residual flag one. On marker zero
+output the first coordinate of the $R$-dimensional target,
+retaining the entire local input with residual flag zero.
+The four flag sectors remain orthogonal after projection by
+$\Pi_R$. The sector with both flags zero has squared norm at
+least $1-s-x/4$, with a fraction $1/R$ captured. Drop the
+mismatched sectors to get
+\[
+   \|\Pi_R J\psi\|^2\ge s-x/4+(1-s-x/4)/R
+                  \ge S+(1-S)/R .
+\]
+\end{proof}
+For all our scores the bound is sharp. At each $0\le u\le1$
+take a mixture of the ideal strategy with weight $u$ and the
+all-zero product strategy with weight $1-u$, in orthogonal
+local blocks. This has score $u$. Purify with distinct
+orthogonal environment labels. Every pair of local isometries
+preserves their orthogonality and captures at most a fraction
+$1/R$ of the product branch.
+
+\begin{cor}\label{single}
+For $R=\prod_i n_i$ the score
+$S_*=s-10^{60}R N^{10} U_*$
+has the strict Schmidt threshold and the sharp curve of
+Theorem~\ref{everyrank}. For one group this uses five inputs
+per site.
+\end{cor}
+\begin{proof}
+For a pure input of Schmidt rank below $R$, the same is true
+of $\chi$ and its local isometric images. Their squared
+projection onto the target subspace is at most $(1-1/R)s$,
+since any unit vector of the target subspace has squared
+Schmidt coefficients at most $1/R$. By Lemma~\ref{productbound}
+this implies $s/R\le10^{52}N^{10} U_*$. Hence $S_*\le0$.
+The same conclusion holds for Schmidt number below $R$ by
+convexity and closure. For arbitrary purifications apply
+Lemma~\ref{flag} using \eqref{mark} and Lemma~\ref{productbound}.
+\end{proof}
+
+The coefficient sum in this product construction is
+$O(RN^{10}m^3)$. For any fixed $\gamma>0$ it therefore
+suffices to take $m\ge10/\gamma$ fixed and equal factor sizes
+$n$ to get $O_\gamma(R^{1+\gamma})$ at $R=n^m$ with a
+constant number of settings. To improve this at every integer
+we use the next estimate.
+
+\begin{lem}\label{last}
+Let $z_i$ be the decreasing Schmidt amplitudes of a pure
+bipartite vector $\xi$, padded by zeros if necessary. Let
+$1=T_0\le T_1\le\cdots\le T_b=r$ all divide $r$. For each
+$j\ge1$ suppose a pair of local isometries, allowed to depend
+on $j$, has squared extraction error at most $K_j U$ to the
+subspace with target $\Phi_{T_j}$. Then
+\[
+ \sum_{i=1}^r z_i^2\le K_b U+
+      r\left(z_r+\sqrt U\sum_{j=1}^b\sqrt{K_j/T_{j-1}}\right)^2 .
+\]
+\end{lem}
+\begin{proof}
+The decreasing Schmidt amplitudes of any vector in the target
+subspace are constant on consecutive blocks of size $T_j$.
+The Euclidean distance of the two Schmidt lists cannot exceed
+the vector distance, by the singular value trace inequality.
+Consequently the sum of squares about the mean $\bar z_j$ of
+the last $T_j$ terms of the \emph{first $r$ entries} is at
+most $K_j U$, since $T_j$ divides $r$. By Cauchy--Schwarz,
+$|\bar z_j-\bar z_{j-1}|\le\sqrt{K_j U/T_{j-1}}$.
+Telescope from $\bar z_0=z_r$ and use the final variance bound.
+\end{proof}
+
+
+\subsection{A direct construction at powers of two}
+
+Take $R=2^k$. In the strictly increasing list $k_j=1,2,4,\ldots,k$
+stop at $k$ and append it once if necessary. Put $T_j=2^{k_j}$.
+In step $j$ distribute $k_j$ bits as evenly as possible over
+$m_j=\min(24,k_j)$ groups and take the group dimensions to be
+two to the power of their respective bit counts. Use the product
+penalty $U_{*,j}$ with its own inputs, sharing only the marker.
+Write $U=\sum_j 2^{-\lfloor k_j/32\rfloor} U_{*,j}$ and
+$S=s-10^{60}R U$. The weights are summable and each step has
+bounded coefficient sum. There are at most
+$1+4512(1+\lceil\log_2 k\rceil)$ inputs per party.
+Since $T_j$ divides $R$, the ideal implementation on $\Phi_R$
+can use separate basis identifications at every step.
+
+By Lemma~\ref{productbound}, on the marked vector the squared
+errors are at most $K_j U$ with
+$K_j=1024\cdot10^{52}\,2^{43 k_j/96}$.
+For $T_0=1$ we have $T_{j-1}\ge 2^{k_j/2}/\sqrt2$, so
+\[
+ \sum_j\sqrt{K_j/T_{j-1}}\le
+ 46\cdot10^{26}\sum_{i\ge1} 2^{-5i/192}<3\cdot10^{29}.
+\]
+For pure rank below $R$ use Lemma~\ref{last} with $z_R=0$
+to get $s\le10^{59}R U$. This proves the sign as before.
+The final step gives the sharp state curve by Lemma~\ref{flag},
+since the first weight is one and the last $K_j\le10^{56} R$.
+
+\section{The construction for every rank}\label{unisection}
+
+The preceding argument used divisors at many different scales.
+To obtain them for an arbitrary integer we first break the rank
+into comparable parts. We then specify measurements that permit
+coherent assembly into the single desired target.
+
+\subsection{The arithmetic decomposition}
+
+Below $49\cdot256^{24}$ use Corollary~\ref{single} with one
+group of dimension $R$. This finite initial range only affects
+the absolute constants. For larger $R$ take the first 24 primes
+$p_i$, all below 128. Let $h$ be the largest integer such that
+the product of their largest powers at most $N=2^h$ does not
+exceed $R/49$, so $h\ge8$. Update those powers to the largest
+ones at most $2N$, in prime order, stopping immediately before
+the first step exceeding the bound on the product. Denote the
+resulting powers by $c_i$ and their product by $P$. Each update
+has ratio less than 128, whence
+\begin{equation}\label{uniscale}
+ N/128<c_i\le2N,\qquad 49 P\le R<49\cdot128 P .
+\end{equation}
+Choose $0\le q_i<c_i$ satisfying $q_i P/c_i\equiv R\pmod{c_i}$.
+This is possible by coprimality. Then
+\[
+             z=\left(R-\sum_i q_i P/c_i\right)/P
+\]
+is an integer with $25\le z<6272$. The desired decomposition
+into $z$ sectors consists of $z-24$ sectors of dimension $P$
+and one sector for each $i$ of dimension
+\[
+             (c_i+q_i)\prod_{t\ne i}c_t=P+q_iP/c_i .
+\]
+Call the first sector of dimension $P$ the anchor and index it
+by $0$. Write $r_u$ for the dimension of any sector $u$.
+There is one mandatory full part of dimension $P$ in every
+sector. A sector with $q_i>0$ has an additional part of dimension
+$q_i P/c_i$. We call all these parts the leaves.
+
+\subsection{Observable constraints}
+
+We specify a sum $U$ of nonnegative penalties. On a common
+projective dilation, use the input $M$ as the overall marker
+and define
+\[
+ \chi=M_A M_B\psi,\quad s=\|\chi\|^2,\quad
+ v=\|(M_A-M_B)\psi\|^2,\quad \xi_C=C_A C_B\psi
+\]
+for any binary projection $C$.
+Use a sector marker $Q_u$ for every sector. Use separate markers
+for its two leaves if it has two, and otherwise keep the same
+marker for the leaf. The following rules specify all additional
+constraints. Every projection mentioned in these rules is a
+binary input on each side. Write $e=\sqrt U$.
+
+\begin{itemize}
+\item Add $v$ to $U$. For every marker and all new inputs
+in the constraints below, impose consistency by adding
+$\|(C_A-C_B)\psi\|^2$. For an inclusion $C\le D$, add
+$\langle C_A(I-D_B)+(I-D_A)C_B\rangle$. For orthogonality
+$C\perp D$, add $\langle C_A D_B+D_A C_B\rangle$.
+\item To impose a formal equality $L=\sum_t l_t C_t=0$,
+add
+\[
+ H(L)=\langle L_A L_B\rangle+
+       \tfrac12\left(\sum_t|l_t|\right)
+                 \sum_t |l_t|\,\|(C_{t,A}-C_{t,B})\psi\|^2 .
+\]
+Polarization and Cauchy--Schwarz give
+$H(L)\ge(\|L_A\psi\|^2+\|L_B\psi\|^2)/2$.
+All these expressions are observable. In particular each
+consistency penalty is a sum of two marginals minus twice
+one joint probability.
+\item A partition of $D$ into projections $C_t$ imposes the
+equality $D-\sum_t C_t=0$, all inclusions $C_t\le D$ and
+all pairwise orthogonalities. Impose the partitions of $M$
+into sectors and into leaves, and of each split sector into
+its two leaves.
+\end{itemize}
+
+We will repeatedly use consequences of these rules.
+For a consistent input $\|\xi_C-C_\alpha\psi\|\le e$ on either
+party $\alpha$. For $C\le D$ one has
+$\|C_\alpha(\psi-\xi_D)\|\le2e$ by splitting according to the
+opposite projection $D$. The norms of both same-party products
+$C(I-D)$ and $(I-D)C$ on $\psi$ are at most $2e$ by moving the
+rightmost projection to the opposite side.
+
+\paragraph{A partition isometry.}
+For either partition of $M$ above, with parts $C_t$, there are
+local isometries with joint action $J$ such that
+\begin{equation}\label{unipart}
+       \left\|J\chi-\sum_t\ket{t,t}\otimes\xi_{C_t}\right\|
+                                \le10^7 e .
+\end{equation}
+In fact the number $l$ of parts is below $10^4$.
+Use on each side the column $V=\sum_t\ket t\otimes C_t$.
+Then $\|V\|\le\sqrt l$ and
+$\|(V^*V-I)\chi\|\le(2l+4)e$ by the partition equality and
+the inclusions. Extend the polar part to an isometry into an
+enlarged space. On $\chi$ this replacement costs at most
+$(2l+4)e$ since $|\sqrt x-1|\le |x-1|$ for $x\ge0$.
+On both parties the total cost is at most
+$(1+\sqrt l)(2l+4)e$. In the resulting comparison with
+$V_A V_B\chi$, replacing $\chi$ by $\psi$ costs at most $2le$
+by the inclusions and orthogonality of register labels.
+Removing entries with different labels costs at most $le$
+by the orthogonality penalties. This proves \eqref{unipart}.
+
+\subsection{Connecting equal parts}
+
+For two indicated projections $B,C$ introduce three inputs
+$D,T,Y$. Impose the partition $D=B+C$, the inclusions
+$T,Y\le D$ and the equality
+\[
+          3(D-2C)+4(D-2T)-5(D-2Y)=0 .
+\]
+For $B,C$ on disjoint subspaces of equal dimension these
+constraints have a perfect realization. On their sum let $S$
+be $+1$ on $B$ and $-1$ on $C$, let $V$ exchange matching
+basis vectors of the two subspaces and choose $T,Y$ so their
+reflections there are $V$ and $(3S+4V)/5$. Use zero
+projections outside the sum. All these choices are real.
+
+For arbitrary strategies write $S=I-2C$, $V=I-2T$ and
+$Z=I-2Y$. We claim
+\begin{equation}\label{unicopy}
+                    \|V_A V_B\xi_C-\xi_B\|\le200e .
+\end{equation}
+Indeed on $\xi_D$ the consistency error of each of $C,T,Y$
+is at most $5e$ by their inclusions. The equality holds there
+with error at most $54e$, since the absolute sum of its collected
+coefficients is 26. As $D$ acts identically there,
+\[
+                  \|(3S_A+4V_A-5Z_B)\xi_D\|\le104e .
+\]
+Multiplying by the sum with $+5Z_B$, of norm at most 12, gives
+$\|(S_A V_A+V_A S_A)\xi_D\|\le104e$. Thus
+$V_A C_A\xi_D$ and $(I-C_A)V_A\xi_D$ differ by at most $52e$.
+Use $\|V_A V_B\xi_D-\xi_D\|\le10e$ and
+$\|(I-B_A-C_A)\xi_D\|\le8e$. Finally replacing
+$C_A\xi_D,B_A\xi_D$ by $\xi_C,\xi_B$ costs at most $3e$
+each. This proves \eqref{unicopy} by commuting $V_B$ through
+the Alice operators.
+
+Connect each mandatory leaf other than the anchor to $Q_0$.
+For an additional leaf of dimension $q_iP/c_i$, connect it to
+a new projection $B_i\le Q_0$ specified below. For every sector,
+\begin{equation}\label{unisizes}
+   \|\xi_{Q_0}\|-210e\le\|\xi_{Q_u}\|
+                 \le2\|\xi_{Q_0}\|+500e .
+\end{equation}
+For the lower bound use the mandatory leaf and its inclusion.
+For the upper bound the two projected leaf vectors sum to the
+sector vector up to $5e$ by the partition equality.
+The extra leaf has norm at most $\|\xi_{Q_0}\|+203e$ by
+\eqref{unicopy} and the inclusion $B_i\le Q_0$.
+
+
+\subsection{The tests inside each sector}
+
+For each sector use Lemma~\ref{productbound}, with its own marker $Q_u$.
+At the final step the group dimensions are the 24 factors
+$c_i$ in a full sector, and $c_i+q_i$ and the 23 other factors
+$c_t$ in sector $i$ of the second kind. For preliminary steps
+use the 24 factors in a full sector and only those other 23 in
+the latter case. For each
+\[
+                 \ell=8,16,32,\ldots,h
+\]
+stopping at $h$ and appending it once if necessary, replace the
+preliminary factors by the largest powers of their respective
+primes at most $2^\ell$. Within each step use its own settings
+and compatibility tests. Add $U_*$ to
+$U$ at the final step, and $2^{-\ell}U_*$
+at preliminary step $\ell$, with $m$ the number of groups there.
+
+Every preliminary target dimension divides $r_u$. On the ideal
+strategy each sector is a coordinate subspace of dimension $r_u$
+in $\Phi_R$. Apply the ideal tests there, extended by zero
+projections for outcome one outside the sector. Different steps
+can use different basis identifications with the given target
+times a maximally entangled residual. Use matching identifications
+on both parties. This makes every penalty vanish. For the anchor
+fix the final identification
+$\mathbb C^P=\bigotimes_i\mathbb C^{c_i}$.
+
+For arbitrary strategies Lemma~\ref{productbound} gives squared
+distances after local isometries on $\xi_{Q_u}$ at most $K U$
+to the respective target subspaces, with
+\begin{equation}\label{uniK}
+    K_\ell=10^{52} 2^{11\ell}\quad\text{at preliminary steps},
+    \qquad K_{\rm f}=10^{52}(4N)^{10}\quad\text{at the final step}.
+\end{equation}
+
+
+\subsection{Selecting a prescribed number of labels}
+
+We now specify $B_i$ when $q_i>0$. Write $n=c_i$ and use
+$X=w_1 P_1+w_2 P_2$ from the corresponding final group in the
+anchor. Use consistency constraints also for these two inputs.
+In increasing order its ideal eigenvalues are
+\[
+  2jL\quad(1\le j\le\lfloor n/2\rfloor),\qquad
+  2jL-2h_X'\quad(\lfloor n/2\rfloor<j\le n),
+       \qquad h_X'=t/4,\quad L=1+h_X'/n .
+\]
+Here $h_X'$ denotes the general displacement parameter of the
+path, irrespective of which pair carries the skew. This is the
+label list of Section~\ref{fourproof}. Cut the list after
+$\lfloor n/2\rfloor$ and after $q_i$, ignoring repetitions.
+There are at most three nonempty arithmetic intervals of labels.
+Write $[\alpha_w,\beta_w]$ for their closed spans. They are
+separated by at least one.
+
+Partition $Q_0$ by inputs $E_w$ for those intervals. Impose
+$B_i=\sum_{w\ {\rm selected}} E_w$ with the intervals of the
+first $q_i$ labels selected, as well as $B_i\le Q_0$.
+For each nonsingleton interval use two further inputs $F_w,G_w$
+with $F_w,G_w\le E_w$ and both orthogonal to every other
+interval projection. With $\lambda_w=(\beta_w-\alpha_w)/2$
+impose the equality
+\begin{equation}\label{unispect}
+         X=\sum_w\big(\alpha_w E_w+\lambda_w(F_w+G_w)\big),
+\end{equation}
+omitting the zero terms for singleton intervals. In the penalty
+$H$ take the left side minus the right side \emph{divided by $N$},
+so the coefficient sum in the linear relation stays bounded.
+All coefficients are rational. In the ideal strategy take $E_w$ to be the
+spectral subspaces on the indicated anchor factor. To realize
+\eqref{unispect}, the desired values of $F_w+G_w$ form an
+arithmetic progression from 0 to 2. Pair complementary values
+$y,2-y$ and on that pair use the two projections
+\[
+               \tfrac12\begin{pmatrix}
+                   y&\pm\sqrt{y(2-y)}\\
+                   \pm\sqrt{y(2-y)}&2-y
+               \end{pmatrix}.
+\]
+For an unpaired middle value use the projections one and zero.
+The resulting $B_i$ has rank $q_i P/c_i$. The connectors can
+therefore be implemented perfectly.
+
+For the estimates let $W$ be the joint isometry of the final
+step in the anchor, before the marker flags, and write
+$\xi_0=\xi_{Q_0}$. Use hats for the ideal operators on its
+output, including spectral interval projections. First,
+\begin{equation}\label{uniX}
+       \|(W X_A-\widehat X_A W)\xi_0\|\le10^{31}N^6e .
+\end{equation}
+Indeed Lemma~\ref{productbound} gives an error
+$10^{26}(4N)^5 e$ for each of $P_1,P_2$.
+Use $w_1+w_2\le4N$.
+
+On the original Bob device define
+$D_{w,B}=\alpha_w I+\lambda_w(F_{w,B}+G_{w,B})$, with the
+same omission as before. This operator has spectrum in
+$[\alpha_w,\beta_w]$ on the entire device. We have
+\begin{equation}\label{uniopp}
+             \|(X_A-D_{w,B})E_{w,B}\xi_0\|\le200 N e .
+\end{equation}
+To verify this, first act on $\psi$ and apply $E_{w,B}$ to the
+Alice equality \eqref{unispect} at cost $2Ne$. All terms from
+other intervals have norm at most $e$ before their coefficients,
+by the orthogonality constraints. Replace $E_{w,A}E_{w,B}\psi$
+by $E_{w,B}\psi$ at cost $e$. Replace
+$F_{w,A}E_{w,B}\psi$ by $F_{w,B}E_{w,B}\psi$ at cost $4e$
+by removing $E_{w,B}$, transferring $F_w$, and restoring
+$E_{w,B}$ using the inclusions. Likewise for $G_w$. There are
+at most nine terms with coefficients at most $4N$. Returning
+from $\psi$ to $\xi_0$ costs at most $16Ne$ by the inclusion
+$E_w\le Q_0$. This proves \eqref{uniopp}.
+
+Write $W_B$ for the Bob component of $W$. Pull
+$D_{w,B}$ to its range by $W_B D_{w,B} W_B^*$ and extend
+by $\alpha_w I$ on the orthogonal complement. The resulting
+operator commutes with $\widehat X_A$. The error in
+\eqref{uniX} on $E_{w,B}\xi_0$ is no larger than on $\xi_0$,
+since it is a local Alice intertwining error. Thus
+\eqref{uniopp} and the spectral gap between intervals give
+\[
+     \|(I-\widehat E_{w,A}) W E_{w,B}\xi_0\|
+                                      \le10^{32}N^6 e .
+\]
+Sum over the at most three intervals and use the partition
+of $Q_0$. Each $W E_{w,B}\xi_0$ is within
+$10^{33}N^6e$ of $\widehat E_{w,A} W\xi_0$.
+Here the partition equality on $\xi_0$ costs at most $10e$
+by the inclusions. Similarly the equality defining $B_i$ and
+its inclusion in $Q_0$ give
+\begin{equation}\label{uniselect}
+             \|W\xi_{B_i}-\widehat B_{i,A} W\xi_0\|
+                                 \le10^{34} N^6 e .
+\end{equation}
+
+
+\subsection{The score and proof of the sign}
+
+The construction of $U$ is complete. Set
+\[
+                       S=s-10^{160} R U .
+\]
+Each sector has at most $24$ groups per step and there are
+$O(1+\log\log R)$ steps, by \eqref{uniscale}. The number of
+sectors and of inputs used in the additional constraints is
+bounded by absolute constants. The coefficients in the normalized relations
+are bounded, including the relation for \eqref{unispect}. Thus
+each step has bounded cost
+before its weight, and the weights sum to a bounded number.
+The coefficient sum of the score is $O(R)$.
+
+The all-zero behavior gives zero. All the specified ideal
+measurements on $\Phi_R$, with overall marker identity, give
+one, the upper bound by nonnegativity.
+
+Suppose first that the input is a pure bipartite vector of
+Schmidt rank less than $R$. By \eqref{unipart} for the sectors,
+the direct sum of the vectors $\xi_{Q_u}$ has distance at most
+$10^7 e$ to a vector of Schmidt rank less than $R$. Its
+$R$th Schmidt amplitude is therefore at most $10^7e$. Since
+the amplitudes of a direct sum are the union of the separate
+lists and $\sum r_u=R$, some sector $u$ has $r_u$th amplitude
+at most $10^7 e$.
+
+Write $z_1\ge z_2\ge\cdots$ for that sector's Schmidt amplitudes
+and use the first $r_u$ terms. Pad by zeros as needed. Apply Lemma~\ref{last} to this vector with
+$r=r_u$ and the nondecreasing target lengths from this sector,
+ending with $r_u$.
+For preliminary step $\ell$,
+$T_{\rm prev}\ge2^{23\ell/2-161}$.
+This follows from the preceding exponent being at least
+$\ell/2$ and the presence of at least 23 factors larger
+than $2^{\ell/2}/128$ when that bound is at least one.
+At the first step the inequality holds with $T_{\rm prev}=1$.
+At the final step $T_{\rm prev}\ge(N/128)^{23}$.
+Consequently
+\[
+ \sum\sqrt{K/T_{\rm prev}}
+ \le 10^{26}\,2^{161/2}\sum_{\ell\ge8}2^{-\ell/4}
+       +\sqrt{10^{59}\,2^{161}N^{-13}}
+ < 10^{55}.
+\]
+Thus the mean on the first $r_u$ terms is at most
+$2\cdot10^{55}e$. Their variance sum is at most
+$K_{\rm f}U\le10^{108}R U$. All later amplitudes are at most
+$10^7 e$ and there are at most $R$ nonzero terms in all.
+It follows that $\|\xi_{Q_u}\|^2\le10^{112} R U$.
+By \eqref{unisizes} this bounds the other sectors as well.
+Use \eqref{unipart} with fewer than $10^4$ sectors to get
+$s\le10^{122} R U$. This proves $S\le0$, and
+convexity and closure give the Schmidt number statement.
+
+\subsection{Coherent assembly of the target}
+
+Allow an arbitrary purification. Apply \eqref{unipart} to the
+leaves and condition the local connector reflections on their
+leaf labels. By \eqref{unicopy}, up to $200e$ per leaf, every
+mandatory leaf now carries $\xi_0$ and every additional leaf
+carries the corresponding $\xi_{B_i}$. Apply the same anchor
+isometries $W$ within each pair of matching labels. By
+\eqref{uniK} there exists a single, possibly unnormalized,
+residual vector $\omega$ such that
+\[
+       \|W\xi_0-\Phi_P\otimes\omega\|\le10^{30}N^5e .
+\]
+By \eqref{uniselect} each additional leaf therefore carries,
+within $10^{35}N^6e$,
+$\widehat B_{i,A}\Phi_P\otimes\omega$.
+The latter projection is a coordinate projection in the fixed
+anchor tensor basis. Thus each leaf contains a sum of matching
+basis pairs with the same amplitude $1/\sqrt P$ and the same
+residual $\omega$.
+
+On each party relabel the specified basis elements in the
+different leaves into disjoint consecutive segments of an
+$R$-dimensional register. Use a common residual embedding for
+all these labels, mapping all unused coordinates isometrically
+into an additional orthogonal residual space. The resulting
+ideal vector is $\sqrt{R/P}\,\Phi_R\otimes\omega$. Including
+the initial partition error and all leaf errors, the joint
+isometry $J_*$ thus satisfies
+\[
+   \|(I-\Pi_R)J_*\chi\|^2
+        \le(10^{38} N^6e)^2\le10^{135} R U ,
+\]
+by $N^{12}\le128^{24}R$ from \eqref{uniscale}. Since $v\le U$, Lemma~\ref{flag} now gives the
+claimed sharp guarantee on the original strategy. For the
+isometric extensions used above, any unused input space can
+always be mapped into an additional orthogonal residual space.
+\subsection{Rational ideal probabilities}
+
+The coefficients are already rational. We show that the
+basis identifications of the ideal strategy can be chosen so
+that all its probabilities are rational as well. This is
+immediate in the finite initial range by the four-input
+description. In the general construction all local projections
+are real symmetric, used identically on the two sides.
+A joint probability is the trace of the product divided by $R$.
+
+All sector and leaf projections are diagonal. The extra inputs
+joining leaves have rational entries and their off-diagonal
+entries connect distinct sectors. Within any one product test
+the trace pairings are rational by tensor factorization and
+Section~\ref{fourproof}. Each ideal projection there is
+diagonal except for at most three off-diagonal entries per row, since it
+acts on at most two factors. Its diagonal is rational.
+In the final anchor basis the extra projections in
+\eqref{unispect} have rational diagonal. Their off-diagonal
+entries lie on pairs of labels in the \emph{same} half of the
+ordered spectrum, whereas every path edge joins the two
+different halves. Thus they have no off-diagonal overlap with
+the product test. Between two such extra matrices overlapping
+entries occur only on a single interval of the same factor,
+where their products are rational by the displayed formula
+for the pair of projections.
+
+It remains to avoid overlapping off-diagonal entries of tests
+at different steps within the same sector. On a set of basis
+vectors form the graph of all pairs supporting off-diagonal
+entries of the current step. Its maximum degree is below
+$2\cdot10^4$, since a step has at most 4512 basic and product
+inputs, and there are at most $24\cdot6$ extra interval
+projections. Fix the final step first and permute the earlier
+steps into the sector, one by one, avoiding all earlier edges.
+
+For clarity, graphs of maximum degrees $a,b$ can be so packed
+on $D>2ab+1$ vertices. With the first graph fixed, minimize
+the overlap by relabeling the second. If $x,y$ is a common
+edge, exchange $x$ with a vertex other than $y$ outside the
+neighbors in either graph of the neighbors of $x$ in the other.
+These two sets exclude at most $2ab$ vertices including $x$.
+No new overlap is created, since an edge between the exchanged
+vertices themselves would be unchanged. The common edge
+$x,y$ is removed, a contradiction.
+
+Here $D=r_u\ge P$ and the degree of the union of all earlier
+steps is at most $(h+2)2\cdot10^4$. To check the size condition,
+for $h\le20$ use $P\ge25!$ since the $i$th prime is at least
+$i+1$. For $h>20$ use $P>2^{24(h-7)}$.
+All these permutations are permitted within each sector.
+Consequently every remaining trace pairing uses only rational
+diagonal entries. This completes Theorem~\ref{everyrank}.
+
+\appendix
+\section{Proof of the four-input estimate}\label{appendix}
+
+We prove Lemma~\ref{both}. By homogeneity we can work with a
+unit vector $\psi$ and write $\epsilon=F(\psi)$.
+\subsection{A spectral propagation estimate}
+
+Write $\|T\|_\psi=\|T\psi\|$. By the polarization in \eqref{polar}, with the offset included, the same-variable differences across parties for $X,Z$ and each $D$ have $\psi$-norm at most $\Delta=4\sqrt\epsilon$, and so do $X_A-Z_B,X_B-Z_A$. Indeed the same-side defect costs at most $\sqrt{2\epsilon}$, and the pair differences cost at most $\sqrt 2 b\sqrt{M_\psi}$. For any two commuting self-adjoint variables with this difference bound a Lipschitz function of constant $K$ costs at most $K\Delta$ in their comparison. This holds for vector-valued functions in the sum of squared norms by the joint spectral theorem.
+
+For either pair use $R=\operatorname{sign}U$, assigning $+1$ at zero. This is a unitary involution. Away from the stops, $R$ reflects spectral sets by \eqref{two}, and $U=f(H)R$. For $x,y\in\mathcal I$ let $w$ be nonnegative and at most the distance of $x$ to the nearest stop. With zero multipliers interpreted as zero, we use
+\begin{equation}\label{weighted}
+ \frac w{f(x)}\le4,\qquad
+ \frac{w|d(x)-d(y)|}{f(x)}\le 8|x-y|,\qquad
+ \frac{w|f(x)^2-f(y)^2|}{f(x)^2}\le 16|x-y| .
+\end{equation}
+For $e=0$ these follow from $f(x)^2=x(2A-x)$. Otherwise put $u=\min(x,2A-x)$, $s=q-u$, $r=|x-A|=s+e$, $r'=|y-A|$. Thus $w\le\min(u,s)$,
+\[
+ f(x)r=\sqrt{u(2A-u)s(s+2e)},\qquad f(x)^2\ge us .
+\]
+As $u+s=q\ge3A/4$, we have $f(x)r\ge Aw/4$ by splitting at $u=3A/8$. Use $|d(x)-d(y)|=eA|x-y|/(rr')$. In the product $f^2=x(2A-x)B(x)$, $B=1-e^2/r^2$, estimate the first factor difference times $B(y)$ using $2Aw/f(x)^2\le16/3$. The second contributes
+\[
+ w\frac{|B(x)-B(y)|}{B(x)}
+   =\frac{w e^2(r+r')}{s(s+2e)r'^2}|r-r'|
+   \le |x-y| .
+\]
+This proves \eqref{weighted}.
+
+For any Borel function $\alpha$ dominated in absolute value by distance to the stops we obtain
+\begin{equation}\label{refprop}
+ \|\alpha(H_A)(R_B-R_A)\|_\psi\le28\Delta,\qquad
+ \|\alpha(H_A)\|_\psi
+ \le\|\alpha(r(H_A))\|_\psi+28\Delta .
+\end{equation}
+Here $H$ stands for $X$ or $Z$, with offset understood. For the first estimate multiply
+\[
+ f(H_A)(R_B-R_A)=U_B-U_A+R_B(f(H_A)-f(H_B))
+\]
+by $\alpha(H_A)/f(H_A)$ and use \eqref{weighted} on the commuting pair across parties. For the second, replace $R_B$ by $R_A$ in $\alpha(H_A)R_B\psi$ and reflect. The vector version holds with the same bound on the Euclidean norm of the errors when the pointwise Euclidean norm of the multipliers has the required domination.
+
+\subsection{Excluding all other chains}
+
+Let $I_X,I_Z$ be the two allowed spectral sets in their common coordinate, and $B_X,B_Z$ the stopping sets in \eqref{stops}. For $H=X$ or $Z$ let $G$ denote the other type. Define on the real line the nonnegative, 1-Lipschitz functions
+\[
+ m_{H,0}(x)=\dist(x,I_H),\qquad
+ m_{H,j+1}(x)=\max\{\dist(x,I_H),\
+     \min(\dist(x,B_H),m_{G,j}(r_H(x)))\}.
+\]
+On the spectrum of $H$ the first entry of the maximum vanishes. Apply \eqref{refprop} to the minimum, followed by transfer to the opposite-party $G$. Reflection preserves the stop set, and the reflected minimum is bounded by $m_{G,j}$. Thus on either party
+\[
+ \|m_{H,j}(H)\|_\psi\le29j\Delta .
+\]
+Put $\sigma=h/8$ and $N=4n+6$. We claim for every real $x$ that
+\begin{equation}\label{prune}
+ \min(\sigma,\dist(x,\Lambda))\le\max\{m_{X,N}(x),m_{Z,N}(x)\}.
+\end{equation}
+
+To prove the claim suppose both functions are below $\alpha\le\sigma$. Start at $x$ in either direction and take alternating reflections. At each step the current point is within $\alpha$ of the allowed set for the next reflection. Stop within $\alpha$ of a stop of that type, or continue with the other type. This follows by the recurrence. Every two reflections translate by $2L$ in a fixed direction, so a walk of $N$ steps staying in the $\alpha$-neighborhood of $[0,2c+t]$ is impossible. Joining the two walks gives a segment with stopping points at its ends. The distance between the $X$ and $Z$ stopping sets exceeds $2\alpha$, so there is at least one edge. Each visited point is within $\alpha$ of both allowed sets. Indeed the reflection used on the incoming step preserves its own spectral set. This excludes the stops $0$ and $2c+t$ at the two ends.
+
+Here are the arithmetic details identifying the segment. Modulo $2L$ the two reflections both act by $x\mapsto 2a-x$. Write $v=h$. Since $nL=a+v$, the four remaining possible stops are
+\[
+ t,\quad 2a,\quad mL,\quad mL-2v,\qquad
+ m=\begin{cases}n&n\ \mathrm{even},\\ n+1&n\ \mathrm{odd}.\end{cases}
+\]
+Their residues are $t,-2v,0,-2v$. Reflection exchanges $0,-2v$, and takes $t$ to $-2v-t$. Distinct residues in this list including $-2v-t$ are separated by at least $2h$ in circular distance. Since a segment of reflections preserves errors, its exact initial stop is carried within $2\alpha$ of the exact final stop. Thus it is carried \emph{exactly} there. A nonempty even number of alternating reflections is a nonzero translation, and an odd number changes the residue of each possible end stop. Hence the end stops must be different and neither is $t$.
+
+The two central stops cannot be the ends. They are exchanged by their own common stopping reflection. No other alternating word carries one to the other, since even words translate by nonzero multiples of $2L$ and odd words are $x\mapsto 2a+2jL-x$, one reduced word for each integer $j$. Yet the first edge at a stopping point must be of the opposite type, by alternation along the joined segment. Thus one end is $2a$. Orient the segment from this end. Its first reflection is $Z$, so it agrees with the ideal path. The endpoint must be the central stop at the end of that path. Indeed the other central stop is reached, if at all, by appending its own stopping reflection to the ideal word, which would violate the final stopping type. The uniqueness of the reduced word used here follows also from the absence of a nonidentity stabilizer of $2a$, by the same residue calculation. We conclude that $x$ lies within $\alpha$ of a label. Letting $\alpha$ decrease proves \eqref{prune}.
+
+Transfer one of the two functions across parties to compare them on the same variable. By \eqref{prune} the norm of the truncated distance on each $X$ or $Z$ is at most $(58N+1)\Delta$.
+
+\subsection{Extraction using narrow intervals}
+
+Here $\sigma=h/8=1/(64n)$. Set
+$w_j(x)=(1-|x-x_j|/\sigma)_+$ and let $E_j$ be the
+indicator of its positive set. For either $H=X,Z$ and either
+party the preceding estimate gives
+\[
+ \left\|I-\sum_j w_j(H)\right\|_\psi
+                 \le (58N+1)\Delta/\sigma\le 27000 n^2\Delta .
+\]
+This also bounds the unassigned spectral mass in norm.
+The vector of functions $w_j$ is $1/\sigma$-Lipschitz.
+Let $\xi_j=w_j(X_A)\psi$ and $\zeta_j=w_j(Z_A)\psi$.
+Their combined difference in the direct sum norm is at most
+$2\Delta/\sigma$ by comparing through $Z_B$.
+
+On each side let $W_j$ be the product of the reflections
+$R_X,R_Z$ which moves vertex $j$ back along the path to
+the initial vertex, first move acting first. Across any
+edge $(j,l)$ of type $H$ we have $W_l R_H=W_j$.
+For an $X$ edge,
+\[
+ R_{X,A}R_{X,B}\xi_j-\xi_l
+       =w_l(X_A)(R_{X,A}R_{X,B}-I)\psi .
+\]
+Multiply by $R_{X,B}$ on the left to take the norm of the
+right side. The paired intervals are at distance at least
+$1/2$ from the stops of that type. By \eqref{refprop} with
+multipliers $w_l/2$, the direct sum norm for such edges is
+at most $56\Delta$. For $Z$ edges do the same with $\zeta$
+and replace by $\xi$ at both ends. The consecutive differences
+of $\eta_j=(W_{j,A}\otimes W_{j,B})\xi_j$ thus have combined
+norm at most $112\Delta+4\Delta/\sigma\le400n\Delta$.
+
+Use the local isometry
+\[
+ J^H=\sum_j \ket{j}\otimes W_j E_j(H)
+       +J_\perp\big(I-\sum_j E_j(H)\big),
+\]
+where $J_\perp$ takes values with a previously unused residual
+flag. Residual spaces can always be enlarged. Applying $J^X$
+on both sides gives a vector at distance at most
+$27000 n^2\Delta+2\Delta/\sigma$ from
+$\sum_j\ket{j,j}\otimes\eta_j$. Indeed first insert the
+sum of the $w_j(X_A)$ on $\psi$. On term $j$, Alice now has
+fixed label $j$. Replacing Bob's isometry there by the
+fixed-label map $\ket j\otimes W_{j,B}$ costs in total at most
+\[
+ 2\|((I-E_j(X_B))w_j(X_A)\psi)_j\|_{\ell^2}
+            \le2\Delta/\sigma
+\]
+by subtracting $w_j(X_B)$ inside. Replacing each $\eta_j$ by
+their mean costs at most $n$ times the norm of consecutive
+differences by telescoping. Normalize the resulting vector in
+the target subspace, at most doubling the bound. If it vanishes,
+use any unit vector in that subspace. The state error is at
+most $60000 n^2\Delta$.
+
+\subsection{Intertwining the individual projections}
+
+Use $J^H$ for the pair corresponding to $H$. The operators
+$H/n,d(H)/n,U/n$, with offsets removed, have norm at most
+four. We check that the error in intertwining each one with
+its ideal counterpart on the state is at most $10^6 n^2\Delta$.
+The unassigned input contributes at most eight times its mass
+in norm. On the assigned intervals $H/n$ and $d/n$ are compared
+with their label values using Lipschitz constant $1/\sigma$,
+since the global Lipschitz bound for $d/n$ on the allowed set
+is at most $2/h$ by its formula. The truncated distance estimate
+therefore suffices.
+
+On the paired intervals the sign in $U/n$ is absorbed exactly
+by $W_j$ and the reflected interval label. Compare the modulus
+$f/n$ with its label value. In \eqref{weighted} take $w=1/2$
+and $x$ the label. Dividing the difference of squares by the
+sum of moduli bounds the difference by at most
+$128$ times the distance, and $128\le1/\sigma$.
+On an unpaired interval the ideal $U$ vanishes. There are
+two such intervals overall, at the upper stop of $X$ and
+at the skewed central stop. The actual $U$ maps these into
+the unassigned spectral space of its type, near zero or near
+the other skewed stop respectively. At an exact stop $U$ is
+zero. If $E$ projects onto this unassigned space, then
+\[
+ \|E_A U_A/n\|_\psi
+ \le (1/n+2/h)\Delta+4\|E_A\|_\psi
+\]
+by comparison with $U_B$, using the global bound for $d/n$.
+The same estimate bounds the contribution from the unpaired
+input alone since $U_A^2=f(H_A)^2$ preserves the intervals,
+so images under $U_A$ of distinct input pieces are mutually
+orthogonal. These estimates prove the claimed bounds, also
+for Bob.
+
+Use the formulas following \eqref{two}, with $2p,2q\ge n$,
+to return to the projections. On each party the two maps
+$J^X,J^Z$ differ on $\psi$ by at most
+$54000 n^2\Delta+2\Delta/\sigma$, by inserting the respective
+families of weights and comparing $\xi,\zeta$. On a projected
+state move the projection to the opposite party at an additional
+cost of at most $2\sqrt{M_\psi}$. Thus one may use $J^X$ for
+all measurements. Adding the state error and recalling
+$\Delta=4\sqrt\epsilon$ proves Lemma~\ref{both}.
+
+\begin{thebibliography}{9}
+\bibitem{mps} L. Man\v{c}inska, J. Prakash and C. Schafhauser,
+\emph{Constant-sized robust self-tests for states and measurements
+of unbounded dimension},
+\href{https://arxiv.org/abs/2103.01729}{arXiv:2103.01729} (2021).
+\bibitem{vol} J. Vol\v{c}i\v{c},
+\emph{Constant-sized self-tests for maximally entangled states and
+single projective measurements}, Quantum \textbf{8}, 1292 (2024),
+\href{https://arxiv.org/abs/2306.13498}{arXiv:2306.13498}.
+\bibitem{NV} A. Natarajan and T. Vidick,
+\emph{Robust self-testing of many-qubit states},
+\href{https://arxiv.org/abs/1610.03574}{arXiv:1610.03574} (2016).
+\end{thebibliography}
+\medskip
+{\small\color{soft}\textbf{Provenance.} Kirill Romashov initiated
+and directed this research. OpenAI ChatGPT was used extensively
+to develop proofs, run calculations, check arguments and draft
+the text. Independent mathematical review is requested. Priority
+has not been established.}
+\end{document}

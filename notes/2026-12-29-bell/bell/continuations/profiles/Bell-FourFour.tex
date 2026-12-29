@@ -1,0 +1,284 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Binary settings opposite outcome counts 2, 4, 4},pdfauthor={Kirill Romashov, working draft prepared with ChatGPT}}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}Three settings with outcome counts 2, 4, 4}
+\fancyhead[R]{\small\color{soft}Research draft \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} Three settings with outcome counts 2, 4, 4\\[4pt]
+opposite an arbitrary number of binary settings\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Technical supplement for independent verification}
+\end{center}
+\begin{abstract}
+We extend the binary-side result in Bell-Widths to three
+measurements with outcome counts $(2,4,4)$. The reduction uses two
+additional sign tests at a row with two interior columns, and counts
+pair interactions at rows with more exceptional labels than the
+minimum. A small geometric exclusion concerns missing words from
+perpendicular lines. The final certificates are integral.
+\end{abstract}
+
+\section{Statement and reduction}
+
+Work in the affine hull of the full bipartite local polytope,
+including marginal terms. A tight pair is a pair of deterministic
+assignments attaining the local bound.
+
+\paragraph{Theorem.}
+Suppose one party has any finite number of settings with two answers
+each. The other party has three settings with two, four and four
+answers. Every facet other than positivity of a single joint event
+has a strict violation by real projective measurements on
+$(|00\rangle+|11\rangle)/\sqrt2$. Zero projectors are allowed.
+
+\paragraph{Proof.}
+Let Alice be the binary party. Use the notation and necessary
+conditions of the companion papers Bell-Widths and Bell-Frontier.
+Suppose no such violation exists. After deleting interchangeable
+labels and inactive settings, denote Bob's tight words by $T$,
+their number by $q$, and the sum of the three alphabet sizes minus
+three by $m$. Fewer than three Bob settings are excluded by the tie
+lemma. The theorem of Bell-Frontier excludes $q-m\le22$.
+If an alphabet size has decreased, $q-m\le2\cdot3\cdot4-6=18$,
+since this upper bound by the product minus $m$ is monotone.
+Thus we have three columns $X,Y,Z$ of sizes $2,4,4$, respectively.
+In particular $m=7$, $30\le q\le32$ and $T$ misses at most two words.
+
+At row $i$ the contrast $H$ is Alice's loss for the first answer
+$A$ minus that for the second $B$, as a function of the word.
+It is additive over the three columns. A tie means $H=0$ on a
+word in $T$. At a tied row translate the three contributions to
+vanish at one tie. Each contribution then vanishes on all labels
+of its column occurring at a tie. These are the ordinary labels.
+Write $\ell_{ij}$ for the number of remaining, exceptional labels.
+An exceptional label may have value zero. A column is interior
+when both strict signs occur in the row, otherwise it is extreme.
+Since each column is nonconstant and has an ordinary label, $X$
+is always extreme. A tied row has charge $t=3$ plus the number of
+interior columns. At an untied row declare one arbitrary label of
+each column ordinary and use $t=7$.
+
+With $k$ rows and $u$ untied rows, Bell-Widths gives
+\begin{equation}\label{count}
+  5\le k\le8,\qquad 20\le\sum_i t_i,\qquad
+      \sum_i t_i+u\le B_0:=u+\sum_{ij}\ell_{ij}
+                      \le \sum_i g_i\le q-7\le25 .
+\end{equation}
+Here the row dimension $g_i$ is eight at an untied row.
+Each column has at least one exception per row and each interior
+column has at least two. Every pair of different labels in one
+column meets the exceptional sets of at least three rows.
+Thus $\sum_i\ell_{ij}\ge2b_j-1$ for column size $b_j$.
+Define $h=\min(2,25-B_0)$. At most $h$ words are missing from $T$.
+
+\section{Additional tests at tied rows}
+
+Orient the contrast by interchanging the answers at individual rows.
+We use the following two consequences of the arguments in Bell-Widths.
+First, every chosen joint event occurs in a tight pair. Thus we can
+extend $A$ or $B$ at any given label, and on a tight pair $A$ implies
+$H\le0$ while $B$ implies $H\ge0$. Equality requires ordinary labels
+in all columns. Second, let $\chi$ indicate $A$. A row contributes
+to a pair of columns $J,K$ when $\chi F$ equals a fixed function of
+their labels on tight pairs, for some nonconstant additive function
+$F$ of these labels. Such functions from distinct contributing rows
+are independent modulo additive functions by the facet property.
+Hence at most three rows can contribute to $X,Y$, and at most
+three to $X,Z$.
+
+\paragraph{Charge three.}
+Write $H=dD-e(E)-f(F)$ with the singleton side positive.
+Here $D$ in this formula denotes an indicator when the positive
+column has just one exception, which is the only case in this
+paragraph where contributions are counted. The letters $E,F$
+refer to the other labels and $e,f$ are nonnegative.
+Extending $B$ at a maximizing label of $e$ or $f$ gives
+$d>\max(\max e,\max f)$. If $I$ indicates $e(E)>0$, then
+$\chi(I-D)=I(1-D)$ on tight pairs, as is seen by checking $I\ne D$.
+The same holds with $f$ in place of $e$. Thus both pairs incident
+with the positive column are counted even when a negative column
+has more than one exception.
+
+\paragraph{Charge four.}
+Let $J$ be the interior column and $L$ the other column besides
+$X,J$. Take $X$ positive and $L$ negative, and fix maximizing and
+minimizing labels of those extreme columns, of respective values
+$a,-b$. A word using both and an ordinary label of $J$ is called
+a diagonal word. If any occurs in $T$, then $a\ne b$. If $a<b$,
+compare $A$ there with $B$ at a tie, giving row differences
+$a,-b,0$ in order $X,L,J$. If $a>b$, reverse the answers in this
+comparison, giving $-a,b,0$. The positive column is strengthened
+in its usual tie test. If no diagonal word occurs, all
+$4-\ell_{iJ}$ words on this line are missing.
+
+Count pair contributions when $L$ has just one exception.
+Use $x,l$ as indicators of the exceptional labels of $X,L$.
+Writing $H=ax-bl+c(J)$, put $\mu=-\min c$ and $\nu=\max c$.
+Extension of $B$ at a minimum of $c$ and $A$ at a maximum gives
+$a>\mu$ and $b>\nu$. Thus $\chi(l-x)=l(1-x)$.
+If $a>b$ and $M$ indicates $c(J)<0$, then
+$\chi(M-x)=M(1-x)$. Indeed $M=1,x=0$ forces $A$ and $M=0,x=1$
+forces $B$. If $a<b$ and $P$ indicates $c(J)>0$, then
+$\chi(P-l)=Pl-l$ by the same check.
+Consequently a present diagonal supplies both pairs incident with
+the extreme column other than the strengthened one. An absent
+diagonal always supplies $X,L$. If $\ell_{iJ}=2$, it supplies
+both additional pairs as well. In this case the only labels with
+$c=0$ are ordinary, and when $x=l=1$ they are missing, making
+both indicator identities valid regardless of $a-b$.
+
+
+\paragraph{Charge five.}
+Write
+\[
+                H=ax+c_Y(Y)+c_Z(Z),
+\]
+where $a>0$, $x$ is the indicator of the exceptional $X$ label,
+and both $c$ functions take strict values of each sign. Write
+$-m_J=\min c_J$ and $p_J=\max c_J$, for $J=Y,Z$.
+Choose a minimizing label of each. For each $J$, with $K$ the
+other four-label column, consider the line $x=1$, $J$ at its
+chosen minimum and $K$ at any ordinary label. There are three states.
+\begin{enumerate}
+\setcounter{enumi}{-1}
+\item No word on the line is in $T$. This costs $4-\ell_{iK}$
+missing words.
+\item A word is in $T$ with $a<m_J$. Compare $A$ there with $B$ at
+a tie to get differences $(a,-m_J,0)$ in order $X,J,K$.
+\item A word is in $T$ with $a>m_J$. Compare $A$ at a tie with $B$
+there to get $(-a,m_J,0)$ in the same order.
+\end{enumerate}
+Equality on a present line is impossible since $x=1$.
+In state 2 with $\ell_{iK}=2$ the row contributes to $X,K$.
+Indeed extending $A$ at a label attaining $p_J$ gives $p_J<m_K$.
+Let $n$ indicate the unique negative label of $K$. If $x=0,n=1$,
+then $H\le p_J-m_K<0$. If $x=1,n=0$, then $H\ge a-m_J>0$.
+Consequently $\chi(n-x)=n(1-x)$.
+
+The two lines at a single charge-five row are disjoint because
+a selected minimum is exceptional. Add their missing costs if
+both are absent. More generally, absent lines at different rows
+can overlap. However two lines varying different columns meet
+in at most one word. If each has at least two specified missing
+words then their union has at least three, impossible.
+
+\section{Finite proof and replay}
+
+The ordinary width tests and the comparison using one individual
+column's incidence pattern are those of Bell-Widths. The two
+new charge-five tests above use unrestricted lower bounds
+$-w_{rj}$ in all other rows $r$, with $w_{rj}$ the range of the
+contrast in column $j$. This makes them independent of which
+minimizing labels were chosen. For clarity, the finite reduction
+proceeds as follows.
+
+\begin{enumerate}
+\item Use indices $0,1,2$ for $X,Y,Z$. Sort the list of rows
+and retain one representative under the simultaneous interchange
+of $Y,Z$. A row records its charge, its singleton positive column
+at charge three, interior column at charge four, or extreme column
+at charge five. At charge four also record the strengthened column
+or absence. Impose the bounds in~\eqref{count}.
+
+\item A certificate without incidence restrictions or charge-five
+states can immediately exclude a list. For others enumerate
+$\ell_{ij}$ from the minimum values to $b_j-1$, taking equality to
+$b_j-1$ at an untied row. Sort count vectors within equal row types.
+Check~\eqref{count}, the incidence sum, the missing words and the
+pair bounds described above. Two shortcuts are allowed. More than
+three charge-three rows whose singleton is $X$ are impossible.
+Also, if all counts are minimal, each charge-three or charge-four
+row contributes at least one pair involving $X$, and two when the
+charge-three singleton is $X$. Each increment in an exception count
+can cost at most two of these contributions, so the lower estimate
+minus twice the available increments cannot exceed six.
+
+\item For each charge-five row try all combinations of the two line states, one for each of
+$Y,Z$, storing $3s_Y+s_Z$ for the two states $s_Y,s_Z\in\{0,1,2\}$.
+Permute indistinguishable rows to sort these codes. Check the strengthened
+pair and missing-word exclusions. Try unrestricted incidence tests
+for each surviving list with these codes.
+
+\item Otherwise try one column $Y$ or $Z$ at a time. Generate every
+incidence pattern with the specified counts by choosing the appropriate
+number of exceptional labels in each row. Keep patterns in which
+each pair of labels meets at least three rows. Permuting the labels
+of that column and permuting identical row types preserves the
+resulting tests, so one representative suffices. In particular
+the count vectors in the other column play no role in these tests.
+Every pattern at one column must be certified to exclude the list
+this way. The checker may do this before recording the charge-five
+codes, since the weaker tests then suffice for all refinements.
+\end{enumerate}
+
+The certificate for any one test list is a positive integral sum
+of necessary inequalities. As in Bell-Widths, put potential $10^8$
+at the selected row, zero at the other rows, and take three integer
+column potentials from the certificate. For each signed lower bound
+on a cell difference multiply by the squared difference of its two
+potentials. Their sum must be nonpositive. Adding the weighted tests
+gives strictly positive coefficients on all width variables,
+contradicting their positivity. All these checks use integer arithmetic.
+
+
+\paragraph{Replaying the computation.}
+Place \texttt{catalog.py}, \texttt{frontier.py}, \texttt{profile244.py},
+\texttt{check244.py} and \texttt{fourfour.json.gz} together and run
+\begin{verbatim}
+python3 -B check244.py
+\end{verbatim}
+Python 3.10 or later with the standard library suffices. The checker
+generates $4\,994$ initial row lists. It checks $16\,717$ distinct
+certificates containing $376\,905$ weighted tests. All cases are
+excluded. This completes the proof. \hfill$\square$
+
+\paragraph{Corollary.}
+With Alice binary and Bob having three measurements, the conclusion
+holds whenever Bob has fewer than $36$ possible deterministic words,
+regardless of how many are tight.
+
+\paragraph{Proof.}
+After deletion of interchangeable labels, sort the three alphabet
+sizes. The only possible profiles with all three sizes at least two
+are $(2,2,b)$ for $2\le b\le8$, $(2,3,b)$ for $3\le b\le5$,
+$(2,4,4)$ and $(3,3,3)$. Except for $(2,2,8)$ the claim follows
+from Bell-Widths and the present theorem. At $(2,2,8)$ under the
+contrary hypothesis there are at least five rows. Each contributes
+at least one exceptional label at each binary column, and at the
+eight-label column the incidence bound gives at least fifteen
+exceptions. Thus $25\le\sum_i g_i\le q-m\le 32-9=23$, impossible.
+\hfill$\square$
+
+\paragraph{Scope.}
+The next product $36$ includes profiles $(2,3,6)$ and $(3,3,4)$.
+The corollary gives no general resolution of those cases or of
+Problem 26.B for arbitrary finite alphabets.
+
+\paragraph{Companion papers.}
+K. Romashov, \emph{Three settings opposite a party with binary
+outcomes. Width tests for bipartite Bell facets}, file
+\texttt{Bell-Widths.pdf}, and \emph{A stronger tight-word
+criterion for Bell facets with binary outcomes on one side},
+file \texttt{Bell-Frontier.pdf}. These contain the analytic lemmas,
+the definition of the row dimensions and the earlier finite proofs.
+
+\medskip
+{\small\color{soft}\textbf{Provenance.}
+Kirill Romashov initiated and directed this research.
+OpenAI ChatGPT was used extensively in the proofs, source code,
+computations and drafting. Independent mathematical review is requested.
+No claim of priority is made.}
+\end{document}

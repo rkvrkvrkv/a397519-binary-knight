@@ -1,0 +1,592 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Binary Bell facets with five settings at one site},pdfauthor={Kirill Romashov, working draft prepared with ChatGPT}}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}Five binary settings at one site}
+\fancyhead[R]{\small\color{soft}Research draft \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\wh}{\widehat}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\spanlin}{\operatorname{span}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ket}[1]{|#1\rangle}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} Binary Bell facets with five settings at one site\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Working draft for independent verification}
+\end{center}
+\begin{abstract}
+We show that every nontrivial facet of a bipartite local polytope with binary outcomes and at most five settings at one site admits a strict quantum violation. There is no bound on the number of settings at the other site. We allow all marginal terms. Two tight deterministic behaviors supply the answers, and small rotations of real projective measurements on a maximally entangled pair of qubits give the violation. The proof combines a dimension count for optimal responses, a weighted graph estimate and simultaneous bounds on the second variations from many pairs of tight behaviors. The finite part has certificates checked entirely with integers. A constructive version gives rational projection matrices for a supplied facet.
+\end{abstract}
+
+\section{Setting and result}
+Write a deterministic loss in the form
+\begin{equation}\label{loss}
+ L(s,t)=h(t)+\sum_{i=1}^{n}s_i f_i(t),\qquad f_i(t)=\sum_{j=1}^{m}W_{ij}t_j-c_i,
+\end{equation}
+where $s,t$ are binary words and $h$ is affine. The Bell functional on correlations is its expectation, using single-party and joint probabilities in place of the corresponding monomials. Suppose $L\ge0$ on all pairs and its zero set defines a facet distinct from event positivity. Call zero pairs \emph{tight}.
+
+\begin{thm}\label{main}
+If $\min(n,m)\le5$, every such facet admits a strict violation by real projective measurements on $(\ket{00}+\ket{11})/\sqrt2$. Zero effects are allowed.
+\end{thm}
+
+The question of quantum violation for all bipartite facets is Problem 26.B of \cite{oqp}. For correlation-only facets see \cite{xor}. Here we include arbitrary one-site terms. We prove existence of a violation, without making a claim about measurements achieving the optimal violation.
+
+Delete settings whose answers are identical in the loss. This preserves the facet property, since any equation on the reduced tight pairs would lift to the original ones. A violation extends back by deterministic answers on all deleted settings. There remain settings on both sides. Indeed each joint event has a tight extension, since otherwise the entire facet would lie in its proper event-positivity face and hence coincide with that face. A loss depending on just one side would therefore have both answers optimal at each setting and vanish identically. Use $n,m$ for the reduced counts, with $m\le n$. Write $E$ for the number of nonzero $W_{ij}$. Let $T$ consist of Bob words occurring in tight pairs and put $K=2^m-|T|$.
+
+\newpage
+\section{Necessary conditions}
+Every individual joint event has a tight extension. Otherwise the entire facet would lie in its proper event-positivity face and hence coincide with that face. The $(n+1)(m+1)$ monomials in \eqref{loss} are linearly independent on the deterministic assignments. Their evaluation vectors on tight pairs have rank $(n+1)(m+1)-1$ by the facet condition.
+
+Given two tight pairs $(s,t),(s',v)$, put
+\[
+ d_{ij}=W_{ij}(s_i-s_i')(t_j-v_j).
+\]
+Measure the two qubits in real bases rotated through angles $\epsilon p_i,\epsilon q_j$ and return the indicated answer of the first or second pair, merging repeated answers. Each ordered mismatch has probability $\tfrac12\sin^2(\epsilon(p_i-q_j))$. The loss is therefore $-\frac12\sum_{ij} d_{ij}\sin^2(\epsilon(p_i-q_j))$. Assume for contradiction that there is no such violation. For all real potentials this implies
+\begin{equation}\label{energy}
+                   \sum_{ij}d_{ij}(p_i-q_j)^2\le0 .
+\end{equation}
+
+\begin{lem}\label{degree}
+Connect the settings on opposite sides by edges $ij$ whenever $W_{ij}\ne0$. All degrees are at least three, and
+\[
+                             E+K\le 2^m-m .
+\]
+\end{lem}
+\begin{proof}
+At a given row $i$, answer 1 minimizes when $f_i\le0$, answer 0 when $f_i\ge0$. At each $t\in T$ minimizing answers are independent choices. If $f_i(t)=f_i(v)=0$ on two tight profiles, choose opposite answers there. Then $\sum_j d_{ij}=0$. The coefficient of $p_i^2$ in \eqref{energy} vanishes, forcing the entire corresponding row of the quadratic form to vanish. Thus $t,v$ agree on every active bit of that row.
+
+Flip Bob's bits temporarily so that the row weights $w_j$ are nonnegative, with threshold $c$. Tight extension with value 1 of both the row and a largest bit, and then value 0 of both, gives
+\[
+             \max_j w_j\le c\le\sum_j w_j-\max_j w_j .
+\]
+A row with no active bit would have identical answers. With only two active bits their weights would both equal $c$. Tight extension with each maximal bit in turn would give two ties differing on both, which is impossible. The transposed argument applies to columns.
+
+Let $d_i$ be the degree of row $i$ and $g_i$ the dimension of the affine functions of Bob's word vanishing on its ties in $T$. Then $g_i\ge d_i$, since ties agree on $d_i$ bits. If there are no ties then $g_i=m+1$. Vary $h$ arbitrarily and each $f_i$ independently in the corresponding space. On tight pairs the new value depends only on the Bob profile. Evaluation has rank at most $|T|$ and kernel dimension at most one by the facet condition. This yields
+\begin{equation}\label{dim}
+                 E\le \sum_i g_i\le 2^m-m-K .
+\end{equation}
+\end{proof}
+
+At each $t\in T$ write $\pi_i(t)$ for a selected optimal binary answer at row $i$. For a permitted affine perturbation $f$ vanishing on its ties, the function $\pi_i f$ on $T$ is independent of the choices on ties. We consider it modulo globally affine functions. The images of any proper subcollection of rows are independent, with dimensions $g_i$. A dependence would give a Bell form vanishing on all tight pairs but having no interaction at any omitted row, so it could not be proportional to $L$. For the full collection there can be only one dependence.
+
+The graph is connected, since every two Alice rows have a common active column when $m\le5$. Use edge weights $|W_{ij}|$. The orthogonal projection onto the image of the weighted incidence map
+\[
+              (p,q)\longmapsto(\sqrt{|W_{ij}|}(p_i-q_j))_{ij}
+\]
+has trace $n+m-1$. Its diagonal entry on each edge $e$ is the maximum fraction of the total squared norm that can be attained on $e$, by projecting the corresponding coordinate vector. This fraction is at most $1/2$. Indeed extend both ends of a positive extremal diagonal on $e$ to tight pairs. If the fraction exceeded $1/2$, \eqref{energy} would fail since $d_e=|W_e|$ and $d_f\ge-|W_f|$ elsewhere.
+
+Consequently $E\ge2(n+m-1)$. For $m\le4$ this contradicts \eqref{dim}, using $n\ge m\ge3$. Henceforth $m=5$.
+
+\section{Quadratic monomials and the number of rows}\label{modes}
+Let $r,q,s$ count rows of degrees $3,4,5$, so $E=4n-r+s$. The symbol $s$ for this count will only be used where distinct from Alice's word.
+
+\begin{lem}\label{pairs}
+A row of degree three has a perturbation image containing at least two of the three pair monomials in its active bits, modulo affine terms. If there is a tie in $T$, one can take the two pairs incident with its largest bit.
+\end{lem}
+\begin{proof}
+Flip coordinates temporarily to make its three weights positive. Denote the largest by $m_0$, the others by $a,b$. The threshold is in $[m_0,a+b]$. If $m_0=a+b$ the largest singleton and its complement would both have to occur as ties, which is impossible. At an endpoint, by complementing all bits and exchanging answers we may take the threshold to be $m_0$. Then the largest weight is unique, since each largest singleton has to occur low, meaning that answer 1 minimizes. The only possible tie on the three bits is the largest singleton. At an interior threshold there is no tie. Thus the response can be chosen to be the indicator of at most one 1 among the three bits.
+
+Write $x,y,z$ for sign coordinates $2t_j-1$ on those bits, with $x$ largest. The majority sign is $(x+y+z-xyz)/2$. The selected response is an affine rescaling of this sign. Multiplying the sign by $A x+B y+C z$ gives, modulo affine terms, pair coefficients proportional to
+\[
+                A+B-C,\quad A+C-B,\quad B+C-A .
+\]
+This linear map is invertible. Vanishing at the largest singleton requires $A=B+C$, still leaving both incident pairs free. A simultaneous sign reversal gives the same conclusion at the opposite endpoint. Flipping coordinates changes pair monomials only by signs and affine terms.
+\end{proof}
+
+There are only ten pairs. Even allowing one dependence gives $2r\le11$, hence $r\le5$. Also, two degree-three rows cannot have the same support. Their perturbations restricted to the active bits alone contribute at least six dimensions, whereas three bits have just four nonlinear monomials.
+
+Now $E\ge4n-5$ and \eqref{dim} give $n\le8$. If $n=8$ then $E=27,r=5,q=3,s=0$. Whenever $s=0$, the perturbations using only each row's active bits lie modulo affine terms in the span of ten pair, ten triple and at most $q$ quartic monomials. This uses the fact that the chosen answers may depend just on the active bits at each row. The rank required is at least $E-1=3n+q-1$, exceeding $20+q$ at $n=8$. We conclude that $5\le n\le7$.
+
+\begin{lem}\label{edges}
+One has $E\ge2(n+4)+1$, hence $K\le18-2n$.
+\end{lem}
+\begin{proof}
+Suppose instead $E=2(n+4)$. Then every edge has projection diagonal $1/2$. The graph remains connected on deleting an Alice vertex, since every two other rows share a neighbor. If deleting a Bob vertex disconnected it, every component would contain at least two of the four remaining Bob vertices, since each row retains at least two neighbors. This would give two components with two Bob vertices each, requiring all rows to have degree at most three in the original graph. This is impossible as $3n<2(n+4)$.
+
+With endpoints of an edge $e$ fixed at distinct potentials, minimizing the energy of the positive weighted network gives a maximizing potential for its projection diagonal. At every other vertex the potential is a weighted mean of its neighbors. All such potentials lie strictly between the two prescribed values, by the maximum principle and connectedness after deleting either endpoint. In particular every other edge incident with $e$ has a nonzero drop. Equality in the preceding test forces $d_f=-|W_f|$ on all these incident edges.
+
+In any given tight pair mark the edges where $W_{ij}(2s_i-1)(2t_j-1)>0$. If an edge is marked, extend the opposite diagonal entry to a second tight pair. The equality condition excludes any other mark incident with that edge. Thus each row has at most one mark. At a row of degree $d\ge4$, which exists since $E>3n$, Bob's active bits are restricted, up to fixed flips, to words with at most one 1 or at most one 0. Hence $|T|\le 2(d+1)2^{5-d}\le20$, contradicting $|T|\ge 5+E$.
+\end{proof}
+
+\section{A component count at equality}\label{components}
+In this section alone suppose $n=5$. Write $S$ for the tight Alice profiles. If either party has at most seven missing profiles, use that party as Bob in the finite analysis below. We show that this choice is always possible.
+
+\begin{lem}
+In the absence of a two-qubit violation, the two equalities $|S|=|T|=24$ are impossible.
+\end{lem}
+\begin{proof}
+These equalities would give $E=19$ by Lemmas~\ref{degree} and \ref{edges}. Equality in the dimension bound of Lemma~\ref{degree} forces the space of affine functions vanishing on the ties of each row $i$ to have dimension exactly $d_i$. Thus every row has ties, and they impose $6-d_i$ independent conditions. The same holds for columns.
+
+Form the incidence graph on $S\sqcup T$ with tight pairs as edges. Let $c$ count its connected components. For an active cell $ij$, every tie of row $i$ has the same value $z_{ij}$ at bit $t_j$. Similarly every tie of column $j$ has a common value $y_{ij}$ at bit $s_i$. Then the $E$ functions
+\[
+                s_i t_j-z_{ij}s_i-y_{ij}t_j
+\]
+are constant on each component when evaluated at tight pairs. Indeed, varying Alice at fixed Bob can change $s_i$ only at a tie with $t_j=z_{ij}$, and the same reasoning works for varying Bob. These functions and the constant 1 are independent Bell forms, as seen from their coefficients. Evaluation on tight pairs has kernel at most one, so $c\ge E=19$.
+
+Let $I_\gamma$ be the Alice settings tied somewhere in component $\gamma$, and let $S_\gamma$ be its Alice profiles. For each $i\in I_\gamma$ two such profiles differ by just bit $i$, by independent minimization. Therefore
+\[
+       5\ge24-c=\sum_\gamma (|S_\gamma|-1)
+                   \ge\sum_\gamma |I_\gamma|\ge5 .
+\]
+Equality makes each $S_\gamma$ affinely independent, with each setting tied in exactly one component. The transposed argument gives affine independence of each $T_\gamma$.
+
+A fixed Alice profile supports at most two Bob profiles, since two simultaneous Bob ties would yield a square in an affinely independent set. Also, a setting $i$ can give at most one pair of Alice profiles differing by just its own bit in its unique tie component. Two such pairs would give a dependence between parallel differences. Thus all Bob profiles witnessing a tie at $i$ are adjacent to the same two Alice profiles. There can be at most two witnesses. But some row has degree three, since $E=19<20$. Its ties impose three independent conditions and hence use at least three Bob profiles, a contradiction.
+\end{proof}
+The argument works more generally with $n,m$ binary settings. If both profile counts attain their lower bounds $|S|=E+n$, $|T|=E+m$, then each setting misses at most one neighbor.
+
+\section{A maximal row}
+Return to $5\le n\le7$. Normalize $\max_{ij}|W_{ij}|=1$, choose a row $i$ of largest degree among those attaining it, and flip and sort the columns so $0\le w_1\le\cdots\le w_5=1$ there. Call $t\in T$ low if answer 1 is optimal at this row, high if 0 is optimal. A tie is both.
+
+For low $t$ and high $v$, let $u=t-v$. In \eqref{energy} take $p_i=1$, $p_h=0$ elsewhere and $q_j=-u_j r_j$ for arbitrary nonnegative $r_j$. Use the appropriate minimizing answer at the designated row and any minimizing answers elsewhere. Writing $W_h$ for row $h$, this yields
+\begin{equation}\label{simple}
+ \sum_j w_j u_j(1+u_j r_j)^2
+    \ \le\ \sum_{h\ne i}\Big|\sum_j W_{hj}u_j r_j^2\Big| .
+\end{equation}
+All these constraints must hold for the same $W$. Their left sides involve only the chosen row.
+
+\begin{lem}\label{degree-four}
+For $n=5$ the chosen row has at least four active bits.
+\end{lem}
+\begin{proof}
+Suppose its weights on three active bits are $1,a,b$. The threshold lies between 1 and $a+b$, with $a+b>1$ by the tie property. In fact if $a+b=1$, the largest singleton and its complement must both be ties, which is impossible.
+
+For a comparison on the three active bits put $P=\sum_{u_j>0}w_j$ and $N=\sum_{u_j<0}w_j$. If $P>0$, then $N>P$, since equality implies two ties. Taking the common radius $(N-P)/(N+P)$ on those bits and zero elsewhere, then dividing by its square, gives
+\[
+           4PN/(N-P)\le\sum_{h\ne i}\Big|\sum_{j\ {\rm active}}W_{hj}u_j\Big|.
+\]
+This test allows the two profiles to differ arbitrarily on inactive bits.
+
+First take $c=1$. Extension forces a tie on the largest singleton, and neither of the other weights can be 1 since that would force another tie. Every singleton must occur as low, since no pair is low. The largest singleton also occurs as high, and its complement must occur as high by extension. Comparing each smaller singleton to the largest gives $4a/(1-a)\le8$, and similarly for $b$. Comparing the largest to its complement gives $4(a+b)/(a+b-1)\le12$. This would require $a+b\le4/3$ and $a+b\ge3/2$. Interchanging low and high and flipping all bits treats $c=a+b$.
+
+At an interior threshold, extension forces every singleton as low and its complement as high. Add the three resulting inequalities. For each other row the three absolute values sum to at most five, by convexity and inspection at the eight sign vertices. At fixed $a+b$, convexity of $p(1+a+b-p)/(1+a+b-2p)$ in $p$ shows that the left sides sum to at least their value when $a=b=r$. Dividing that value by four and setting $x=2r-1>0$ gives
+\[
+ \frac{2r}{2r-1}+2r(1+r)
+       =\frac52+\frac1x+2x+\frac{x^2}{2}>5 .
+\]
+This contradicts the upper bound $4\cdot5$.
+\end{proof}
+\section{A stronger joint test}
+In \eqref{energy}, take $p_i=1$ and $q_j=-u_j r$ on all five bits, with $r>0$. Optimize the other $n-1$ Alice potentials separately. For any one of these rows $W$, put
+\[
+ X=\sum_{u_j=1}W_j,\qquad Y=-\sum_{u_j=-1}W_j,\qquad
+ D(u,W)=\begin{cases}
+ 4|XY|/(|X|+|Y|)& XY>0,\\
+ 0&XY\le0 .
+ \end{cases}
+\]
+If that row's answers agree its contribution vanishes. Otherwise the row sum of $d$ is $-|X+Y|$ by \eqref{energy}. A zero sum implies a zero row. With nonzero sum, optimizing the row potential gives
+\[
+            r^2\left(-|X+Y|+\frac{(X-Y)^2}{|X+Y|}\right)
+              \ \ge -r^2D(u,W).
+\]
+Using $1/r=1+2\alpha$ and dividing by $r^2$ yields, for every $\alpha\ge0$,
+\begin{equation}\label{opt}
+         4\left((1+\alpha)^2 P-\alpha^2 N\right)
+                    \ \le\ \sum_{h\ne i}D(u,W_h).
+\end{equation}
+The left side uses the same $P,N$ as above. The right side vanishes for a row with contributions in opposite directions, even when both are large. This is useful when several tests must hold simultaneously.
+\section{Tests on three active coordinates}\label{three}
+We record the exact value needed in three singleton-against-complement comparisons on the same triple. Suppose its weights at the selected row are $1,a,b$ after sorting within the triple. For a comparison with $P>0$ the difference $N-P$ is positive, since equality would force ties that differ on an active bit. If these three directions occur with the other two coordinates unchanged, maximize the left side in \eqref{opt} to obtain a demand
+\[
+                        \frac{4PN}{N-P}
+\]
+in each direction. The total is at least $11+5\sqrt5$. Indeed the convexity calculation in Lemma~\ref{degree-four} gives the lower bound $4(5/2+1/x+2x+x^2/2)$, minimized for $x>0$ at $(\sqrt5-1)/2$. For a row supported on the triple itself, the same demand applies when the other coordinates differ if we use the simple absolute bound of that lemma in place of $D$.
+
+\begin{lem}\label{triple}
+On the three singleton-against-complement directions the sum of the three $D$ terms supplied by any other row is at most $115/28$. Even replacing one of these three by the simple absolute bound on the same three coordinates, the sum is at most $43/10$.
+\end{lem}
+\begin{proof}
+If all signs agree the $D$ terms vanish, and the absolute term is at most two. Otherwise write the other row on the triple, up to permutation and common sign, as $(a,b,-z)$ with $a,b,z\in[0,1]$. The three terms are
+\[
+ \frac{4a(z-b)_+}{a+(z-b)_+},\qquad
+ \frac{4b(z-a)_+}{b+(z-a)_+},\qquad
+ \frac{4z(a+b)}{z+a+b},
+\]
+using zero for a zero denominator. They are nondecreasing in $z$. At $z=1$ write $s=a+b,d=a-b$. The sum is
+\[
+  \frac{4s}{1+s}+2-\frac{2(s-1)^2}{1-d^2}
+  \le 4+(s-1)-\frac73(s-1)^2\le\frac{115}{28}.
+\]
+Here $4s/(1+s)=2+(s-1)-(s-1)^2/(1+s)$. Singular endpoints follow by continuity.
+
+Replacing the last term by $a+b+z$ also gives the maximum at $z=1$, now bounded by $3+s-2(s-1)^2\le4+1/8$. By symmetry the other case is replacing the first term by $|a-b+z|$. When $a-b+z\ge0$, increasing $z$ to one gives
+\[
+    4+(s-1)-\left(\frac1{1-d}+\frac1{1+s}\right)(s-1)^2\le4+\frac3{10}.
+\]
+When $b>a+z$ the first two terms total at most $2(b-a)$ by the arithmetic mean bound. The last is at most two since $a+b+z\le2$.
+\end{proof}
+
+\begin{lem}\label{six}
+If $n=6$, the designated row has at least four active bits.
+\end{lem}
+\begin{proof}
+Suppose its weights are $1,a,b$ on the active triple. Call a comparison matched if the other two bits agree. At an interior threshold every singleton must occur low and each opposite pair high. Each direction has four possible matched pairs. To destroy all four requires at least four missing profiles. Since different singleton-complement directions use disjoint vertices and $K\le6$, at most one direction is lost. For that one use the simple absolute bound. For the other directions use $D$. Lemma~\ref{triple} gives an upper bound $5\cdot43/10<11+5\sqrt5$.
+
+At threshold 1, each smaller singleton must occur low and the largest singleton is tied. Comparing the smaller ones to the largest by the simple bound gives $a,b\le5/7$. If the largest singleton has a matched comparison to the other pair, each other row gives $D\le8/3$, hence $a+b\ge10/7$. Equality forces all other rows to have magnitude one on all three bits. Some such row has degree at least four, contradicting choice of the designated row.
+
+Otherwise $K\ge4$ and $E\le23$. At most $E-9$ entries of the other rows in the triple are nonzero, since both omitted columns have degree at least three. Thus $4(a+b)/(a+b-1)\le E-9$. If $K\ge5$ then $E-9\le13$, impossible since the demand is at least $40/3$. At $K=4$ we obtain $a+b\ge7/5$, and some entry of the other rows in the triple is missing. All missing profiles were used to destroy the largest singleton comparison. Each smaller singleton has a matched comparison to the largest, since its profiles all remain, and at least one profile with the largest singleton remains. For at least one such comparison only four rows can contribute $D$, so the corresponding smaller weight is at most $2/3$. Then $a+b\le2/3+5/7<7/5$, impossible. Complementation handles the other endpoint.
+\end{proof}
+
+For later use, at any tied degree-three row with $n\le7$ the two smaller weights have magnitudes at most $3/4$. Comparing a smaller singleton of weight $a$ to its tied largest one of weight $m_0\le1$ by the simple bound gives $4am_0/(m_0-a)\le12$. Hence $a\le3m_0/(3+m_0)\le3/4$.
+
+\section{Seven rows}\label{seven}
+Throughout this section $n=7$. We show that $s\ge1$, that $K\le3$, and that the designated row has degree at least four. We also exclude certain patterns used later in the finite analysis.
+
+\subsection{The case without degree-five rows}
+Suppose $s=0$. The monomial count of Section~\ref{modes} now gives equality, since $E-1=20+q$. All $q$ quartic supports must be distinct. Every row must have a tie in $T$, since otherwise its perturbations restricted to its own active coordinates alone would give an extra dimension. In fact $K=0$. To see this, extend each selected optimal answer to the whole five-dimensional cube, still using just its own active bits and still minimizing. On the full cube, the $E$ perturbations have a dependence modulo affine terms by the same count. The corresponding Bell form vanishes on all tight pairs, so is proportional to $L$. It follows that the minimum of $L$ over Alice's answers vanishes everywhere on the cube.
+
+The function $\sum_i\min(0,f_i(t))$ is therefore affine. Every degree-four row has zero quartic coefficient in its own four variables, by distinctness of the supports. Suppose such a row contains an entry of magnitude one. Flip its active bits to give weights $0<a\le b\le d\le1$ and $1$. Write $S=a+b+d+1$ and take $1\le c\le S/2$ by complementation and exchange of the row answers if needed. Let $p$ count pairs strictly below threshold. We have $p\le3$, since complementary pairs cannot both be strictly below. The quartic coefficient of $\min(0,f_i)$ is
+\[
+           (3-p)c-S+\sum_{\text{strictly low pairs}}\text{pair weight}.
+\]
+Indeed all singletons are weakly low and all triples weakly high. For $p=1$ the expression is $2c-d-1$, positive unless $d=c=1$, which would give multiple ties. For $p=2$ it is $c+a-1>0$. For $p=3$ it is $2a$ or $S-2$, both positive. Thus $p=0$, $S=3c$. A tie must occur at a singleton or pair, since every triple has weight at least $3c-1>c$. In the pair case the complementary pair gives $2c\le2$. Thus $c=1$ and $a+b+d=2$.
+
+Compare the largest singleton to any pair among the three smaller bits, with all other bits unchanged. Each of the six other rows supplies at most $8/3$ by \eqref{opt}, so the pair weight is at least $4/3$. Thus $a=b=d=2/3$. Equality on all three pairs would require every other row to contain all four coordinates. This contradicts $E\le27$. Therefore if $s=0$ the designated row is a tied row of degree three.
+
+\subsection{An obstruction from two-point comparisons}
+Write $x$ for a bit of weight one at the designated row, and $y,z$ for two others with weights $a,b$. Use $J=\{x,y,z\}$. Suppose we have the following three matched comparisons, with a singleton or pair denoting the bits set to one in $J$:
+\[
+                 x\ \text{against}\ yz,\qquad
+                 y\ \text{against}\ x,\qquad
+                 z\ \text{against}\ x .
+\]
+Let $r_y$ count the other rows $h$ with $W_{hx}W_{hy}<0$, and $r_z$ similarly. Put $M=12-r_y-r_z$. The last two tests of \eqref{opt} give $a\le r_y/(r_y+2)$ and $b\le r_z/(r_z+2)$. In the first comparison a row counted in both contributes at most $8/3$, a row counted once at most two, and an uncounted row zero. Consequently
+\[
+               \frac{4(a+b)}{a+b-1}\le16-\frac{2M}{3}.
+\]
+If $M\ge3$ the right side is at most 14 but $a+b\le18/13$ by concavity, a contradiction. Thus $M\le2$.
+
+Suppose further that the designated row contributes at least two independent perturbations supported on $J$, and that some full face in $y,z$ inside $T$ has nonzero mixed difference of $\min(0,f_i)$. A row with $W_{hy}W_{hz}<0$ is necessary. Indeed, the sum of all the minima is affine on this face, whereas concavity of $\min(0,t)$ gives nonpositive mixed differences whenever $W_{hy}W_{hz}\ge0$. This row misses at least one of the two counts.
+
+Each degree-three row other than the designated one also misses at least one count, since its support cannot equal $J$ by the dimension count $3+2>4$. If such a row has $W_{hy}W_{hz}<0$, it misses $x$ and hence both counts. With $M\le2$ there is at most one other degree-three row. If there is one, all five remaining rows contain $J$. Indeed, either the degree-three row misses both counts, or it misses one and a row with opposite signs in $y,z$ misses the other. In the latter case the opposite-sign row has to contain $x$ as well.
+
+\subsection{Excluding degree three at the designated row}
+If the designated row is a tied row of degree three, complement so its largest singleton is tied. When $s=0$ we have $K=0$. When $s\ge1$ the bound $28-r+s\le27-K$ gives $r\ge s+K+1$ and $K\le3$. In either case all three comparisons above occur, since each has four disjoint possible matched pairs. At least one of the four $y,z$ faces at $x=0$ remains, with strictly negative mixed difference. The designated row contributes three independent perturbations on $J$.
+
+For $s=0$, distinct quartic supports imply $q\le5$, so $r\ge2$. The preceding obstruction forces five degree-four rows containing $J$, impossible by distinctness. This eliminates $s=0$ entirely. For $s\ge1$ the same obstruction forces $r=2$, $s=1$, $K=0$. All four degree-four rows must contain $J$. Together with the designated row their required dimension is $4\cdot4+3=19$, yet their supports lie in the two possible four-bit sets containing $J$. These have only $11+11-4=18$ distinct nonlinear monomials in total.
+
+It remains to consider a degree-three row with no tie. It has $g_i=6$, so $r\ge s+K+4$. Hence $K=0$ and $r=5$. The argument in the next paragraph excludes it.
+
+\subsection{Three singleton-complement comparisons}
+Suppose all three singleton-complement comparisons on $J$ occur matched, and at least three other rows have degree three. Suppose the designated row has two independent perturbations supported on $J$, at least one of which is a nonzero combination of just the three quadratic monomials modulo affine terms. No other degree-three row can have support $J$. Assume for now that all other degree-three rows are tied.
+
+Among these rows meeting $J$ in two coordinates, at most two can have their largest coordinate in $J$. Each such row uses a distinct pair monomial in $J$ by Lemma~\ref{pairs}. Using all three would be dependent with the designated row's quadratic combination, in a proper subcollection. If the largest coordinate belongs to $J$ the two shared magnitudes are at most $1,3/4$. Otherwise they are at most $3/4,3/4$. Thus the sum of the three $D$ terms is at most $24/7$ or 3 respectively, by two applications of the harmonic formula. A row meeting $J$ in at most one coordinate contributes zero. Applying Lemma~\ref{triple} to the remaining rows gives a total at most
+\[
+          2\cdot\frac{24}{7}+3+3\cdot\frac{115}{28}
+              =\frac{621}{28}<11+5\sqrt5 ,
+\]
+a contradiction.
+
+The same contradiction holds if instead the designated row supplies all four nonlinear monomials on $J$. In this case any other degree-three row meeting $J$ twice must be tied, with largest coordinate outside $J$, or it would share a pair monomial. The argument applies in particular to the untied degree-three designated row left above, since $K=0$ and each singleton is low and each opposite pair high. This completes the proof that $s\ge1$, $K\le3$ and the designated row has degree at least four.
+
+\section{Choosing strict threshold cuts}\label{orientation}
+
+Each tight profile at the chosen row has one or both optimal answers. We need a single strict cut of the entire cube, with one of its two sides extending the low responses and the other extending the high responses, after a suitable choice on ties. Specifically we retain the following witness for each bit $j$:
+\begin{equation}\label{events}
+ \text{some low $t\in T$ has $t_j=1$, and some high $v\in T$ has $v_j=0$.}
+\end{equation}
+Before choosing on ties these witnesses exist by extension of each joint event.
+
+For $n=5$ we first record a quantitative consequence of \eqref{simple}. If one positive coordinate of the comparison has weight 1 and there are $r$ negative coordinates of total weight $N$, then
+\begin{equation}\label{harm}
+                    N\ \ge\ \frac{4}{3-1/r}.
+\end{equation}
+Indeed, use the triangle inequality and bound the other four rows by 1. In \eqref{simple} choose radius $1/3$ at the designated coordinate and $w_j/(4+w_j)$ at every negative coordinate, and zero otherwise. Dropping additional positive terms gives
+\[
+             \frac43\ \le\ \sum_{u_j=-1}\frac{4w_j}{4+w_j}
+                   \ \le\ \frac{4N}{4+N/r}.
+\]
+In particular $r\ge1$. For $r=2,3,4$ the respective lower bounds are $8/5,3/2,16/11$.
+
+\begin{lem}\label{strict}
+If $K\le7$, there is a strict threshold cut with nonnegative sorted weights whose labeling on $T$ uses optimal answers and satisfies \eqref{events}. The original weights weakly separate the same cut. A flip of the sole inactive bit may be used.
+\end{lem}
+\begin{proof}
+There are at most two tied profiles in $T$, since all their active coordinates agree. With two ties they differ at the sole inactive bit. Choose one as low and the other as high by adding a small positive weight there and moving the threshold between their scores. All active-bit witnesses persist. At the inactive bit choose its orientation so that some nontied low profile has bit 1 and some nontied high profile has bit 0. To justify this, each optimal-answer domain spans the full five-dimensional space. Otherwise a nonzero affine function vanishing on that domain multiplied by its answer indicator would give a second equation on the facet, impossible since the other rows are active. Thus both sides contain nontied profiles. If no orientation worked, all nontied profiles on both sides would have the same inactive bit, giving $|T|\le17$. In fact $|T|\ge24$.
+
+With no ties in $T$ or if assigning all ties to one side preserves \eqref{events}, a small threshold shift suffices. It remains to exclude one tie $z$ that is necessary on both sides. Then for some $j,l$ we have $z_j=1,z_l=0$, with $z$ the only low contact with $j=1$ and the only high contact with $l=0$. In the eight-point face $x_j=1,x_l=0$, this leaves only $z$ in $T$. Thus $K=7$, which is possible only for $n=5$, and every profile outside that face lies in $T$. Every profile with $(x_j,x_l)=(0,0)$ is strictly low.
+
+Choose a largest bit $g$. Complementing all bits and exchanging the two answers and $j,l$ if necessary, take $z_g=0$. Write $\mathrm{supp}(z)=J$, and identify bit vectors with subsets when convenient. We have $w_g=1$ and $c=\sum_{k\in J}w_k$. If $g\ne l$, the profile obtained by removing $j$ from $J$ and adding $g$ would have to be strictly low. Its score is at least $c$, a contradiction.
+
+Thus $g=l$. For each nonempty $S\subseteq J$, the profile $(J\setminus S)\cup\{g\}$ is in $T$. Put $s=\sum_{k\in S}w_k$ and $r=|S|$. Comparing it to $z$ gives the dichotomy
+\[
+   \text{low}\ \Longrightarrow\ s\ge\frac{4}{3-1/r},
+   \qquad
+   \text{high}\ \Longrightarrow\ s\le\frac{r+1}{r+2}.
+\]
+The low bound follows from \eqref{harm}. For a high profile use $z$ as low and the common radius on the $r+1$ changed bits. This gives $4s/(1-s)\le4(r+1)$, with $s<1$ by uniqueness of the tie.
+
+Now $c\ge1$ by extension. Choose $S\subseteq J$ minimal with $s\ge1$. Its profile must be low. A singleton cannot meet the low bound. For $r\ge2$ every subset obtained by dropping one member gives a high profile with weight at most $r/(r+1)$. Adding these $r$ inequalities yields $s\le r^2/(r^2-1)\le4/3$, below the low bound for $2\le r\le4$.
+
+All perturbations above may be taken sufficiently small to preserve the strict labels of every originally nontied cube vertex. Further small shifts avoid any remaining equality outside $T$. The original weights then weakly separate the strict cut.
+\end{proof}
+\section{The finite reduction}
+Complement all bits and swap low and high if necessary so the strict low set $A$ has at most sixteen vertices. This preserves \eqref{events}. The strict separator has nonnegative sorted weights, so $A$ contains all singleton vertices and its complement contains every co-singleton. In particular the largest singleton is in $A$ and its opposite is outside.
+
+\paragraph{Generating the cuts.}
+Any strict threshold cut can be represented with integer weights of absolute value at most 18. Require signed margins at least one, in the six variables consisting of five weights and the threshold. This feasible polyhedron has no line since the augmented cube vectors span six dimensions. Take a vertex. Six independent active equations with rows $(1,t)$ after sign changes and right sides $\pm1$ determine its coefficients. By Cramer's rule, after multiplying through by the absolute determinant, each variable weight is a signed sum of six minors with one column of ones and four binary columns. Each minor is bounded in absolute value by $5^{5/2}/16<4$, by converting the bits to signs and applying Hadamard's inequality. Thus the integral weights have the claimed bound.
+
+One can retain nonnegativity and sorting. A negative coordinate in another realization of a monotone cut must be irrelevant, and setting its weight to zero preserves the cut. For a pair of coordinates ordered in opposite ways in two realizations, every transposition of those coordinates preserves the cut, by the two opposite monotonicity inequalities. Interchanging their weights therefore does also. Enumerating all nondecreasing five-tuples from 0 through 18, and all cuts strictly between levels, gives 36 distinct sets $A$ with the required extremes and size.
+
+\paragraph{Comparisons.}
+Use lexicographic order on the binary words, with the largest coordinate weight last. For a cut $A$ list the distinct directions
+\[
+  u=t-v,\qquad t\in A,\quad v\notin A,\qquad
+                   u_j>0\text{ for some }j .
+\]
+An ordered pair $(t,v)$ as displayed is a witness for $u$. Its members need only lie on their indicated sides of the cut for $w\cdot u\le0$, a weak order constraint. When both members are in $T$, \eqref{simple} and \eqref{opt} also apply. The witnesses of a given direction form a matching, since either member determines the other and the two sides are disjoint.
+
+\paragraph{Four patterns for seven rows.}
+Index words by their binary numbers $0,\ldots,31$ in lexicographic order, and encode $A$ by $\sum_{t\in A}2^{\mathrm{index}(t)}$. For $n=7$ consider
+\[
+             353703191,\quad 353834263,\quad 353834775,\quad 387389207 .
+\]
+On the three largest coordinates $J$ write $x$ for the largest, $y,z$ for the others. In each pattern the strict low set is the set of words with at most one 1 in $J$, except that some copies of the singleton $x$ may have been removed. The last pattern has no removals.
+
+The designated row contributes at least two independent perturbations supported on $J$, including a nonzero quadratic combination modulo affine terms. Indeed take affine multipliers on $J$ that vanish at the projection of the singleton $x$ and at the projection of any tie. This leaves dimension at least two. On $T$ multiplication by the selected answer coincides with multiplication by the indicator of at most one 1 in $J$, since the removed singleton values vanish. We retain at least one multiplier linear in sign coordinates without constant, giving a pure quadratic combination. Independence follows from the facet argument preceding Section~\ref{modes}.
+
+For $K\ge1$ we have $r\ge s+K+1\ge3$. The slack $27-K-E=r-s-K-1$ is at most two, so every degree-three row is tied. If the three singleton-complement directions on $J$ occur matched, Section~\ref{seven} gives a contradiction. This is the only analytical omission from the finite checks for these patterns when $K\ge1$.
+
+For $K=0$ the first three patterns give the matched comparisons $x$ against $yz$, and $y,z$ against $x$. There is a full face in $y,z$ with nonzero mixed difference of $\min(0,f_i)$. For example, take $x=0$ and both outside bits 1. Its three smaller vertices are weakly low. The fourth is strictly high, since $yz$ with both outside bits zero is weakly high and at least one outside weight is positive. Section~\ref{seven} now contradicts $r\ge2$.
+
+In the last pattern, if there is a tie in $T$, it must be at the largest singleton with both outside bits 1 or at its opposite. Indeed these are respectively a maximizer on the low set and a minimizer on the high set, and ties agree on all active bits. More precisely, if one outside bit is inactive, both choices there give the same projection. Complementation and exchange of answers preserve this pattern and allow the largest singleton as a tie. Hence the same three comparisons and full face again apply. If there is no tie then $r\ge s+1+(6-d_i)\ge3$, and all four nonlinear monomials on $J$ are present as perturbations. The three singleton-complement tests of Section~\ref{seven} finish this case.
+
+\paragraph{Resource bounds.}
+Write $J_h$ for the active coordinates of another row $h\ne i$. We have
+\begin{equation}\label{resources}
+ \#\{h\ne i\}=H=n-1,\qquad
+ \sum_{h\ne i}|J_h|\le B,\qquad
+ \sum_{h\ne i}|J_h\setminus\{1\}|\le B-3.
+\end{equation}
+Use $B=20$ for $n=5$ and $K\le4$, when the bounds are automatic, and $B=23-K$ in all other cases. Indeed $E\le27-K$, the designated row has at least four active bits, and the column with the smallest weight has at least three active rows. Omitting that column leaves all four largest bits active at the designated row.
+
+For the case $n=5$, $K=7$ we also use the following strengthening.
+\begin{lem}\label{small}
+If $n=5$ and $E\le20$, each row of degree three has every weight of absolute value at most $7/8$.
+\end{lem}
+\begin{proof}
+Normalize the three active magnitudes by factoring out their maximum $m$, leaving $1,a,b$. In the endpoint argument of Lemma~\ref{degree-four}, multiply all left sides by $m$. It gives $a,b\le2/(2+m)$ and $a+b\ge 3/(3-m)$, whence $m\le6/7$.
+
+At an interior threshold the sum of the three left sides is greater than $22m$. In the notation of that lemma use $x^2/2\ge x/2-1/8$ to get a lower bound $4m(19/8+\sqrt{10})>22m$. For a different row with $r$ active bits on those three columns, the sum of its absolute values is at most $2+r$, by checking sign vectors on its support. The total of $r$ over all four other rows is at most $E-9$, since the two omitted columns have degree at least three each and the chosen row uses three cells. The sum of the right sides is thus at most $E-1\le19$. This gives $m<19/22$.
+\end{proof}
+
+\section{Checking the inequalities}
+The certificates use nonnegative weighted sums of inequalities. All checks use integers. We describe both how the necessary inequalities are relaxed and how a positive contradiction is recognized.
+
+\subsection{Finite lists of supporting vectors}
+In \eqref{simple}, the payment from another row $W$ on the right is a convex function of that row in $[-1,1]^5$. Split each row into a convex combination of sign vertices and identify opposites. This gives a common nonnegative mass on sixteen vectors, of total $H$. This relaxation uses \eqref{simple} alone.
+
+A second version splits each row within a fixed closed orthant, taking its corners $z\in\{-1,0,1\}^5$. Do not introduce any nonzero coordinate outside the support of $W$. Opposites may be identified, and the zero vector can be dropped. The resulting masses $\lambda_z$ on 121 vectors satisfy
+\begin{equation}\label{masses}
+  \sum_z\lambda_z\le H,\qquad
+  \sum_z b_z\lambda_z\le B,\qquad
+  \sum_z c_z\lambda_z\le B-3 ,
+\end{equation}
+where $b_z=\max(3,|\mathrm{supp}(z)|)$ and $c_z=\max(2,|\mathrm{supp}(z)\setminus\{1\}|)$. This follows from \eqref{resources} and minimum degree three. The convex bound on \eqref{simple} still applies.
+
+For \eqref{opt} we need a convex upper bound on $D$. Set $S=X+Y$ and $R=X-Y$. When $D>0$, denote the sign of $S$ by $\delta$. For any real $\tau$, completing the square gives
+\[
+ D=|S|-R^2/|S|\ \le\ \delta\big((1+\tau^2)S-2\tau R\big).
+\]
+On a closed orthant with signs $\sigma$, if all signs on the positive part of $u$ agree, that sign is the required $\delta$ whenever $D>0$. If all signs on the negative part agree, use the negative of that sign. In case of conflict $D$ vanishes throughout the orthant. When $\delta$ is determined take the positive part of the linear bound, and otherwise take its absolute value. These are convex upper bounds on the whole orthant.
+
+Fix $\tau$ per direction and orthant, apply the convex upper bound at the corners $z$, and at each $z$ take the maximum over all completing orthants. This gives linear upper bounds in the same masses as in \eqref{masses}. The check uses
+\[
+ \tau=\frac q4\,\operatorname{clip}_{[-1,1]}
+       \left(\frac{\sigma\cdot |u|}{\sigma\cdot u}\right),
+              \qquad q\in\{0,1,2,3,4\},
+\]
+setting $\tau=0$ when the denominator vanishes. In particular $240\tau$ is integral. The formula is invariant under simultaneously reversing the corner and the orthant, so identification of opposites is valid.
+
+\paragraph{Verifying a sum.}
+Include the weak order conditions and $w_j-w_{j+1}\le0$ as needed. After taking a nonnegative integer combination of the selected inequalities write its result as
+\[
+                  g\cdot w\ \le\ \sum_z d_z\lambda_z .
+\]
+The left side is at least $g_5+\sum_{j<5}\min(0,g_j)$. Given nonnegative $b,c$ in the certificate, put $a=\max(0,\max_z(d_z-bb_z-cc_z))$. The right side is at most $Ha+Bb+(B-3)c$. The checker requires the lower bound to be strictly larger. The sixteen-vector version uses $b=c=0$. All coefficients of the test inequalities are first multiplied by $240^2$ to clear denominators.
+
+\subsection{Checking sums directly on boxes}\label{boxes}
+A third type of certificate combines weak order constraints with \eqref{opt}. Let $m_u$ be the sum of the nonnegative multipliers of the latter inequalities for a direction $u$. We verify bounds of the form
+\begin{equation}\label{box}
+           \sum_u m_u D(u,W)\le a+b|J|+c|J\setminus\{1\}|
+\end{equation}
+for every other row $W$ supported on $J$, $3\le |J|\le5$. Summing gives the same upper bound $Ha+Bb+(B-3)c$ as before. Take the largest integer $a$ for which that bound is still strictly below the lower bound from the left sides, after clearing denominators consistently. The certificate is rejected if $a<0$.
+
+Normalize the row by its largest absolute coordinate and take this coordinate positive by a common sign change. Homogeneity and evenness of $D$ allow this. In the checks marked \texttt{small}, with $n=5$, $K=7$, Lemma~\ref{small} allows a factor $7/8$ on the normalized left side when $|J|=3$. Enumerate the support and choice of fixed coordinate, which is now 1. For the other coordinates of the support start with all products of $[-1,0]$ and $[0,1]$. If $b=0$, a support missing the smallest bit can be included in the box for its union with that bit, at the same price. In this case the enlargement to degree four also safely drops any degree-three improvement.
+
+On a box, compute intervals for $X,Y$ by their linear formulas. In the positive quadrant use, for any $0\le r\le1$,
+\[
+           4XY/(X+Y)\le 4(1-r)^2 X+4r^2Y .
+\]
+Use the analogous bound for $-X,-Y$ in the negative quadrant. Omit a quadrant if one of its two coordinates cannot be strictly positive there. The maximum of zero and the remaining linear bounds is convex and majorizes $D$ throughout the box. The parameters may be chosen separately for every direction, quadrant and box. They are dyadic with denominator $2^{12}$. Their particular choices affect only the verification time.
+
+The sum of these convex bounds is at most its maximum at the corners. If this maximum fits the price in \eqref{box}, the box is finished. Otherwise bisect a longest side and repeat. The verifier rejects on reaching its depth or node limits with any part unchecked. The procedure proves universal inequalities on continuous boxes. It never uses an assumption that the actual coefficients lie on a grid.
+\subsection{Quadratic monomials as additional constraints}\label{prices}
+For $n=6,7$ a fourth type of certificate strengthens the box checks. In these checks give each tied degree-three row two pair monomials by Lemma~\ref{pairs}. Charge any nonnegative prices to these ten possible monomials, in addition to the basic price in \eqref{box}. Each pair price is paid by at most one row, since the images of two rows are independent. In the box of a tied degree-three row, enumerate the choice of largest bit, permitting magnitude one there and at most $3/4$ at the other two. This follows from Section~\ref{three}. It suffices to check boxes with one magnitude fixed at its own cap and made positive. Indeed scale any nonzero vector up until it reaches one such cap, using evenness and homogeneity as before.
+
+In this fourth check only, count an untied degree-three row as a row on a four-element support containing its actual support, at zero pair prices. This is safe because $g_h=6$ for such a row. More precisely, every charged support has size at most $g_h$ and contains the actual support. Thus both sums in \eqref{resources} still hold by \eqref{dim} and the degree of the first column. Zero weights in an enlarged support are allowed.
+
+In certain final checks the selected row's answer pattern is completely specified on $T$, including ties. Let $V$ be the span on $T$ of the globally affine functions and the $g_i$ perturbations of this row. If a family $F$ of pair monomials is dependent modulo $V$, at most $|F|-1$ of its members can be charged. Indeed, the selected row and all degree-three rows together form a proper subcollection. For $n=7$ this follows from $r\le5$. For $n=6$ use $E\ge21$, which forces $r\le4$. Hence we can add a nonnegative surcharge per used member of $F$, and on the total upper bound allow only $|F|-1$ such surcharges. Different families and all individual pair prices may be combined by addition.
+
+\subsection{Specifying the remaining cases}\label{exact}
+For each surviving set of exactly $K$ missing profiles, test degrees $d=4,5$ of the designated row, with the largest $d$ coordinates active. The solution may use weak order comparisons even at missing profiles. The following conditions determine the final finite branches.
+
+\begin{enumerate}
+\item All ties in $T$ have the same active projection $z$. Try no tie, or each maximal retained low projection or minimal retained high projection in the suffix-sum order of the active bits. Here low and high initially mean the strict cut labels. A tie labeled low must be maximal among retained low projections. Any dominating low projection would have to tie as well, so cannot be different. The high case is symmetric.
+
+\item If two full-cube points with the same active projection have different cut labels, their original scores both equal the threshold. In particular any retained member is a tie. For each tested projection take all points of $T$ with that projection as ties, adding them to both response domains. Each domain must span the five-dimensional affine space, by the argument in Lemma~\ref{strict}.
+
+\item If there are $j$ ties, then $j\le2$ and $g_i=6-j$. For $j=0$ use the full affine basis. For $j>0$ subtract the first tied point from the bit coordinates, omitting the inactive bit if there are two ties. Multiply these $g_i$ functions by the cut's low indicator on $T$, and adjoin the six affine functions. These columns must be independent by Section~\ref{modes} and form a basis for $V$.
+
+\item The dimension bound forces $g_i+3(n-1)\le27-K$. When $(n,K)$ is $(6,6)$ or $(7,3)$ it forces $g_i=d$. For the first case use $E\ge21$, and for the second use $E=28-r+s\ge24$ by Section~\ref{seven}. More generally,
+\[
+ r\ge 4n-27+K+\1_{d=5}+g_i-d.
+\]
+Indeed $E=4n-r+s$, $s\ge\1_{d=5}$ and $E+g_i-d\le27-K$. The rank of the ten pair columns modulo $V$ must be at least twice this lower bound, by Lemma~\ref{pairs} and proper-subcollection independence.
+
+\item For $(n,K)=(6,6)$ we can also test the four pair columns incident with the largest coordinate $x$. If their rank modulo $V$ is at most one, at most one degree-three row can use $x$, since any such row supplies at least one incident pair column. Here $r\ge3$, so at most three other rows use $x$.
+
+In this case suppose the three next-largest singletons $y,z,u$ can each be compared to $x$ with the remaining coordinates unchanged, and $x$ can similarly be compared to the triple $yzu$. The first three comparisons give each weight at most $3/5$, since at most three other rows can contribute $D$, each at most two. In the last comparison each other row with $x$ supplies at most three. Hence if $S$ denotes the sum of those three weights, $4S/(S-1)\le9$, giving $S\ge9/5$. Equality requires three rows attaining the bound of three, hence containing all four coordinates. Only two other rows at most have degree four or larger. This is impossible.
+
+\item For every remaining case, use a certificate of Section~\ref{prices} with support budgets
+\[
+             B'=27-K-g_i,\qquad C'=B'-3+\1_{d=5}.
+\]
+The designated row uses the first bit just when $d=5$. The bounds follow from \eqref{dim} after counting the contributions of this column. The lower bound from the designated row can set its inactive weight to zero when $d=4$. For weak order comparisons include all full-cube points with the tie projection, if any, on both sides. For energy comparisons use just points of $T$ with the indicated optimal answers. Each claimed pair dependence is checked by exact integer elimination on the specified columns.
+\end{enumerate}
+
+\section{Coverage and conclusion}
+The checker also generates the 36 cuts by an independent method. Partially order bit vectors by comparing all five suffix sums coordinatewise. A nondecreasing nonnegative weight vector is a nonnegative combination of the five suffix indicators. Hence every strict low set is an order ideal. Enumerate ideals of size at most sixteen containing the largest singleton and excluding its opposite. At any undecided point either include it and its downward closure, or exclude it and its upward closure. Stop a branch on a conflict or excess size. The resulting list is identical to the integer-weight list. In particular this small enumeration alone suffices for coverage.
+
+Each verified inequality sum forbids the simultaneous availability of a finite list of directions. To show that the lists cover all cases, begin with a set $U$ of missing vertices, initially empty. A profile still retained can witness a direction if its matched partner is retained too. Discard a branch if it has too many missing vertices or \eqref{events} is already impossible. Otherwise pick a forbidden list with all its directions currently available. Any counterexample extending this branch must destroy every remaining witness pair for at least one of the directions in that list. Branch over those directions and then over choosing one endpoint of each of their remaining pairs to add to $U$. The pairs form a matching, so the number of additions is exactly the number of pairs. Choices that exceed the allowed budget can be skipped. Each surviving child has strictly more missing vertices. If no forbidden list is available, for $n=5$ the checker fails. Otherwise enumerate all completions to exactly $K=k$ missing profiles still satisfying \eqref{events}. Each must be covered by the four-pattern analysis or the final checks of Section~\ref{exact}. Sets of missing vertices reached in different orders need only be tested once.
+
+In a run with bound $k$, we use that bound on the number of missing profiles and the corresponding $B$ in \eqref{resources}. It is enough that each instance with exactly $K=k$ falls under its own run. For $n=5$ the first run covers all $K\le4$. The check does not impose the smaller resource bounds of the last runs on instances with fewer missing profiles.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $k$ & $B$ & Sums & Nodes & Completions & Final sums\\
+\midrule
+5 & 4 & 20 & 3,315 & 16,840 & 0 & 0\\
+5 & 5 & 18 & 6,145 & 45,142 & 0 & 0\\
+5 & 6 & 17 & 12,576 & 117,402 & 0 & 0\\
+5 & 7 & 16 & 12,745 & 282,418 & 0 & 0\\
+\midrule
+6 & 0 & 23 & 36 & 36 & 0 & 0\\
+6 & 1 & 22 & 211 & 269 & 0 & 0\\
+6 & 2 & 21 & 675 & 1,456 & 0 & 0\\
+6 & 3 & 20 & 2,045 & 6,120 & 0 & 0\\
+6 & 4 & 19 & 4,201 & 18,261 & 17 & 170\\
+6 & 5 & 18 & 8,546 & 44,524 & 85 & 683\\
+6 & 6 & 17 & 15,860 & 105,741 & 49 & 118\\
+\midrule
+7 & 0 & 23 & 32 & 36 & 4 & 0\\
+7 & 1 & 22 & 211 & 282 & 127 & 6\\
+7 & 2 & 21 & 934 & 1,733 & 532 & 24\\
+7 & 3 & 20 & 2,759 & 6,839 & 5,583 & 224\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every run uses 36 cuts. The first count of sums refers to the direction lists used by the branching algorithm. The node count includes branches reaching the limit or ruled out by missing events. Completions count distinct exact sets at the given cut after filling out all still unmarked missing locations in the unresolved branches. The final count refers to additional sums used with the projections and dimensions in Section~\ref{exact}. A completion may be settled analytically, or may have several possible tie projections and so require multiple final sums.
+
+To reproduce the checks run \texttt{python3 check.py} with Python 3.10 or later in the directory containing the fifteen compressed JSON files. No third-party library or optimization package is required for verification. The certificates were found with linear programs and separation tests. Feasibility decisions of the numerical optimizer are never used as proofs.
+
+\paragraph{Conclusion.}
+The dimension and projection bounds leave only $n=5,6,7$ against $m=5$. For $n=5$ choose as Bob a party with $K\le7$ by Section~\ref{components}. For $n=6$ we have $K\le6$, and for $n=7$ we have $K\le3$. The designated row has degree at least four, and Lemma~\ref{strict} supplies a strict cut preserving the necessary witnesses. The checks exclude every possibility under \eqref{energy}. Consequently some two tight pairs and some potentials give a strictly positive quadratic expression there. Sufficiently small nonzero rotations yield a strict quantum violation, proving Theorem~\ref{main}.
+
+\section{Independent replay and explicit witnesses}\label{constructive}
+A second verifier works on the same fifteen files without importing the first program. It generates ideals by deleting ones and moving ones to the left, works with both signs of corners and uses the five step vectors of sorted weights to bound linear forms. For box tests it uses a separate C++ implementation with dyadic tangent parameters of denominator $2^{15}$. It checks the bounds with signed integer arithmetic, with explicit input limits for the fixed-width calculations.
+
+For coverage, \texttt{second.py} uses bit vectors indexed by \emph{every} subset of the 32 vertices of a specified size. For each direction it takes the union over witnesses of the intersection of the two presence masks. It then intersects the direction masks of each certificate. Every mask entry satisfying \eqref{events} must belong to their union or pass the extra checks. The recorded counts, summed across the missing-set sizes, are
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+$n$ & Cut and omitted subset & Satisfying \eqref{events} & Further checks\\
+\midrule
+5 & 162,535,428 & 135,788,685 & 0\\
+6 & 41,364,612 & 35,617,894 & 151\\
+7 & 197,604 & 184,383 & 6,246\\
+\midrule
+Total & 204,097,644 & 171,590,962 & 6,397\\
+\bottomrule
+\end{tabular}
+\end{center}
+Counts are internal to the verification. A cut with an omitted subset need not come from a facet. The second program checks 5,612 distinct box obligations on a total of 5,702,528 boxes, including internal nodes. The two programs share the mathematics and certificate data, so agreement alone cannot establish that the reduction to these checks is sound.
+
+
+\begin{cor}
+For any nontrivial facet in Theorem~\ref{main} one can find a violation using rational projectors, with only integer arithmetic and rational comparisons.
+\end{cor}
+\begin{proof}
+A facet has a rational normal since the vertices are integral. Enumerate tight pairs of words and form the integer matrix of the left side in \eqref{energy}, clearing denominators. By the proof there is a positive direction for some pair. It can be found by symmetric elimination. A positive diagonal suffices. For a zero diagonal with a nonzero coupling, choose a large signed multiple on that coordinate and one on the coupled coordinate. Ignore zero rows. At a negative pivot $-a$, $a>0$, with coupling vector $h$ and remaining block $B$, use the smaller matrix $aB+hh^\top$. A positive direction $v$ for it lifts to $(h^\top v,av)$.
+
+Take integral potentials $p_i,q_j$ in that direction. At each site replace the rotation angle $\epsilon p$ by $\arctan(p/l)$ for positive integer $l$. The first basis vector is proportional to $(l,p)$, so both projectors are rational. Give the first word's answer on this vector and the second word's on its perpendicular. The exact loss is
+\[
+ -\frac{1}{2l^2}\sum_{ij}
+ \frac{d_{ij}(p_i-q_j)^2}{(1+p_i^2/l^2)(1+q_j^2/l^2)} .
+\]
+Doubling $l$ until the sum is positive must terminate by positivity of the limit of the sum. The implementation \texttt{witness.py} also checks the loss directly using traces of the output projections.
+\end{proof}
+
+\subsection{An explicit six-by-five example}
+Write the loss as $(1,s)^\top C(1,t)$, using column vectors. In \texttt{six.json} the matrix is
+\[
+ C=\begin{pmatrix}
+ 0&0&1&3&2&1\\
+ 2&-2&-1&-2&-2&-1\\
+ 0&1&-1&0&0&0\\
+ 0&3&1&-2&-1&1\\
+ 0&1&0&1&-1&0\\
+ 0&2&0&-1&1&-1\\
+ 1&-1&0&-1&0&0
+ \end{pmatrix}.
+\]
+It has minimum zero on the 2,048 classical assignments, with 144 tight words and tight rank 41. These checks are by direct enumeration and integer elimination. No $2\times2$ submatrix of the interaction block has four entries of the same nonzero magnitude with negative product. Thus simply fixing other settings to deterministic answers cannot produce a scaled CHSH facet. This statement does not exclude other reductions, including identification of settings.
+
+On the maximally entangled pair of qubits write $P(x,y)$ for the orthogonal projection onto the span of $(x,y)$. For answer one use
+\[
+ \begin{aligned}
+ \text{Alice}\quad &(P(0,1),\,0,\,P(-1,2),\,0,\,0,\,P(0,1)),\\
+ \text{Bob}\quad &(P(1,2),\,0,\,P(0,1),\,P(0,1),\,0).
+ \end{aligned}
+\]
+With $\Pr(1,1\mid i,j)=\operatorname{Tr}(P_iQ_j)/2$ this gives
+\[
+ L=4-3\cdot\frac25-5\cdot\frac12
+                     +3\cdot\frac9{50}-3\cdot\frac25=-\frac9{25}.
+\]
+This is a witness, with no assertion of optimality or of a new equivalence class.
+
+
+For a second illustration with seven settings against five, \texttt{seven.json} has 210 tight words spanning rank 47 and gives loss $-6/25$ at classical minimum zero.
+
+\paragraph{Scope.}
+The proof permits arbitrary marginal terms and any finite number of binary settings at the second site. It leaves open binary scenarios in which both parties have at least six effective settings, as well as the general question with arbitrary outcomes.
+
+\paragraph{Provenance.}
+Research initiated and directed by Kirill Romashov. Proof development, calculations and drafting were carried out with OpenAI ChatGPT. This working draft is intended for independent review. No priority claim is made.
+
+\begin{thebibliography}{9}\small
+\bibitem{oqp} IQOQI Vienna, \href{https://oqp.iqoqi.oeaw.ac.at/bell-inequalities-holding-for-all-quantum-states}{\emph{Bell inequalities holding for all quantum states}}, Open Quantum Problems, Problem 26.B.
+\bibitem{xor} L. Escol\`a-Farr\`as, J. Calsamiglia and A. Winter, \emph{All tight correlation Bell inequalities have quantum violations}, \href{https://arxiv.org/abs/1908.06669}{arXiv:1908.06669}.
+\end{thebibliography}
+\end{document}

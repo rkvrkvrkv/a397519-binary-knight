@@ -1,0 +1,648 @@
+\newcommand{\shortname}{A sharp fidelity curve for binary Bell tests}
+\newcommand{\longname}{Binary Bell tests with a sharp fidelity curve\\[3pt]and order-optimal coefficient sum}
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}\shortname}
+\fancyhead[R]{\small\color{soft}Working paper \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Kirill Romashov, working draft prepared with ChatGPT},pdftitle={\shortname}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy}\longname\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Research draft for independent verification}
+\end{center}
+
+\newcommand{\E}{\mathbb E}
+\begin{abstract}
+For $R=2^k$ we give rational binary Bell inequalities with local
+bound zero and quantum maximum one. Every positive score requires
+Schmidt number at least $R$. At every score $0\le S\le1$ the
+smallest guaranteed squared fidelity of local extraction of a
+maximally entangled state of rank $R$ is exactly $S+(1-S)/R$.
+The guarantee holds on every purification. For any fixed
+$\gamma>0$ one can use $O_\gamma(R^\gamma)$ settings per party
+with sum of absolute probability coefficients $O_\gamma(R)$,
+matching a universal lower bound in order. A version with
+$O(\log^2R)$ settings has coefficient sum $O(R\log^3 R)$.
+The construction combines binary product tests, the Pauli
+braiding method, and a marker measurement that gives both the
+strict Schmidt threshold and the sharp fidelity curve.
+\end{abstract}
+
+\section{Statement and scale}
+
+We use bipartite tensor-product strategies and binary measurements.
+The score is a linear combination of the probabilities of outcome
+one on either side and of joint outcomes $(1,1)$. The coefficient
+sum is the sum of their absolute coefficients, with like terms
+collected. This fixes a scale for the effect of entrywise errors
+in probability estimates. Large constants in the bounds below
+make the present expressions primarily asymptotic.
+
+Let $\Phi_R=R^{-1/2}\sum_{j=1}^R\ket{j,j}$. We measure squared
+fidelity with this target after local isometries on the devices,
+tracing out the residual systems. Equivalently, for any
+purification $\psi$, this is $\|\Pi J\psi\|^2$ with joint
+isometry $J=J_A\otimes J_B$ and $\Pi$ the projection onto
+$\Phi_R$ tensored with the full residual space. The purification
+register is never accessed. Schmidt number at most $r$ means
+membership in the trace-norm closed convex hull of pure states of
+Schmidt rank at most $r$.
+
+\begin{thm}\label{main}
+Let $R=2^k$, $k\ge1$, and choose $1\le d\le k$. There is a
+rational binary score $S$ with the following properties.
+\begin{enumerate}
+ \item The local bound is zero and the quantum maximum is one,
+       attained on $\Phi_R$ with rational ideal probabilities.
+       Every strict violation certifies Schmidt number at least $R$.
+ \item For each strategy of score $0\le S\le1$ there exist local
+       isometries satisfying
+       \[
+                    \|\Pi J\psi\|^2\ge S+(1-S)/R.
+       \]
+       This guarantee is sharp at every score in the interval.
+ \item If $d\ge2$ or $k=1$, the same isometries give vector errors
+       $O(\sqrt{1-S})$ for every measured effect and every product
+       of effects across the parties, with an absolute constant.
+       In all cases the maximizing strategy self-tests the state
+       and all these effects exactly.
+ \item With $r=2^{\lceil k/d\rceil}$ the number of settings per
+       party is at most $1+2dr+3d^2r^2$, and the coefficient sum
+       is at most $1.5\cdot10^9 R d^3$.
+\end{enumerate}
+\end{thm}
+
+For each fixed $\gamma>0$ choose
+$d=\min(k,\max(2,\lceil2/\gamma\rceil))$ to get the stated
+$O_\gamma(R^\gamma)$ setting count and $O_\gamma(R)$ coefficient
+sum. For $d=2$ and $k\ge2$ both quantities are $O(R)$. Taking
+$d=k$ gives the polylogarithmic setting count in the abstract.
+
+A universal lower bound $4(R^2-1)/R$ on the coefficient sum
+and an exact white-noise calculation are given in the last section.
+
+Our method uses the Pauli linearity and twisted commutation tests
+of Natarajan and Vidick~\cite{NV}. Related group-theoretic
+rigidity methods include Coladangelo and Stark~\cite{CS}. We
+give the estimates from scratch. The points of interest here are
+the restriction to one-bit answers for every question, the
+one-sided threshold at every strict violation, the sharp state
+curve, and the cost in probability coefficients. We make no
+priority claim.
+
+\section{Penalties expressed by binary probabilities}
+
+Use a common local projective dilation and write the outcome-one
+projections of any input $P$ as $P_A,P_B$. This entails no
+assumption on the original measurements. For example, an effect
+$E$ dilates on two copies of its space to the projection with
+diagonal blocks $E,I-E$ and both off-diagonal blocks
+$\sqrt{E(I-E)}$. Different inputs can use this same embedding.
+All unmarked expectations below are on $\psi$. For $D$ any
+operator write $\|D\|_\chi=\|D\chi\|$.
+
+Use one common marker input $M$ and set
+\[
+ \chi=M_A M_B\psi,\quad \eta=\psi-\chi,\quad
+ s=\|\chi\|^2,\quad v=\|(M_A-M_B)\psi\|^2 .
+\]
+For every input $P$ except the marker define
+\[
+ h(P)=\|(P_A-P_B)\psi\|^2+
+       \langle P_A(I-M_B)+(I-M_A)P_B\rangle+v ,
+ \qquad h(M)=v .
+\]
+These are observable since
+$\|(P_A-P_B)\psi\|^2=\langle P_A+P_B-2P_A P_B\rangle$.
+We have
+\begin{equation}\label{he}
+ \|P_A\eta\|^2+\|P_B\eta\|^2\le h(P),\qquad
+ \|P_A-P_B\|_\chi\le\sqrt{3h(P)} .
+\end{equation}
+Indeed split $\eta$ as $(I-M_B)\psi+(I-M_A)M_B\psi$ on
+Alice's side. The terms stay orthogonal under $P_A$. Use the
+reversed splitting on Bob's side. The sum of the two leakage
+norms squared is bounded by the last two terms of $h(P)$.
+Apply the triangle inequality and Cauchy--Schwarz to the three
+terms for the difference on $\chi$. The marker case follows
+directly.
+
+For a real formal linear combination $D=\sum_u c_u P_u$
+including possibly the marker let $q=\sum_u|c_u|$ and put
+\[
+           H(D)=\langle D_A D_B\rangle+
+                         q\sum_u|c_u|h(P_u).
+\]
+We keep repeated terms in the displayed lists defining $D$.
+Polarization and Cauchy--Schwarz give
+\[
+ H(D)\ge\tfrac12\left(\|D_A\psi\|^2+\|D_B\psi\|^2+
+                               q\sum_u |c_u|h(P_u)\right),\qquad
+ \|D_A\|_\chi,\ \|D_B\|_\chi\le2\sqrt{H(D)} .
+\]
+For the second estimate use \eqref{he} to bound
+$\|D_A\eta\|^2$ by the weighted sum, and likewise for Bob.
+
+\subsection{Testing a product with one extra binary input}
+
+For two inputs $P,Q$ and a new product input $T$, write bars
+for complements. Define
+\begin{align*}
+ K={}&\sum_{U=P,Q,T}\langle(U_A-U_B)^2\rangle\\
+ &+\sum_{U=P,Q}
+   \langle T_A\overline U_B+\overline U_A T_B\rangle,\\
+ G={}&\langle P_AQ_B+Q_A P_B-2T_A\rangle +30K .
+\end{align*}
+The score uses only observed probabilities. We claim that $G$
+is at least
+\begin{equation}\label{binaryjoint}
+ K+\|(P_AQ_B-T_A)\psi\|^2+\|(Q_A P_B-T_A)\psi\|^2 .
+\end{equation}
+Indeed
+$\|T_A\overline P_A\psi\|\le2\sqrt K$
+by moving $\overline P_A$ to Bob, and
+$\|\overline P_A T_A T_B\psi\|\le2\sqrt K$
+by removing $T_A$ on $T_B\psi$.
+Thus
+\[
+ |\langle\overline P_A\psi,T_A\psi\rangle|
+ \le\|\overline P_A T_B\psi\|\,
+         \|\overline P_A T_A T_B\psi\|
+    +\|T_A\overline P_A\psi\|\,\|T_A\overline T_B\psi\|
+ \le4K .
+\]
+Also
+$|\langle P_A\psi,T_A\overline Q_B\psi\rangle|\le3K$,
+by writing $P_A=I-\overline P_A$ and inserting $T_A$ in the
+first factor for the subtracted term. Consequently
+$\operatorname{Re}\langle P_A Q_B\psi,T_A\psi\rangle
+\ge\langle T_A\rangle-7K$. Apply the same bound with $P,Q$
+exchanged and expand the squares to prove \eqref{binaryjoint}.
+In particular, on either side,
+\begin{equation}\label{productcomm}
+ \|[P,Q]\psi\|+\|(T-PQ)\psi\|\lesssim\sqrt G ,
+\end{equation}
+by moving one factor to the opposite party and using consistency.
+The penalty vanishes on commuting, perfectly consistent copies
+with $T=PQ$.
+
+More precisely $\|[P,Q]\psi\|\le4\sqrt G$ on either party,
+by transferring the second projection of each product across
+parties and comparing both products to $T_A$.
+Also $\|(T-PQ)\psi\|\le3\sqrt G$ on either side, allowing for
+one additional transfer of $T$ on Bob's side.
+
+\subsection{Three elementary relations}
+
+Associate to each projection $P$ its reflection $U_P=I-2P$.
+We test additivity within a family of reflections, commutation,
+and anticommutation. Every occurrence below uses one fresh
+input $T$ on each side. Subscripts $A,B$ on same-party
+relations are suppressed.
+
+For an intended product $U_P U_Q=U_L$ of commuting reflections put
+\[
+    A(P,Q;L)=G+H(P+Q-L-2T) .
+\]
+The extra projection is intended to be $PQ$. Then
+\begin{equation}\label{add}
+ \|U_P U_Q-U_L\|_\chi\le 16\sqrt{A(P,Q;L)} .
+\end{equation}
+Indeed write $D=P+Q-L-2T$. By \eqref{he},
+\[
+ \|PQ-T\|_\chi
+ \le3\sqrt G+\sqrt{h(Q)}+\sqrt{h(T)}
+ \le3\sqrt G+1.1\sqrt{H(D)} .
+\]
+Use $U_P U_Q-U_L=-2D+4(PQ-T)$ and Cauchy--Schwarz.
+
+For the intended relation $U_P U_Q=(-1)^e U_Q U_P$ with
+$e\in\{0,1\}$ put
+\[
+ C_0(P,Q)=G+h(P)+h(Q),\qquad
+ C_1(P,Q)=H(3P+4Q-5T-M) .
+\]
+Here the ideal $T$ is $PQ$ for $e=0$, and for $e=1$ its
+reflection is $(3U_P+4U_Q)/5$. The latter is a reflection
+whenever $U_P,U_Q$ anticommute. On both parties we have
+\begin{equation}\label{twist}
+ \|U_P U_Q-(-1)^e U_Q U_P\|_\chi\le18\sqrt{C_e(P,Q)} .
+\end{equation}
+For $e=0$ the bound follows from
+$4(4\sqrt G+\sqrt{h(P)}+\sqrt{h(Q)})$ by removing $\eta$.
+For $e=1$ put $D=3P+4Q-5T-M$ and $V_A=3U_{P,A}+4U_{Q,A}$.
+The marker is identity on $\chi$, so
+\[
+ \|V_A-5U_{T,B}\|_\chi\le
+       4\sqrt{H(D)}+10\sqrt{3h(T)}\le8\sqrt{H(D)}
+\]
+using $65h(T)\le2H(D)$. Multiply by $V_A+5U_{T,B}$
+of norm at most 12. The product equals
+$12(U_{P,A}U_{Q,A}+U_{Q,A}U_{P,A})$ by commutation across
+parties. The same proof applies on Bob's side.
+
+\section{The score}
+
+Partition $k$ bits into $d$ nonempty blocks of sizes
+$k_i\in\{\lfloor k/d\rfloor,\lceil k/d\rceil\}$. Set
+$V_i=\mathbb F_2^{k_i}$ and $r_i=|V_i|$. Each expectation
+$\E$ below is a uniform average, with variables independent.
+In block $i$ take projection inputs $P_x,Q_z$ indexed by
+$x,z\in V_i$, with reflections $X(x),Z(z)$, respectively.
+Define
+\begin{align*}
+ \mu_X&=\E_x h(P_x),&
+ \ell_X&=\E_{x,y} A(P_x,P_y;P_{x+y}),\\
+ \mu_Z&=\E_z h(Q_z),&
+ \ell_Z&=\E_{z,t} A(Q_z,Q_t;Q_{z+t}),\\
+ c&=\E_{x,z} C_{x\cdot z}(P_x,Q_z),&
+ a_i^2&=\mu_X+\mu_Z+\ell_X+\ell_Z+c .
+\end{align*}
+In particular these tests use \emph{ordered} pairs and include
+the zero label. For two different blocks $i,j$, let $b_{ij}^2$
+be the sum over the four choices of families, one from each
+block, of the uniform average of $C_0(P,Q)$ on the two chosen
+families. Here $P,Q$ are generic names for the two queried
+projections. Take all square roots nonnegative and
+$b_{ji}=b_{ij}$. Set
+\[
+ \mathcal A=\sum_i a_i^2,\qquad \mathcal B=\sum_{i<j} b_{ij}^2,
+ \qquad
+ \boxed{\ S=s-2^{18} R\,(d^2\mathcal A+d\mathcal B)\ } .
+\]
+This score is computed solely from observed probabilities.
+Every penalty is nonnegative, and all-zero answers give zero.
+
+For the ideal behavior use the product
+$\Phi_R=\bigotimes_i\Phi_{r_i}$. On block $i$ use
+\[
+   \widehat X(x)\ket u=\ket{u+x},\qquad
+   \widehat Z(z)\ket u=(-1)^{z\cdot u}\ket u\quad (u\in V_i)
+\]
+on both parties, tensoring with identities on the other blocks.
+Both markers are identity. Use the specified product or
+anticommutation projection for every extra input. All matrices
+are real and symmetric with rational entries, and every penalty
+vanishes. Thus the quantum maximum is one.
+
+The exact number of inputs on each side is
+\[
+           1+\sum_i(2r_i+3r_i^2)+4\sum_{i<j}r_i r_j .
+\]
+Before collecting repeated terms the coefficient sum is at most
+12 for $h$, $13q^2$ for $H$, and 604 for $G$. Hence it is at most
+$24+2(604+325)+2197=4079$ for $a_i^2$ and $4(604+24)=2512$
+for $b_{ij}^2$. These give the count and cost in
+Theorem~\ref{main}.
+
+
+\section{Local extraction}
+
+\subsection{One block}
+
+On either party use the isometry
+\[
+       W_i=\frac1{r_i}\sum_{x,z\in V_i}
+                   \ket{x,z}\otimes X(x)Z(z) .
+\]
+Its coefficients form a normalized column of unitaries. In the
+two added registers apply the real Fourier transform
+$\ket z\mapsto r_i^{-1/2}\sum_u(-1)^{z\cdot u}\ket u$
+to the second register and relabel $(x,u)\mapsto(u,x+u)$.
+Include this fixed change of basis in $W_i$. The new first
+register is the output, the second is residual.
+
+On the original $(x,z)$ labels, $\widehat X(y)$ on the output
+acts by shifting $x$ by $y$ and multiplying by $(-1)^{y\cdot z}$,
+and $\widehat Z(t)$ shifts $z$ by $t$. Consequently, on each
+party,
+\begin{align}
+ p_X^2&=\E_y\|W_i X(y)-\widehat X(y)W_i\|_\chi^2
+         \le3(324c+256\ell_X+48\mu_Z),\label{rX}\\
+ p_Z^2&=\E_t\|W_i Z(t)-\widehat Z(t)W_i\|_\chi^2
+         \le256\ell_Z .\label{rZ}
+\end{align}
+Indeed the first error compares
+$X(x)Z(z)X(y)$ with $(-1)^{y\cdot z}X(x+y)Z(z)$
+in root-mean-square over $x,z,y$. Interchanging $Z(z),X(y)$
+costs at most $18\sqrt c$ by \eqref{twist}. In the additivity
+error on $Z(z)\chi$, transfer $Z(z)$ to the opposite party
+at cost at most $2\sqrt{12\mu_Z}$ by \eqref{he}, using the
+operator norm bound two on the difference. The opposite
+reflection commutes past the difference and can be dropped
+for the norm. The remaining cost is at most $16\sqrt{\ell_X}$
+by \eqref{add}. The second estimate follows directly by
+additivity of the $Z$ family.
+
+Let $\Pi_i$ project onto $\Phi_{r_i}$ on the two output registers.
+It is the product of the two commuting projections
+\[
+  \E_y\widehat X_A(y)\widehat X_B(y),\qquad
+  \E_t\widehat Z_A(t)\widehat Z_B(t).
+\]
+The second projection enforces equality of the two labels
+and the first enforces uniform amplitudes under simultaneous
+translation. On any vector the squared distance from the first
+range equals one quarter of the averaged squared norm of the
+differences of the two $\widehat X$ actions, and similarly for
+the second. Apply this to $W_{i,A}W_{i,B}\chi$. Intertwine on
+both sides and use the input consistency bounds from \eqref{he}.
+By \eqref{rX}--\eqref{rZ},
+\[
+ \|(I-\Pi_i)W_{i,A}W_{i,B}\chi\|^2
+ \le \tfrac34\big(2\cdot3(324c+256\ell_X+48\mu_Z)
+                   +512\ell_Z+12(\mu_X+\mu_Z)\big)
+ \le 1600a_i^2 .
+\]
+
+\subsection{All blocks on the same devices}
+
+No commutation between different blocks on one device is assumed.
+Isometry columns act on the remaining device, keeping all earlier
+registers. Registers are reordered by name when comparing columns.
+On the opposite device let $\widetilde W_i$ use the same column
+and basis change but with $Z(z)X(x)$ in place of $X(x)Z(z)$.
+Moving first $Z$ and then $X$ across parties gives
+\begin{equation}\label{tr}
+       \|(W_i-\widetilde W_i)\chi\|
+       \le\sqrt{12\mu_X}+\sqrt{12\mu_Z}\le5a_i .
+\end{equation}
+For two distinct blocks, on either party,
+\begin{equation}\label{ex}
+        \|[W_i,W_j]\chi\|\le72(a_i+a_j+b_{ij}) .
+\end{equation}
+Before the fixed register changes, compare the two orders of
+$X_i(x)Z_i(z)$ and $X_j(y)Z_j(t)$ in root-mean-square over the
+labels. The exchange takes four adjacent interchanges of
+reflections from different blocks. In each interchange at most
+two reflections act to its right. Transfer these to the opposite
+party starting with the rightmost. The commutator has norm at
+most two, so by \eqref{he} the transfer costs at most
+$16(a_i+a_j)$ in root-mean-square. The transferred reflections
+commute through the commutator and have norm one. The
+commutator on $\chi$ itself costs at most $18 b_{ij}$ by
+\eqref{twist}. Summing proves \eqref{ex}.
+
+Use $W_1,\ldots,W_d$ in that order on each party, writing $W$
+for the joint isometry. Let $W^{[i]}$ put block $i$ first on
+both parties, keeping the order of the others. We have
+\begin{equation}\label{order}
+ \|(W-W^{[i]})\chi\|\le180D_i,\qquad
+ D_i=\sum_{j<i}(a_i+a_j+b_{ij}).
+\end{equation}
+To justify the cost, change one side at a time and factor out
+the other side's isometries and all later columns on the left.
+In $W_iW_{i-1}\cdots W_1\chi$ transfer $W_1,\ldots,W_{i-2}$
+to the other party, in that order, by \eqref{tr}. The resulting
+column is
+\[
+         \widetilde W_1\cdots\widetilde W_{i-2} W_i W_{i-1}\chi .
+\]
+Exchange $W_i,W_{i-1}$ on $\chi$ by \eqref{ex}. Move the
+rightmost opposite-party column through the two columns on the
+original party, return it to its original side on $\chi$,
+and exchange it with $W_i$. Repeat. Every preceding column
+is transferred at most twice and exchanged once, each time
+directly on $\chi$. Empty steps are omitted for $i=1,2$.
+Thus the cost on one side is at most $82D_i$.
+
+Under $W^{[i]}$ the $i$th output pair has distance at most
+$40a_i$ from the range of $\Pi_i$. The subsequent isometries
+leave this pair untouched. All the $\Pi_i$ commute, with
+product $\Pi$. Since
+$\sum_i D_i^2\le3d(d\mathcal A+\mathcal B)$ by
+Cauchy--Schwarz, we conclude that
+\begin{equation}\label{central}
+ \|(I-\Pi)W\chi\|^2
+ \le \sum_i(40a_i+180D_i)^2
+ \le 200000(d^2\mathcal A+d\mathcal B).
+\end{equation}
+
+
+\section{The strict threshold and sharp curve}
+
+Put $L=d^2\mathcal A+d\mathcal B$, so that $s-S=2^{18}R L$.
+If $\psi$ is a pure bipartite vector of Schmidt rank below $R$,
+then $\chi$ has rank at most $R-1$, also after local isometries.
+Every unit vector in the range of $\Pi$ has all squared Schmidt
+coefficients at most $1/R$. Thus
+$\|\Pi W\chi\|^2\le (1-1/R)s$, for instance by projecting
+onto the support on one side. By \eqref{central},
+\[
+                  s/R\le 200000 L\le (s-S)/R .
+\]
+This proves $S\le0$. The same conclusion holds for Schmidt
+number below $R$ by convexity and continuity.
+
+Now allow any purification. Define the local isometries on
+their respective marker-one subspaces by the columns giving $W$,
+adding a local residual flag one. On the marker-zero subspaces
+output the fixed first coordinate of the $R$-dimensional output,
+retaining the entire input in the residual with flag zero.
+Write $J$ for the joint action. The four sectors of the flags
+remain orthogonal after applying $\Pi$. The sector with both
+flags zero has squared norm $1-s-v$, and the projection captures
+a fraction $1/R$ of this sector. Discarding the mismatched
+sectors gives, by \eqref{central},
+\[
+ \|\Pi J\psi\|^2\ge s-200000 L+\frac{1-s-v}{R}
+      \ge S+\frac{1-S}{R},
+\]
+since $v\le L$ and $2^{18}(R-1)\ge200000+1/R$.
+
+For sharpness, at each $u\in[0,1]$ take a mixture of the ideal
+strategy with weight $u$ and the all-zero strategy on a product
+vector with weight $1-u$, in orthogonal local blocks. The score
+is $u$. Purify with orthogonal environment labels. Every pair
+of local isometries leaves those labels orthogonal and captures
+at most a fraction $1/R$ of the product branch. This proves
+the matching upper bound in finite dimensions.
+
+\section{Action of the measurements}
+
+Normalize $\Pi J\psi$ to obtain $\Phi_R\otimes\omega$.
+The state vector error is at most
+$\sqrt{2-2\sqrt{S+(1-S)/R}}$. The error for a local effect $E$
+is measured by
+$\|JE\psi-\widehat E(\Phi_R\otimes\omega)\|$, using identities
+on all unaffected registers. These bounds concern the actions
+of the effects, without any assumption about the post-measurement
+instruments.
+
+First work with projections on the dilation. Every single
+$h(P_x)$ or $h(Q_z)$ in block $i$ is bounded by $r_i a_i^2$.
+The single-label errors in \eqref{rX}--\eqref{rZ} are bounded
+in norm by $O(\sqrt{r_i}a_i)$. Thus for each basic projection
+$P$,
+\[
+          \|(WP-\widehat P W)\chi\|
+                   \lesssim D_i+\sqrt{r_i}a_i .
+\]
+Indeed factor out the other party's isometry and use
+\eqref{order} on its own side with $i$ first. On $P\chi$ this
+order change costs at most the old bound plus
+$2\sqrt{3h(P)}$ by transferring $P$ to the other party. Use
+the single-label intertwining with that column first and then
+return to the original order on $\chi$.
+
+Each individual $A(P,Q;L')$ or $C_e(P,Q)$ penalty is bounded
+by $r^2 L$, since it has averaging denominator at most $r^2$.
+For a product input $T$ this gives
+$\|(T-PQ)\psi\|\lesssim r\sqrt L$. It gives the same bound
+on $\chi$. To see this, on Alice's side split
+$\eta=(I-M_B)\psi+(I-M_A)M_B\psi$. In the first term commute
+the opposite marker through $T$, replace $T$ by $PQ$ on
+$\psi$ and use $\|Q_A(I-M_B)\psi\|\le\sqrt{h(Q)}$.
+The other term costs at most $\sqrt v$. Thus
+$\|T_A\eta\|\lesssim r\sqrt L$, and similarly on Bob's side.
+The two basic intertwining estimates now suffice for the
+product on $\chi$, moving the rightmost projection across
+parties in the first intertwining error. For the extra input
+in the anticommutation test, use
+$\|3P+4Q-5T-M\|_\chi\le 2\sqrt{C_1(P,Q)}$
+and $M\chi=\chi$. This proves the same $O(r\sqrt L)$ error
+for every projection on $\chi$.
+
+On $\chi$ changing $W$ to $J$ with fixed flags one adds at
+most $O(r\sqrt L)$. Indeed a local projected vector leaks out
+of the corresponding marker-one space by at most its consistency
+error on $\chi$. For the basic inputs use \eqref{he}.
+For the product inputs use \eqref{binaryjoint} on $\psi$ and
+the preceding leakage bound on $\eta$. For the anticommutation
+input use the $h(T)$ term in $H$. The marker itself intertwines
+exactly on $\chi$. On $\eta$ use contraction and
+$\|\eta\|=\sqrt{1-s}\le\sqrt{1-S}$. Complements follow by
+subtraction. Products of opposite-party effects follow by
+telescoping and commuting the other side's contraction through
+each local error.
+
+Finally, compression to the original effects costs at most
+the consistency error on $\psi$ per effect. The component of
+a locally projected state outside the original space on that
+side is bounded by comparison with the opposite projection,
+whose vector stays in that space. Those errors are all
+$O(r\sqrt L)$ by the same penalties. Composing $J$ with the
+local embeddings therefore gives a common pair of isometries
+and vector errors
+\[
+                 O(\sqrt{1-S}+r\sqrt L).
+\]
+When $d\ge2$ or $k=1$ we have $r^2\le2R$, proving the
+claimed estimate. For $S=1$ every error vanishes, with no
+restriction on $d$. This completes the proof of
+Theorem~\ref{main}.
+
+\section{White noise and a universal lower bound}
+
+Consider white noise of fraction $\nu$ in the target state,
+\[
+       \rho_\nu=(1-\nu)|\Phi_R\rangle\langle\Phi_R|
+                         +\nu I/R^2 .
+\]
+No strict Schmidt threshold at $R$ can survive at or above
+$\nu=R/(R^2-1)$. Indeed the state at this value is the uniform
+mixture of
+$\operatorname{vec}(I-uu^*)/\sqrt{R-1}$ over unit vectors
+$u\in\mathbb C^R$. Every such vector has rank $R-1$. To check
+the mixture, use
+\[
+ \E uu^*=I/R,\qquad
+ \E\big[(uu^*)\otimes(uu^*)\big]=(I+\mathsf{Swap})/(R(R+1)).
+\]
+The second identity follows by normalizing independent standard
+complex Gaussians, whose squared radius has second moment
+$R(R+1)$ and is independent of direction. Partial transpose in
+the second factor gives the corresponding average of projectors
+onto $\operatorname{vec}(uu^*)$. Expanding the stated mixture
+now gives $\rho_{R/(R^2-1)}$. Larger fractions follow by
+convexity.
+
+For any effects $E,F$ the change of the joint probability under
+white noise of fraction $\nu$ is at most $\nu/4$. Indeed this is
+$\nu$ times the absolute covariance of $E\otimes I$ and
+$I\otimes F$ on $\Phi_R$, with both variances at most $1/4$.
+Marginals do not change. Consequently the coefficient sum of
+\emph{any} Bell score with local bound zero, maximum one on
+$\Phi_R$ and no positive score on Schmidt rank below $R$ is
+at least $4(R^2-1)/R$ on its joint probability terms alone.
+
+For our specified ideal measurements the threshold under this
+noise model is explicit. On completely mixed input, put
+\[
+   f(r)=\frac{(r-1)(1629r-378)}{8r^2},\qquad
+   g(r,t)=\frac{229(r-1)(t-1)+62(r+t-2)}{rt}.
+\]
+Then $a_i^2=f(r_i)$ and $b_{ij}^2=g(r_i,r_j)$.
+Here are direct checks. The marker is identity and an ideal
+projection of rank fraction $p$ gives $h=2p(1-p)$. In a product
+test write $p,q,u$ for the rank fractions of $P,Q,T$. Then
+\[
+ G=2pq-2u+60\{p(1-p)+q(1-q)+u(1-u)+u(2-p-q)\}.
+\]
+Each ideal linear combination in $H$ is zero as an operator.
+Thus the values of $A$ with exactly one nonzero label, equal
+nonzero labels, or distinct nonzero labels are respectively
+$20,169/2,135/2$. The values of $C_0$ with one or two nonzero
+labels in the tested pairs are $31/2,229/4$. The value of
+$C_1$ is $78$. All-zero labels give zero. For each nonzero $x$
+precisely half the $z$ have $x\cdot z=1$. Substitution gives
+the two formulas above.
+
+By linearity the score is positive precisely for
+\[
+     \nu < \left[
+       2^{18}R\left(d^2\sum_i f(r_i)+d\sum_{i<j}g(r_i,r_j)\right)
+       \right]^{-1}.
+\]
+For fixed $d$ this has the largest possible order $1/R$.
+Its constant is very small because of our conservative penalties.
+For example $k=d=1$ gives a threshold of only
+$1/(2^{19}\cdot90)$. This is a scale comparison, with no
+claim of practical noise tolerance.
+
+\begin{thebibliography}{9}
+\bibitem{NV}
+A. Natarajan and T. Vidick,
+\emph{Robust self-testing of many-qubit states},
+\href{https://arxiv.org/abs/1610.03574}{arXiv:1610.03574}.
+Conference version titled \emph{A quantum linearity test for
+robustly verifying entanglement}, STOC (2017).
+\bibitem{CS}
+A. Coladangelo and J. Stark,
+\emph{Robust self-testing for linear constraint system games},
+\href{https://arxiv.org/abs/1709.09267}{arXiv:1709.09267}.
+\end{thebibliography}
+\medskip
+{\small\color{soft}\textbf{Provenance.} Kirill Romashov initiated and
+directed this research. OpenAI ChatGPT was used extensively to
+develop proofs, run calculations, check arguments and draft the
+text. Independent mathematical review is requested. Priority has
+not been established.}
+\end{document}

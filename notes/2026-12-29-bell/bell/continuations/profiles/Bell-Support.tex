@@ -1,0 +1,40 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Rank bounds for domains on the ternary cube},pdfauthor={Kirill Romashov, working draft prepared with ChatGPT}}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}Rank bounds for domains on the ternary cube}
+\fancyhead[R]{\small\color{soft}Research draft \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} Rank bounds for domains on the ternary cube\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Technical appendix for independent verification}
+\end{center}
+\begin{abstract}
+For a family of affinely spanning domains with pairwise affine costs and
+coordinatewise constant contrasts at shared words, we study functions
+that are affine separately on each domain. For three ternary coordinates
+we prove a lower bound of five on the dimension modulo global affine
+functions for three domains. The bound rises to six for four or more
+domains of size at least eight. The proof combines an integer search
+over signs with a restriction on the shared words in any minimal
+counterexample.
+\end{abstract}
+\input{Four333}
+\paragraph{Provenance.}
+Kirill Romashov initiated and directed the investigation.
+OpenAI ChatGPT was used extensively in the proofs, source code,
+computations and drafting. Independent mathematical review is requested.
+\end{document}
+

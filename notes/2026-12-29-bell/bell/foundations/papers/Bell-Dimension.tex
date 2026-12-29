@@ -1,0 +1,486 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Two-input Bell inequalities with a prescribed minimum Schmidt number for any violation},pdfauthor={Kirill Romashov, working draft prepared with ChatGPT}}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}Minimum Schmidt number for a Bell violation}
+\fancyhead[R]{\small\color{soft}Research draft \quad 27 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} Two-input Bell inequalities with a prescribed\\[3pt]
+minimum Schmidt number for any violation\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Working draft for independent verification}
+\end{center}
+
+\begin{abstract}
+For each integer $N\ge3$ we construct a rational bipartite Bell inequality with two settings per party and $N$ outputs per setting. Every strict violation requires a state of Schmidt number at least $N$, allowing arbitrary local positive operator valued measurements. It also requires every output to have positive probability at every setting. A maximally entangled vector in local dimension $N$ and real projective measurements give an explicit violation with rational probabilities. The lower bound follows from a fixed pair of sum-of-squares certificates using words of length at most three in the lifted alphabet for ternary observables, verified by integer arithmetic, and a reduction using a regular simplex. For a second choice of coefficients we determine the exact threshold for any one measurement to use at most $d$ outcomes, for $4\le d<N$. We also give explicit tests for genuinely three and four outcomes, certifying every measurement at once. The constructed inequalities are nonfacets.
+\end{abstract}
+
+\section{The inequality}
+
+The resource requirement here is set by the classical bound itself. Dimension witnesses were introduced in \cite{Brunner}. In particular the authors reported a numerical qubit-bound coincidence with the local bound for some three-output expressions in their Eq.~(4), and described the search there as heuristic. Two-input tests for high-dimensional maximally entangled states at maximal violation were developed in \cite{Sarkar}. Restrictions on output counts, including restrictions within nonsignalling theories, were studied in \cite{Kleinmann}. The question treated here is how large a Schmidt number and how many active outputs can be forced by \emph{any strict improvement} over the classical bound in a family of two-input tests.
+
+Label Alice's inputs $0,1$ and Bob's $2,3$. Take the same output set $\{0,1,\ldots,N-1\}$ at all four inputs. Set $r=N-1$ and
+\begin{equation}\label{parameters}
+ W=(w_{ij})=\begin{pmatrix}-1&3\\3&3\end{pmatrix},\qquad
+ \eta=\frac{1}{40000 (N-1) N^2},\qquad u_*=\frac{8r}{3(r-1)} .
+\end{equation}
+For $t\ge0$ define
+\[
+ d_t(a,b)=
+ \begin{cases}
+ 0& a=b,\\
+ 1&\text{exactly one of }a,b\text{ is zero},\\
+ (1+t)u_*&a,b\ne0,\ a\ne b .
+ \end{cases}
+\quad
+ L_t=\sum_{i,j}w_{ij}\sum_{a,b}d_t(a,b)\Pr(a,b\mid i,j).
+\]
+Our Bell inequality is $L_\eta\ge0$.
+
+\begin{thm}\label{main}
+The classical minimum of $L_\eta$ is zero. Its minimum Schmidt number for any strict quantum violation is exactly $N$. More precisely, the following properties hold.
+\begin{enumerate}
+\item Every violating realization has every local measurement effect of operator norm strictly greater than $1-1/N$ when compressed to the support of the corresponding reduced state.
+\item No mixture of pure states of Schmidt rank at most $N-1$ can violate, even allowing general local POVMs. Every input of either party must have all $N$ outputs of positive marginal probability.
+\item A maximally entangled vector of Schmidt rank $N$ and real projective measurements violate the inequality.
+\end{enumerate}
+\end{thm}
+
+For the classical bound, the three positive edges form a path between the endpoints of the negative edge. If at least two positive edges have unequal labels, their cost is at least six, whereas the reward at the negative edge is at most $(16/3)(1+\eta)<6$. If exactly one positive edge has unequal labels, these are precisely the two endpoint labels up to exchange. Its weight is three and the total is strictly positive. Thus only the constant words attain zero. In particular these inequalities do not define local facets. The bipartite facet question in Open Quantum Problem 26.B \cite{OQP} is separate.
+
+\section{A rational violating behavior}
+
+Let $a$ be the unit vector with all $r$ coordinates $1/\sqrt r$ on the nonzero labels, extended by zero at label $0$, and let $b$ be the coordinate vector of label $0$. Put
+\[
+ K=ab^\top-ba^\top,\qquad
+ (p_0,p_1,p_2,p_3)=(3,1,0,2),\qquad \cos\theta=1-\eta.
+\]
+Use the state $N^{-1/2}\sum_{\ell=0}^{N-1}\ket{\ell}\ket{\ell}$ and the columns of $\exp(p_z\theta K)$ as the measurement basis at input $z$. In cell $ij$, the amplitude matrix times $\sqrt N$ is $\exp((p_j-p_i)\theta K)$. This is a rotation in the plane spanned by $a,b$.
+
+For an angular difference $\alpha$, set $x=1-\cos\alpha$. The total probability of exactly one zero output, multiplied by $N$, is $2x(2-x)$. For different nonzero labels the corresponding total is $(1-1/r)x^2$. The full cell loss times $N$ is therefore
+\[
+ f(x)=4x+\tfrac23(1+4\eta)x^2 .
+\]
+Each positive edge has angular difference $\pm\theta$. The negative edge uses $3\theta$ in absolute value, with $1-\cos(3\theta)=\eta(3-2\eta)^2$. Substitution gives
+\begin{align}
+ N L_\eta
+ &=9f(\eta)-f\big(\eta(3-2\eta)^2\big)\notag\\
+ &=-\frac{16\eta^3}{3}
+       \big(12-81\eta+96\eta^2-46\eta^3+8\eta^4\big)<0.
+ \label{explicit}
+\end{align}
+The final sign already holds for $0<\eta\le1/10$. Every probability is rational since the two cross blocks give squared entries proportional to $\sin^2\alpha$, and the other blocks have rational entries before the normalization by $\sqrt N$. The companion program \texttt{witness.py} evaluates these probabilities and the loss with exact fractions.
+
+\section{The fixed operator estimate}
+
+A ternary observable is a bounded self-adjoint operator $D$ with $D^3=D$. Write $D_z$ for one at each input, with Alice's operators commuting with Bob's. Let $G_z=D_z^2$. For a self-adjoint tuple $A$ put
+\[
+ R_0(A)=2A_0+A_2-3A_3,\qquad R_1(A)=2A_1-A_2-A_3,
+ \qquad (c_0,c_1)=(1,3).
+\]
+Expansion gives
+\begin{equation}\label{energy}
+ \E(A)=\sum_{ij} w_{ij}(A_i-A_j)^2
+      =\tfrac12\sum_{k=0}^1 c_k R_k(A)^2.
+\end{equation}
+Define $H_k=R_k(G)$ and
+\[
+ \F=4\E(D)-\E(G),\qquad
+ \mathcal B=\sum_k c_k H_k(2G_0-I)H_k .
+\]
+With $|M|^2=M^*M$, define
+\begin{align}
+ \mathcal J=\sum_{k,i,j} c_k\Big(
+  &|(G_i-G_j)H_k|^2 \notag\\
+  &+|(D_i+D_j)H_k-2R_k(D)|^2\Big).
+ \label{Jsos}
+\end{align}
+Here and below $k\in\{0,1\}$, $i\in\{0,1\}$ and $j\in\{2,3\}$.
+
+\begin{lem}[Exact certificate]\label{cert}
+Both signs give positive semidefinite operators
+\begin{equation}\label{certs}
+ 200\F-\mathcal J\ \pm\ \mathcal B\succeq 0.
+\end{equation}
+\end{lem}
+\begin{proof}[Computer-assisted proof]
+The accompanying file \texttt{ternary.json} supplies two lists $V_0,V_1$ of words of length at most three, viewed as columns. A letter $(z,g)$ means $D_z^g$, $g\in\{1,2\}$. For each sign $\sigma=\pm1$ the file supplies a positive denominator $m_\sigma$ and two symmetric integer matrices $M_{\sigma,0},M_{\sigma,1}$ giving
+\[
+ m_\sigma(200\F-\mathcal J-\sigma\mathcal B)
+   =\sum_{\ell=0}^1 V_\ell^* M_{\sigma,\ell} V_\ell,
+ \qquad M_{\sigma,\ell}\succeq0.
+\]
+The two matrix orders are 29 and 28, with ranks 21 and 22 for both signs. The verifier \texttt{verify\_ternary.py} checks positivity by fraction-free symmetric elimination. Each positive pivot reduces the test to a positively scaled Schur complement. A remaining matrix with zero diagonal is required to vanish.
+
+For the polynomial identity, adjoints reverse the words. The checker moves Alice's letters before Bob's while retaining each party's order. Adjacent powers at the same input are combined using $D_z^3=D_z$. This uses no relations between distinct inputs on the same side. For each sign all 453 reduced coefficients are checked by integer arithmetic, with 84 nonzero. These identities prove \eqref{certs} in every dimension.
+\end{proof}
+
+In particular $\F\succeq0$. The coefficient four in $\E(G)\preceq4\E(D)$ is sharp. For $N=3$ assign the two nonzero labels the values $+1,-1$ and the remaining label zero. At $t=0$ the Bell operator is $\F/3$. For a coefficient $\beta\in(1,4)$ the operator $(\beta\E(D)-\E(G))/(\beta-1)$ would give the same cost on exactly one zero output, and cost $4\beta/(\beta-1)>16/3$ on different nonzero labels. The construction in \eqref{explicit} applies to arbitrarily small positive increases above $16/3$, excluding any such improvement by convexity with the bound at four.
+
+\section{Reduction to ternary observables}
+
+We may purify the original state and projectively dilate each party's measurements, working with a unit vector $\psi$ and label projections $P_z^a$. One fixed embedding per party suffices, using separate ancillary registers for the different settings. The projection onto the embedded support of the original local state, tensored with identity elsewhere, will be denoted by $\Pi$ when needed. Thus $\Pi\psi=\psi$ and $\Pi$ commutes with the opposite party's dilated measurements.
+
+Put $G_z=\sum_{a=1}^r P_z^a$. Choose real unit vectors $\xi_1,\ldots,\xi_r$ forming a regular simplex, so their distinct inner products are $-1/(r-1)$. Normalized centered coordinate vectors work. To each unit vector $x\in\mathbb R^r$ associate a Hermitian involution
+\[
+ A(x)=\sum_{\ell=1}^r x_\ell Z^{\otimes(\ell-1)}
+                 \otimes X\otimes I^{\otimes(r-\ell)},\qquad
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+The matrices in the sum anticommute in pairs, and the normalized trace of $A(x)A(y)$ equals $x\cdot y$. Append an independent maximally entangled vector $\Omega$ in local dimension $2^r$ and write $\Phi=\psi\otimes\Omega$. Define $D_z$ on Alice's side by
+\[
+ D_z=\sum_{a=1}^r P_z^a\otimes A(\xi_a)
+\]
+and use the transposed auxiliary matrices on Bob's side. Then $D_z^3=D_z$ and $D_z^2=G_z$, with the identity action on the auxiliary systems implicit.
+
+Conditionally on two nonzero labels, the auxiliary signs disagree with probability zero for equal labels and $r/[2(r-1)]$ for unequal ones. The cell cost from $\F/3$ is one on exactly one zero label and $16/3$ on opposite nonzero signs. Consequently
+\begin{equation}\label{lift}
+ \langle\F\rangle_\Phi=3L_0 .
+\end{equation}
+In particular $L_0\ge0$ in every dimension. The auxiliary systems enter only the proof of the estimate.
+
+\section{Residuals from the certificate}
+
+Write
+\[
+ h_k=H_k\psi,\quad
+ C^2=\sum_k c_k\norm{h_k}^2=2\langle\E(G)\rangle,\qquad
+ e^2=200\langle\F\rangle=600L_0.
+\]
+Define $a_k=G_0h_k$, $b_k=(I-G_0)h_k$ and
+\[
+ u_k^2=\sum_{i,j}\norm{(G_i-G_j)h_k}^2,\qquad
+ v_k=\norm{((D_0+D_2)H_k-2R_k(D))\Phi}.
+\]
+The two signs in \eqref{certs} imply
+\begin{equation}\label{residual}
+ \sum_k c_k(u_k^2+v_k^2)\le e^2,\qquad
+ \abs{\sum_k c_k(\norm{a_k}^2-\norm{b_k}^2)}\le e^2 .
+\end{equation}
+
+
+\section{The coefficient threshold at every Schmidt number}\label{scale}
+
+Keep the whole family $L_t$ from Section~1. At one fixed setting $y$, denote the norm of the compressed effect for label $a$ by $\nu_a$. Define
+\[
+ \rho=\sum_a\nu_a,\qquad \delta_a=1-\nu_a,\qquad
+ \Delta=\sum_a\delta_a=N-\rho .
+\]
+Since these effects sum to identity on the local support, $1\le\rho\le N$. Also $\rho$ is at most the support dimension, by the trace bound.
+
+\begin{thm}\label{trade}
+If $t\ge0$ and $L_t<0$, every measurement separately satisfies
+\begin{equation}\label{tradebound}
+                  \rho>\frac{N}{1+40000(N-1)t}.
+\end{equation}
+In particular any strict violation for $0<t\le1/(40000(N-1)^2)$ requires all outputs at every setting and Schmidt number at least $N$.
+\end{thm}
+\begin{proof}
+Suppose $\Delta>0$, as the result for $\Delta=0$ follows from $L_0\ge0$. Use superscripts $a$ on $x_z^a=P_z^a\psi$, $z_k^a=R_k(P^a)\psi$, and put $(Z_*^a)^2=\sum_k c_k\norm{z_k^a}^2$. We first show
+\begin{equation}\label{low2}
+ \delta_a\max_z\norm{x_z^a}^2\le\tfrac34(Z_*^a)^2 .
+\end{equation}
+For $p_z^a=\norm{x_z^a}^2$ the support projection $\Pi$ at the chosen input satisfies
+\[
+ \norm{\Pi x_y^a}^2=\langle\psi,(\Pi P_y^a\Pi)^2\psi\rangle\le\nu_a p_y^a.
+\]
+To bound the other component, omit the superscripts on $x$ and $z$ temporarily. By definition
+\begin{align*}
+ 2x_0&=-x_2+3x_3+z_0,&2x_1&=x_2+x_3+z_1,\\
+ 4x_2&=6x_1-2x_0+z_0-3z_1,&4x_3&=2x_0+2x_1-z_0-z_1.
+\end{align*}
+Projecting off $\Pi$ kills the opposite party's $x$ terms, so Cauchy--Schwarz gives
+\[
+ \delta_a p_y^a\le\norm{(I-\Pi)x_y^a}^2\le(Z_*^a)^2/4
+\]
+at every choice of input. For this label let $m=\max_z p_z^a$ and $V$ be the total variation of these four probabilities along the path $0,3,1,2$. On opposite parties $\norm{x_i^a-x_j^a}^2$ lies between $|p_i^a-p_j^a|$ and $p_i^a+p_j^a$, by commutation of their projections. Thus
+\[
+ (Z_*^a)^2/2\ge 3V-p_0^a-p_2^a\ge 2m-4p_y^a ,
+\]
+using $V\ge m-p_y^a$ and $V\ge p_0^a+p_2^a-2p_y^a$. Multiplying by $\delta_a$ proves \eqref{low2}.
+
+Put $U^2=\sum_{a=1}^r(Z_*^a)^2$. Using the simplex inner products in $R_k(D)\Phi$ and $\sum_{a=1}^r z_k^a=h_k$ gives
+\[
+ U^2=\frac{r-1}{r}\frac{C^2+2\langle\F\rangle}{4}+\frac{C^2}{r},
+ \qquad
+ \sqrt{r^2 U^2+C^2}\le r\left(\sqrt{7/8}\, C+e/20\right).
+\]
+Here $r\ge2$ and $e^2=200\langle\F\rangle$. Write $u^2=\sum c_k u_k^2,\ v^2=\sum c_k v_k^2$, so $u^2+v^2\le e^2$.
+
+For each $k$ put $d_z=\norm{(G_z-G_0)h_k}$ and $y_{k0}=a_k,\ y_{ka}=b_k$ for $a\ge1$. Orthogonality gives
+\[
+ \sum_a\norm{P_z^a y_{ka}}^2
+ =\norm{(I-G_z)a_k}^2+\norm{G_z b_k}^2=d_z^2 .
+\]
+Put $\lambda=\min\{1,\Delta\}$, so $\delta_a^2\le\lambda\delta_a$ for each label.
+Taking $m_0=1$, $m_a=r$ for $a\ge1$, Cauchy--Schwarz and \eqref{low2} give
+\[
+ \sum_a m_a\delta_a\abs{\langle y_{ka},x_z^a\rangle}
+ \le d_z\left(\sum_a m_a^2\delta_a^2 p_z^a\right)^{1/2}
+ \le \tfrac{\sqrt{3\lambda}}{2}d_z\sqrt{r^2U^2+C^2},
+ \qquad p_z^a=\norm{x_z^a}^2 .
+\]
+The three distances $d=(d_1,d_2,d_3)^\top$ satisfy
+\[
+ d^\top M d\le u_k^2,\qquad
+ M=\begin{pmatrix}2&-1&-1\\-1&2&0\\-1&0&2\end{pmatrix},
+\]
+by the reverse triangle inequality on all four edges. The absolute coefficient vectors of $R_0,R_1$ after discarding setting zero are $t_0=(0,1,3)^\top$ and $t_1=(2,1,1)^\top$. Since $M$ is positive definite with $t_0^\top M^{-1}t_0=9$ and $t_1^\top M^{-1}t_1=10$, another Cauchy--Schwarz estimate gives
+\begin{equation}\label{aggregate}
+ 2\sum_k c_k \sum_{a=0}^r m_a\delta_a
+   \abs{\langle y_{ka},z_k^a\rangle}
+ \le\sqrt{117\lambda}\,u\sqrt{r^2U^2+C^2}.
+\end{equation}
+Here $d_0=0$ and $117=3(9+3\cdot10)$.
+
+For $a\ge1$ put
+\begin{equation}\label{project}
+ T_{ka}=2r z_k^a-r(P_0^a+P_2^a)h_k-(2I-G_0-G_2)h_k .
+\end{equation}
+This vector is $-(r-1)$ times the contraction of the residual defining $v_k$ against $(A(\xi_a)\otimes I)\Omega$. Indeed the corresponding contraction of $R_k(D)\Phi$ is $(rz_k^a-h_k)/(r-1)$ by the simplex inner products, and that of $D_zH_k\Phi$ is $(rP_z^a-G_z)h_k/(r-1)$. The auxiliary vectors have a Gram matrix with largest eigenvalue $r/(r-1)$ and the vectors sum to zero. Consequently
+\[
+ \sum_{a=1}^r T_{ka}=0,\qquad
+ \sum_{a=1}^r\norm{T_{ka}}^2\le r(r-1)v_k^2 .
+\]
+Write $\Delta_+=\sum_{a=1}^r\delta_a$ and $\Gamma=r\Delta\rho$. Subtract the mean from the coefficients $\delta_a$ and use
+\[
+ \sum_{a=1}^r(\delta_a-\Delta_+/r)^2
+ \le\Delta_+(r-\Delta_+)/r\le\Delta\rho/r .
+\]
+It follows that
+\begin{equation}\label{frame}
+ \norm{\sum_{a=1}^r\delta_a T_{ka}}\le\sqrt{\Gamma}\,v_k.
+\end{equation}
+
+Take the inner products defining \eqref{project} with $b_k$, weight by $c_k\delta_a$, and sum over nonzero labels and $k$ before estimating the errors. The contributions from $P_0^a$ and $G_0$ vanish. The contribution at setting $2$ involves
+\[
+ \sum_{a=1}^r (r\delta_a-\Delta_+)P_2^a b_k,
+\]
+of norm at most $r\lambda\norm{G_2b_k}\le r\lambda u_k$ by orthogonality and $0\le \delta_a,\Delta_+/r\le\lambda$. Using \eqref{frame} yields
+\[
+ 2\Delta_+\sum_k c_k\norm{b_k}^2\le
+  2r\sum_k c_k\sum_{a=1}^r\delta_a\abs{\langle b_k,z_k^a\rangle}
+     + r\lambda u C+\sqrt{\Gamma}\,v C.
+\]
+For label zero, $z_k^0=-h_k$. Adding $2\delta_0\sum_k c_k\norm{a_k}^2$ to both sides, then using \eqref{aggregate} and the balance estimate \eqref{residual}, gives
+\[
+ \Delta C^2\le\sqrt{117\lambda}\,u\sqrt{r^2U^2+C^2}
+       + r\lambda u C+\sqrt\Gamma\,v C+\Delta e^2 .
+\]
+We have $r\sqrt{\lambda}\le\sqrt{\Gamma}$. Indeed $\Delta\rho\ge r$ for $1\le\Delta\le r$ by $\Delta+\rho=r+1$, while $\rho\ge r$ for $\Delta\le1$. Also $\Delta\le r$. Thus
+\begin{align*}
+ \Delta C^2
+ &\le\sqrt\Gamma \left[(\sqrt{819/8}+1)u+v\right]C
+     +(1+\sqrt{117}/20)r e^2\\
+ &\le11.2\sqrt\Gamma\, e C+1.55r e^2 .
+\end{align*}
+Here we used $u^2+v^2\le e^2$. If $e=0$ then $C=0$. Otherwise put $X=C\sqrt{\Delta/(r\rho)}/e$, obtaining $X^2\le11.2 X+1.55/\rho$ and hence $X\le11.5$. This yields
+\[
+ C^2/2\le39675 r \rho L_0/\Delta .
+\]
+The cost of exactly one zero output, summed with the signed weights, is $\langle\E(G)\rangle=C^2/2$. Consequently
+\[
+ L_t=(1+t)L_0-t C^2/2\ge0\qquad\text{for}\qquad
+             0\le t\le \Delta/(40000r\rho) .
+\]
+This proves \eqref{tradebound}. At $t\le1/(40000r^2)$ a violation forces $\rho>N-1$. A missing output gives a zero compressed effect by positivity and hence $\rho\le N-1$. A pure state of Schmidt rank at most $N-1$ also gives $\rho\le N-1$, by the trace bound on its support. Nonnegativity extends to mixtures and their trace-norm closure for fixed measurements.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+At $t=\eta$ inequality \eqref{tradebound} gives $\Delta<1/N$. In particular every $\nu_a>1-1/N$. The preceding dimension bound and the strategy in Section~2 complete the proof.
+\end{proof}
+\begin{cor}\label{scale_corollary}
+For $1\le d<N$, let $\tau_{d,N}$ be the infimum of $t\ge0$ for which $L_t<0$ is possible at Schmidt number at most $d$. Then
+\[
+ \frac1{40000}\,\frac{N-d}{(N-1)d}
+ \ \le\ \tau_{d,N}\ \le\
+ 3\,\frac{N-d}{(N-1)d}.
+\]
+\end{cor}
+\begin{proof}
+For a pure state of rank at most $d$, $\rho\le d$ and $\Delta\ge N-d$, proving the lower bound by Theorem~\ref{trade} and linearity. For $3\le d<N$, restrict to the zero label and $d-1$ other labels. The cost on unequal nonzero labels matches the $d$-label threshold $8(d-1)/(3(d-2))$ when
+\[
+ t=\frac{N-d}{(N-1)(d-2)}.
+\]
+Any sufficiently small increase allows the $d$-dimensional strategy of Section~2 on those labels. This proves the upper bound since $d/(d-2)\le3$. For $d=1,2$ it suffices to take the deterministic assignment with two different nonzero labels at settings $0,2$ and zeros at $1,3$. Its loss becomes negative for $t>6/u_*-1=(5r-9)/(4r)$, which satisfies the stated upper bound. This threshold is exact for $d=1$ by the classical path argument.
+\end{proof}
+For large $t$ in this corollary the benchmark zero need not remain the true classical minimum. In particular for $d=1$ the threshold is a threshold of negativity only. For $d=N-1$ the threshold scales as $N^{-2}$.
+\section{An exact threshold for the number of outcomes}\label{out}
+
+Put $u_n=8(n-1)/(3(n-2))$ for $n\ge3$. Write $\mathcal L(u)$ for the loss in Section~1 with price $u$ on unequal nonzero labels, so $L_t=\mathcal L((1+t)u_N)$.
+\begin{thm}\label{alphabet}
+Let $4\le d<N$. If \emph{any one} of the four measurements uses at most $d$ outputs of positive probability, the minimum of $\mathcal L(u)$ over such quantum strategies is zero throughout $0\le u\le u_d$. For every $u>u_d$ there is such a strategy with negative loss. Thus the exact threshold in $t$, as an infimum, is
+\[
+             \frac{N-d}{(N-1)(d-2)}.
+\]
+In particular, for $u_N<u\le u_d$ a quantum violation exists and every violation requires genuinely more than $d$ outcomes at each input.
+\end{thm}
+
+This also excludes a simulation of even one of the measurements by selecting a measurement with at most $d$ outcomes and classically postprocessing its result. Stochastic maps are mixtures of deterministic maps, and each deterministic map still has at most $d$ active outputs. Linearity also excludes convex mixtures in which the restricted measurement or its labels vary with the component.
+
+\begin{lem}[Deletion]\label{delete}
+Let $2\le u\le4$. If an ordinary (nonzero) label $a$ is absent at one input, it can be deleted at all inputs without increasing $\mathcal L(u)$.
+\end{lem}
+\begin{proof}
+Use the positive path in the order $0,3,1,2$ of the input indices. If an interior vertex has a neighbor missing $a$, replace its own output $a$ by zero. Before multiplication by the weight the old cost minus the new cost on such an event equals $1$ if the other output is zero, $-1$ if it is $a$, and $u-1$ otherwise. On the edge to the neighbor missing $a$ the difference is at least one, and on the other edge it is at least minus one. Both edges have weight three, and the marginal of $a$ is the same on both by no-signalling. This deletes $a$ at both interior vertices by at most two such steps. At each endpoint the same replacement is now allowed since the positive edge gives at least three, and the reward lost at the negative edge is at most $u-1\le3$ per occurrence.
+\end{proof}
+
+\begin{lem}[Four ordinary labels]\label{four}
+With four ordinary labels, the price $u=4$ gives a nonnegative quantum loss if the distinguished label zero is absent at any input.
+\end{lem}
+\begin{proof}[Computer-assisted proof]
+Compress to the local supports and take projective dilations, omitting the zero effect at the specified input. By reversal of the path we need only consider input $s=0$ or $s=1$. At this input the four ordinary projections sum to the identity.
+
+Identify the ordinary labels with the vectors of $\mathbb F_2^2$. The letter $(z,g)$ denotes the self-adjoint operator
+\[
+              T_z(g)=\sum_{b\in\mathbb F_2^2}(-1)^{g\cdot b}P_z^b,
+\]
+where $P_z^b$ now denotes an ordinary projection. In particular $T_s(0)=I$. The distinguished output contributes zero to every letter. The accompanying \texttt{four.json} gives two columns $V_1,V_2$ of words of length at most two, two symmetric integer matrices $M_1,M_2$, and a positive integer $m$ for each choice of $s$. For every permutation $\pi$ of the three nonzero characters let $\pi V$ permute those character indices in the words and fix the trivial character. The certificate is
+\[
+  \sum_{\pi}\sum_{\ell=1}^2
+       (\pi V_\ell)^*M_\ell(\pi V_\ell)=12m\,\widehat{\mathcal L}(4),
+     \qquad M_\ell\succeq0,
+\]
+where the hat denotes the Bell operator. For $s=0$ both matrices have order $32$ and rank $28$. For $s=1$ the orders are $18$ and the ranks $14$. The program \texttt{verify\_four.py} checks positive semidefiniteness by exact Schur complements. It expands the characters directly in the projections, eliminating one outcome per input by normalization, then checks the identity by orthogonality and commutation across parties. Both sides have $53$ nonzero coefficients for $s=0$ and $56$ for $s=1$ in this representation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{alphabet}]
+It suffices first to prove positivity at $u_d\in[2,4]$. Delete all ordinary labels absent at the restricted input by Lemma~\ref{delete}. If at most $d-1$ ordinary labels remain, pad with unused labels to $d-1$ and apply \eqref{lift} on the resulting $d$-letter alphabet, including the distinguished output.
+
+Otherwise exactly $d$ ordinary labels remain and the distinguished output is absent at the restricted input. Map the ordinary labels to four colors, by a common random map at all settings, keeping the distinguished output separate. Let $p$ be the probability that a given pair of distinct ordinary labels gets different colors. For $4\le d\le9$ use a uniformly random partition with color counts $s_i=\lfloor(d+i)/4\rfloor$ for $0\le i\le3$. Then
+\[
+ p=1-\frac{\sum_i s_i(s_i-1)}{d(d-1)},\qquad 3(d-2)p\ge2(d-1),
+\]
+as is seen by substitution. For $d\ge10$, independent uniform colors give $p=3/4$ and the same inequality. Averaging Lemma~\ref{four} now gives nonnegativity at price $4p\ge u_d$ for the reduced strategy. At price zero the loss is the nonnegative energy $\langle\E(G)\rangle$. Interpolation therefore proves nonnegativity at $u_d$, and undoing the deletions proves it for the original strategy. Interpolation again gives the full lower interval. Constant outputs attain zero.
+
+For $u>u_d$ use the rotation of Section~2 on $d$ letters at a sufficiently small positive increase above $u_d$. Its strict negative loss persists at the larger price by affinity and nonnegativity at $u_d$. The same argument on $N$ letters gives negative loss for every $u>u_N$, hence a violation for $u_N<u\le6$. The classical minimum remains zero up to price six by the path argument.
+\end{proof}
+
+\paragraph{A five-output example.}
+Take $N=5$, $u=4$, and $\cos\theta=9/10$ in the construction of Section~2. The single-cell cost multiplied by five is $4x+x^2$, hence
+\[
+ \mathcal L(4)=-\frac{3791}{312500}=-0.0121312 .
+\]
+Uniform independent outputs have loss $448/25$. Mixing this noise with the example preserves strict violation at noise fractions below $3791/5603791$. This value of the price certifies genuinely five outcomes at all four inputs. The Schmidt number bound in Theorem~\ref{main} uses a different, smaller price.
+
+
+\section{The first two output separations}\label{small}
+
+\begin{thm}\label{thmsmall}
+For $N=3$ use $u=11/2$, and for $N=4$ use $u=9/2$. In either case the quantum minimum under the restriction that at least one setting has fewer than $N$ outputs is zero. There is a strict quantum violation without the restriction.
+\end{thm}
+\begin{proof}
+The first part of the proof of Lemma~\ref{delete}, deleting an ordinary label at the two interior vertices whenever it is missing anywhere, remains valid for all $u\ge2$. Only the final deletion at the endpoints required $u\le4$.
+
+Suppose first that the restricted setting has at most $N-2$ ordinary labels. Choose a set of $m=N-2$ ordinary labels covering them. Delete the one remaining ordinary label at both interior vertices. The endpoints may still have that extra label. When $N=4$, rename it separately at each endpoint, so that the endpoints have distinct private labels. This relaxation can only reduce the loss, since only the negative edge can change, and an equality there can become an inequality. For $N=3$ keep the same extra label at the two endpoints.
+
+Otherwise all $N-1$ ordinary labels are present at the restricted setting and the distinguished label is absent there. By path reversal take that setting to be $0$ or $1$. For $N=4$ we can even allow an extra private label at each endpoint other than the restricted input. It suffices to check these cases with projective measurements, as in Lemma~\ref{four}.
+
+\begin{center}
+\begin{tabular}{cclll}
+$N$ & $m$ & Zero omitted at & Extra ordinary labels & Matrix orders\\\hline
+3 & 1 & none required & shared at $0,2$ & $23$\\
+3 & 2 & $0$ or $1$ & none & $16,16$\\
+4 & 2 & none required & private at $0,2$ & $31,28$\\
+4 & 3 & $0$ & private at $2$ & $28,28$\\
+4 & 3 & $1$ & private at $0,2$ & $32,32$
+\end{tabular}
+\end{center}
+
+Here the $m$ common ordinary labels are identified with $\mathbb Z/m\mathbb Z$. The letter $(z,g)$ for $0\le g<m$ is $\sum_{a=0}^{m-1}e^{2\pi i g a/m}P_z^a$ on these labels. A letter $(z,-1)$ is the projection for an extra label. Other outcomes contribute zero. For each of the six cases, the data in \texttt{two.json} and \texttt{three.json} specify one or two word columns $V_\ell$, integer positive semidefinite matrices $M_\ell$ and a positive denominator $h$. Write $\bar V$ for the column obtained by conjugating the scalar coefficients of each letter in the projection basis. The identities are
+\[
+  \sum_\ell\left(V_\ell^*M_\ell V_\ell+
+    \bar V_\ell^*M_\ell\bar V_\ell\right)=4mh\,\widehat{\mathcal L}(u).
+\]
+The file \texttt{verify\_small.py} verifies these identities directly in projection coordinates. All arithmetic is integral since $2\cos(2\pi j/m)$ is an integer for $m\in\{1,2,3\}$. As before, constants attain zero. For the unrestricted strategies use Section~2 with $1-\cos\theta=1/34$ at $N=3$ and $1/11$ at $N=4$. Their losses are, respectively,
+\[
+                 -616117/1158603312,\qquad -27570/1771561 .
+\]
+\end{proof}
+These coefficients suffice for separation. No sharp threshold for the two small cases is claimed.
+
+\paragraph{Bounds on observed marginals.}
+Use the two prices in Theorem~\ref{thmsmall}, or use $u=u_{N-1}$ for $N\ge5$. Suppose $\mathcal L(u)=-\lambda<0$. Replacing any one ordinary label by zero at a single input increases the loss by at most $\max\{6,u+2\}$ times its marginal probability. On positive edges the unweighted increase is at most one, and on the negative edge the increase is at most $u-1$. Thus for $N\ge5$ every ordinary marginal is at least $\lambda/6$. For $N=3,4$ the same conclusion holds with denominator $\max\{6,u+2\}$ instead. Replacing zero by a uniformly random ordinary label at one input changes the unweighted cost in conditional expectation by $1$ or $u(1-1/(N-1))-1$. These values lie in $[1,2]$. Thus the zero marginal is at least $\lambda/12$ at interior vertices and $\lambda/5$ at endpoints, by applying Theorem~\ref{alphabet} or Theorem~\ref{thmsmall} to the modified strategy.
+
+\subsection{A separate bound for large alphabets}
+
+The following argument is useful when $N$ is large relative to the Schmidt number. Write $u$ for the cost on distinct nonzero labels, keeping all other costs unchanged.
+
+\begin{thm}
+For $d\ge2$ and every finite output count, no strategy of Schmidt number at most $d$ can have negative loss at
+\[
+  \frac83<u\le \min\left\{4,\frac{8d-3}{3(d-1)}\right\}.
+\]
+\end{thm}
+\begin{proof}
+It suffices to treat a pure state of Schmidt rank at most $d$. Compress the original POVMs to the local supports. Write $E_z^a$ for Bob's effects at settings $z=2,3$ and $G_z=\sum_{a=1}^r E_z^a$. At Alice's setting 1 the cost of output $a\ne0$, minus the cost of output zero, has Bob-side operator
+\[
+ 3\left[C-u(E_2^a+E_3^a)\right],\qquad C=2I+(u-2)(G_2+G_3).
+\]
+If this is positive semidefinite, replace $a$ by zero at setting 1 without increasing the loss. The deletion argument for $u\le4$ then removes that nonzero label everywhere. For completeness, with $a$ absent at setting 1, replacing $a$ by zero at setting 3 saves at least one unit on the edge to 1 before multiplying by three, and can cost at most one unit on the other edge. Once both interior settings omit $a$, deleting it at either endpoint saves at least three units on the incident positive edge and costs at most $u-1\le3$ on the negative edge. These expected cost comparisons use only the common marginal of the setting being changed.
+
+Repeat until no such label can be removed. If at most one nonzero label remains, the loss is a multiple of the ordinary mismatch energy and is nonnegative. Otherwise write $r'$ for the remaining number of nonzero labels. The matrices
+\[
+ M_a=C^{-1/2}(E_2^a+E_3^a)C^{-1/2}
+\]
+now have norm strictly greater than $1/u$ for all $a$. Since $0\le G_2+G_3\le2I$, their sum is at most $I/(u-1)$. Taking traces gives $r'<du/(u-1)$. On the other hand, the ternary certificate with an $r'$-vertex simplex gives nonnegativity at the cost $8r'/[3(r'-1)]$. It holds also at smaller positive costs by interpolation with the group mismatch energy at cost zero. A negative loss would thus require $r'>3u/(3u-8)$. These strict inequalities contradict $u\le(8d-3)/(3(d-1))$.
+\end{proof}
+
+For qubits this gives nonnegativity through $u=4$. For $d\ge2$ and $r=N-1\ge2d$ it implies
+\[
+ \tau_{d,N}\ge\frac{N-d}{5(N-1)d}.
+\]
+For $d=2$ this follows from $(r-3)/(2r)\ge(r-1)/(10r)$ at $r\ge4$. For $d\ge3$, the asserted bound follows from $(5r-8d+3)/(8r(d-1))\ge (r+1-d)/(5rd)$, first at $r=2d$ and then by linearity in $r$.
+
+
+\section{Scope and reproducibility}
+
+The effect bound applies to each of the four measurements separately. A convex combination of strategies each missing an output at some setting cannot violate, even if the missing labels and the settings depend on the mixture component. The quantum value over Schmidt number at most $N-1$ equals the classical minimum, since constant words attain zero. We do not determine the unrestricted optimum. The example \eqref{explicit} has a violation of order $N^{-10}$ in the displayed normalization, too small to infer an experimentally useful noise tolerance from this construction.
+
+To verify the fixed certificates, place \texttt{ternary.json} beside \texttt{verify\_ternary.py} and run \texttt{python3 verify\_ternary.py}. Neither a semidefinite solver nor external Python packages are needed. To check a specific output size, run for example \texttt{python3 witness.py 3 4 10 100}. The second pair can be checked by running \texttt{python3 verify\_four.py} beside \texttt{four.json}. For the small cases run \texttt{python3 verify\_small.py} in the same folder as \texttt{two.json}, \texttt{three.json} and \texttt{verify\_four.py}. The certificates were found with the aid of numerical optimization. Their verification and the formulas above require no floating-point arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{Brunner}
+N.~Brunner, S.~Pironio, A.~Ac\'in, N.~Gisin, A.~A.~M\'ethot and V.~Scarani,
+Testing the dimension of Hilbert spaces, \emph{Phys.\ Rev.\ Lett.} \textbf{100}, 210503 (2008).
+\href{https://arxiv.org/abs/0802.0760}{arXiv:0802.0760}.
+\bibitem{Sarkar}
+S.~Sarkar, D.~Saha, J.~Kaniewski and R.~Augusiak,
+Self-testing quantum systems of arbitrary local dimension with minimal number of measurements.
+\href{https://arxiv.org/abs/1909.12722}{arXiv:1909.12722}.
+\bibitem{Kleinmann}
+M.~Kleinmann and A.~Cabello,
+Quantum correlations are stronger than all nonsignaling correlations produced by $n$-outcome measurements,
+\emph{Phys.\ Rev.\ Lett.} \textbf{117}, 150401 (2016).
+\href{https://arxiv.org/abs/1505.04179}{arXiv:1505.04179}.
+\bibitem{OQP}
+Open Quantum Problems, IQOQI Vienna,
+\href{https://oqp.iqoqi.oeaw.ac.at/bell-inequalities-holding-for-all-quantum-states}{Problem 26, Bell inequalities holding for all quantum states}.
+\end{thebibliography}
+\medskip
+{\small\color{soft}\textbf{Research note.} This working draft and its computer-assisted proofs were developed with ChatGPT. The results are presented for independent mathematical verification. No assertion of publication priority is made.}
+\end{document}
+
+

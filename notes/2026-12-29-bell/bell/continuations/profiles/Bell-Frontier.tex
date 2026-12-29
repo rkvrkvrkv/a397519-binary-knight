@@ -1,0 +1,237 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A stronger tight-word criterion for binary-side Bell facets},pdfauthor={Kirill Romashov, working draft prepared with ChatGPT}}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}A stronger tight-word criterion for Bell facets}
+\fancyhead[R]{\small\color{soft}Research draft \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} A stronger tight-word criterion for Bell facets\\[4pt]
+with binary outcomes on one side\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Technical supplement for independent verification}
+\end{center}
+\begin{abstract}
+For an arbitrary finite number of binary settings opposite three
+measurements with arbitrary finite alphabets, we extend a sufficient
+criterion for a strict violation on a maximally entangled qubit pair.
+The parameter is the number of distinct tight words on the
+three-measurement side minus the dimension of its product of
+response simplices. The previous bound of twenty increases to twenty-two.
+The proof uses necessary inequalities from Bell-Widths and a separate
+integer certificate.
+\end{abstract}
+
+\section{An extension of the binary-side width bound}
+
+We use the notation and lemmas of \emph{Three settings opposite a party
+with binary outcomes} (Bell-Widths). The profile of Alice is binary,
+with an arbitrary finite number of settings. Bob has three settings of
+arbitrary finite sizes $b_1,b_2,b_3$. Write $q$ for the number of Bob
+words in tight pairs and $m=\sum_j(b_j-1)$.
+
+\paragraph{Result.}
+Every facet other than positivity of a single joint event admits
+a strict violation with a maximally entangled real two-qubit state
+and projective measurements, allowing zero projectors, if
+\[
+                             q-m\le 22 .
+\]
+The conclusion concerns existence, without a claim about the best
+violation or its dimension.
+
+This proof extends the width tests by enumerating the exceptional
+labels at a single column at a time. We give the details to specify
+the finite reduction precisely.
+
+\paragraph{Reduction.}
+Suppose there is no such violation. Delete interchangeable answers
+and trivial settings on both sides. The value $q-m$ cannot increase
+when deleting a duplicate Bob label. Indeed a word of $T$ with that
+label exists by event extension, and changing it to its equivalent
+label preserves tightness. Hence $q$ drops by at least one, while $m$
+drops by one. Deleting a duplicate on Alice's side does not change
+$T$. A reduction to fewer than three Bob settings is excluded by the
+tie lemma. The case $q-m\le20$ is the general criterion of Bell-Widths.
+For $m\le6$ the only further case is the full ternary cube, also
+settled there. In fact $q\le b_1b_2b_3$ and the maximum product at
+fixed sum of the three sizes occurs when the sizes differ by at most
+one. We may assume $m\ge7$ and write $N=q-m$, with
+$21\le N\le 22$.
+
+Use the charge $t_i$ of a row from Bell-Widths. At a tie it is
+three plus the number of interior columns, meaning columns where
+the two-answer contrast takes both strict signs after translation
+to zero at its tied level. Untied rows have charge seven. The share
+argument there excludes $\sum_i t_i\le19$ independently of $N$.
+Write $k$ for the number of remaining Alice settings. We have
+\[
+             5\le k\le\lfloor N/3\rfloor,\qquad
+             20\le\sum_i t_i\le N .
+\]
+
+For a row with ties the ordinary labels in each column are the
+projection of its tie set. Count the remaining exceptional labels by
+$\ell_{ij}$. At an untied row take any single label of each column as
+ordinary. Let $u$ count untied rows. Then
+\[
+       \sum_{ij}\ell_{ij}+u\le\sum_i g_i\le N,\qquad
+       \sum_i\ell_{ij}\ge 2b_j-1 .
+\]
+The first inequality follows from the tie rank bound for binary rows,
+using $g_i=m+1$ for an untied row. The second is the incidence bound
+of Bell-Widths. In detail, any pair of distinct labels at a column
+has nonconstant contrast in at least three Alice rows by the tie
+lemma with the parties exchanged. The union of their exceptional
+row sets must therefore have at least three members. If all labels
+occur at least twice as exceptions the bound follows. If one occurs
+once, all others occur at least twice. If one never occurs, all the
+others occur at least three times. Consequently
+\[
+                     2m+3\le N,\qquad b_1b_2b_3\ge m+N .
+\]
+This gives a finite list of ordered alphabet sizes.
+
+\paragraph{Enumerating row data.}
+For each charge record exactly the type data of the width-test catalog.
+At charge three name the singleton column of the split between extrema.
+At charge four name the interior column and either the strengthened
+extreme column or the absence of a diagonal. At charge five name
+the only extreme column. Charges six and seven need no additional
+label. Order the row list and retain its least representative under
+simultaneous permutations of the columns. Alphabet sizes will be
+tried in every order.
+
+For the ordered sizes generate the count matrix $(\ell_{ij})$. Each
+entry is between one and $b_j-1$, with minimum two at an interior
+column. Untied rows use exactly $b_j-1$. The algorithm starts at all
+minima and distributes any number of extra units up to the bound
+$N-u$. Entries in identical row types are ordered by the triples of
+counts. Use the two incidence and dimension inequalities above and
+the following two further conditions from Bell-Widths.
+\begin{enumerate}
+\item At charge four with absent diagonal every ordinary label in
+the interior column $h$ yields a missing word. Thus require
+$b_h-\ell_{ih}\le b_1b_2b_3-m-N$.
+\item At charges three and four use the column-pair bounds only on
+rows with all three counts minimal. A charge-three row contributes
+to the two pairs containing the singleton column. A charge-four
+row with absent diagonal contributes to all three pairs, and one
+with a strengthened column contributes to the two pairs containing
+the other extreme column. The contributions to a pair $j,h$ number
+at most $(b_j-1)(b_h-1)$.
+\end{enumerate}
+Neither condition requires equality of $g_i$ and the charge at
+other rows.
+
+\paragraph{Support of a single column.}
+First seek an integer certificate using the unrestricted tests of
+Bell-Widths. Such a certificate depends only on the ordered row types.
+If one is unavailable, select any one column $j$ of size $b_j\ge3$
+and enumerate incidence patterns for that column. Represent every
+label by the bit mask of rows where it is exceptional. Begin with
+$b_j$ zero masks. At row $i$ choose any $\ell_{ij}$ distinct positions
+and set that row's bit in those positions. Sort the masks after each
+step and discard duplicates of the sorted list. Since later steps
+allow all choices of positions, this gives every incidence pattern
+up to relabeling. Require the union of each pair of label masks to
+have at least three bits. One may also reorder equal row types to
+normalize this list. The ensuing tests use only this column's
+incidence and the row types, so this reordering need not preserve
+the counts in other columns.
+
+If a row has one exceptional label, each ordinary label can be
+paired with it for a positive full-width comparison, or for a tie
+comparison at an extreme. If the row is interior in this column
+and has exactly two exceptional labels, their pair attains the full
+width. In each indicated test, the signed difference at any other
+row outside the union of the two label masks vanishes. Use the
+ordinary negative cell-width bound at all remaining cells except
+the selected row. This is the support restriction of Bell-Widths,
+including the same full-width restriction when the row has three
+interior columns. Unrestricted inequalities remain valid whenever
+no such restriction is used.
+
+For a fixed row list, alphabet sizes and count matrix it suffices
+that one column certifies every possible incidence pattern there.
+The verifier tries columns until it finds one with that property.
+In particular no assumption that the three incidence patterns
+can be simultaneously put in canonical form is needed.
+
+\paragraph{Exact inequalities.}
+Each test has linear lower bounds on the signed differences in
+the positive width variables of the catalog. Give the selected
+row potential $10^8$, all other rows zero, and take three integer
+column potentials from the certificate. A nonnegative combination
+of the resulting necessary inequalities is impossible if the
+coefficient of every width variable is strictly positive. Each
+such comparison is checked with integers. The numerical method
+for finding the coefficients does not enter the proof.
+
+
+\paragraph{Counts and verification.}
+Here a row list is counted if at least one alphabet and exception-count
+assignment passes the elementary filters. We count each such assignment,
+including the ordered alphabet sizes, in the second numerical column.
+The next two columns count row lists and assignments requiring the
+support step. The last column counts assignments excluded because a
+tested column admits no incidence pattern satisfying the three-row
+condition.
+\[
+\begin{array}{c|r r|r r|r}
+ N &\text{lists}&\text{assignments}&\text{lists with support}&
+       \text{assignments with support}&\text{empty}\\\hline
+21 &1\,582&33\,452&40&203&1\\
+22 &2\,855&355\,096&432&4\,292&23
+\end{array}
+\]
+Every remaining assignment is excluded by positive combinations
+of the necessary inequalities. Across both bounds the checker uses
+$24\,444$ distinct certificates and $517\,082$ weighted tests, counting
+each certificate once even if used by several assignments. Thus no
+counterexample exists under the stated hypothesis. \hfill$\square$
+
+For a complete replay, place \texttt{frontier.py},
+\texttt{check\_frontier.py}, \texttt{frontier22.json.gz} and the
+\texttt{catalog.py} of Bell-Widths together and run
+\begin{verbatim}
+python3 -B check_frontier.py 22 --all
+\end{verbatim}
+Python 3.10 or later with the standard library suffices. Omitting
+\texttt{--all} skips the assignment count for lists already settled
+by unrestricted tests. It verifies the same distinct certificates.
+The optional \texttt{fastfront.py} employs \texttt{find\_widths.py}
+from Bell-Widths to search for the certificates. Neither file nor a
+linear programming package is needed for verification.
+
+\paragraph{Scope.}
+The argument does not settle every three-measurement profile.
+For example, $q-m$ can reach $25$ for sizes $(2,4,4)$.
+The finite reduction applies to the binary side without any prior
+bound on its number of measurements.
+
+\paragraph{Reference.}
+K. Romashov, \emph{Three settings opposite a party with binary
+outcomes. Width tests for bipartite Bell facets}, companion research
+draft, file \texttt{Bell-Widths.pdf}, including its elementary lemmas
+and the general theorem at twenty.
+
+\medskip
+{\small\color{soft}\textbf{Provenance.}
+Kirill Romashov initiated and directed this research.
+OpenAI ChatGPT was used extensively in the proofs, source code,
+computations and drafting. Independent mathematical review is requested.
+No claim of priority is made.}
+\end{document}
+

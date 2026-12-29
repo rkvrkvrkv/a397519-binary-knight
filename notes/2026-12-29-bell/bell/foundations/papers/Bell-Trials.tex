@@ -1,0 +1,294 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Optimal trial complexity for certifying the sign of a Bell score},pdfauthor={Kirill Romashov, working draft prepared with ChatGPT}}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}Testing the sign of a Bell score}
+\fancyhead[R]{\small\color{soft}Research draft \quad 27 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} Optimal trial complexity for certifying the sign\\[4pt]of an asymmetric Bell score\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Working draft for independent verification}
+\end{center}
+\begin{abstract}
+For the $I_{NN22}(\eta)$ test of V\'ertesi, Pironio and Brunner put $\delta=N-1/\eta$. We ask how many binary trials are needed to certify a positive score, choosing the quantum alternative, the settings distribution and the statistical test. At fixed type I and II error bounds $\alpha,\beta$, with $0<\alpha<1-\beta<1$, the optimal fixed horizon as $N\to\infty$ is
+\[
+  (2+o(1))\frac{N^5}{\delta^2}\log\frac{1-\beta}{\alpha},
+  \qquad 0<\delta\le 2/3.
+\]
+The lower bound allows adaptive settings. The upper bound controls the entire conditional nonpositive-score null even with memory. We give finite qutrit protocols and exact power certificates. A separate dimension theorem converts a positive score in this interval into a Schmidt number witness. A test specialized solely to a dimension bound could have different complexity.
+\end{abstract}
+
+\section{The statistical problem}
+One trial uses settings $x,y\in\{1,\ldots,N\}$ and two binary outputs, with positive events $A_x,B_y$. The score in the convention of \cite{VPB} is
+\begin{equation}\label{functional}
+ I=-(N-\delta)\Pr(A_1)+\sum_y\Pr(A_1,B_y)
+   -\sum_{y=2}^N\Pr(\overline A_y,B_y)
+   -\sum_{y<x}\Pr(A_x,B_y).
+\end{equation}
+The local upper bound is zero. Indeed if $A_1$ is true on a deterministic word, each true $B_y$ after the first incurs at least one penalty. If $A_1$ is false all terms are nonpositive. We work with $N\ge3$ and $0<\delta\le2/3$ unless specified otherwise. Throughout we use the parameter $\eta$ as a \emph{coefficient} in the score calculated from all recorded trials. No additional detector thinning is imposed. A no-click must be assigned a predeclared binary value and retained.
+
+Given the past, the devices have a nonsignalling behavior independent of the current private draw of the settings pair. Each party receives only its own setting and there is no communication during the trial. The joint setting law may correlate the two questions. Under the null each conditional behavior is quantum and has $I\le0$. The proposed test remains valid under the broader nonsignalling null with that same score restriction. A companion result \cite{gap} states that every behavior of Schmidt number below $N$ lies in this null. No dimension assumption is needed to verify the statistical bounds.
+
+Let $T_*(N,\delta,\alpha,\beta)$ be the smallest deterministic horizon allowing a randomized decision of size at most $\alpha$ against the entire quantum null and power at least $1-\beta$ on \emph{some} fixed independently repeated quantum behavior. Input laws may be chosen by the tester using past observations. This is a best-case design problem. There can be no uniform finite power guarantee over arbitrarily small positive scores.
+
+\section{A lower bound by a local admixture}
+
+Write $H=N(N-1)/2$. The deterministic behavior $R$ taking $A_1$ negative and all other answers positive scores $-H$. If an alternative $P$ has score $I>0$, then
+\[
+ Q=\frac{H}{H+I}P+\frac{I}{H+I}R
+\]
+is quantum with score zero. Under independent repetitions of $Q$, with probability $(1+I/H)^{-T}$ all $T$ mixture choices select $P$. On that branch the entire transcript, including adaptive settings and private randomization, has the alternative law. Thus
+\begin{equation}\label{lower}
+ T\ge\frac{\log((1-\beta)/\alpha)}{\log(1+I/H)}
+ \ge\frac{H}{V_{\infty,N}}\log\frac{1-\beta}{\alpha}
+\end{equation}
+where $V_{\infty,N}$ is the unrestricted quantum supremum of \eqref{functional}. The comparison $Q$ may itself need high Schmidt number. This is exactly why \eqref{lower} concerns the sign null.
+
+\section{A strategy and a test}
+Take unit vectors $u_1,\ldots,u_N$ forming a regular simplex in a real $(N-1)$-dimensional space perpendicular to a unit vector $a$. Thus $u_i^*u_j=-1/(N-1)$ for $i\ne j$. Write $e_2,\ldots,e_N$ for an orthonormal basis of $a^\perp$. Use the following state and positive measurement directions, normalized before projecting:
+\begin{align*}
+ \psi &=\sqrt p\,\ket{aa}+\sqrt{\frac{1-p}{N-1}}\sum_{j=2}^N\ket{e_je_j},\\
+ A_1&: a,\qquad A_x: a+\sqrt{N-1}\,u_x\quad(x>1),\\
+ B_y&: a+(N-1)\sqrt{p/(1-p)}\,u_y .
+\end{align*}
+Bob's positive outcome prepares a vector on Alice's side proportional to $a+\sqrt{N-1}\,u_y$. These vectors are orthogonal. All penalties vanish, $\Pr(A_1)=p$ and $\Pr(A_1,B_y)=pq$ with
+\[
+ q=\frac{1-p}{1+N(N-2)p}.
+\]
+In particular
+\begin{equation}\label{simplex}
+ p=\frac{\delta}{2N(N-1)^2}
+ \quad\Longrightarrow\quad
+ 1-q\le\frac{\delta}{2N},\qquad I=p(\delta-N(1-q))\ge p\delta/2.
+\end{equation}
+
+There are $M=H+N-1$ penalty cells. Allocate total probability $r$ uniformly to row one and the remaining $1-r$ uniformly to these cells. For any behavior the following trial random variable satisfies $\mathbb E W=I$.
+\[
+\begin{array}{ll}
+ \text{Event} & W\\ \hline
+ x=1,\ A_1,B_y & \delta/r\\
+ x=1,\ A_1,\overline B_y & -(N-\delta)/r\\
+ x=y>1,\ \overline A_x,B_y\quad\text{or}\quad x>y,\ A_x,B_y & -M/(1-r)\\
+ \text{otherwise} & 0
+\end{array}
+\]
+This follows by conditioning on each setting pair. Put $Z=1+\lambda W$ with $\lambda>0$ chosen in advance so $Z\ge0$. Under the null its conditional mean is at most one. Hence the product $E_t=\prod_{j=1}^t Z_j$ has expectation at most one even when stopped at any bounded stopping time. This follows by conditioning successively, freezing the product after stopping. Rejecting when it reaches $1/\alpha$ therefore controls size at all times by taking the first crossing up to each finite horizon. This is the test-factor principle used in Bell analysis \cite{PBR}.
+
+\section{Optimal leading constant}
+
+\begin{thm}\label{trialth}
+For fixed $0<\alpha<1-\beta<1$ and any sequence $0<\delta\le2/3$ as $N\to\infty$,
+\[
+ T_*=(1+o(1))\frac{2N^5}{\delta^2}\log\frac{1-\beta}{\alpha}.
+\]
+\end{thm}
+\begin{proof}
+Theorem~\ref{quadratic} below gives $V_{\infty,N}=(1+O(1/N))\delta^2/(4N(N-1)^2)$ uniformly in this interval. In view of \eqref{lower} it remains to attain the constant.
+
+Use \eqref{simplex}, $r=N^{-1/2}$ and $\lambda=(1-r)/M$. For large $N$ the factor is nonnegative on every event. The penalty factor is zero, but under the chosen alternative this event has probability zero. On the alternative support $|\lambda W|=O(N^{-1/2})$. Also
+\[
+ \mathbb E W^2=\frac{p}{r}\left(q\delta^2+(1-q)(N-\delta)^2\right)
+ \le\frac{p\delta}{r}(\delta+N/2),\qquad
+ \frac{\lambda\mathbb E W^2}{I}=O(N^{-1/2}).
+\]
+Thus $\mathbb E\log Z=\lambda I(1+O(N^{-1/2}))$ and
+$\operatorname{Var}(\log Z)=O(N^{-1/2}\lambda I)$ by Taylor's formula.
+Let $L=\log((1-\beta)/\alpha)$ and fix $h>0$ small enough that
+$c=1-\beta+h<1$ and $\log(c/\alpha)<L+2h/(1-\beta)$.
+Use
+\[
+ T=\left\lceil\frac{L+2h/(1-\beta)}{\lambda I}\right\rceil .
+\]
+Under the alternative $\log E_T$ converges in probability to $L+2h/(1-\beta)$ by independence and the variance estimate. Reject if $E_T\ge c/\alpha$ and an independent coin of success probability $c$ succeeds. Size is at most $\alpha$ by Markov's inequality and power tends to $c>1-\beta$. The coin accounts for the factor $1-\beta$ in the optimal constant. Finally $1/(\lambda I)=(1+o(1))2N^5/\delta^2$ by \eqref{simplex} and Theorem~\ref{quadratic}. Let $h$ decrease to zero after the large-$N$ limit.
+\end{proof}
+
+\section{Finite designs}
+The following protocols dispense with the independent coin. Reject when the product reaches $1/\alpha$. Under a specified independent alternative for which $Z>0$ almost surely, Markov's inequality gives
+\begin{equation}\label{power}
+ \Pr(\text{no rejection by }T)\le\Pr(E_T<1/\alpha)
+ \le\alpha^{-1/2}\left(\mathbb E Z^{-1/2}\right)^T.
+\end{equation}
+For an explicit general design use \eqref{simplex}, $r=1/2$ and $\lambda=1/(8M)$. Since $\lambda W\ge-1/2$, the scalar inequality $(1+x)^{-1/2}\le1-x/2+x^2$ on $x\ge-1/2$ applies. Indeed, squaring and clearing the denominator leaves $x^2(4x^3+5x+5)/4\ge0$. The second moment bound in the previous proof gives
+$\lambda\mathbb E W^2/I\le(4\delta+2N)/(8M)\le1/4$. Thus $\mathbb E Z^{-1/2}\le 1-I/(32M)$, and it suffices to take
+\[
+ T\ge\frac{32M}{I}\log\frac{1}{\beta\sqrt{\alpha}} .
+\]
+
+\subsection{Two qutrit implementations}
+For $N=3$ take $\delta=2/3$, so the coefficient of $\Pr(A_1)$ is $-7/3$. Let $r=1/2$. Sample each pair in the first row with probability $1/6$ and each of the five penalty cells with probability $1/10$. The three nonzero values of $W$ are $4/3,-14/3,-10$ in the order of the event table.
+
+Use the same simplex directions on Alice's side as above. Write the state and Bob's positive directions as
+\[
+ \psi=\frac{s\ket{aa}+\ket{e_2e_2}+\ket{e_3e_3}}{\sqrt{s^2+2}},
+ \qquad b_y=\frac{a+\sqrt2\,u\,u_y}{\sqrt{1+2u^2}} .
+\]
+Here $u$ is a scalar. Take $s=u=1/\sqrt{22}$ for source A, and $s=3/10,\ u=1/4$ for B. To realize the three $u_y$ use the unit circle at angles $0,2\pi/3,4\pi/3$. With $K=(s^2+2)(1+2u^2)$ the first-row joint probabilities are $s^2/K$ and each remaining joint probability equals $(s+2u)^2/(3K)$ on the diagonal or $(s-u)^2/(3K)$ off it. Bob's marginal is $(s^2+2u^2)/K$.
+
+The table shows the unconditional probabilities of the three scored events. White denotes the completely mixed two-qutrit state with the same projectors.
+\[
+ \begin{array}{c|ccc|c}
+ &4/3&-14/3&-10&I\\ \hline
+ \mathrm A&11/1080&1/1080&0&1/108\\
+ \mathrm B&4/209&1/418&7/28215&67/5643\\
+ \text{White}&1/18&1/9&7/90&-11/9
+ \end{array}
+\]
+In particular B improves on the simple $7/702$ example in \cite{gap}. It need not maximize the score. Positive score persists for white fraction $\nu<I/(I+11/9)$.
+
+\paragraph{Exact finite power guarantees.}
+For each row choose the indicated plan \emph{before} collecting data. Set $\alpha=10^{-6}$ and $\beta=0.01$. The number of trials shown suffices for power at least $0.99$ against the indicated independently repeated source with white fraction $\nu$. No experimental data were used.
+\[
+\begin{array}{c|c|c|c|r|c}
+ \text{Plan}&\text{Source}&\nu&\lambda&T&T(1-\mathbb E Z^{-1/2})\ \text{at least}\\ \hline
+ \mathrm{A0}&\mathrm A&0&49/500&42\,000&11.574\\
+ \mathrm{A1}&\mathrm A&0.001&3/50&75\,000&11.703\\
+ \mathrm{B0}&\mathrm B&0&1/20&70\,000&11.554\\
+ \mathrm{B2}&\mathrm B&0.002&7/200&125\,000&11.609\\
+ \mathrm{B5}&\mathrm B&0.005&1/50&390\,000&11.745\\
+ \mathrm{B8}&\mathrm B&0.008&7/1000&3\,500\,000&11.671
+\end{array}
+\]
+To reproduce the last column, mix the event probabilities linearly with white, and multiply each by $1-(1+\lambda W)^{-1/2}$ before summing and multiplying by $T$. For a rational factor $z>0$, round $1/\sqrt z$ upwards using $(1+\lfloor\sqrt{\lfloor 10^{28}/z\rfloor}\rfloor)/10^{14}$. The resulting rational lower bounds exceed $11.52$. Since $\exp(11.52)>10^5$ by the first 41 terms of its series, \eqref{power} proves the assertion. The supplied \texttt{check\_trials.py} checks every bound and can evaluate the product from the three counts. For example, with counts $k_+,k_-,k_b$ it computes
+\[
+ (1+4\lambda/3)^{k_+}(1-14\lambda/3)^{k_-}(1-10\lambda)^{k_b}.
+\]
+Choosing the best plan after seeing the counts would invalidate this calibration. The power guarantee is model-specific. Drift, source losses and other errors need their own power analysis. The validity under the null requires the stated conditional assumptions and retention of every trial.
+
+\appendix
+\section{The unrestricted quantum value near the threshold}\label{unrestricted}
+
+We include the argument from the longer companion manuscript \cite{long} to make the statistical theorem self-contained. Write $V_{\infty,N}(\eta)$ for the supremum of \eqref{functional} over unrestricted quantum strategies. This section also allows commuting measurements between the two parties.
+
+\begin{thm}\label{quadratic}
+Set $\delta=N-1/\eta$ and assume $0<\delta\le (N-1)/24$. Then
+\begin{equation}\label{uniform}
+ \frac{\delta^2}{4N(N-1)^2}
+ \ \le\ V_{\infty,N}(\eta)\ \le\
+ \frac{\delta^2}{4N(N-1)^2}
+ \left[\left(1-\frac{3\delta}{2N}\right)^2-\frac{18\delta}{N-1}\right]^{-1}.
+\end{equation}
+In particular the simplex strategy is optimal to leading order, with a relative error $O(\delta/(N-1))$ uniform in $N$.
+\end{thm}
+\begin{proof}
+For the lower bound use the strategy of \eqref{simplex}. The value there equals
+\[
+ \delta p-\frac{N(N-1)^2 p^2}{1+N(N-2)p}.
+\]
+Take $p=\delta/(2N(N-1)^2)$.
+
+For the upper bound we use a vector state $\psi$ and projections for every binary measurement. This suffices also in the commuting model. One may use the vector representation of the state and projective dilations on separate local ancillas for the two parties. Explicitly, an effect $L$ dilates to the projection with block rows
+$(L,\sqrt{L(I-L)})$ and $(\sqrt{L(I-L)},I-L)$, using the first summand as the original space. Functional calculus preserves cross-party commutation. The same ancilla may be used for all settings on a given party.
+
+Put $P_1=\mathbf I$, $P_y=A_y$ for $y>1$, $M_y=\mathbf I-P_y+\sum_{x>y}P_x$, and $P=A_1$, $v_y=B_y\psi$, $p=\norm{P\psi}^2$. Define two nonnegative losses
+\[
+ D=\sum_y\norm{P(I-B_y)\psi}^2,\qquad
+ E=\sum_y\langle v_y,M_yv_y\rangle.
+\]
+In operator expressions $I$ also denotes the identity. Then \eqref{functional} reads $I_{NN22}(\eta)=\delta p-D-E$.
+
+\smallskip\noindent\textbf{Sequential discrimination.}
+On Alice's space define
+\[
+ K_y=P_y(I-P_{y+1})\cdots(I-P_N),\qquad F_y=K_y^*K_y.
+\]
+These are the effects of testing $P_N,P_{N-1},\ldots,P_1$ until the first acceptance. Since $P_1=I$, telescoping gives $\sum_y F_y=I$. We will use the projective union bound of Gao~\cite{Gao},
+\begin{equation}\label{gao}
+ \sum_y\langle v_y,(I-F_y)v_y\rangle\le4E.
+\end{equation}
+
+For completeness, write $K_y=L_m\cdots L_1$ with projections $L_j$ in testing order. Put $h_0=v_y$, $h_j=L_jh_{j-1}$, $d_j=h_{j-1}-h_j$. Then
+\[
+ \ell=\norm{h_0}^2-\norm{h_m}^2=\sum_j\norm{d_j}^2
+ \le 2\operatorname{Re}\sum_j\langle(I-L_j)h_0,d_j\rangle
+ \le 2\sqrt{\ell\langle v_y,M_yv_y\rangle}.
+\]
+The first inequality uses $d_j=(I-L_j)d_j$, and the second uses $\sum_j(I-L_j)=M_y$. Summing the resulting bounds proves \eqref{gao}.
+
+\smallskip\noindent\textbf{A bounded test on each branch.}
+Define
+\[
+ C_y=\frac{\sqrt N}{2}(3P-NP F_yP)_+,\qquad T_y=C_yP F_y .
+\]
+Then
+\begin{equation}\label{tangent}
+ 0\le C_y\le\tfrac32\sqrt N P,\qquad
+ \sum_y C_y\ge N\sqrt N P,\qquad
+ \sum_y T_y^*T_y\le I .
+\end{equation}
+The second estimate follows by dropping the positive parts. For the third, on the range of $P$ use the scalar bound
+$\sqrt N(3-Nx)_+/2\le x^{-1/2}$ for $x>0$. This is the positive part of the tangent line to the convex function $x^{-1/2}$ at $1/N$. It gives $C_yP F_yP C_y\le P$, including at eigenvalue zero. Thus $C_yP F_y^{1/2}$ is a contraction and $T_y^*T_y\le F_y$.
+
+\smallskip\noindent\textbf{Centering over Bob's settings.}
+Put $J_{iy}=\boldsymbol{1}_{i=y}-1/N$, the entries of the orthogonal projection onto the zero-sum subspace. By \eqref{tangent} and Cauchy--Schwarz,
+\begin{align}
+ \sqrt D
+ &\ge\left|\sum_{i,y}J_{iy}\langle P(I-B_y)\psi,T_i\psi\rangle\right| \notag\\
+ &=\left|\sum_{i,y}J_{iy}\langle Pv_y,T_iv_y\rangle\right| . \label{centered}
+\end{align}
+Indeed $\sum_y\|\sum_i J_{iy}T_i\psi\|^2\le\sum_i\|T_i\psi\|^2\le1$. In the second line the constant term vanishes by centering, and $B_y$ commutes with Alice's operators and is a projection.
+
+Replace $F_i v_y$ inside $T_i v_y$ by $\boldsymbol{1}_{i=y}v_y$. The resulting expression inside the absolute value is
+\begin{align*}
+ \left(1-\tfrac1N\right)\sum_y\langle Pv_y,C_yPv_y\rangle
+ &\ge\left(1-\tfrac1N\right)
+     \left(N\sqrt N p-\tfrac32\sqrt N D\right)\\
+ &=\sqrt N(N-1)\left(p-\frac{3D}{2N}\right)
+\end{align*}
+by \eqref{tangent} and cross-party commutation. For the replacement error, use
+\[
+ \sum_i\norm{(F_i-\boldsymbol{1}_{i=y} I)v_y}^2
+ \le 2\langle v_y,(I-F_y)v_y\rangle ,
+\]
+which follows from $F_i^2\le F_i$ and $\sum_iF_i=I$. Also $\norm{Pv_y}^2\le p$ and $\sum_i J_{iy}^2=1-1/N$. Hence by Cauchy--Schwarz over $(i,y)$, \eqref{gao} bounds the error by
+\[
+ \tfrac32\sqrt N\,\sqrt{(N-1)p}\sqrt{8E}
+ =3\sqrt{2N(N-1)pE}.
+\]
+Thus \eqref{centered} yields the dimension-independent inequality
+\begin{equation}\label{transition}
+ \sqrt{N}(N-1)\left(p-\frac{3D}{2N}\right)
+ \le\sqrt D+3\sqrt{2N(N-1)pE}.
+\end{equation}
+
+\smallskip\noindent\textbf{Optimizing the score.}
+For a positive score, $D+E<\delta p$. By \eqref{transition},
+\begin{align*}
+ N(N-1)^2\left(1-\frac{3\delta}{2N}\right)^2p^2
+ &\le (D+E)\big(1+18N(N-1)p\big)\\
+ &\le D+E+18N(N-1)\delta p^2.
+\end{align*}
+Substituting this lower bound on $D+E$ into the score gives a concave quadratic in $p$. Its coefficient of $-p^2$ is $N(N-1)^2$ times the bracket of \eqref{uniform}, strictly positive throughout the indicated range. Maximization proves the upper bound.
+\end{proof}
+
+
+\begin{thebibliography}{9}
+\bibitem{VPB} T. V\'ertesi, S. Pironio and N. Brunner, \emph{Closing the Detection Loophole in Bell Experiments Using Qudits}, Phys. Rev. Lett. \textbf{104}, 060401 (2010), \href{https://arxiv.org/abs/0909.3171}{arXiv:0909.3171}.
+\bibitem{gap} K. Romashov, \emph{The exact dimension threshold for asymmetric Bell detection tests}, companion draft, \texttt{Bell-Threshold.pdf} (2026).
+\bibitem{PBR} Y. Zhang, S. Glancy and E. Knill, \emph{Asymptotically optimal data analysis for rejecting local realism}, Phys. Rev. A \textbf{84}, 062118 (2011), \href{https://arxiv.org/abs/1108.2468}{arXiv:1108.2468}.
+\bibitem{long} K. Romashov, extended manuscript on the dimension threshold, \texttt{Bell-VPB.pdf} (2026). The appendix reproduces its argument for the unrestricted value.
+\bibitem{Gao} J. Gao, \emph{Quantum union bounds for sequential projective measurements}, Phys. Rev. A \textbf{92}, 052331 (2015), \href{https://arxiv.org/abs/1410.5688}{arXiv:1410.5688}.
+\end{thebibliography}
+\medskip
+{\small\color{soft}\textbf{Provenance.} Kirill Romashov initiated and directed this research. OpenAI ChatGPT was used extensively to develop proofs, run calculations, check arguments and draft the text. Independent review and priority checks remain necessary.}
+\end{document}

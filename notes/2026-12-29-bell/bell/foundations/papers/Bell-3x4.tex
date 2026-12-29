@@ -1,0 +1,259 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Quantum violations of bipartite Bell facets with three and four settings},pdfauthor={Kirill Romashov, working draft prepared with ChatGPT}}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}Three and four settings}
+\fancyhead[R]{\small\color{soft}Research draft \quad 27 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\sg}{\sigma}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} Quantum violations of bipartite Bell facets\\[4pt] with three and four settings\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Working draft for independent verification}
+\end{center}
+\begin{abstract}
+Consider the full local polytope of a bipartite Bell experiment with four settings for Alice and three for Bob. We prove that every nontrivial facet admits a strict quantum violation if one Alice setting has at most four outcomes or one Bob setting has at most five outcomes. In either case all six other alphabets are arbitrary finite sets. A maximally entangled pair of local dimension two or three suffices. We use a second-order test on two tight deterministic assignments, a third-order test on three, and a combinatorial argument with permutations of outcome labels. The proof uses no enumeration of facets and no computer-assisted case elimination.
+\end{abstract}
+\section{Main result}
+An instance of Problem 26.B on the Vienna list \cite{oqp} asks whether every nontrivial facet in a finite bipartite Bell scenario admits a quantum violation. A positive answer is known for tight correlation inequalities of XOR games \cite{xor}. Almost-quantum correlations violate every nontrivial bipartite facet \cite{almost}. The distinction between that relaxation and quantum theory matters here. For two settings with outcome counts $2,v$ on one side, Yang and Qian \cite[Theorem 8.2]{yq} give a two-qubit violation. We consider the full polytope with three and four settings, allowing marginal terms.
+
+\begin{thm}\label{main}
+Let Alice have four settings with outcome counts $a_1,\ldots,a_4$ and Bob three with counts $b_1,b_2,b_3$. If
+\[
+             \min_i a_i\le4\qquad\text{or}\qquad \min_j b_j\le5 ,
+\]
+then every facet other than positivity has a strict violation using real projective measurements on a maximally entangled pair of local dimension two or three, allowing zero effects.
+\end{thm}
+Thus in any counterexample the outcomes would have to number at least five at \emph{each} of Alice's settings and at least six at \emph{each} of Bob's. A strengthened version below counts certain representatives among tight assignments. There is no restriction on the coefficients. In particular, no integer normalization is assumed.
+
+The proof splits into two parts. At the $4\times3$ setting count a two-word rotation gives an exact equality in its worst case. This forces a rigid pattern of signed rectangles. Three-word rotations then forbid an event from having both signs. The remaining proof uses only those two facts and the tight extension of every event.
+\newpage
+\section{Two quantum tests}
+A deterministic word $U$ is a list of answers to every setting on both sides. The local polytope is the convex hull of these words in behavior coordinates. A facet is taken relative to its affine hull. Write the inequality as a loss
+\[
+ L(U)=c+\sum_{ij}C_{ij}(a_i^U,b_j^U)\ge0
+\]
+with classical minimum zero, absorbing single-site terms in the tables. A word with $L(U)=0$ is called tight. A joint event is a pair of answers at a specified cell $ij$. Every such event extends to a tight word. Otherwise the entire facet would lie in the proper face on which the event has probability zero, and maximality of the facet would make them equal.
+
+Write $D$ for the largest absolute rectangular difference over all coefficient tables, where such a difference is
+\[
+ C(a,b)+C(a',b')-C(a,b')-C(a',b).
+\]
+If $D=0$, minimization separates by setting. Every answer occurs in a tight word, so all single-site costs are constant. This is impossible for a facet. Divide by $D$ henceforth. We call an event $P$ or $N$ if it belongs to a diagonal with difference $+1$ or $-1$, respectively, counting its own diagonal positively. Opposite signs on the crossed diagonal follow from the definition. Some events may have neither sign.
+
+\begin{lem}\label{pair}
+In the absence of the claimed violation, if two tight words give difference $+1$ at one cell, they give $-1$ at all eleven other cells.
+\end{lem}
+\begin{proof}
+Denote the differences by $d_{ij}$, using the words as the two diagonal entries. For each setting $z$ rotate the standard real qubit basis through $\varepsilon p_z$ and output the corresponding word's answer. Merge outcomes if necessary. On $\ket{\Phi_2}=(\ket{00}+\ket{11})/\sqrt2$ each mismatched index pair has probability $\frac12\sin^2(\varepsilon(p_i-p_j))$. Subtracting the uniform classical mixture of the words gives
+\[
+ \E L=-\tfrac12\sum_{ij}d_{ij}\sin^2(\varepsilon(p_i-p_j)).
+\]
+Give the distinguished row and column potentials $6,0$, all three other rows potential $2$, and the two remaining columns potential $3$. Then
+\[
+ 6^2=2\cdot3^2+3\cdot2^2+6\cdot1^2 .
+\]
+Unless every other difference is $-1$, the coefficient of $\varepsilon^2$ is strictly negative.
+\end{proof}
+In particular, extending a positive diagonal attaining the global maximum proves that every cell has a rectangle of absolute difference one. Two answers to one setting are \emph{extremal} if their contrast has width one in some opposite setting. By the same argument it then has width one in every opposite setting. Here width means maximum minus minimum.
+\newpage
+\begin{lem}\label{conflict}
+Under the same hypothesis no event has both signs.
+\end{lem}
+\begin{proof}
+Suppose $(a,p)$ has both signs. For suitable answers $b,c$ the row contrasts $f=C_a-C_b$ and $g=C_a-C_c$, shifted separately to have minimum zero, have width one and satisfy $f(p)=1$, $g(p)=0$. Since $f-g$ has width at most one, $f\ge g$ throughout. Choose $q,r$ with $f(q)=0,\ g(r)=1$. On rows $a,b,c$ and columns $r,q,p$ the table, up to additive terms, is
+\[
+ \begin{pmatrix}0&0&0\\-1&0&-1\\-1&0&0\end{pmatrix}.
+\]
+Extend its three diagonal events to tight words $1,2,3$. Every pair gives $+1$ at the distinguished cell and $-1$ everywhere else by Lemma~\ref{pair}.
+
+For each cell take the three-by-three table formed by those words, indexing the row and column answers separately. Let $\kappa$ denote the sum of entries $12,23,31$ minus the sum of $21,32,13$. At the distinguished cell $|\kappa|=1$. At every other cell $|\kappa|\le1$. Indeed, zero the first row and column by additive shifts. Entries $22,33$ equal $-1$, while $23,32$ lie in $[-1,0]$ by the rectangular bound.
+
+On $\ket{\Phi_3}=\sum_{r=1}^3\ket{rr}/\sqrt3$ use as local bases the columns of $\exp(\varepsilon p_zK)$ with the same potentials as before and
+\[
+ K=\begin{pmatrix}0&1&-1\\-1&0&1\\1&-1&0\end{pmatrix}.
+\]
+Writing $\Delta_{ij}=p_i-p_j$, the joint probability of indices $r,s$ is $\tfrac13[\exp(-\varepsilon\Delta_{ij}K)]_{rs}^2$, with the square on the entry. Since $K^2$ has diagonal entries $-2$ and off-diagonal entries one, the second-order coefficient is a common multiple of the sum of the three vanishing pair tests. The cubic coefficient is $-\sum_{ij}\kappa_{ij}\Delta_{ij}^3/3$. Its absolute value is at least
+\[
+ (6^3-2\cdot 3^3-3\cdot 2^3-6\cdot 1^3)/3=44.
+\]
+One sign of sufficiently small $\varepsilon$ gives a strict violation.
+\end{proof}
+In any tight word containing $P$, all its other events consequently have sign $N$. To see this, pair the word with a tight extension of an opposite event giving $+1$ in the same cell.
+
+\paragraph{Symmetry convention.}
+Only now do we allow transposition. The combinatorial argument below has $d$ rows and at least three columns. We use $d=4$ to bound Bob's outcome counts, and $d=3$ after transposition to bound Alice's. The two quantum tests have already been applied in the original orientation.
+\newpage
+\section{Permutations forced by a small column}
+Fix a column $Z$. Suppose there is a set $L$ of at most $d+1$ of its labels such that each $P$ event outside $Z$ admits a tight extension using a label of $L$ at $Z$. This holds in particular if $Z$ has at most $d+1$ outcomes. Fix one such extension per $P$ event outside $Z$ and use these choices throughout. For events in $Z$ take arbitrary tight extensions. We will derive a contradiction for both $d=3$ and $d=4$.
+
+\paragraph{Groups.}
+Take an extremal pair $c,d'$ of labels at another column $Y$. In each row $i$ let $A_i,B_i$ be the sets of maximizers and minimizers of the contrast $C_{iY}(\cdot,c)-C_{iY}(\cdot,d')$. To \emph{activate} row $i$ choose any $a\in A_i,\ b\in B_i$ and take the fixed extensions of $(a,c),(b,d')$ at $iY$. Write $U_i,V_i$ for the sets of possible first and second labels at $Z$ as $a,b$ vary independently.
+
+For every $r\in U_i$ and every $b\in B_i$, $(b,r)$ has sign $P$ at $iZ$ by the crossed diagonal of Lemma~\ref{pair}. For $r\in U_j$ with $j\ne i$, the actual answer of row $i$ in the first word of the activation lies in $B_i$ by the negative difference at $iY$, and has sign $N$ on $r$ at $iZ$. Thus the $U_i$ are disjoint. The $V_i$ are disjoint by symmetry. Also $U_i\cap V_i=\varnothing$, since the two extensions may be chosen independently and must give $-1$ at $iZ$.
+
+\paragraph{States.}
+Start with the fixed extensions of a positive diagonal at a third column $W$. Write $c,d'$ for the resulting labels at $Y$ and $x,y$ for those at $Z$. Then $c,d'$ are extremal. The first word uses an answer in $B_i$ with sign $N$ on $x$ for every $i$. Thus $x$ is outside all $U_i$, and similarly $y$ is outside all $V_i$. We have equality $|L|=d+1$, and each group is a singleton. With $U_i=\{r_i\}$, $V_i=\{s_i\}$, the arrows
+\[
+             x\longrightarrow y,\qquad r_i\longrightarrow s_i
+                    \quad(1\le i\le d)
+\]
+form a permutation $\pi$ without fixed points on $L$. Call the data a state, with $x\to y$ the \emph{initial arrow} and the other arrows indexed by rows. This is combinatorial terminology only. There is at least one state by Lemma~\ref{pair} and tight extension.
+
+\paragraph{Witnesses.}
+Fix row $h$ with arrow $u\to v$ and put $A=A_h$, $B=B_h$. Every contrast $C_{hZ}(a,\cdot)-C_{hZ}(b,\cdot)$, $a\in A,b\in B$, has minimum at $u$ and maximum at $v$ by activation of $h$. For each other arrow $k\to\pi(k)$ there are $a_k\in A,b_k\in B$ for which the same contrast also has maximum at $k$ and minimum at $\pi(k)$. Take the answers of the second and first words respectively for that arrow. The negative differences at $hY,hZ$ give exactly these assertions.
+\newpage
+\section{A forced change of permutation}\label{transition}
+Every two distinct labels of $L$ are extremal. Indeed, any two are starts of arrows, at least one of which is a row arrow. The witness for the other arrow in that row has contrast width one between those starts.
+
+At $hZ$ write $H_h(x,z)$ for the maximizers of the column contrast $x-z$ for distinct $x,z\in L$. Define
+\[
+ Q_h(a,x)=\{z\in L\setminus\{x\}:a\in H_h(x,z)\}.
+\]
+Thus $x$ is fixed. If a row contrast $a-b$ has width one with high position $x$ and low position $z$, then $a\in H_h(x,z)$ and $b\in H_h(z,x)$. The converse follows by extremality of the label pair.
+\begin{lem}\label{two}
+For every $h,a,x$ one has $|Q_h(a,x)|\le2$.
+\end{lem}
+\begin{proof}
+Suppose $Q=Q_h(a,x)$ is nonempty. Fix a tight extension $U$ of $(a,x)$ at $hZ$. For every $i\ne h$ its answer $t_i$ has sign $P$ on every $r\in Q$ at $iZ$. Indeed, pair $U$ with an extension of $(b,r)$ at $hZ$ for $b\in H_h(r,x)$. The negative difference at $iZ$ also gives $t_i\in H_i(r,x)$.
+
+Fix one such partner $V$. Let $c,d'$ be the labels at a column $Y\ne Z$ in $U,V$, and let $b_i$ be the row $i$ answer of $V$. By the negative difference at $iY$, $t_i\in B_i$ and $b_i\in A_i$. For every $i\ne h$ activate $iY$ on $(b_i,c),(t_i,d')$. Write $w_i$ for the second word's label at $Z$. These $d-1$ labels are distinct by disjointness of the groups $V_i$. Each belongs to $L$ and has sign $N$ with $t_i$, hence is outside $Q$. This gives the bound.
+\end{proof}
+Note that $U,V$ here have their positive cell in $Z$. Only the groups are needed in this argument. They exist without an initial arrow. When $|Q|=2$, the $w_i$ exhaust $L\setminus Q$. Moreover at $w_i$ the answer $b_i$ has sign $P$ by the negative difference in $iZ$. We use this observation on both sides by reversing $U,V$.
+\begin{lem}\label{move}
+Given a state with initial arrow $x\to y$, choose any row $h$ with arrow $u\to v$. A new state exists with initial arrow $u\to v$ and row $h$ arrow $v\to u$. On the other rows replace start $v$ by $x$ and end $u$ by $y$ wherever present, leaving all other endpoints unchanged.
+\end{lem}
+\begin{proof}
+Choose $l\notin\{u,v\}$ and $k=\pi^{-1}(l)$. Activate $hY$ on the crossed choice $a_k,b_l$ of witnesses. This becomes the initial pair of a new state, with any column outside $Y,Z$ as the new column for activations. Its initial arrow is $u\to v$.
+
+Let $r\to s$ be the new row $h$ arrow. The first and second answers $a_k,b_l$ of the new initial pair belong respectively to the new lower and upper groups in row $h$. Thus their contrast $a_k-b_l$ at $hZ$ has maxima at $v,r$ and minima at $u,s$. In particular
+\[
+ s\in Q_h(a_k,v)=\{u,l\},\qquad
+ r\in Q_h(b_l,u)=\{v,l\}.
+\]
+The two equalities follow from the old witnesses and Lemma~\ref{two}. Both $a_k$ and $b_l$ have sign $N$ at $l$, so $r,s$ cannot equal $l$ by the opposite signs there if used. Hence $r=v,\ s=u$.
+
+In any other row $i$ let $p\to q$ and $p'\to q'$ be the old and new arrows. The two answers of the new initial pair there are $b\in B_i$ and $a\in A_i$. By the old state their contrast $b-a$ has maximum at $p$ and minimum at $q$. By the activation of $h$ it has maximum at $v$ and minimum at $u$, and by the new state it has maximum at $p'$ and minimum at $q'$. Thus
+\[
+ \{p,v,p'\}\subseteq Q_i(a,u),\qquad
+ \{q,u,q'\}\subseteq Q_i(b,v).
+\]
+If $p\ne v$ then $p'=p$, since $v$ is already a start in row $h$. Similarly $q'=q$ if $q\ne u$. The remaining endpoints are forced by bijectivity.
+\end{proof}
+\newpage
+\begin{cor}\label{inverse}
+The initial arrow is always in a two-cycle.
+\end{cor}
+\begin{proof}
+Otherwise the cycle starts $x\to y\to u\to v$ with $v\ne y$, allowing $v=x$. Apply Lemma~\ref{move} to $u\to v$. The row $y\to u$ would become the loop $y\to y$.
+\end{proof}
+
+For the two cases below say that an answer has \emph{high set} $P_0$ and \emph{low set} $N_0$ on specified disjoint positions when it simultaneously maximizes all contrasts $p-n$ with $p\in P_0,\ n\in N_0$. Positions outside these sets are unrestricted. Two disjoint arrows $u\to v$ of row $h$ and $k\to l$ of any other index give witnesses with high set $\{v,k\}$ and low set $\{u,l\}$, and vice versa.
+\section{Four labels after transposition}\label{four}
+Suppose $d=3$. Every state consists of two transpositions by Corollary~\ref{inverse}. Regard these as a partition of the four labels into two unordered pairs. For each row $h$, every transversal of this partition is a high set with the complementary pair low. In fact, if the row arrow is $u\to v$ and the other block is $\{k,l\}$, the two arrows $k\to l$ and $l\to k$ give high sets $\{v,k\},\{v,l\}$ and their complements.
+
+\paragraph{A second partition.}
+Write the two blocks as $\{x,y\}$ and $\{z,w\}$. In a fixed row $h$ choose answers $a,b$ with high sets $\{x,z\}$ and $\{y,z\}$ and complementary low sets. Extend $(a,x),(b,y)$ at $hZ$. These words give $+1$ at $hZ$ because $a$ maximizes $x-y$ and $b$ minimizes it.
+
+As in Lemma~\ref{two}, let $c,d'$ be their labels at another column $Y$, and $t_i,b_i$ their answers in the two remaining rows. For each of these rows activate $iY$ on $(b_i,c),(t_i,d')$. Write $r_i,q_i$ for the resulting first and second labels at $Z$. The exhaustion observation after Lemma~\ref{two}, applied in both directions, gives
+\[
+             \{q_i:i\ne h\}=\{x,z\},\qquad
+             \{r_i:i\ne h\}=\{y,z\}.
+\]
+Since $r_i\ne q_i$, the two arrows are $y\to z$ and $z\to x$. Either can serve as the initial arrow of a new state, using a column outside $Y,Z$. Its partition differs from the original one.
+
+\paragraph{An antichain too large.}
+With two different partitions every two-subset is available as a high set, with complementary low set, in each row. Indeed the only pairs omitted by the first transversal construction are its two blocks, both transversals of the second.
+
+Fix $h$ and $z$. For each of the three $x\ne z$ choose one answer with high set $\{x,z\}$ and complementary low set and extend the event on $x$ at $hZ$. Define $I_x$ to be the set of rows $i\ne h$ whose actual answer in that extension has sign $N$ on $z$ at $iZ$.
+
+For any distinct $x,y$ outside $z$, compare the two chosen words. They give $+1$ at $hZ$. By the same exhaustion argument one of the second labels $q_i$ is $z$. In this row the first word's original answer $t_i$ has sign $N$ at $z$ and the second word's $b_i$ has sign $P$. Hence $I_x\setminus I_y$ is nonempty. Reversing the words gives the other difference. Three pairwise incomparable subsets of a two-element set are impossible. This proves the four-outcome assertion.
+\newpage
+\section{Five labels in the original orientation}\label{five}
+Suppose $d=4$. By Corollary~\ref{inverse} the permutation consists of a two-cycle and a three-cycle. Record a state by listing labels $(x,y,u,v,w)$ and row names $(A,B,C,D')$ in the order
+\[
+  \text{initial } x\to y,\quad
+  A:y\to x,\quad B:u\to v,\quad C:v\to w,\quad D':w\to u.
+\]
+We can perform the following three operations on the records.
+\begin{enumerate}
+\item Activate $A$ by Lemma~\ref{move}. This swaps $x,y$ without changing the order of the rows.
+\item Activate $B$ by the same lemma. The new lists are $(u,v,x,w,y)$ and $(B,C,D',A)$. In fact the last three arrows become $x\to w,\ w\to y,\ y\to x$.
+\item Cyclically permute $u,v,w$ together with $B,C,D'$. This only changes the notation.
+\end{enumerate}
+These operations are permutations on the two lists, so their inverses can be effected by positive powers at the level of records. On the five label slots the substitutions are $(12)$, $(13)(245)$ and $(345)$, with new slot $i$ reading old slot $\sigma(i)$. Conjugating the first substitution by the others gives transpositions acting on labels alone. In particular we obtain $(34)$ from $(12)$, then $(45),(53)$ by cycling, and $(15)$ from $(34)$. The graph of these transpositions is connected. Thus all label permutations occur with the row names fixed.
+
+For each row $h$ there is some arrow disjoint from its arrow. By permuting labels, for any four distinct $i,j,k,l$ we can arrange arrows $k\to i$ in row $h$ and $j\to l$ elsewhere. Consequently some answer in row $h$ has high set $\{i,j\}$ and low set $\{k,l\}$.
+
+\paragraph{Consistent levels.}
+In one table $hZ$ put $T_{ij}=\max_a(C_{hZ}(a,i)-C_{hZ}(a,j))$ and $m_{ij}=T_{ij}-1/2$ for distinct labels. The matrix $m$ is skew-symmetric by extremality. The preceding simultaneous maxima show
+\[
+ m_{ik}-m_{jk}=m_{il}-m_{jl}
+\]
+whenever the four indices are distinct. Hence $d_{ij}=m_{ik}-m_{jk}$ does not depend on $k$ outside $i,j$. For any three indices we may use the same fourth index to see $d_{ij}+d_{jl}=d_{il}$. Thus $d_{ij}=g_i-g_j$, and $m_{ik}=g_i+h_k$ off the diagonal. Skew-symmetry gives $(g_i+h_i)+(g_k+h_k)=0$ for every distinct pair, so $h_i=-g_i$.
+For reading contrasts in this table only, subtract $g_i$ from position $i$, then subtract each answer's minimum on $L$. Every entry is now in $[0,1/2]$. Maximizing $x-z$ means exactly having value $1/2$ at $x$ and $0$ at $z$. Call these values high and low. With at least one high position an answer has at most two low positions by Lemma~\ref{two}. Apply this construction separately in every row. It is only a way of reading extrema, without changing the Bell functional.
+
+\newpage
+\section{Five incompatible colorings}
+Fix one row $h$. Call the other three rows colors. For each label $x$ and each two-subset $Q$ outside $x$ choose an answer with high $x$ and low positions exactly $Q$, available by Section~\ref{five}. Fix a tight extension of its event at $x$ in $hZ$ and index the choice by $E=(x,Q)$. Write $L\setminus(Q\cup\{x\})=\{y,z\}$. Define $I_z(E)$ to be the set of colors whose answers in this word are low at $z$. Define $I_y(E)$ similarly. Every such answer is low at $x$ and high throughout $Q$ by the proof of Lemma~\ref{two}. Hence $I_z(E)$ and $I_y(E)$ are disjoint.
+
+Suppose $F=(r,R)$ satisfies $r\in Q,\ x\in R,\ z\notin Q\cup R$. The two words give $+1$ at $hZ$. Apply the exhaustion observation after Lemma~\ref{two}. One of the three $w_i$ equals $z$, with the first answer low there and the second high by the negative difference in $iZ$. Hence $I_z(E)\setminus I_z(F)$ is nonempty. Interchanging the words gives the reverse difference. Such an $F$ exists for every $E,z$ under consideration, so all these sets are nonempty and proper.
+
+Number colors cyclically by $0,1,2$. Assign color $i$ to both $\{i\}$ and $\{i,i+1\}$ with addition modulo three. This selects an element of each set and gives incomparable sets different colors.
+
+Fix $z$. View $E$ as the arc $x\to y$ on the four vertices $L\setminus\{z\}$, with $Q=L\setminus\{x,y,z\}$. Let $c_z(x,y)$ be the color selected from $I_z(E)$. All twelve arcs occur. Different arcs with a common head have different colors. Arcs on four distinct vertices also have different colors. In both cases each start belongs to the other choice's low pair. Finally, disjointness for a fixed choice gives
+\begin{equation}\label{cross}
+         c_z(x,y)\ne c_y(x,z) \quad (x,y,z\ \text{distinct}).
+\end{equation}
+
+Each color has exactly one arc ending at each vertex. Its underlying undirected edges meet pairwise and cover the four vertices. They must be a star, since otherwise there is a triangle and an edge reaching the fourth vertex misses one of its edges. The three arcs from the center to the other vertices all have this color. The three centers are therefore distinct.
+Let $\sigma(z)$ denote the unique noncenter and $f_z(x)$ the color of center $x$. An arc starting at the noncenter must go to its color's center. Thus
+\[
+ c_z(x,y)=
+ \begin{cases}
+ f_z(x)&x\ne\sigma(z),\\
+ f_z(y)&x=\sigma(z).
+ \end{cases}
+\]
+\newpage
+Every $x$ occurs as some $\sigma(z)$. Otherwise the four colors $f_z(x)$ for $z\ne x$ would be pairwise distinct by \eqref{cross}. Hence $\sigma$ is a permutation without fixed points.
+
+The array $f_z(y)$ is defined for $y\notin\{z,\sigma(z)\}$. Each row and column has all three colors once, by construction for rows and by \eqref{cross} for columns. Apply \eqref{cross} with $x=\sigma(z)$ to get
+\[
+ f_z(y)\ne f_y(\sigma(z))
+\]
+for each defined entry. For fixed $z$ these two lists are permutations of the three colors, differing everywhere. Thus for some $\epsilon_z\in\{1,-1\}$, modulo three,
+\[
+ f_y(\sigma(z))=f_z(y)+\epsilon_z,\qquad
+ f_{\sigma(z)}(\sigma(y))=f_z(y)+\epsilon_z+\epsilon_y .
+\]
+Summing the latter over the three allowed $y$ gives $\sum_y\epsilon_y=0$ modulo three on that triple. Three signs with zero sum modulo three are identical. These triples intersect pairwise and cover $L$, so all signs equal a common $\epsilon$.
+
+If $\sigma$ is a five-cycle, iterating the latter equation five times gives $10\epsilon=0$ modulo three, a contradiction. Otherwise choose $z$ in a two-cycle and $y$ in the remaining three-cycle. Three iterations give $f_{\sigma^3(z)}(y)=f_z(y)$ with $\sigma^3(z)\ne z$, contradicting distinctness in a column. This proves Theorem~\ref{main}. \hfill$\square$
+
+\paragraph{Scope and provenance.}
+For any setting $Z$, let $T_Z(e)$ be the set of its labels in all tight extensions of a $P$ event $e$ outside $Z$. Under the assumption of no violation, a set meeting all $T_Z(e)$ must have size at least $d+2$. Thus the theorem also covers larger alphabets whenever a smaller representative set exists. For example, if Bob has exactly six labels in $Z$, then each of them must be the unique projection of some such event in a putative counterexample. It leaves the general $3\times4$ setting scenario open. Research initiated and directed by Kirill Romashov. Proof development, calculations and drafting were carried out with OpenAI ChatGPT. This working draft is intended for independent review.
+\begin{thebibliography}{9}\small
+\bibitem{oqp} IQOQI Vienna, \href{https://oqp.iqoqi.oeaw.ac.at/bell-inequalities-holding-for-all-quantum-states}{\emph{Bell inequalities holding for all quantum states}}, Open Quantum Problems, Problem 26.B.
+\bibitem{xor} L. Escol\`a-Farr\`as, J. Calsamiglia and A. Winter, \emph{All tight correlation Bell inequalities have quantum violations}, \href{https://arxiv.org/abs/1908.06669}{arXiv:1908.06669}.
+\bibitem{almost} R. Ramanathan, \emph{All two-party facet Bell inequalities are violated by Almost Quantum correlations}, \href{https://arxiv.org/abs/2004.07673}{arXiv:2004.07673}.
+\bibitem{yq} Y.-G. Yang and C. Qian, \emph{Generation of Bell facets and exact quantum bounds}, \href{https://arxiv.org/abs/2612.25647}{arXiv:2612.25647}, 2026.
+\end{thebibliography}
+\end{document}

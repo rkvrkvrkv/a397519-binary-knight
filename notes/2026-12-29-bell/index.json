@@ -1,0 +1,345 @@
+{
+  "author": "Kirill Romashov",
+  "date": "2026-12-29",
+  "status": "AI-assisted working papers for review",
+  "exact_chsh_threshold_known_here": false,
+  "lower_open": "2.07261682935828",
+  "upper_open": "2.07266125466431",
+  "metric": "squared fidelity",
+  "resource": "single-copy local extraction without communication",
+  "documents": [
+    {
+      "id": "Bell-Interval",
+      "title": "Binary Bell scores in every dimension",
+      "pdf": "bell/continuations/dimension/Bell-Interval.pdf",
+      "pages": 7,
+      "source": "bell/continuations/dimension/Bell-Interval.tex",
+      "sha256": "cf1a06ab441074456bb79e010a9e9d4f9219bdbb1ef0159b9206be9662f155e0",
+      "guide": "bell/continuations/README.md"
+    },
+    {
+      "id": "Bell-Linear",
+      "title": "A sharp fidelity curve for binary Bell tests",
+      "pdf": "bell/continuations/dimension/Bell-Linear.pdf",
+      "pages": 8,
+      "source": "bell/continuations/dimension/Bell-Linear.tex",
+      "sha256": "76a3e797157c89e51d89afcf4ed6279aa14e8b8b020547e43082f19f9fae6cfd",
+      "guide": "bell/continuations/README.md"
+    },
+    {
+      "id": "Bell-Universal",
+      "title": "Schmidt thresholds with doubly logarithmic input counts",
+      "pdf": "bell/continuations/dimension/Bell-Universal.pdf",
+      "pages": 17,
+      "source": "bell/continuations/dimension/Bell-Universal.tex",
+      "sha256": "1da168b8d007de3ab9e17c5a3a745aa0ed792c309dbc598f4c5a9ca90ee0b5e8",
+      "guide": "bell/continuations/README.md"
+    },
+    {
+      "id": "Bell-Five-Row",
+      "title": "Quantum violations of four-by-three Bell facets with five representatives at one setting",
+      "pdf": "bell/continuations/four-by-three/Bell-Five-Row.pdf",
+      "pages": 9,
+      "source": "bell/continuations/four-by-three/Bell-Five-Row.tex",
+      "sha256": "03cd0b45e01947435ac7e234285e38097ce21353877d05b585949e9541aa875e",
+      "guide": "bell/continuations/README.md"
+    },
+    {
+      "id": "Bell-Six",
+      "title": "Six representatives and sharp comparisons",
+      "pdf": "bell/continuations/four-by-three/Bell-Six.pdf",
+      "pages": 3,
+      "source": "bell/continuations/four-by-three/Bell-Six.tex",
+      "sha256": "d2acc42f18e01ad30eaf33bacace22800372269c4152ec9c2e07e359cc775076",
+      "guide": "bell/continuations/README.md"
+    },
+    {
+      "id": "Bell-Cube",
+      "title": "Bell facets on the ternary cube",
+      "pdf": "bell/continuations/profiles/Bell-Cube.pdf",
+      "pages": 5,
+      "source": "bell/continuations/profiles/Bell-Cube.tex",
+      "sha256": "a9912deb8137fac571d7f5340d796810367932c44bac8afef033140f85fcba9f",
+      "guide": "bell/continuations/README.md"
+    },
+    {
+      "id": "Bell-FourFour",
+      "title": "Binary settings opposite outcome counts 2, 4, 4",
+      "pdf": "bell/continuations/profiles/Bell-FourFour.pdf",
+      "pages": 4,
+      "source": "bell/continuations/profiles/Bell-FourFour.tex",
+      "sha256": "1e3d9deda241f44f628b2b56eb6bc273723156fb8156c78adc87d91af0d4bd2a",
+      "guide": "bell/continuations/README.md"
+    },
+    {
+      "id": "Bell-Frontier",
+      "title": "A stronger tight-word criterion for binary-side Bell facets",
+      "pdf": "bell/continuations/profiles/Bell-Frontier.pdf",
+      "pages": 3,
+      "source": "bell/continuations/profiles/Bell-Frontier.tex",
+      "sha256": "008280923fa8d6a1a6b9d08e1c96fccafffc78ed21a6f1a0e72738ebfe97d351",
+      "guide": "bell/continuations/README.md"
+    },
+    {
+      "id": "Bell-Pairs",
+      "title": "Two-word sums for ternary measurements",
+      "pdf": "bell/continuations/profiles/Bell-Pairs.pdf",
+      "pages": 4,
+      "source": "bell/continuations/profiles/Bell-Pairs.tex",
+      "sha256": "1d9cc27f8a8f0ce6b2d2ae12c35dddb73e167b010518027da8a5e9d0ae3da04c",
+      "guide": "bell/continuations/README.md"
+    },
+    {
+      "id": "Bell-Prism",
+      "title": "A two-qubit violation theorem for the (2,3,4) Bell scenario",
+      "pdf": "bell/continuations/profiles/Bell-Prism.pdf",
+      "pages": 11,
+      "source": "bell/continuations/profiles/Bell-Prism.tex",
+      "sha256": "373306f8f520b5743584e954fe5f4b7bfd4d766b3b0e4f3dbff9f13377b02be8",
+      "guide": "bell/continuations/README.md"
+    },
+    {
+      "id": "Bell-Support",
+      "title": "Rank bounds for domains on the ternary cube",
+      "pdf": "bell/continuations/profiles/Bell-Support.pdf",
+      "pages": 6,
+      "source": "bell/continuations/profiles/Bell-Support.tex",
+      "sha256": "dd7eecf41a684340403e17fcf13783793573b0b4853f66357f411d80964541a4",
+      "guide": "bell/continuations/README.md"
+    },
+    {
+      "id": "Bell-Triad",
+      "title": "Three answer domains on the ternary cube",
+      "pdf": "bell/continuations/profiles/Bell-Triad.pdf",
+      "pages": 3,
+      "source": "bell/continuations/profiles/Bell-Triad.tex",
+      "sha256": "07663c2c3ae05c50b24de7516f97cea7c03025bde37e4bd497de79dfd8b7413d",
+      "guide": "bell/continuations/README.md"
+    },
+    {
+      "id": "Bell-Widths",
+      "title": "Tests for Bell facets with one binary party",
+      "pdf": "bell/continuations/profiles/Bell-Widths.pdf",
+      "pages": 10,
+      "source": "bell/continuations/profiles/Bell-Widths.tex",
+      "sha256": "00e48d71bfc435b96b9fe397dc0106c0fb89bf45e763da73ae3bd7c4aed90c38",
+      "guide": "bell/continuations/README.md"
+    },
+    {
+      "id": "Bell-Guide",
+      "title": "A guide to the Bell proofs",
+      "pdf": "bell/extensions/Bell-Guide.pdf",
+      "pages": 1,
+      "source": "bell/extensions/Bell-Guide.tex",
+      "sha256": "1b7c621a22a0e5699bbbdc5d6c472bb567591d6e2fdf557003cf64f158872530",
+      "guide": "bell/extensions/README.md"
+    },
+    {
+      "id": "Bell-Sharp",
+      "title": "From the first violation to the quantum optimum",
+      "pdf": "bell/extensions/First/Bell-Sharp.pdf",
+      "pages": 39,
+      "source": "bell/extensions/First/Bell-Sharp.tex",
+      "sha256": "6299c82427f6953a5832c7d839e52258fb5324aaa1d6e270d356629740d99b47",
+      "guide": "bell/extensions/README.md"
+    },
+    {
+      "id": "Bell-Five-Inputs",
+      "title": "Binary Bell facets with five settings at one site",
+      "pdf": "bell/extensions/Five/Bell-Five-Inputs.pdf",
+      "pages": 19,
+      "source": "bell/extensions/Five/Bell-Five-Inputs.tex",
+      "sha256": "a0a62907988fd2ba5b54475f810905fb319e5391b8174979c2a02f14d1905d39",
+      "guide": "bell/extensions/README.md"
+    },
+    {
+      "id": "Bell-Qutrit",
+      "title": "Four binary tests for a maximally entangled qutrit pair",
+      "pdf": "bell/extensions/Qutrit/Bell-Qutrit.pdf",
+      "pages": 8,
+      "source": "bell/extensions/Qutrit/Bell-Qutrit.tex",
+      "sha256": "77d68cf64dcc7df44ca43a99ef8eaf4caeaf6f34e1d4f31e3f0e6fa0aa7e3ee7",
+      "guide": "bell/extensions/README.md"
+    },
+    {
+      "id": "Bell-Three-Inputs",
+      "title": "A two-qubit violation theorem for the (2,3,3) Bell scenario",
+      "pdf": "bell/extensions/Three/Bell-Three-Inputs.pdf",
+      "pages": 6,
+      "source": "bell/extensions/Three/Bell-Three-Inputs.tex",
+      "sha256": "7ac340d866cdec9aa5195c3bba5d723c9cf7c1a1a0723077ed235aa5025d87cc",
+      "guide": "bell/extensions/README.md"
+    },
+    {
+      "id": "Bell-Two-Bits",
+      "title": "Two binary measurements and a third measurement with arbitrary outcomes",
+      "pdf": "bell/extensions/TwoBits/Bell-Two-Bits.pdf",
+      "pages": 8,
+      "source": "bell/extensions/TwoBits/Bell-Two-Bits.tex",
+      "sha256": "8577261bd0f4abe5f35077632bb71a2d5fed69eae4835b2e781db55ac1b8c751",
+      "guide": "bell/extensions/README.md"
+    },
+    {
+      "id": "Bell-3x4",
+      "title": "Quantum violations of bipartite Bell facets with three and four settings",
+      "pdf": "bell/foundations/papers/Bell-3x4.pdf",
+      "pages": 9,
+      "source": "bell/foundations/papers/Bell-3x4.tex",
+      "sha256": "4252a86ce74907b5a9b793313d6f42ebb25cf76cfd5663bf360ebd7352e78176",
+      "guide": "bell/foundations/README.md"
+    },
+    {
+      "id": "Bell-Binary",
+      "title": "Outcome bounds for a four-by-three Bell facet of range two",
+      "pdf": "bell/foundations/papers/Bell-Binary.pdf",
+      "pages": 14,
+      "source": "bell/foundations/papers/Bell-Binary.tex",
+      "sha256": "af8dea595b998ac1dc7c287c8507a10b9bb5f6a930686f97ae2ebd6e8914e88c",
+      "guide": "bell/foundations/README.md"
+    },
+    {
+      "id": "Bell-Concurrence",
+      "title": "The sharp two-qubit tradeoff between I3322 and concurrence",
+      "pdf": "bell/foundations/papers/Bell-Concurrence.pdf",
+      "pages": 5,
+      "source": "bell/foundations/papers/Bell-Concurrence.tex",
+      "sha256": "dec19d75f38dc275acafa1c7a1d8859c172c67b51d75d291fe38f420207e53d1",
+      "guide": "bell/foundations/README.md"
+    },
+    {
+      "id": "Bell-Dimension",
+      "title": "Two-input Bell inequalities with a prescribed minimum Schmidt number for any violation",
+      "pdf": "bell/foundations/papers/Bell-Dimension.pdf",
+      "pages": 12,
+      "source": "bell/foundations/papers/Bell-Dimension.tex",
+      "sha256": "ab47e4926d8fb8a0c7daf50fbdf2319154b7913beae27e919265f7b2042757f4",
+      "guide": "bell/foundations/README.md"
+    },
+    {
+      "id": "Bell-Facets",
+      "title": "Two-qubit violations of sparse bipartite Bell facets",
+      "pdf": "bell/foundations/papers/Bell-Facets.pdf",
+      "pages": 7,
+      "source": "bell/foundations/papers/Bell-Facets.tex",
+      "sha256": "f55e748b046306a2c1e9bbe3600d2ff07f30164ee8f8fb22dc8657f22c0980b8",
+      "guide": "bell/foundations/README.md"
+    },
+    {
+      "id": "Bell-Five-Eight",
+      "title": "Five active answers and eight live labels",
+      "pdf": "bell/foundations/papers/Bell-Five-Eight.pdf",
+      "pages": 10,
+      "source": "bell/foundations/papers/Bell-Five-Eight.tex",
+      "sha256": "8c9a9b622c52534c409a29ac95ae6a333042528401a8de0985e20072e1d5d951",
+      "guide": "bell/foundations/README.md"
+    },
+    {
+      "id": "Bell-Game",
+      "title": "The exact qubit value of a three-input identity game",
+      "pdf": "bell/foundations/papers/Bell-Game.pdf",
+      "pages": 5,
+      "source": "bell/foundations/papers/Bell-Game.tex",
+      "sha256": "aaff86e44d809da30bfd2b6cb6324d464782cc9f4fce761be588c8b794c18385",
+      "guide": "bell/foundations/README.md"
+    },
+    {
+      "id": "Bell-Nine-Pair",
+      "title": "Nine live labels at two of three settings",
+      "pdf": "bell/foundations/papers/Bell-Nine-Pair.pdf",
+      "pages": 5,
+      "source": "bell/foundations/papers/Bell-Nine-Pair.tex",
+      "sha256": "2293bea33e1bc673fd1122a7da84ea3bd76a0a0b6cced07b07ea96793a31dadc",
+      "guide": "bell/foundations/README.md"
+    },
+    {
+      "id": "Bell-Overview",
+      "title": "Bell inequalities and dimension witnesses. Reading guide",
+      "pdf": "bell/foundations/papers/Bell-Overview.pdf",
+      "pages": 1,
+      "source": "bell/foundations/papers/Bell-Overview.tex",
+      "sha256": "7a95a27dcd562109a972eec3a1a7ab6ccacb6fe7d75d67e4758c28b5df509e8f",
+      "guide": "bell/foundations/README.md"
+    },
+    {
+      "id": "Bell-Threshold",
+      "title": "The exact dimension threshold for asymmetric Bell detection tests",
+      "pdf": "bell/foundations/papers/Bell-Threshold.pdf",
+      "pages": 10,
+      "source": "bell/foundations/papers/Bell-Threshold.tex",
+      "sha256": "071e96fbbb5a97642c7815e34ffed27d357d25757246d502d4393490c9d94bd0",
+      "guide": "bell/foundations/README.md"
+    },
+    {
+      "id": "Bell-Trials",
+      "title": "Optimal trial complexity for certifying the sign of a Bell score",
+      "pdf": "bell/foundations/papers/Bell-Trials.pdf",
+      "pages": 6,
+      "source": "bell/foundations/papers/Bell-Trials.tex",
+      "sha256": "e30bcc14897ddb315b93edc33fb343433cac1e3160a0b71615e1d0419dce40f9",
+      "guide": "bell/foundations/README.md"
+    },
+    {
+      "id": "Bell-VPB",
+      "title": "Minimum Schmidt number for the asymmetric INN22 detection inequalities",
+      "pdf": "bell/foundations/papers/Bell-VPB.pdf",
+      "pages": 29,
+      "source": "bell/foundations/papers/Bell-VPB.tex",
+      "sha256": "c44ed11a7da3c8e1bb5e31430c6781f40eac82b50039af136329eaac1e75e500",
+      "guide": "bell/foundations/README.md"
+    },
+    {
+      "id": "CHSH-Curvature-v8",
+      "title": "CHSH curvature and central channels",
+      "pdf": "chsh/CHSH-Curvature-v8.pdf",
+      "pages": 24,
+      "source": "chsh/history/v8/paper.tex",
+      "sha256": "b6e3f157599e8930d60d9d48027a712b0809bb343824e62bff0a550f47016f16",
+      "guide": "chsh/README.md"
+    },
+    {
+      "id": "CHSH-One-Way-v3",
+      "title": "The one-way communication cost of extracting a singlet from CHSH",
+      "pdf": "chsh/CHSH-One-Way-v3.pdf",
+      "pages": 9,
+      "source": "chsh/one-way/CHSH-One-Way-v3.tex",
+      "sha256": "f840776b57fbbb912c6defba4d79ba153a945e4325637a1e43247afde03eb2aa",
+      "guide": "chsh/README.md"
+    },
+    {
+      "id": "CHSH-Quaternion",
+      "title": "Shift-constrained extraction and an improved CHSH upper bound",
+      "pdf": "chsh/CHSH-Quaternion.pdf",
+      "pages": 8,
+      "source": "chsh/history/quat/audit/CHSH-Quaternion.tex",
+      "sha256": "d7d5a8fec47447d4804a4716a5f1e99479c6e3026ba80e6e0124a974222d27b6",
+      "guide": "chsh/README.md"
+    },
+    {
+      "id": "CHSH-Threshold-v6",
+      "title": "Finite dual mass and linear growth at the CHSH extraction threshold",
+      "pdf": "chsh/CHSH-Threshold-v6.pdf",
+      "pages": 75,
+      "source": "chsh/history/v6/paper.tex",
+      "sha256": "3b99acf69b15ac26a5e5dd888b364496677c38769e455f8d46833e3390240100",
+      "guide": "chsh/README.md"
+    },
+    {
+      "id": "CHSH-Threshold-v9.1",
+      "title": "CHSH extraction at the threshold. Interior entanglement, channel rigidity and exact row transitions",
+      "pdf": "chsh/CHSH-Threshold-v9.1.pdf",
+      "pages": 38,
+      "source": "chsh/v9/paper.tex",
+      "sha256": "c7d4ff6ec99c60c6d7d672d39d7cb986fd7d9f6b5b511ea2e983b6d90f41e266",
+      "guide": "chsh/README.md"
+    },
+    {
+      "id": "CHSH-Variation-v7",
+      "title": "First variations for CHSH",
+      "pdf": "chsh/CHSH-Variation-v7.pdf",
+      "pages": 27,
+      "source": "chsh/history/v7/paper.tex",
+      "sha256": "ea52b3e8736329c0820be46457f165f55bc24337e9e4651c1634158d94aca611",
+      "guide": "chsh/README.md"
+    }
+  ]
+}

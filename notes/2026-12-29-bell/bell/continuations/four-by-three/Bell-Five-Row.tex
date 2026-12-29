@@ -1,0 +1,622 @@
+\newcommand{\shortname}{Bell facets with five representatives}
+\newcommand{\longname}{Quantum violations of four-by-three Bell facets\\[3pt]with five representatives at one setting}
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}\shortname}
+\fancyhead[R]{\small\color{soft}Working paper \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Kirill Romashov, working draft prepared with ChatGPT},pdftitle={\shortname}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy}\longname\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Research draft for independent verification}
+\end{center}
+\begin{abstract}
+Let Alice have four measurements and Bob three. If one Alice
+measurement has at most five outcomes, every nontrivial local facet
+is strictly violated by real projective measurements on a maximally
+entangled pair of qubits or qutrits. The other six finite alphabets
+are unrestricted. A more general sufficient condition concerns the
+number of answers needed in selected tight deterministic assignments.
+The proof forces ten particular patterns in every opposite measurement,
+then compares the possible assignments across all three. Two short
+exhaustive checks implement the same final argument independently.
+\end{abstract}
+
+\section{Statement}
+
+This is a partial result on Question 26.B of the Vienna list \cite{oqp}.
+We work in the full behavior space, including marginals. Related results
+concern correlation facets \cite{xor}, the almost-quantum relaxation
+\cite{almost}, and a setting profile with two measurements on one
+side \cite{yq}. Our restriction is on a single measurement on the
+side with four settings. In particular, we impose no bound on
+the coefficient scale.
+
+We consider four settings on Alice's side (rows) and three on Bob's side
+(columns). All outcome sets are finite. A deterministic word chooses one
+answer $a_i$ per row and one label $x_X$ per column. Write the Bell
+functional as a loss
+\[
+ L=\sum_{i,X}C_{iX}(a_i,x_X)
+\]
+of classical minimum zero, distributing marginal and constant terms
+among the tables. A word is \emph{tight} if its loss is zero. We assume
+$L\ge0$ defines a facet of the local polytope other than a single
+event nonnegativity inequality. The mixed difference of a table is
+\[
+ C(a,x)+C(b,y)-C(a,y)-C(b,x).
+\]
+We divide by the largest absolute mixed difference $D>0$ among all
+tables. An entry has sign $P$ if it belongs to a diagonal of difference
+$+1$, and sign $N$ if it belongs to a diagonal of difference $-1$.
+A pair of outcomes at one setting is \emph{sharp} if their contrast has
+range one in some opposite table. An outcome is \emph{active} if it
+belongs to a sharp pair. 
+
+Here $D=0$ would make the loss a sum of single-setting functions.
+Every event extends to a tight word, since otherwise the facet lies
+in a proper event-positivity face and must equal it. Thus each answer
+occurs in some minimum and all such single-setting functions would
+be constant. This excludes $D=0$.
+
+\begin{thm}\label{main}
+Fix any row $Z$. Suppose there is a set $S$ of at most five of its
+answers such that each $P$ event in any other row has a tight extension
+with answer in $S$ at $Z$. Then $L$ admits a strictly negative value
+using a real maximally entangled pair of local dimension two or three
+and projective measurements, allowing zero effects.
+\end{thm}
+
+In particular the hypothesis holds if there are at most five answers
+in that row. It is also sufficient to have at most five active answers,
+as follows from the pairing rule below.
+
+
+\section{Quantum tests}
+Assume henceforth that the conclusion fails. We use $i,j$ for a row and
+a column respectively in the next two lemmas.
+\begin{lem}\label{pair}
+In the absence of the claimed violation, if two tight words give difference $+1$ at one cell, they give $-1$ at all eleven other cells.
+\end{lem}
+\begin{proof}
+Denote the differences by $d_{ij}$, using the words as the two diagonal entries. For each setting $z$ rotate the standard real qubit basis through $\varepsilon p_z$ and output the corresponding word's answer. Merge outcomes if necessary. On $\ket{\Phi_2}=(\ket{00}+\ket{11})/\sqrt2$ each mismatched index pair has probability $\frac12\sin^2(\varepsilon(p_i-p_j))$. Subtracting the uniform classical mixture of the words gives
+\[
+ \mathbb E L=-\tfrac12\sum_{ij}d_{ij}\sin^2(\varepsilon(p_i-p_j)).
+\]
+Give the distinguished row and column potentials $6,0$, all three other rows potential $2$, and the two remaining columns potential $3$. Then
+\[
+ 6^2=2\cdot3^2+3\cdot2^2+6\cdot1^2 .
+\]
+Unless every other difference is $-1$, the coefficient of $\varepsilon^2$ is strictly negative.
+\end{proof}
+In particular, extending a positive diagonal attaining the global maximum proves that every cell has a rectangle of absolute difference one. Two answers to one setting are sharp if their contrast has width one in some opposite setting. By the same argument it then has width one in every opposite setting. Here width means maximum minus minimum.
+
+\begin{lem}\label{conflict}
+Under the same hypothesis no event has both signs.
+\end{lem}
+\begin{proof}
+Suppose $(a,p)$ has both signs. For suitable answers $b,c$ the row contrasts $f=C_a-C_b$ and $g=C_a-C_c$, shifted separately to have minimum zero, have width one and satisfy $f(p)=1$, $g(p)=0$. Since $f-g$ has width at most one, $f\ge g$ throughout. Choose $q,r$ with $f(q)=0,\ g(r)=1$. On rows $a,b,c$ and columns $r,q,p$ the table, up to additive terms, is
+\[
+ \begin{pmatrix}0&0&0\\-1&0&-1\\-1&0&0\end{pmatrix}.
+\]
+Extend its three diagonal events to tight words $1,2,3$. Every pair gives $+1$ at the distinguished cell and $-1$ everywhere else by Lemma~\ref{pair}.
+
+For each cell take the three-by-three table formed by those words, indexing the row and column answers separately. Let $\kappa$ denote the sum of entries $12,23,31$ minus the sum of $21,32,13$. At the distinguished cell $|\kappa|=1$. At every other cell $|\kappa|\le1$. Indeed, zero the first row and column by additive shifts. Entries $22,33$ equal $-1$, while $23,32$ lie in $[-1,0]$ by the rectangular bound.
+
+On $\ket{\Phi_3}=\sum_{r=1}^3\ket{rr}/\sqrt3$ use as local bases the columns of $\exp(\varepsilon p_zK)$ with the same potentials as before and
+\[
+ K=\begin{pmatrix}0&1&-1\\-1&0&1\\1&-1&0\end{pmatrix}.
+\]
+Writing $\Delta_{ij}=p_i-p_j$, the joint probability of indices $r,s$ is $\tfrac13[\exp(-\varepsilon\Delta_{ij}K)]_{rs}^2$, with the square on the entry. Since $K^2$ has diagonal entries $-2$ and off-diagonal entries one, the second-order coefficient is a common multiple of the sum of the three vanishing pair tests. The cubic coefficient is $-\sum_{ij}\kappa_{ij}\Delta_{ij}^3/3$. Its absolute value is at least
+\[
+ (6^3-2\cdot 3^3-3\cdot 2^3-6\cdot 1^3)/3=44.
+\]
+One sign of sufficiently small $\varepsilon$ gives a strict violation.
+\end{proof}
+In any tight word containing $P$, all its other events consequently have sign $N$. To see this, pair the word with a tight extension of an opposite event giving $+1$ in the same cell.
+
+
+Every answer at $Z$ in a tight extension of a $P$ event off $Z$ is
+therefore active. For each such event select one tight extension
+with answer at $Z$ in $S$. We retain these choices for the rest
+of the proof. At $P$ events in $Z$ we allow all tight extensions.
+For any column $X$ call a pair of its labels $c,d$ sharp when their
+contrast has range one. For each row $i$ let
+\[
+ A_i=\arg\max_a(C_{iX}(a,c)-C_{iX}(a,d)),\qquad
+ B_i=\arg\min_a(C_{iX}(a,c)-C_{iX}(a,d)).
+\]
+Both sets are taken over the full alphabet.
+To \emph{activate} $i$ choose any $a\in A_i,\ b\in B_i$ and take
+the prescribed extensions of $(a,c),(b,d)$ at $iX$. The events
+give difference $+1$, so for every other row $h$ the answers on the
+two words belong to $B_h,A_h$ respectively. In particular $A_Z,B_Z$
+both meet $S$ by activation outside $Z$. In the rest of the proof
+we record extreme sets in $Z$ only on $S$. Even a $P$ sign on $S$
+is witnessed by a contrast within $S$, since we may replace its
+opposite answer by one in the opposite extreme set on $S$. The
+same holds for $N$.
+
+
+\section{Projection lemmas}
+
+\begin{lem}\label{group}
+For a sharp pair $c,d$ at $X$, project activations onto a different
+column $Y$. Write $U_i,V_i$ for the sets of first and second labels
+obtained by activating row $i$. The $U_i$ are disjoint. For any
+$i\ne j$ some member of $U_i$ forms a sharp pair with every member of
+$U_j$. The same conclusions hold for the $V_i$ and for the transposed
+construction with rows and columns exchanged.
+\end{lem}
+\begin{proof}
+At every label of $U_i$ the signs of all $b\in B_i$ in $iY$ are $P$,
+since the second word can be chosen independently. At a label of $U_j$
+the actual answer in row $i$ belongs to $B_i$ and has sign $N$ there.
+This proves disjointness.
+
+Fix one second word of an activation of $j$, with answer $a\in A_i$
+at $i$. Every first word of this activation uses some $b\in B_i$ at
+$i$. The contrast $a-b$ has maximum at the first label in $Y$ by
+the negative difference at $iY$. Activate $i$ with $(a,c)$ fixed
+and $(b,d)$ allowed to vary. One fixed first label realizes the
+minimum of every one of these sharp contrasts. This proves the
+common-neighbor assertion. Reversing the orientation or exchanging
+the two parties preserves the proof.
+\end{proof}
+
+In particular any three of the $U_i$ contain a triangle of sharp
+pairs with one member in each group. Choose a common neighbor of
+the next group in cyclic order. Any preassigned common neighbor
+for one of these three steps can be used. This observation applies
+to the whole groups. We will not assume pairwise adjacency for
+members selected by other rules.
+
+
+\begin{lem}\label{cross}
+Let two tight words give $+1$ at $iX$. For each of any two columns $T$
+having difference $-1$ in row $Z$, let $D_T,A_T$ be the minimizing
+and maximizing sets on $S$ of the first label minus the second.
+The two $D_T$ cannot be the same singleton. Neither can the two $A_T$.
+\end{lem}
+\begin{proof}
+Let $h$ be a row distinct from $Z,i$ and let $a_h,b_h$ be its
+two answers. At $T$ with labels $c_T,d_T$, activate $h$ using
+$(b_h,c_T),(a_h,d_T)$. The prescribed extensions have answers
+$u_{hT}\in D_T$ and $v_{hT}\in A_T$ at $Z$. With the parties
+exchanged, these are activations of two different settings for the
+same ordered pair $b_h,a_h$ at $h$, projected onto $Z$.
+Lemma~\ref{group} makes the two $u$'s distinct, and likewise the two
+$v$'s.
+\end{proof}
+
+We call these particular activations \emph{crossed}. In a third
+column $R\ne T$ where the original difference at $hR$ is $-1$,
+the crossed first label forms a sharp pair with the original first
+label there. Indeed the contrast $a_h-b_h$ has opposite extremes
+at those two labels, by the two negative comparisons in $hR$.
+The corresponding second labels also form a sharp pair.
+
+In row $Z$ we say \emph{high} and \emph{low} for signs $P,N$.
+At a label we write $p\to q$ when the contrast $p-q$ of answers
+in $S$ has range one and is maximal there. This implies that $p$
+is high and $q$ low. If $(p,x)$ extends to a tight word and $p\to q$
+at $x$, the two other labels of the word have $q\to p$ by pairing
+with an opposite extension.
+
+
+\begin{lem}\label{ban}
+For distinct $a,b,c,z\in S$, there cannot be three labels in one
+column at which $a,b,c$ respectively point to the other two and to $z$.
+\end{lem}
+\begin{proof}
+Extend these three events to tight words. Each pair gives $+1$ here.
+In each other column the label for $a$ has $a$ low and $b,c,z$ high,
+and similarly for the other two words. On comparing $a,b$, the two
+extreme sets in each such column include $a,b$ respectively and
+exclude $c,z$ (extreme answers have opposite signs at the two labels).
+Lemma~\ref{cross} requires at least one additional minimum and at
+least one additional maximum over these two columns. Only a fifth
+answer could supply either. It must therefore have opposite signs on
+each pair of words at both columns. This is impossible for three words.
+\end{proof}
+
+\section{Forcing all ten low pairs}
+
+For a label record its set of high answers on $S$, the \emph{high set}.
+Two labels forming a sharp pair have incomparable high sets. Each
+extreme answer of their contrast belongs to the corresponding
+directional set difference, with opposite signs at the two labels.
+
+\begin{lem}\label{pin}
+In some column a sharp pair has both extreme sets on $S$ singleton.
+In fact $|S|=5$.
+\end{lem}
+\begin{proof}
+Start with any sharp pair and project the three activations outside $Z$
+to another column. Use a sharp triangle from Lemma~\ref{group}. The sum
+of the three Hamming distances of the high sets is at most $2|S|$,
+since each coordinate contributes at most two. Some distance is at most
+three, so one extreme set is a singleton. Orient that pair to make this
+the maximum. In the next projection triangle this coordinate is always
+high, by the negative differences at $Z$ in the two columns.
+Thus the distance sum is now at most eight, and one pair has distance
+at most two. Both extreme sets are singleton.
+
+
+After projecting this pair to another column, a high coordinate and
+a low one are fixed throughout the next triangle. The sum of the three
+distances is at least six, requiring three further coordinates.
+\end{proof}
+
+Call a label \emph{full for} $B\subset S$ if all answers outside $B$
+point to every member of $B$. Here and below we only use nonempty
+proper $B$.
+
+\begin{lem}\label{full}
+Every column has full labels for all ten pairs $B$. For suitable
+numbers $t_p^X$ in each column $X$, subtracting $t_p^X$ from the
+entries for answer $p$ in row $Z$ gives every ordered contrast on $S$
+maximum $1/2$. Consequently, at any label having signs in $S$, all
+high answers point to all low answers.
+\end{lem}
+\begin{proof}
+Suppose the first and second labels at $X$ have singleton maximum
+$p$ and singleton minimum $q$ respectively for their difference.
+In each projection triangle outside $Z$ at $Y\ne X$ all first
+labels have $p\to q$. For each of them choose its paired second
+label. By Lemma~\ref{cross} applied to $X,Y$, the new comparison
+has at least one further maximum and one further minimum.
+
+On the other three coordinates the triangle's high sets are
+incomparable. On a three-element set this forces all three singletons
+or all three pairs. Every coordinate not high among these three must
+be low, since it is the unique high-set difference in one orientation
+of some comparison in the triangle. In the singleton case, writing
+$a,b,c$ for the three coordinates, the label high on $a$ has
+$a\to b,c$ by those comparisons. It also has $a\to q$, since
+$a$ must be the further maximum just proved. This contradicts
+Lemma~\ref{ban}.
+
+
+Thus the lows are $\{q,i\}$ for each of the three choices of $i$.
+The two other coordinates outside $\{p,q\}$ point to $i$ by comparison
+in the triangle, and $p\to i$ since $i$ must be the further minimum.
+In particular each pair disjoint from $\{p,q\}$ occurs as singleton
+extremes in the new column.
+
+Repeat this step on the graph of pairs of five points with disjointness
+as adjacency. This graph is connected, since two intersecting pairs
+have a common neighbor. At every step we may move to either other
+column. Every target pair has a walk of length at least two from
+the starting pair, inserting a two-step detour if necessary.
+With three columns, such a walk permits any prescribed start and end
+column by choosing successive distinct columns. Every ordered pair
+therefore occurs as singleton extremes in every column.
+
+Fix $Y$ and write $m_{ab}=\max_y(C_{ZY}(a,y)-C_{ZY}(b,y))$.
+Every answer pair is sharp. For distinct $p,q,i$ we obtained a label
+with $p\to q$ and $j\to i$ for all $j$ outside $\{q,i\}$, including
+$p$. Thus for four distinct answers
+\[
+ m_{ji}-m_{pi}+m_{pq}\le m_{jq}.
+\]
+Applying the construction with $p,j$ interchanged gives equality.
+This proves $j\to q$ at the original label, so all ten pairs are full.
+Also $d_{jp}=m_{ji}-m_{pi}$ is independent of the auxiliary $i$.
+Taking a common auxiliary index for three answers shows $d_{jp}=t_j^Y-t_p^Y$
+for some vector $t^Y$. Thus $m_{ji}=t_j^Y+u_i$ for $j\ne i$.
+Since $m_{ji}+m_{ij}=1$, we obtain $t_i^Y+u_i=1/2$ for every $i$.
+After the shift, high and low answers realize the largest and smallest
+entries with gap $1/2$, proving the last claim.
+\end{proof}
+
+
+\begin{lem}\label{rigid}
+Project activations in the three rows other than $Z$ as in
+Lemma~\ref{group}. Suppose that all first labels have $\alpha$ high
+and $\beta$ low. Give a full label with lows $\{\beta,j\}$ color $j$,
+one of the three elements of $S\setminus\{\alpha,\beta\}$. Then
+exactly one of the following holds.
+\begin{enumerate}
+\item All members of each group are full of a single color, different
+in the three groups.
+\item The sets of colors represented by full members in the three
+groups are the three different two-element subsets.
+\end{enumerate}
+The assertion also holds for the second groups.
+\end{lem}
+\begin{proof}
+Every sharp triangle across the groups has all three colors. Indeed,
+the high-set argument of Lemma~\ref{full} again applies. In the case
+of singleton high sets on the remaining three coordinates, the arrow
+from each singleton to $\beta$ now follows from the last assertion
+of Lemma~\ref{full}, contradicting Lemma~\ref{ban}. In the other case
+fullness follows from the same assertion.
+
+Every common neighbor in one group of all members of another is
+in such a triangle. Its color is absent in the other group, since
+labels with the same high set cannot form a sharp pair. The three
+color sets are therefore incomparable. In the singleton alternative
+every member of the first group must be sharp with a full label
+of each of the two other colors, by applying the common-neighbor
+assertion from each of the other groups. It must be high on both
+other colors and low on its own. This proves the claim for every
+member, also in the other two groups.
+\end{proof}
+
+
+\section{Two additional extremes}\label{weak}
+
+Fix a column $H$, calling the other two $Y,W$.
+Take two tight words with answers $p,q\in S$ at $Z$ and positive
+unit difference at $ZH$. Suppose in addition that a third answer
+$r\in S$ is low at both of their labels at $H$. Thus $r$ is high
+at both labels in each of $Y,W$.
+In the notation of Lemma~\ref{cross},
+\[
+        p\in D_Y\cap D_W,\qquad q\in A_Y\cap A_W .
+\]
+The two $D$ sets have at least three members counted with multiplicity,
+and the same is true of the two $A$ sets.
+
+\begin{lem}\label{two}
+If the sum of those four sizes is six, then after possibly exchanging
+$Y,W$ the sets are
+\[
+  D_Y=\{p,u\},\quad A_Y=\{q\},\qquad
+  D_W=\{p\},\quad A_W=\{q,v\}.
+\]
+If $u\ne v$ then the first label at $Y$ has three lows, as does the
+second label at $W$.
+\end{lem}
+\begin{proof}
+There is exactly one further minimum and one further maximum among
+the four sets. In every row $h\ne Z$, the crossed answers $u_{hT}$
+of Lemma~\ref{cross} at the two columns are therefore forced. One is
+$p$, and the other is the further minimum. Likewise one $v_{hT}$ is
+$q$ and the other the further maximum.
+
+Suppose first that both additions occur in $Y$. Write $u,v$ for
+the further minimum and maximum. The initial labels at $Y$ have low
+sets $\{p,u\}$ and $\{q,v\}$ respectively, since $r$ is high at both
+and the five answers are distinct. Activate the sharp pair at $W$
+outside $Z$ and project to $Y$.
+
+
+Every first label has $p$ low and $q$ high. Each crossed first
+label is sharp with the initial first label in $Y$, so must have $u$
+high. The first alternative of Lemma~\ref{rigid} is impossible as it
+would require one whole group with $u$ low. The reversed argument
+applies to the second groups with $v$ in place of $u$. In each row,
+two sets of two colors among three must intersect. Choose a first
+and a second word of that activation with the same color. Their labels
+in $Y$ have low sets $\{p,j\}$ and $\{q,j\}$ for one $j$. Their
+extreme sets in $Z$ are the same singletons as at $W$, contrary to
+Lemma~\ref{cross}. Hence the two additions are in different columns.
+
+Now suppose the displayed split holds with $u\ne v$.
+The five answers are $p,q,r,u,v$. Suppose the second initial label
+at $W$ does not have $u$ low. Its low set is then exactly $\{q,v\}$,
+since $p,r$ are high. Activate the sharp pair at $Y$ outside $Z$
+and project to $W$. Every second word has answer $q$ at $Z$, and can
+be paired with the crossed first word of the same group, whose answer
+is $u$. Thus all second labels have $q$ low and $u$ high. The crossed
+second labels must also have $v$ high by sharpness with the second
+initial label at $W$.
+
+By Lemma~\ref{rigid} the second groups therefore realize the three
+two-element color sets among $\{p,r,v\}$. In group $h$ denote the
+missing color by $j_h$. Every first label in this group has $q$ high
+and both colors other than $j_h$ high. Indeed compare with a second
+label of each available color $k$. The maximum set at $Y$ is $\{q\}$,
+so the maximum set at $W$ must contain a second answer besides $q$
+by Lemma~\ref{cross}. That answer can only be $k$ since the second
+label has lows $\{q,k\}$.
+
+
+Consequently the first labels in groups with $j_h\ne p$ all have $u$
+low, because their actual answers belong to $\{p,u\}$ and $p$ is high.
+In the remaining group $j_h=p$, the crossed first label also has $u$
+low. It has a sharp neighbor in a different first group, by applying
+Lemma~\ref{group} in the direction from that group to this one. This
+forces $p$ low too. Indeed $q,r,v$ are high, and a neighbor already low
+on $u$ needs a different low of this label on which it is high.
+But the initial first label in $W$ has all its lows among $p,u$,
+since $q,r,v$ are high. It cannot form a sharp pair with that crossed
+first label. This contradiction proves that the initial second label
+has all three of $q,v,u$ low.
+
+Reversing the words and exchanging $Y,W$ gives the other assertion.
+\end{proof}
+
+
+\section{Finite reduction}
+
+Call a two-element subset $B$ of $S$ \emph{marked} at $X$ if some
+label there has both members of $B$ high and all three others low.
+Marks refer to high pairs. Lemma~\ref{full}, in contrast, guarantees
+full labels for low pairs.
+
+At $H$ a requirement $(p,B)$ asks for a label with $p$ high and all
+of $B$ low. Take the following requirements.
+\begin{itemize}
+\item All 30 pairs $(p,B)$ with $|B|=2$, $p\notin B$.
+\item For every mark $E$ at $H$, both $(p,S\setminus E)$ with $p\in E$.
+\end{itemize}
+All are met. For each, use the tight extensions of $p$ at witnessing
+labels. A \emph{record} $(p,B,L,M)$ lists the low sets on $S$ of the
+two labels at $Y,W$ in one such extension. They include $p$ and exclude
+$B$, whose members are high there. If either set has size three then
+$B$ has size two and is marked in that projected column.
+
+Two requirements $(p,B),(q,C)$ are linked when $p\in C,\ q\in B$.
+At $H$ any witnesses put $p-q$ at opposite extremes, by
+Lemma~\ref{full}. Thus any records $(p,B,L,M),(q,C,R,N)$ from those
+requirements satisfy the following compatibility test. Put
+\[
+  D=(L\setminus R,M\setminus N),\qquad
+  A=(R\setminus L,N\setminus M).
+\]
+Each component of $D$ includes $p$ and each component of $A$ includes
+$q$. They contain respectively the minimizing and maximizing sets on
+$S$ for the two projected comparisons. Hence the following rules are
+necessary.
+
+
+\begin{enumerate}
+\item Each of $D,A$ has total size at least three, by
+Lemma~\ref{cross}. In particular $L\cup M\ne\{p\}$ since each
+requirement has a link among the 30 compulsory ones.
+\item When both totals are three, all four inclusions must be
+equalities. If also $B\cap C\ne\varnothing$, use any $r$ in this
+intersection in Lemma~\ref{two}. The two extra members must be on
+opposite columns. If they differ, the two low sets on the sides
+with an extra member must each have size three.
+\end{enumerate}
+
+\paragraph{Free changes of answer.}
+There is a common weak order of the five numbers
+$t_p=\sum_X t_p^X$ from Lemma~\ref{full}. A record $(p,B,L,M)$
+requires $t_p\le t_j$ for every $j\in L\cap M$.
+Indeed, after the shifts, $p,j$ are both low at $Y,W$ and $p$ is
+high at $H$. Thus changing $p$ to $j$ in this tight word increases
+the actual loss by at most $t_j-t_p$. If equality holds between the
+two shifts, $j$ must also be high at $H$, and the changed word
+is tight. We then have the record $(j,B,L,M)$ as well. This argument
+does not require the shifts to sum to zero. Every such additional
+record must satisfy the same compatibility rules with every selected
+record.
+
+\section{Exhaustion and conclusion}
+
+Here is the finite check, with labels $0,1,2,3,4$ for $S$.
+A string such as $01$ means the unordered pair $\{0,1\}$. The
+accompanying \texttt{five.py} uses standard Python only. We give
+the algorithm and the reduction of cases explicitly.
+
+
+\begin{enumerate}
+\item Test two marks at $H$ up to relabeling, ignoring other marks,
+all restrictions from $Y,W$ on projected triples, and all order
+constraints. For each requirement enumerate all allowed pairs
+$L,M\subseteq S\setminus B$ containing $p$ with at least two elements
+in their union. Keep one record per requirement, discarding incompatible
+choices. Both tests fail, so each column has at most one mark.
+\item In the remaining tests, $Y,W$ are given upper bounds on
+their marks. At each requirement discard options violating these
+bounds. Use all 541 weak orders, represented by vectors of five
+ranks in $\{0,\ldots,4\}$ with no skipped rank starting at zero.
+Keep an option only on orders where $p$ has minimum rank in
+$L\cap M$. Include with it all records from the tied minima there.
+This collection will be called a block. Distinct orders giving the
+same block are tracked together as a set of bits.
+\item Branch on a shortest remaining list of blocks. Try each
+block, intersecting the current order set with that of the block
+and retaining in each other list just those blocks compatible with
+it on every pair of records. Identical lists need only be kept once
+because each block is compatible with itself. A branch with an
+empty list or empty set of orders fails. When all requirements have
+been met, count those orders as surviving. Taking the union, one
+may skip orders already counted at that node.
+\end{enumerate}
+Each genuine instance would survive, by choosing a witnessing
+extension for each requirement and using its actual order. Thus only
+the necessity of our tests is used.
+
+
+\begin{center}
+\begin{tabular}{cccrr}
+\toprule
+Marks used at $H$ & Cap at $Y$ & Cap at $W$ & Calls & Surviving orders\\
+\midrule
+$01,02$ & unrestricted & unrestricted &312&0\\
+$01,23$ & unrestricted & unrestricted &93&0\\
+\midrule
+none & none & none &5197&0\\
+$01$ & $01$ & $01$ &3945&0\\
+$01$ & $02$ & $02$ &2189&0\\
+$01$ & $23$ & $23$ &467&0\\
+$01$ & $23$ & $02$ &1518&0\\
+$01$ & $23$ & $04$ &1313&0\\
+$01$ & $23$ & $24$ &467&0\\
+$01$ & $02$ & $12$ &2298&0\\
+$01$ & $02$ & $03$ &3471&18\\
+\bottomrule
+\end{tabular}
+\end{center}
+The call count is for the recursive routine in the supplied Python
+implementation. The first two rows fail even with the order ignored.
+
+If there is any mark and a column without a mark, choose $H$ marked
+and bound the two remaining columns by the same pair. This is possible
+also when two columns have the same mark and the third is marked,
+by taking the third for $H$. These cases are excluded by the three
+equal-cap tests. With three distinct marks and a disjoint pair, name
+that pair $01,23$ at $H,Y$. The third either meets both or joins the
+remaining point to one of them. These are precisely the next three
+tests.
+
+
+Pairwise intersecting distinct pairs give a triangle or a star.
+The triangle is excluded. In the star case all 18 orders in the last
+row satisfy
+\[
+            t_1>t_4,\qquad \min(t_2,t_3)\le t_4.
+\]
+But we may take each column as $H$. This forces each of
+$t_1,t_2,t_3$ to exceed $t_4$, a contradiction.
+This proves Theorem~\ref{main}. \hfill$\square$
+
+\paragraph{Second implementation.}
+The separate \texttt{audit5order.cpp} has the first two tests and
+uses a different enumeration afterward. Sort the five answers by
+$t_p$ and enumerate the $2^4$ choices of strict jumps between successive
+ranks. For each column allow any of eleven possibilities for its mark,
+including absence. For every choice of three marks, test the requirements
+in turn at all three columns with the same order. No triple survives.
+The checks address the finite combinatorial reduction. The deductions
+from quantum nonviolation to the reduction are mathematical arguments
+which require review.
+
+\paragraph{Scope.}
+The proof gives neither a uniform violation gap nor a bound of five
+on the necessary representatives in every scenario. The unrestricted
+four-by-three question and general Problem~26.B remain outside the
+theorem.
+\begin{thebibliography}{9}\small
+\bibitem{oqp} IQOQI Vienna, \href{https://oqp.iqoqi.oeaw.ac.at/bell-inequalities-holding-for-all-quantum-states}{\emph{Bell inequalities holding for all quantum states}}, Open Quantum Problems, Problem 26.B.
+\bibitem{xor} L. Escol\`a-Farr\`as, J. Calsamiglia and A. Winter, \emph{All tight correlation Bell inequalities have quantum violations}, \href{https://arxiv.org/abs/1908.06669}{arXiv:1908.06669}.
+\bibitem{almost} R. Ramanathan, \emph{All two-party facet Bell inequalities are violated by Almost Quantum correlations}, \href{https://arxiv.org/abs/2004.07673}{arXiv:2004.07673}.
+\bibitem{yq} Y.-G. Yang and C. Qian, \emph{Generation of Bell facets and exact quantum bounds}, \href{https://arxiv.org/abs/2612.25647}{arXiv:2612.25647}, 2026.
+\end{thebibliography}
+
+\medskip
+{\small\color{soft}\textbf{Provenance.} Kirill Romashov initiated and directed this research. OpenAI ChatGPT was used extensively to develop proofs, run calculations, check arguments and draft the text. Independent mathematical review is requested. Priority has not been established.}
+\end{document}

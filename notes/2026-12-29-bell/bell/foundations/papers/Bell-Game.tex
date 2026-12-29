@@ -1,0 +1,311 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={The exact qubit value of a three-input identity game},pdfauthor={Kirill Romashov, working draft prepared with ChatGPT}}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}The qubit value of a three-input identity game}
+\fancyhead[R]{\small\color{soft}Research draft \quad 27 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} The exact qubit value of a three-input identity game\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Working draft for independent verification}
+\end{center}
+
+\begin{abstract}
+We solve the binary-output identity game printed on page~5 of Czekaj et al., arXiv:1408.0993v2, under the heading \emph{Id game as a dimension witness}. Its exact quantum winning probability is $(3+2/\sqrt3)/9$. A pair of qubits attains this value, contrary to the dimensional claim for the displayed table in that preprint. We give an elementary sum of squares and determine the optimal score for every pure two-qubit state and every finite-dimensional maximally entangled state. We relate the reduced score to a known Bell functional and derive an explicit robustness bound for its entire two-parameter family, with a sharp constant for the specified extraction maps.
+\end{abstract}
+
+\section{The table and its quantum value}
+
+Alice receives a column $x_1$ and Bob a row $x_2$, chosen independently and uniformly from $\{0,1,2\}$. They win if their bits $(y_2,y_1)$, Bob's bit first, match the entry of the following table from \cite[p.~5]{Id}.
+\[
+\begin{array}{c|ccc}
+ x_2\backslash x_1 &0&1&2\\ \hline
+ 0&(0,1)&(1,1)&(1,0)\\
+ 1&(0,1)&(1,1)&(1,1)\\
+ 2&(0,1)&(1,0)&(1,0)
+\end{array}
+\]
+All statements here concern this explicit table in the specified preprint version. We make no assumption about any other version or intended table.
+
+Write $\omega$ for the success probability and $S=9\omega-3$. Let $A_0,P,Q$ be Alice's effects for output one, and $B_0,B_1,B_2$ Bob's. Tensor products with identity operators are implicit. Put
+\[
+ Z=P-Q,\quad X=P+Q-I,\quad T=2B_0-I,\quad B=B_1-B_2,\quad D=Z+2XB .
+\]
+Summing the nine winning events gives the exact identity
+\begin{equation}\label{table}
+ S=\langle ZB_0+XB\rangle-\ell=\tfrac12\langle ZT+D\rangle-\ell,
+ \qquad
+ \ell=\sum_{j=0}^2\langle (I-A_0)(I-B_j)\rangle\ge0.
+\end{equation}
+Thus one may take $A_0=I$. For deterministic $P,Q$, either $Z=0$ and $|X|=1$, or $X=0$ and $|Z|=1$. The local maximum of $S$ is one, attained for $P=B_0=1$, $Q=0$.
+
+\begin{thm}\label{value}
+The quantum maximum of $S$ is $2/\sqrt3$, attained with two qubits. In particular the minimum local dimension for strict advantage over the classical value $4/9$ is two.
+\end{thm}
+\begin{proof}
+Dilate Alice's binary effects $P,Q$ to projections on a common larger local space. The Hermitian contractions $T,B$ may likewise be dilated to reflections. Each dilation preserves the original state under a fixed local isometry and gives the prescribed operator as a compression. For instance, for a Hermitian contraction $C$ use the reflection
+\[
+ \begin{pmatrix} C & \sqrt{I-C^2}\\ \sqrt{I-C^2} & -C\end{pmatrix}
+\]
+with the first summand as the original space. For an effect $P$ apply this construction to $2P-I$ and take the positive eigenspace projection. This preserves the expectation of $ZT+D$ because each term contains at most one measurement factor per party. The number $\ell$ in \eqref{table} is evaluated on the original strategy.
+
+On the enlarged spaces, $ZX+XZ=0$, $Z^2+X^2=I$, and $D^2=4I-3Z^2$. With $s=1/\sqrt3$, direct expansion gives
+\begin{equation}\label{sos}
+ (Z-sT)^2+\tfrac13(D-3s I)^2=\tfrac83 I-2s(ZT+D).
+\end{equation}
+Taking the expectation and using \eqref{table} proves $S\le2/\sqrt3$.
+
+For equality take $\ket{\psi_*}=\sqrt{2/3}\ket{00}+\sqrt{1/3}\ket{11}$. With the usual Pauli matrices set
+\begin{align*}
+ A_0&=I,&
+ P&=\tfrac12(I+\sqrt{2/3}\,\sigma_x+s\sigma_z),&
+ Q&=\tfrac12(I+\sqrt{2/3}\,\sigma_x-s\sigma_z),\\
+ B_0&=\tfrac12(I+\sigma_z),&
+ B_1&=\tfrac12(I+\sigma_x),&
+ B_2&=\tfrac12(I-\sigma_x).
+\end{align*}
+These effects are projections. The two terms $\langle ZB_0\rangle$ and $\langle XB\rangle$ equal $2s/3$ and $4s/3$, respectively, while $\ell=0$.
+\end{proof}
+
+The reduced expression in \eqref{table} is a special case of the family in \cite[Eqs.~(64)--(68)]{BSB}. With the parties exchanged, take their observables to be $T,B$ and $2P-I,I-2Q$, with $\cos(2\theta)=1/3$, $\lambda^2=3$ and $\cos b=1/\sqrt3$. Their Bell expression is $4\sqrt3\,S$ for $\ell=0$, and their sum of squares is three times \eqref{sos}. Thus we make no novelty claim for that bound, decomposition or exact self-test. A related qubit strategy also appears in the hybrid CHSH analysis of \cite[Eqs.~(9b), (11)--(13)]{Araujo}. The point here is to identify the optimum for the printed game, give its state-dependent values and derive quantitative error bounds.
+
+\section{Exact dependence on the state}
+
+\begin{thm}\label{curve}
+For a pure two-qubit state with squared Schmidt coefficients $(1+z)/2,(1-z)/2$, where $0\le z\le1$, the optimal score is
+\[
+ S_{\max}(z)=\sqrt{(1+z)^2/4+1-z^2}
+            =\sqrt{\tfrac43-\tfrac34(z-\tfrac13)^2}.
+\]
+Thus every entangled pure two-qubit state allows strict advantage.
+\end{thm}
+\begin{proof}
+Work in Schmidt bases, with Alice's reduced density matrix $\rho=(I+z\sigma_z)/2$. Because the objective is affine separately in each effect, at an optimum one can choose projections, including deterministic ones. If $P,Q$ commute then Alice has a joint measurement, so the resulting behavior with $A_0=I$ is local. Otherwise both projections have rank one. The orthogonal sum and difference of their Bloch vectors give
+\[
+ Z=a\,n\cdot\sigma,\qquad X=\sqrt{1-a^2}\,m\cdot\sigma,\qquad
+ |m|=|n|=1,\quad m\perp n,\quad 0\le a\le1 .
+\]
+Bob may choose $0\le B_0\le I$ and $-I\le B\le I$ independently. Indeed any such $B$ arises with $B_1=(I+B)/2$, $B_2=(I-B)/2$. In the Schmidt bases $\langle M\otimes N\rangle=\Tr(\sqrt\rho M\sqrt\rho N^\top)$. Optimizing the two terms in \eqref{table} therefore uses the trace of the positive part for $Z$ and the trace norm for $X$.
+
+Set $c=\sqrt{1-z^2}$ and $h=z n_z$. The matrix $\sqrt\rho(n\cdot\sigma)\sqrt\rho$ has trace $h$ and determinant $-c^2/4$, so its positive part has trace $(R+h)/2$ where $R=\sqrt{c^2+h^2}$. The trace norm of $\sqrt\rho(m\cdot\sigma)\sqrt\rho$ is $\sqrt{c^2+z^2m_z^2}\le\sqrt{1-h^2}$. Cauchy--Schwarz gives
+\[
+ S^2\le (R+h)^2/4+1-h^2
+\]
+for the optimized score. For $c>0$ the derivative of the right hand side in $h$ is $(R-h)^2/(2R)\ge0$. The endpoint $h=z$ is attained with $n$ along the $z$ axis, $m$ along the $x$ axis, and $(a,\sqrt{1-a^2})$ proportional to $((1+z)/2,c)$. The case $c=0$ is classical.
+\end{proof}
+
+\begin{cor}\label{maxent}
+For the maximally entangled vector of Schmidt rank $d$, the optimal score is
+\[
+ \frac{2\lfloor d/2\rfloor}{d}\,\frac{\sqrt5}{2}+
+ \frac{d-2\lfloor d/2\rfloor}{d}.
+\]
+\end{cor}
+\begin{proof}
+Compress to the Schmidt supports, take $A_0=I$ and choose $P,Q$ projective as above. Jordan's lemma simultaneously decomposes $P,Q$ into blocks of size one or two. In the trace expression for the maximally entangled state only the corresponding diagonal blocks of Bob's transposed effects contribute. These compressions are valid effects. A block of dimension $k$ has weight $k/d$ and score at most one if $k=1$ or $\sqrt5/2$ if $k=2$, by Theorem~\ref{curve}. Use direct sums of optimal strategies with as many two-dimensional blocks as possible to attain the bound.
+\end{proof}
+
+\section{A robust bound for the full two-parameter family}
+\label{sec:bsb}
+
+We give a quantitative statement for the two-parameter Bell
+expressions of Barizien, Sekatski and Bancal~\cite[Eqs.~(64)--(68)]{BSB}.
+Their quantum optima, sums of squares and exact self-tests are known.
+The result below gives an explicit fidelity estimate with the
+smallest operator-comparison coefficient for the specified isometries.
+It does not assert optimality over arbitrary extraction channels.
+
+Let $0\le z<1$ and $m>0$. Define
+\[
+ u=\frac{1+z}{2},\quad v=\frac{1-z}{2},\quad r=\sqrt{uv},
+ \qquad h=\sqrt{\frac{1+mz^2}{1+m}},\quad f=\sqrt{1-h^2},
+\]
+\[
+ e=mz,\qquad g=\sqrt{m+e^2},\qquad G=(1+m)h .
+\]
+Here $z=\cos(2\theta)$, $m=\lambda^2$ and $h=\cos b$ in the notation
+of~\cite{BSB}, choosing the positive angular branch.
+In particular $G^2-g^2=1+ez=Gh$ and $2gr=Gf$.
+
+Let $Z,X$ be the half-sum and half-difference of two reflections on
+one side, so $ZX=-XZ$ and $Z^2+X^2=I$. Let $T,H$ be reflections
+on the other side. With the parties exchanged relative to~\cite{BSB},
+the Bell operator and target state are
+\[
+ W=ZT+eZ+gXH=\tfrac h2 S_{\theta,b},
+ \qquad |\phi\rangle=\sqrt u\,|00\rangle+\sqrt v\,|11\rangle .
+\]
+The quantum optimum is $G$, reached on this state with
+$Z=h\sigma_z$, $X=f\sigma_x$, $T=\sigma_z$ and $H=\sigma_x$.
+The score only contains products with at most one measurement
+operator per party, so a common local dilation also handles binary
+POVMs.
+
+The spectral resolution of $|Z|$ reduces $Z$ and $X$. On the fiber
+$|Z|=tI$ write $Z=tA$, $X=qR$, where $q=\sqrt{1-t^2}$ and $A,R$
+are anticommuting reflections. In the interior these are just the
+normalized operators. At either endpoint one may double this local
+space, use the direct sum of the surviving reflection and its negative
+and choose the other reflection to exchange the two copies. Embed the
+state in the first copy. The resulting local reflections can be used
+on all fibers at once.
+
+For a pair of reflections $(U,V)$ use the isometry
+\[
+ \xi\mapsto |0\rangle\otimes\tfrac{I+U}{2}\xi
+       +|1\rangle\otimes V\tfrac{I-U}{2}\xi .
+\]
+Take $(A,R)$ and $(T,H)$ on the two sides. After discarding the
+original systems the squared fidelity with $|\phi\rangle$ is
+$\langle F\rangle$ with
+\[
+ p=(I+AT)/2,\qquad F=p\big((I+zA)/2+rRH\big)p .
+\]
+Indeed, the two matching branches receive diagonal weights $u,v$.
+The cross terms come from $RH$, which reverses the $A$ sector.
+
+\begin{thm}\label{thm:bsb}
+For every $z,m$ in the indicated ranges,
+\[
+  I-F\preceq C(GI-W),\qquad
+  C=\max\left\{\frac{1}{G-g},\frac{h}{1-h}\right\}.
+\]
+In particular a score at least $G-\delta$ implies extracted squared
+fidelity at least $1-C\delta$. Neither term in $C$ can be omitted
+in general for these isometries.
+\end{thm}
+
+\begin{proof}
+It suffices to prove the operator inequality in each fiber.
+For brevity put
+\[
+ k=CG-1,\qquad w=Cg,\qquad L=C(1+e),\qquad N=C(1-e).
+\]
+We have $k\ge w>0$ and $k/C\ge G-(1-h)/h=1+ez/h\ge1$.
+Also $C\ge1$, since $G-g=Gh/(G+g)\le h$.
+
+Write a vector as $x+y$ in the positive and negative sectors of $A$.
+The projection $p$ preserves both sectors, whereas $RH$ exchanges
+them. Put $x_1=\|px\|$, $x_0=\|(I-p)x\|$ and similarly for $y$.
+The diagonal terms of $C(GI-W)-I+F$ on this vector are
+\begin{align*}
+ U&=U_1 x_1^2+U_0 x_0^2,& U_1&=k-Lt+u,& U_0&=k+Nt,\\
+ V&=V_1 y_1^2+V_0 y_0^2,& V_1&=k-Nt+v,& V_0&=k+Lt .
+\end{align*}
+The off-diagonal term is bounded in absolute value by twice the
+trace norm of
+\[
+ M=\begin{pmatrix}
+  (wq-r)x_1y_1&wqx_1y_0\\
+  wqx_0y_1&wqx_0y_0
+ \end{pmatrix}.
+\]
+To see this, normalize the two orthogonal components of each of $x,y$,
+omitting any zero component. The compression of $RH$ between these
+orthonormal lists has operator norm at most one. Trace duality gives
+the bound.
+
+Let
+\begin{align*}
+ a&=U_1V_1-(wq-r)^2,& b_1&=U_1V_0-w^2q^2,\\
+ b_2&=U_0V_1-w^2q^2,& d&=U_0V_0-w^2q^2 .
+\end{align*}
+By $\|M\|_1^2=\operatorname{tr}(M^*M)+2|\det M|$ we have
+\begin{align*}
+ UV-\|M\|_1^2
+  &=a x_1^2y_1^2+b_1 x_1^2y_0^2+b_2 x_0^2y_1^2+d x_0^2y_0^2\\
+  &\quad{}-2wqr x_1x_0y_1y_0 .
+\end{align*}
+Direct expansion using $G^2-g^2=Gh$ and $2gr=Gf$ gives
+\begin{align*}
+ a&=C^2(1+m)(t-h)^2-CG(1-ht-fq)\\
+  &=C(1+m)\left[C-\frac h2\left(1+\frac{(t+h)^2}{(q+f)^2}\right)\right]
+      (t-h)^2\ge0,\\
+ d&=k^2-w^2+2Ckt+C^2(1+m)t^2\ge0.
+\end{align*}
+For the factorization use $2(1-ht-fq)=(t-h)^2+(q-f)^2$.
+The coefficient subtracted from $C$ is at most its value $h/(1-h)$
+at $t=1$. Since $k\ge C$ and $k\ge Cg>Ce$, we have
+$U_0,V_0,V_1>0$. Thus $a\ge0$ implies $U_1\ge0$ as well.
+
+It remains to show $b_1,b_2\ge0$ and $b_1 b_2\ge w^2 q^2uv$.
+As a quadratic in $t$, $b_1$ has linear coefficient $uL$, so
+\begin{align*}
+ b_1&=b_1(0)(1-t^2)+b_1(1)t^2+uLt(1-t)\\
+    &\ge u q^2\left(k+\frac{Lt}{1+t}\right),
+\end{align*}
+since $b_1(0)=k^2-w^2+ku$ and $b_1(1)=U_1(1)V_0(1)\ge0$.
+Next,
+\[
+ b_2=(k^2-w^2)(1-t^2)+(k^2-N^2)t^2+v(k+Nt).
+\]
+If $e\le1$, then $0\le N\le k$, whence $b_2\ge vk$, as desired.
+
+For $e>1$ put $B=-N=C(e-1)$ and $J=C^2(m-1+2e)/v$.
+Expanding instead at zero gives
+\[
+ b_2=k^2-w^2+v(k-Bt+Jt^2)\ge v(k-Bt+Jt^2)>0 .
+\]
+Here $k>B$, $L/k\le(1+e)/g<2$, and $m>e>1$ gives
+$J\ge3B\ge B(1+L/k)$. Consequently
+\begin{align*}
+ (1+t)\left[\left(k+\frac{Lt}{1+t}\right)(k-Bt+Jt^2)-k^2\right]
+   &= k(L-B)t+[kJ-B(k+L)]t^2\\
+   &\quad{}+(k+L)Jt^3\ge0.
+\end{align*}
+This proves $b_1b_2\ge q^2uv k^2\ge w^2q^2uv$ in both cases.
+The two mixed squares absorb the last term of $UV-\|M\|_1^2$,
+so $U+V\ge2\sqrt{UV}\ge2\|M\|_1$ as required.
+
+Finally, choose $A=T=\sigma_z$ and $R=H=\sigma_x$ on their respective
+qubits for $0<t<1$. On $(|01\rangle+|10\rangle)/\sqrt2$ the fidelity
+is zero and the score tends to $g$ as $t\downarrow0$, forcing
+$C\ge1/(G-g)$. On the span of $|00\rangle,|11\rangle$ the determinant
+of the comparison matrix is precisely $a$. Its factorization as
+$t\uparrow1$ forces $C\ge h/(1-h)$. Both lower bounds refer to the
+fixed extraction maps above.
+\end{proof}
+
+For the identity game take $z=1/3$, $m=3$, $h=1/\sqrt3$, $g=2$,
+$e=1$ and $G=4/\sqrt3$. With the constant first answer, using $B$ as $H$ after dilation, we have
+$\langle W\rangle=2S$ and $C=(3+2\sqrt3)/2$.
+A winning probability within $\epsilon$ of optimal therefore gives
+squared fidelity at least $1-(27+18\sqrt3)\epsilon$.
+
+\begin{thebibliography}{9}
+\bibitem{Id}
+L. Czekaj, M. Pawlowski, T. Vertesi, A. Grudka, M. Horodecki and R. Horodecki,
+\emph{Quantum advantage for distributed computing without communication},
+\href{https://arxiv.org/abs/1408.0993v2}{arXiv:1408.0993v2} (2 October 2014), p.~5.
+\bibitem{BSB}
+V.~Barizien, P.~Sekatski and J.-D.~Bancal, \emph{Custom Bell inequalities from formal sums of squares},
+\href{https://arxiv.org/abs/2308.08601}{arXiv:2308.08601}.
+\bibitem{Araujo}
+M.~Ara\'ujo, M.~T.~Quintino, D.~Cavalcanti, M.~F.~Santos, A.~Cabello and M.~Terra Cunha, \emph{Tests of Bell inequality with arbitrarily low photodetection efficiency and homodyne measurements},
+\href{https://arxiv.org/abs/1112.1719}{arXiv:1112.1719}.
+\end{thebibliography}
+\medskip
+{\small\color{soft}\textbf{Research note.} This draft was developed with ChatGPT for independent mathematical verification. No assertion of priority is made.}
+\end{document}
+

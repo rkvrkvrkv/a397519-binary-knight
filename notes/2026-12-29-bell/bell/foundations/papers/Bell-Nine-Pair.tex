@@ -1,0 +1,362 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Nine live labels at two of three settings},pdfauthor={Kirill Romashov, working draft prepared with ChatGPT}}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}Bipartite Bell facets \quad Nine-label reduction}
+\fancyhead[R]{\small\color{soft}Research draft \quad 27 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\sub}{\subsetneq}
+\newcommand{\A}{\mathcal A}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\begin{document}
+
+\begin{center}
+{\Large\bfseries\color{navy} Nine live labels at two of three settings\\[3pt]
+in a four-by-three Bell scenario\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Supplement to Five active answers and eight live labels}
+\end{center}
+
+This note continues the definitions, hypotheses and numbering of the
+companion draft \texttt{Bell-Five-Eight.pdf}. Sections 1--7, Lemmas 2--5
+and equation (3) refer to that manuscript. Theorem~\ref{ninecase} below
+leaves exactly one family at the level of masks. This is a necessary
+condition on a putative counterexample. No realization is asserted. Theorem~\ref{nineuniform} and Corollary~\ref{ninepair} exclude even two columns with at most nine live labels each, leaving the third completely unrestricted.
+\setcounter{section}{7}
+\setcounter{equation}{3}
+\setcounter{thm}{9}
+\section{Reduction at nine live labels}\label{sec:nine}
+
+We give a further reduction under the hypotheses of the eight-label
+calculation, now with $n=9$.
+
+\begin{lem}
+With nine live labels in $H$, there must be a singleton side of a cut
+in $Y$ or $W$. Deleting one of the nine labels leaves a split into
+two antichains of size four on the four coordinates other than this
+singleton answer.
+\end{lem}
+
+\begin{proof}
+Suppose first that there are no singleton sides in $Y,W$.
+We classify the possibilities for the full-edge graph $F$ of
+Section~3. A pair $x,y$ having a common neighbor in $F$
+has mask distance at least six. More precisely, for each ordering of
+$x,y$, the masks containing $x$ and omitting $y$ include three
+pairwise incomparable masks.
+
+To verify the refinement, compare the two full labels in $W$ as
+in Lemma~2. The extreme sets in $Z$ are the singletons
+$x,y$. The three projected groups from activating the other rows
+have the common-neighbor property of Section~2.
+After deleting $x,y$, the incomparability graph of their masks is
+contained in the two triangles joined by a perfect matching, together
+with the two isolated vertices of the three-bit graph. If neither
+triangle is present, the graph is bipartite. Indeed, after deleting
+one vertex from each triangle there remain at most two edges within
+the triangles and the matching between them, with no odd cycle.
+But each of our three nonempty groups must lie in a single color class,
+being contained in the neighborhood of a vertex in another group.
+Every two groups would have to be in opposite classes, which is
+impossible. This proves the refinement.
+
+In particular $F$ cannot contain a five-cycle. For each of its ten
+directed chords there must be a mask separating the endpoints in
+the indicated order that is neither a cycle edge nor the complement
+of one. Indeed, the latter two types admit at most two incomparable
+separating masks, by the two chains displayed in Section~6.
+Call the other masks exceptional. An exceptional mask contributes
+at most two changes on the chord cycle, so covers at most two directed
+chords. At least five exceptional labels would be needed. The total
+number of changes is then at most $4\cdot9-2\cdot5=26$, contradicting
+the lower bound $30$.
+
+If $F$ has a triangle or a vertex of degree at least three, there are
+three vertices $T_0=\{x,y,z\}$ with all three pairwise distances at
+least six. Each of the nine masks contributes at most two to the sum
+of the three distances. Equality follows, so every mask is nonconstant
+on $T_0$ and each directed pair in $T_0$ has exactly three masks
+containing its first vertex and omitting its second. These must be
+the three incomparable masks of the refinement. They all have size
+two, or all have size three, since on the remaining three coordinates
+they form a triangle of the incomparability graph. For the directed
+pair $x,y$ some such mask omits $z$ and some contains $z$. Therefore
+the types for $x,y$ and $x,z$ agree, as do the types for $x,y$ and
+$z,y$. This connects all six directions. Every mask belongs to one
+of the six triples. Up to complementation the nine masks are thus
+all pairs meeting $T_0$, each once. Indeed each directed triple for
+$x,y$ then consists of the three pairs containing $x$ and avoiding $y$.
+
+Write $u,v$ for the two other vertices. In this list the distances
+between $T_0$ and $\{u,v\}$ are all five. Consequently if $F$ has a
+triangle on $T_0$ it is contained in the union of that triangle and
+$uv$. If the neighbors of $u$ include $T_0$, then $F$ is contained
+in the complete bipartite graph between $\{u,v\}$ and $T_0$. These
+claims follow by excluding any two-edge path with one endpoint
+in each part. In all other cases $F$ is contained in a path on five
+vertices or a four-cycle with an isolated vertex.
+
+The arguments of Lemmas~3 and~4
+still apply. Every cut therefore consists of two pairs.
+In any of the four possible containing graphs just found, matchings
+of two edges can omit at most three different vertices. Thus there
+are at most three exposed vertices and at most one cut per omitted
+vertex. The proof of Lemma~5 works as before
+except possibly if $G$ misses one edge $uv$ and $F$ contains
+the triangle on $T_0$ together with $uv$. In that case any exposed
+$x\in T_0$ must have one of $u,v$ as a partner in a witnessing cut.
+Indeed, the two distinct partners witnessing exposure have to lie
+on different edges of the matching of $S\setminus\{x\}$, one edge
+being $uv$. Such a cut must omit the other endpoint of $uv$, since
+$uv$ is missing in $G$. There are at most two cuts of this type,
+each pairing just one element of $T_0$ with one of $u,v$. Thus at
+most two vertices of $T_0$ are exposed, as required.
+
+Having a universal unexposed vertex $x$, use
+Section~5 through the three matchings of
+$S\setminus\{r\}$ for $r\in R$, $|R|=3$. The full edges of the
+two choices in each comparison have the form $\{x,f_r\}$ and
+$\{y,g_r\}$ with $f_r,g_r\in R\setminus\{r\}$. In fact each of the
+three choices for $x$ is linked to every one of the three choices
+for $y$, since their low sides contain $y$ and $x$ respectively.
+So the ranges of $f$ and $g$ are disjoint by
+Lemma~3. Each range has at least two elements since
+there are no fixed points. This is impossible on three vertices.
+
+A singleton cut therefore exists. At its singleton coordinate four
+distinct starts have one sign and four distinct ends have the other.
+Each sign class has size four or five. On the first side, the three
+nonempty disjoint groups outside $Z$ avoid the initial label. Thus
+at most one group has more than one element. Choose a neighbor of
+the initial label in each group. Any two chosen labels are adjacent,
+since one belongs to a singleton group. We obtain a four-clique and
+the same argument applies in reverse. Removing the one unused label
+gives the claimed two antichains.
+\end{proof}
+\section{The exceptional family of nine masks}\label{sec:ninecert}
+
+\begin{thm}\label{ninecase}
+Suppose $Z$ has five active answers, $H$ has nine live labels,
+and there is no violation using a maximally entangled pair of local
+dimension two or three. Record at every live label of $H$ exactly the
+answers in $S$ carrying sign $P$ in $ZH$. The resulting nine masks
+are all the three-element subsets of $S$ except one, each occurring
+once.
+\end{thm}
+
+In particular a repeated mask, a mask of cardinality other than three,
+or two different missing triples suffice for a violation under the
+two cardinality hypotheses. The theorem does not decide the remaining
+mask family.
+
+\subsection{The changes to the calculation}
+
+We continue with the definitions of
+Section~7, including the distinction between
+$\mathcal P_s$ and $\mathcal C_s$.
+All the arrow, matching and extension conditions there continue to
+hold for $n=9$, with one change to the singleton-side rule. For a
+cut with singleton side $\{p\}$ we now require a clique of four sharp
+labels containing $p$ in their masks and a clique of four sharp labels
+omitting $p$. Each clique has incomparable masks. The two cliques are
+provided by the preceding lemma.
+
+Each live label of $H$ has at least four distinct sharp neighbors
+among the live labels. Indeed begin with a tight word witnessing its
+liveness. Pair its $P$ event outside $H$ with a tight extension of
+an opposite event. The given label is now the initial label of
+Section~2, exchanging $Y,W$ if necessary. There are four
+disjoint nonempty groups, each containing a neighbor of it. In
+particular each mask is nonempty and proper, since a sharp pair has
+a sharp rectangle in $ZH$. In the initial screening of lists we need
+at least four incomparable neighbors of every label. In the Boolean
+formula we require four actual sharp neighbors, using the nonempty
+rectangles of the variables $b$.
+
+Thus we can start with the $25^2$ pairs of antichains
+and adjoin any one of the 30 nonempty proper masks of the five
+answers. Repetitions are permitted. Canonicalization under the same
+permutations as before leaves 968 lists. The screening by incomparable
+neighbors and the requirement of at least one prospective cut with
+a singleton side leave 578 lists. The prospective-pair tests are
+those of Section~7, using the modified split
+condition. In particular a pair in $\mathcal P_s$ still needs three
+arrows and a cut needs four.
+
+\subsection{Two additional restrictions}
+
+The proof file uses 20 instances with additional conditions and 557
+without them. We justify both additional conditions here.
+
+\paragraph{Opposite events.}
+Fix an event $(p,m)$ in $ZH$ with sign $P$. Let $Q$ consist of the live
+labels $n$ such that $(p,m),(q,n)$ form a positive unit diagonal for
+some answer $q$. Then $|Q|\le6$. Dually, at most three distinct active
+answers $q$ can participate in such diagonals with $(p,m)$, even
+allowing their opposite labels to be outside the live set.
+
+To prove the first bound, assume $Q$ nonempty and choose a tight
+extension $U$ of $(p,m)$. For every other row $i$, denote the answer
+of $U$ by $a_i$. For every $n\in Q$ we have sign $P$ at $(a_i,n)$
+in $iH$. Indeed pair $U$ with an extension of the corresponding
+opposite event in $ZH$ and use the negative unit difference in $iH$.
+
+Keep one such opposite word $V$. Let $c,d$ be the labels of $U,V$
+in $Y$. By the negative difference in $iY$, the answer $a_i$ minimizes
+$c-d$ there. Activate $iY$ with this answer at $d$ as the second event,
+and take the label $n_i$ of the second word in $H$. There is sign $N$
+at $(a_i,n_i)$, as the word has $P$ at $(a_i,d)$. The three labels
+$n_i$ for $i\ne Z$ are live, distinct by Section~2,
+and outside $Q$. This gives the bound $9-3=6$. The transposed proof
+uses the two other columns in place of the three other rows. It
+provides two distinct live answers in $Z$, both active and outside
+the opposite answer set. Thus the bound is $5-2=3$. The code imposes
+the latter bound only when the mask of $m$ is $\{p\}$, since otherwise
+there are at most three answers outside that mask anyway.
+
+\paragraph{Cliques among possible starts.}
+For each orientation $(A,D)$ form an upper bound on the set of starts
+$m$ of arrows. Retain $m$ if some $n$ satisfies
+(3), with $|M_m\setminus M_n|\ge2$ if $A$ is a
+singleton and $|M_n\setminus M_m|\ge2$ if $D$ is a singleton. This
+uses masks alone. Within this list require the following cliques
+of actual sharp pairs. Each member of a required clique must support
+an arrow as witnessed by $b$ with the extra companion entry in every
+required direction, as in Section~7.
+
+If there are at most five possible starts and the pair belongs to
+$\mathcal P_s$, there must be a three-clique. Indeed the three groups
+outside $Z$ occupy at most five starts, so one is a singleton and
+provides a common neighbor of the other two groups, which have an
+edge between them. For a cut and at most five possible starts there
+must be a four-clique, by the argument with the initial label in the
+preceding section. For a cut and six possible starts, one group is
+still a singleton after reserving the initial label. Its only vertex,
+the initial label, and a neighbor of the initial label from another
+group form a three-clique.
+
+\subsection{Verification}
+
+The program \texttt{nine.py} generates the lists and the corresponding
+Boolean instances. Using the proof data in \texttt{nine.trace.gz},
+the command \texttt{python3 nine.py} checks 577 contradictions by the
+same unit-propagation procedure as before. The option recorded in each
+proof header selects the basic or the strengthened instance. Both
+are necessary conditions for a putative counterexample. Altogether
+the checker verifies 180,198 clause additions with 11,916,474
+antecedent references.
+
+The only list set aside by the checker, in the bit encoding of
+Section~7, is
+\[
+            (7,11,13,14,19,21,22,25,26).
+\]
+Its entries are precisely all triples except the triple with mask
+$28$. This proves Theorem~\ref{ninecase}. The proof gives no existence
+claim for labels, coefficient tables or facets with this list.
+
+\section{The exceptional table and a uniform bound}
+
+\begin{thm}\label{nineuniform}
+Suppose some row has exactly five active answers and every column
+has at most nine live labels. There is a strict quantum violation
+using a maximally entangled pair of local dimension two or three.
+\end{thm}
+
+\begin{proof}
+Suppose otherwise. By Theorem~9 each column must have exactly
+nine live labels. By Theorem~\ref{ninecase} its masks on the given row
+are nine different triples. We first establish the following further
+constraint for any one such column $H$, even when the sizes of the
+other two columns are unrestricted.
+\begin{equation}\label{eq:allmax}
+ h(m,p,q)\quad\text{holds whenever}\quad p\in M_m,\quad q\notin M_m.
+\end{equation}
+
+For this step apply the strengthened instance of
+Section~9 to the exceptional list. Suppose some
+assertion in \eqref{eq:allmax} fails. Let $J$ be the missing triple
+and $I=S\setminus J$. Permutations of $I$ and $J$ independently
+preserve the list up to relabeling its columns of bits. They act on
+the triples $(m,p,q)$ indexing these assertions. A complete orbit
+invariant is
+\[
+  \left({\bf 1}_{p\in I},{\bf 1}_{q\in I},|M_m\cap I|\right).
+\]
+Indeed, after matching $p$ and $q$, the remaining points in each
+part have equal counts inside the two masks to be matched, since $p$
+belongs to its mask and $q$ does not. Thus one may align the remaining
+points within each part. Every mask has a unique label.
+
+Take the first representative of each orbit in the program's order
+and append one clause consisting of the negations of its $h$ variables,
+one per orbit. A failure of \eqref{eq:allmax} would produce a model
+of this formula after the indicated relabeling. The files
+\texttt{nine-table.py} and \texttt{nine-table.trace.gz} verify its
+contradiction by the same method. The command
+\texttt{python3 nine-table.py} checks 25,427 additions using 2,811,771
+antecedent references.
+
+Consequently any two distinct live labels $m,n$ of $H$ have extreme
+sets in $Z$ exactly $M_m\setminus M_n$ and $M_n\setminus M_m$.
+Every cross combination gives a positive unit diagonal by
+\eqref{eq:allmax}. No other answer can be extreme, since it would have
+opposite signs at the two labels. Both extreme sets therefore have
+the same cardinality.
+
+Apply this conclusion to each of the three columns. The labels of
+a cut in $Y$ or $W$ are live because they occur in words with a $P$
+entry in the other column. Hence every such cut has sides of equal
+size. The lemma of Section~\ref{sec:nine} gives a cut with a singleton
+side, so both sides are singletons. Section~6 then
+requires at least fourteen live labels in $H$. This contradicts nine.
+\end{proof}
+
+\begin{cor}\label{ninepair}
+In Theorem~\ref{nineuniform} it suffices to have at most nine live
+labels in \emph{two} columns. The third column may have any finite
+number of outcomes.
+\end{cor}
+\begin{proof}
+Call the two columns $H,W$. In a putative counterexample both have
+nine live labels, and \eqref{eq:allmax} holds in each. Thus sharp pairs
+of live labels in $W$ have equally sized extreme sets in $Z$.
+No cut in $W$ has a singleton side, since two singleton sides would
+require at least fourteen live labels in $H$. By
+Section~\ref{sec:nine}, the column $Y$ therefore witnesses a cut
+with a singleton side.
+
+Apply the strengthened instance for the exceptional list in $H$, with
+$Y$ indexed by zero and $W$ by one. For this application interpret
+$\mathcal P_W$ as containing only the sharp pairs of sets realized
+by two \emph{live} labels. This restriction is valid. Every required
+member comes either from a cut or from pairing extensions of a
+positive unit diagonal in $ZH$. Both constructions give live labels
+in $W$. Every other constraint on $\mathcal P_W$ applies separately
+to its members, and the graph coverage uses the cuts.
+
+Set every $h$ variable in $H$ to true, and set membership in
+$\mathcal P_W$ to false for pairs of unequal sizes. The command
+\texttt{python3 nine-two.py}, with \texttt{nine-two.trace} in its
+directory, checks a contradiction using eleven clause additions
+and 634 antecedent references.
+\end{proof}
+
+\medskip
+{\small\color{soft}\textbf{Research note.} This working draft was developed with ChatGPT for independent mathematical verification. No assertion of priority is made.}
+\end{document}
+
+
+

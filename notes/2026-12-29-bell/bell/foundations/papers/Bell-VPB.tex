@@ -1,0 +1,1644 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Minimum Schmidt number for the asymmetric INN22 detection inequalities},pdfauthor={Kirill Romashov, working draft prepared with ChatGPT}}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}Schmidt number and asymmetric detection}
+\fancyhead[R]{\small\color{soft}Research draft \quad 27 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} Minimum Schmidt number for the asymmetric\\[3pt]
+$I_{NN22}$ detection inequalities\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Working draft for independent verification}
+\end{center}
+
+\begin{abstract}
+V\'ertesi, Pironio and Brunner constructed an asymmetric detection test with $N$ binary settings per party whose critical efficiency is $1/N$. They conjectured that a violation sufficiently close to this threshold requires local dimension at least $N$. We prove this for all $N$, allowing arbitrary local binary measurements and replacing local dimension by Schmidt number. For $N\ge3$ the least Schmidt number allowing a strict violation equals $N$ precisely for $1/N<\eta\le3/(3N-2)$. We give a short proof of a slightly smaller interval using a trace inequality on ordered projections. The sharp upper endpoint follows from a separate Gram matrix inequality. A spectral shift argument bounds the critical efficiency at Schmidt number $d$ between $3(\log 2)^2/(2d)$ and $1/d$ for $2\le d\le N$. At Schmidt number $N-1$ the maximum violation grows cubically from the sharp upper endpoint. We give an exact variational formula for its leading coefficient, asymptotic to $2/(15N^3)$ as $N$ increases. The optimizing shape is unique and determines the limiting Schmidt spectrum for pure states. For every $N\ge3$ we prove that the exact two-qubit threshold is $3/7$. Near this cutoff all qubit maxima coincide with the three-setting maximum. Its leading term is $(7/30)(7/3-1/\eta)^3$. We also obtain the leading term of the unrestricted quantum value for all $N$ as $\eta$ decreases to $1/N$. The optimal value is quadratic in $N-1/\eta$ to leading order, with coefficient $1/(4N(N-1)^2)$. In the finite-dimensional tensor-product model, approaching this coefficient forces a maximally entangled vector of rank $N-1$ up to local isometries in the limit. The vector-norm estimate has a uniform and optimal exponent $1/2$.
+\end{abstract}
+
+\section{The conjecture and the bounds}
+
+Alice and Bob choose settings $x,y\in\{1,\ldots,N\}$ with $N\ge2$ and obtain binary outputs. Write $A_x,B_y$ for the events of obtaining the positive output and also for their effects. Let $\eta\in(0,1]$. We use the sign and normalization of Eqs.~(1)--(2) in \cite{VPB}. Writing $p=\Pr(A_1)$, the Bell functional is
+\begin{equation}\label{functional}
+ I_{NN22}(\eta)=-\frac p\eta+\sum_{y=1}^N\Pr(A_1,B_y)
+   -\sum_{y=2}^N\Pr(\overline A_y,B_y)
+   -\sum_{1\le y<x\le N}\Pr(A_x,B_y).
+\end{equation}
+An overline denotes the complementary outcome. With ideal Alice and independent detection efficiency $\eta$ for Bob, assigning the negative outcome to a missed detection changes the value of the original functional $I_{NN22}(1)$ to $\eta I_{NN22}(\eta)$. We work directly with the linear functional \eqref{functional}, without assuming a loss model for the quantum strategy.
+
+The classical upper bound is zero. In a deterministic strategy with $A_1$ false every term is nonpositive. Otherwise let $k$ count the true $B_y$. Each such $y$ except the first yields at least one penalty. If $A_y$ is false it contributes to the first penalty sum, and if true it pairs with an earlier true $B_j$ in the second sum. Hence the score is at most $1-1/\eta$ if $k>0$, and is negative if $k=0$. All-negative outputs attain zero.
+
+V\'ertesi, Pironio and Brunner \cite[p.~3, \emph{Dimension witnesses}]{VPB} conjectured that for $\eta\simeq 1/N$ a violation requires local dimension at least $N$. Their work gives an explicit $N$-dimensional realization for every $\eta>1/N$. They also reported numerical evidence for a qubit cutoff near $0.428$ at $N=3$. Navascu\'es, de la Torre and V\'ertesi \cite[p.~6, Table~I]{NTV} studied this cutoff by semidefinite programming. The exact value $3/7=0.428571\ldots$ lies between their tested values $0.428$ and $0.429$.
+
+Our dimension lower bounds refer to the Schmidt number of the shared state. For a pure state this is its Schmidt rank, and for mixtures the bound follows by linearity from a decomposition into states of bounded Schmidt rank. The same inequalities pass to limits. We allow all local binary positive operator valued measurements and shared randomness.
+
+\begin{thm}\label{main}
+Let $\varphi(t)=1-(1-t)\exp(t)$ on $[0,1]$.
+No strategy violates \eqref{functional} if $\eta\le1/N$. For $\eta>1/N$ a strict violation with Schmidt number at most $d$ requires
+\begin{equation}\label{mainbounds}
+ d>N\varphi\left(\frac1{N\eta}\right),\qquad d>\frac{3(\log 2)^2}{2\eta}.
+\end{equation}
+For $2\le d\le N$ a pure state of Schmidt rank $d$ suffices whenever $\eta>1/d$.
+\end{thm}
+
+Since $1-\varphi(t)\le\mathrm e(1-t)$, the first inequality implies $1/\eta<N-(N-d)/\mathrm e$. Thus throughout
+\begin{equation}\label{window}
+ \frac1N<\eta\le\frac1{N-1/\mathrm e}
+\end{equation}
+the least Schmidt number allowing a violation is exactly $N$. At $\eta=1/N$ there is no violation. For $\eta>1/N$ close to this threshold, the left-hand bound in \eqref{mainbounds} gives the stronger integer criterion $d\ge\lfloor N\varphi(1/(N\eta))\rfloor+1$.
+
+\paragraph{Guide to the main result.}
+The short argument in Sections~\ref{reduction}--5 already proves the dimension conjecture. For the sharp interval see Theorem~\ref{dminus}, Theorem~\ref{gramgap} and Corollary~\ref{endcor}. For example the exact intervals for $N=3,4,5$ are $(1/3,3/7]$, $(1/4,3/10]$ and $(1/5,3/13]$. Only the efficiency at which dimension $N-1$ first suffices is determined here for general $N$. The full sequence of cutoffs in lower dimensions is not known from our argument. Section~\ref{allqubits} treats Schmidt number two, Section~\ref{sharp-onset} establishes cubic growth at Schmidt number $N-1$, and Sections~\ref{unrestricted}--\ref{selftest} concern the unrestricted optimum near $1/N$.
+
+\section{Reduction to ordered projections}\label{reduction}
+
+Bound the positive terms in \eqref{functional} by $Np$ to obtain the assertion for $\eta\le1/N$. To prove the remaining lower bounds we may fix a pure state of Schmidt rank at most $d$ and compress all effects to the local Schmidt supports. Each effect is a convex combination of projections by its spectral decomposition. As the functional is affine in each effect separately, we may assume that all effects are projections. This step uses no increase in local dimension.
+
+On Alice's space define $P_1=I$ and $P_y=A_y$ for $y\ge2$. The artificial projection $P_1$ is distinct in its role from the actual effect $A_1$. Put
+\[
+ R_y=\sum_{x>y}P_x,\qquad
+ M_y=I-P_y+R_y,\qquad
+ \lambda_y=\max\{0,\lambda_{\max}(P_y-R_y)\}\in[0,1].
+\]
+Write $\rho$ for Alice's reduced density operator and $\sigma_y$ for her unnormalized conditional state on Bob's positive outcome at $y$. Then $0\le\sigma_y\le\rho$ and $\Tr(A_x\sigma_y)=\Pr(A_x,B_y)$. Grouping the terms of \eqref{functional} by Bob's setting gives
+\begin{equation}\label{conditional}
+ I_{NN22}(\eta)=-p/\eta+\sum_y\Tr\big((A_1-M_y)\sigma_y\big).
+\end{equation}
+Since $M_y\ge(1-\lambda_y)I\ge(1-\lambda_y)A_1$, each summand is at most $\lambda_y \Tr(A_1\sigma_y)\le\lambda_y p$. Consequently
+\begin{equation}\label{lambda}
+ I_{NN22}(\eta)>0\quad\Longrightarrow\quad p>0
+ \quad\text{and}\quad \sum_y\lambda_y>1/\eta .
+\end{equation}
+This reduces the dimension problem to a question about an ordered list of projections on one space.
+
+\section{A trace inequality near the critical efficiency}
+
+For a Hermitian matrix $H$, denote its positive part by $H_+$. The proof will telescope a trace bound using the same function $\varphi$ at every step.
+
+\begin{lem}\label{trace}
+For every projection $P$ and positive semidefinite matrix $R$,
+\begin{equation}\label{compress}
+ \Tr\varphi\big((P-R)_+\big)
+ \le \Tr\big(P\varphi((I-R)_+)\big).
+\end{equation}
+\end{lem}
+\begin{proof}
+For $0<\lambda\le1$ and $x\ge0$ the tangent-type estimate
+\begin{equation}\label{scalar}
+ \varphi((1-x)_+)\ge
+ \varphi(\lambda)+\lambda\exp(\lambda)\left(\frac1{\lambda+x}-1\right)
+ =1-\frac{x\exp(\lambda)}{\lambda+x}
+\end{equation}
+holds. Indeed, for $x\le1$ it follows from
+$(\lambda+x)\exp(1-x)\le\exp(\lambda)$ by $\log u\le u-1$. For $x\ge1$ the final expression is nonpositive as $\exp(\lambda)\ge1+\lambda$.
+
+Let $\lambda$ be the $k$th largest eigenvalue of $P-R$, and suppose $\lambda>0$. Then $P-(R+\lambda I)$ has at least $k$ nonnegative eigenvalues. By congruence with $(R+\lambda I)^{-1/2}$, the matrix
+$(R+\lambda I)^{-1/2}P(R+\lambda I)^{-1/2}$ has at least $k$ eigenvalues at least one. Its nonzero eigenvalues are also those of $P(R+\lambda I)^{-1}P$, by the equality of the nonzero spectra of $C^*C$ and $CC^*$.
+
+Apply \eqref{scalar} by functional calculus to $R$ and compress to the range of $P$. The preceding eigenvalue count and the min--max principle show that the $k$th largest eigenvalue of $P\varphi((I-R)_+)P$ on that range is at least $\varphi(\lambda)$. Since $\varphi(0)=0$ and $\varphi$ is nonnegative, summing over the positive eigenvalues proves \eqref{compress}.
+\end{proof}
+
+Apply Lemma~\ref{trace} to $P_y$ and $I-P_y$, both with $R=R_y$, and add. This gives
+\[
+ \varphi(\lambda_y)+\Tr\varphi((I-R_y-P_y)_+)
+ \le \Tr\varphi((I-R_y)_+).
+\]
+Here the first term retains only the largest eigenvalue in one trace. Because $R_y+P_y=R_{y-1}$, the sum telescopes from $R_N=0$ to $R_0=\sum_yP_y$. Using $\varphi(1)=1$ yields
+\[
+ \sum_y\varphi(\lambda_y)\le d.
+\]
+The function $\varphi$ is convex and strictly increasing on $[0,1]$ as $\varphi'(t)=t\exp(t)$. Jensen's inequality and \eqref{lambda} prove the first bound of \eqref{mainbounds}.
+
+\section{A spectral shift bound for small dimensions}
+
+We give a second bound which is useful when $N$ is large relative to $d$. Set
+\[
+ b=\frac{2}{\log 2},\qquad g(t)=(\sqrt b-\sqrt t)_+^2,\qquad
+ G(t)=\int_0^t g(u)\,du\quad (t\ge0),
+\]
+where $\log$ is the natural logarithm. We have $0\le G(t)\le b^2/6$ by direct integration.
+
+\begin{lem}\label{shift}
+Let $P$ be a projection and $R\ge0$. With $\lambda=\max\{0,\lambda_{\max}(P-R)\}$ we have
+\[
+ \lambda\le\Tr G(R+P)-\Tr G(R).
+\]
+\end{lem}
+\begin{proof}
+The trace on the right is monotone under increasing $P$, by eigenvalue monotonicity and the scalar monotonicity of $G$. In particular the assertion holds if $\lambda=0$.
+
+For $\lambda>0$, the eigenvalue argument of Lemma~\ref{trace} gives a unit vector $u$ in the range of $P$ with $\langle u,(R+\lambda I)^{-1}u\rangle\ge1$. Let $Q=|u\rangle\langle u|\le P$. For the increasing lists of eigenvalues $r_j$ of $R$ and $s_j$ of $R+Q$, put
+\[
+ \xi(t)=\sum_j \boldsymbol{1}_{[r_j,s_j)}(t).
+\]
+This is nonnegative, and $\int_0^\infty \xi(t)\,dt=\Tr Q=1$. The matrix determinant lemma yields
+\[
+ \int_0^\infty\frac{\xi(t)}{t+\lambda}\,dt
+   =\log\frac{\det(R+Q+\lambda I)}{\det(R+\lambda I)}
+   =\log\left(1+\langle u,(R+\lambda I)^{-1}u\rangle\right)
+   \ge\log 2.
+\]
+For every $t\ge0$,
+\[
+ g(t)\ge\frac{b\lambda}{t+\lambda}-\lambda.
+\]
+When $t\le b$ the difference is
+$(t+\lambda-\sqrt{bt})^2/(t+\lambda)$, and for $t>b$ the right side is negative. Multiplication by $\xi(t)$ and integration give
+\[
+ \Tr G(R+Q)-\Tr G(R)\ge b\lambda\log 2-\lambda=\lambda.
+\]
+The trace monotonicity established above finishes the proof.
+\end{proof}
+Summing Lemma~\ref{shift} with $R=R_y$, $P=P_y$ yields $\sum_y\lambda_y\le b^2d/6$. By \eqref{lambda} this proves the second bound of \eqref{mainbounds}.
+
+\section{Achievability by a regular simplex}\label{simplexsec}
+
+For completeness we give a geometric realization of the upper bound from \cite{VPB}. Fix $2\le d\le N$. Work in a real $d$-dimensional basis with first vector $a$ and choose a regular simplex of unit vectors $u_1,\dots,u_d$ in $a^\perp$, with inner products $-1/(d-1)$ for distinct indices. For example take $a$ along the all-ones vector and normalize the projections of the $d$ coordinate axes onto $a^\perp$. The vectors
+\[
+ v_y=a+\sqrt{d-1}\,u_y,\qquad 1\le y\le d,
+\]
+are mutually orthogonal and satisfy $\langle a,v_y\rangle=1$. Let $A_1=|a\rangle\langle a|$ and $A_y=|v_y\rangle\langle v_y|/d$ for $2\le y\le d$. Set $A_y=B_y=0$ for every $y>d$. In particular $M_yv_y=0$ for $1\le y\le d$.
+
+For $0<\epsilon<1$ share the normalized state
+\[
+ \ket{\psi_\epsilon}=\epsilon\,\ket{a}\otimes\ket{a}
+ +\sqrt{\frac{1-\epsilon^2}{d-1}}\sum_{j=2}^d\ket{e_j}\otimes\ket{e_j},
+\]
+where $e_2,\ldots,e_d$ is any real orthonormal basis of $a^\perp$. Bob's positive projector at $y\le d$ is onto the unit vector
+\[
+ b_y=\sqrt q\left(a+\frac{\epsilon(d-1)}{\sqrt{1-\epsilon^2}}u_y\right),
+ \qquad q=\left(1+\frac{\epsilon^2(d-1)^2}{1-\epsilon^2}\right)^{-1}.
+\]
+Conditioning on this outcome leaves Alice with the unnormalized vector $\epsilon\sqrt q\,v_y$. Consequently $p=\epsilon^2$ and
+\begin{equation}\label{simplex}
+ I_{NN22}(\eta)=\epsilon^2(dq-1/\eta).
+\end{equation}
+This is positive whenever $\eta>1/d$ and $\epsilon$ is sufficiently small. For instance it suffices to take
+$0<\epsilon^2<(d\eta-1)/((d-1)^2+d\eta-1)$. This completes the proof of Theorem~\ref{main}.
+
+For a concrete check take $N=d=3$, $\eta=3/7$ and $\epsilon=1/6$.
+Then $q=35/39$ and $I_{3322}(3/7)=7/702$.
+The corresponding value before division by the efficiency is $1/234$.
+We will prove that at this same efficiency every two-qubit strategy scores at most zero.
+
+\section{The exact qubit threshold for three settings}\label{qubit}
+
+\begin{thm}\label{three}
+A two-qubit strategy can violate $I_{3322}(\eta)\le0$ if and only if $\eta>3/7$. Equivalently, for $1/3<\eta\le3/7$ every violation requires Schmidt number at least three, and rank three suffices.
+\end{thm}
+
+\begin{proof}
+Assume first that a violating two-qubit strategy exists. By Section~\ref{reduction} we may use a pure state and projective effects. We need only rule out $\eta\le3/7$. If $A_1=0$ then $p=0$. If $A_1=I$ then $p=1$ and
+\[
+ \sum_y\Tr\big((I-M_y)\sigma_y\big)
+ \le\sum_y\Tr(P_y\sigma_y)-\sum_{y<x}\Tr(P_x\sigma_y).
+\]
+
+Dropping the penalties with $y=1$ and using $\sigma_3\le\rho$ bounds this by
+$\Tr\sigma_1+\Tr\sigma_2+\Tr(\rho-\sigma_2)\le2$. Thus $A_1=|a\rangle\langle a|$ with $a$ a unit vector. If $P_2,P_3$ commute, take a common eigenbasis. Each basis vector can make $P_y-R_y$ strictly positive only for the last $y$ with $P_y$ equal to one on that vector. Hence $\sum_y\lambda_y\le2$. This includes the cases of deterministic $P_2$ or $P_3$.
+
+The remaining $P_2,P_3$ are noncommuting rank-one projections. In Bloch coordinates their sum minus identity and their difference have orthogonal directions. Thus there are perpendicular Pauli axes $\sigma_z,\sigma_x$ and numbers $c,s>0$ with $c^2+s^2=1$ such that
+\[
+ M_1=P_2+P_3=I+c\sigma_z,\qquad
+ M_2=I-P_2+P_3=I-s\sigma_x .
+\]
+Let $z=\langle a,\sigma_z a\rangle$, $x=\langle a,\sigma_x a\rangle$, so $z^2+x^2\le1$. For any positive definite $M$,
+\begin{equation}\label{ray}
+ M\ge\frac{|a\rangle\langle a|}{\langle a,M^{-1}a\rangle}
+\end{equation}
+by Cauchy--Schwarz. This gives
+\[
+ M_1\ge m_1 A_1,\qquad M_2\ge m_2 A_1,\qquad
+ m_1=\frac{s^2}{1+c|z|},\quad m_2=\frac{c^2}{1+s|x|}.
+\]
+Both $m_i$ lie in $[0,1]$. The arithmetic--harmonic mean inequality and then Cauchy--Schwarz show
+\begin{equation}\label{qubitgap}
+ m_1+m_2\ge\frac1{1+cs(s|z|+c|x|)}
+    \ge\frac1{1+cs}\ge\frac23.
+\end{equation}
+Now \eqref{conditional} gives $I_{3322}(\eta)\le p(3-m_1-m_2-1/\eta)\le0$.
+
+For the reverse direction choose $c=s=1/\sqrt2$ and real Pauli axes, with
+\[
+ P_2=\tfrac12(I+c\sigma_z+s\sigma_x),\qquad
+ P_3=\tfrac12(I+c\sigma_z-s\sigma_x).
+\]
+Choose a real unit vector $a$ whose Bloch coordinates approach $(x,z)=(s,-c)$ with $x>0$, $z<0$, but do not reach that endpoint. Then $\langle a,P_3a\rangle>0$, and $m_1,m_2$ tend to $1/3$. For $y=1,2$ take
+\[
+ v_y=\frac{M_y^{-1}a}{\langle a,M_y^{-1}a\rangle},
+ \qquad
+ v_3=\frac{P_3a}{\langle a,P_3a\rangle}.
+\]
+Thus $\langle a,v_y\rangle=1$ for every $y$, and
+$\langle v_y,M_yv_y\rangle=m_y$ for $y=1,2$, while $M_3v_3=0$. Fix $a$ sufficiently close to the endpoint that $3-m_1-m_2>1/\eta$. Write $v_y=a+t_y a^\perp$ for a real orthogonal unit vector $a^\perp$.
+
+Take the state $\ket{\psi_\epsilon}$ of the previous section with $d=2$ and $e_2=a^\perp$. Bob's positive projector for $y$ is onto the normalization of
+$a+\epsilon t_y a^\perp/\sqrt{1-\epsilon^2}$.
+As before, Alice's unnormalized conditional vector is $\epsilon\sqrt{q_y}v_y$, where $q_y=(1+\epsilon^2 t_y^2/(1-\epsilon^2))^{-1}$. Putting $m_3=0$ gives
+\[
+ \frac{I_{3322}(\eta)}{\epsilon^2}=
+ \sum_{y=1}^3 q_y(1-m_y)-\frac1\eta
+ \longrightarrow 3-m_1-m_2-\frac1\eta>0\quad (\epsilon\downarrow0).
+\]
+The two limits are ordered. Taking $a$ at the endpoint before fixing a strategy would make $v_3$ undefined. The final statement now follows from \eqref{simplex}.
+\end{proof}
+
+\section{Cubic onset of the qubit violation}\label{onset}
+
+The small values in \cite[Table~I]{NTV} near the qubit threshold can be understood quantitatively. Let $V_{2,3}(\eta)$ denote the maximum of \eqref{functional} for $N=3$ over two-qubit strategies.
+\begin{thm}\label{cubic}
+As $\eta$ decreases to $3/7$ from above, with $\gamma=7/3-1/\eta$,
+\begin{equation}\label{onsetval}
+ V_{2,3}(\eta)=\frac7{30}\gamma^3+o(\gamma^3).
+\end{equation}
+\end{thm}
+\begin{proof}
+Consider a sequence $\gamma\downarrow0$ and choose maximizing pure states and projective effects. By Theorem~\ref{three} the values are positive. As $1/\eta>2$ eventually, we may use the noncommuting case and notation of its proof. The state has full Schmidt rank. Each summand of \eqref{conditional} must be strictly positive since any two together are at most $2p$.
+
+\smallskip\noindent\textbf{The angular cost.}
+By \eqref{qubitgap} we have $m_1+m_2\to2/3$. The equality conditions force $c,s\to1/\sqrt2$ and $|x|,|z|\to1/\sqrt2$. The signs must eventually be $x>0,z<0$. Otherwise one of the true coefficients $s^2/(1-cz),c^2/(1+sx)$ in \eqref{ray} tends to one along a subsequence, precluding positivity of the score. More explicitly, its contribution is at most $p$ times the positive part of one minus that coefficient. Thus the $m_i$ equal the true coefficients for all sufficiently late indices.
+
+Set $c=\cos\alpha$, $s=\sin\alpha$, and parameterize the Bloch vector by
+\[
+ \alpha=\pi/4+u,\qquad
+ x=\cos v\,\sin(\alpha+w),\qquad z=-\cos v\,\cos(\alpha+w),
+\]
+with $u,v,w\to0$. The remaining coordinate is $\sin v$. Put
+\[
+ \tau=\langle a,P_3a\rangle=\tfrac12(1-\cos v\cos w),\qquad
+ \Delta=m_1+m_2-2/3 .
+\]
+Here $\tau>0$, as otherwise $M_3=A_1$. Taylor expansion gives
+\begin{align*}
+ \tau&=(w^2+v^2)/4+O((w^2+v^2)^2),\\
+ \Delta&=\frac{32}{27}\left(u+\frac5{16}w\right)^2
+     +\frac5{72}w^2+\frac19 v^2+o(u^2+v^2+w^2).
+\end{align*}
+For example, the $(u,w)$ Hessian of
+$s^2/(1+c\cos v\cos(\alpha+w))+c^2/(1+s\cos v\sin(\alpha+w))$
+at zero is $\frac1{27}\left(\begin{smallmatrix}64&20\\20&10\end{smallmatrix}\right)$.
+The quadratic form is positive definite, so
+\begin{equation}\label{angular}
+ \Delta\ge(5/18-o(1))\tau.
+\end{equation}
+
+\smallskip\noindent\textbf{The conditional states.}
+Complete $a$ to an orthonormal basis $a,b$ of Alice's space and write
+\[
+ \rho=p\begin{pmatrix}1&\overline r\\r&R+|r|^2\end{pmatrix},
+ \qquad R>0,\quad r\in\mathbb C,\quad p=(1+R+|r|^2)^{-1}.
+\]
+Each $A_1-M_y$ has at most one positive eigenvalue. In particular a rank-one Bob projector suffices for its strictly positive optimum, by optimizing the corresponding linear functional of $B_y$. Any purification is equivalent by a local unitary on Bob to the vector with coefficient matrix $\sqrt\rho$. Thus every relevant rank-one conditional state has the form
+\[
+ \sigma_y=p q_y |a+t_y b\rangle\langle a+t_y b|,
+ \qquad q_y=\left(1+\frac{|t_y-r|^2}{R}\right)^{-1}.
+\]
+Indeed, the normalized Bob vector is proportional to the complex conjugate of $\rho^{-1/2}(a+t_yb)$. This realizes all complex $t_y$, and conditional vectors orthogonal to $a$ cannot contribute positively.
+
+Let $a+u_y b$ be the vector $v_y$ defined in the construction of Theorem~\ref{three}, now with complex coordinates allowed. Put $m_3=0$. For any complex $t$ we have
+\[
+ \langle a+tb,M_y(a+tb)\rangle=m_y+k_y|t-u_y|^2,\qquad
+ k_y=\langle b,M_y b\rangle .
+\]
+This follows by completing the square, since $M_yv_y=m_y a$. The first two $k_y$ tend to $3/2$, and $u_1,u_2$ stay bounded. Also $k_3=\tau$ and $|u_3|^2=(1-\tau)/\tau$.
+
+Substitution in \eqref{conditional} gives the exact formula
+\begin{equation}\label{fourloss}
+ \frac{I_{3322}(\eta)}p
+ =\gamma-\Delta-\frac1R\sum_{y=1}^3 W_y|t_y-r|^2
+       -\sum_{y=1}^3 q_y k_y|t_y-u_y|^2,
+ \qquad W_y=q_y(1-m_y).
+\end{equation}
+All three subtracted terms are nonnegative. The middle term is also
+$\sum_y(1-q_y)(1-m_y)$, so positivity forces each $q_y\to1$ and
+$(W_1,W_2,W_3)\to(2/3,2/3,1)$. The last term forces $t_1,t_2$ to stay bounded and $\sqrt\tau\,|t_3|\to1$. Therefore
+\[
+ \sum_y W_y|t_y-r|^2
+ \ge \frac{\sum_{i<j}W_iW_j |t_i-t_j|^2}{\sum_y W_y}
+ =\frac{4/7+o(1)}{\tau}.
+\]
+
+\smallskip\noindent\textbf{Optimizing the leading terms.}
+Combining \eqref{angular} and \eqref{fourloss}, and using $1/R\ge p$, we obtain
+\[
+ V_{2,3}(\eta)\le p\left[\gamma-
+ \left(\frac5{18}-o(1)\right)\tau-
+ \left(\frac47-o(1)\right)\frac{p}{\tau}\right]
+ \le p\left[\gamma-2\left(\sqrt{10/63}-o(1)\right)\sqrt p\right].
+\]
+Maximization of the last expression in $p\ge0$ gives the upper bound in \eqref{onsetval}.
+
+For the matching lower bound in the same formulas choose
+\[
+ v=0,\quad w=2\sqrt{6\gamma/5},\quad u=-5w/16,\quad
+ R=\frac{10}{7\gamma^2},\quad r=\frac37u_3,\quad t_y=u_y.
+\]
+Then $\tau=(6/5+o(1))\gamma$, $\Delta=(1/3+o(1))\gamma$, and
+$p=(7/10+o(1))\gamma^2$. All $q_y\to1$. The last term of \eqref{fourloss} vanishes, and
+\[
+ \tau\sum_y W_y|u_y-r|^2
+ \longrightarrow \tfrac43(3/7)^2+(4/7)^2=4/7.
+\]
+Thus the middle loss in \eqref{fourloss} is $(1/3+o(1))\gamma$, proving the claimed asymptotic equality.
+\end{proof}
+For orientation, at $\eta=0.429$ the leading term alone is about $2.96\times10^{-9}$. This comparison with \cite[Table~I]{NTV} is descriptive. Formula \eqref{onsetval} is an asymptotic result and does not provide a finite-$\gamma$ error estimate.
+
+\section{The same qubit threshold for every number of settings}\label{allqubits}
+
+Write $V_{2,N}(\eta)$ for the maximum of \eqref{functional} on states of Schmidt number at most two. The next result applies to this particular asymmetric family. It makes no claim about arbitrary Bell inequalities with $N$ settings.
+
+\begin{thm}\label{allq}
+For every $N\ge3$, $V_{2,N}(\eta)>0$ holds exactly when $\eta>3/7$. In fact,
+\begin{equation}\label{collapse}
+ V_{2,N}(\eta)=V_{2,3}(\eta)\qquad(0<\eta\le240/559).
+\end{equation}
+\end{thm}
+
+\begin{proof}
+Embedding three settings proves one direction. For the other, we show that a positive qubit score in the range of \eqref{collapse} can be preserved or improved using at most three settings.
+
+\smallskip\noindent\textbf{Removing nonpositive terms.}
+By Section~\ref{reduction} we may use a pure two-qubit state and projections, with $p>0$. Keep the actual $A_1$ fixed. In \eqref{conditional} read Bob's terms in reverse order, starting at $y=N$ and ending with the artificial projection $P_1=I$. Retain only the strictly positive terms. Deleting any other term and its associated projection can only decrease the penalties in subsequent terms. In the last retained term replace its associated projection by $I$, which can only improve that term. Every earlier retained projection has rank one. Indeed a zero projection makes its own term nonpositive and an identity makes all subsequent terms nonpositive.
+
+If at most three terms remain, this is a strategy for the three-setting test, padding with zero effects as necessary. The last retained Bob effect is paired with the original $A_1$ in the position $y=1$, and all previous retained projections and Bob effects are placed in reverse order from $y\ge2$.
+
+Hence suppose there are $n\ge3$ rank-one projections, now written $Q_1,\ldots,Q_n$ in order of retention, followed by the identity. Write $S_0=0$ and $S_j=\sum_{i=1}^j Q_i$. Define
+\[
+ L_j=Q_j-S_{j-1},\qquad L_*=I-S_n,
+ \qquad \lambda_j=\lambda_{\max}(L_j),\qquad
+ \lambda_*=\lambda_{\max}(L_*).
+\]
+Here $*$ labels the last term. The retained contributions have the form $\Tr((A_1-I+L_j)\sigma_j)$ with $0\le\sigma_j\le\rho$ and similarly for $*$. Divide each by $p$ and call the resulting positive numbers $w_j,w_*$. As in \eqref{lambda}, $w_j\le\lambda_j\le1$ and likewise for $*$. We have $\lambda_1=1$. To obtain a contradiction it is sufficient to prove
+\begin{equation}\label{smallcap}
+ w_1+\cdots+w_n+w_*\le\frac{559}{240}=\frac73-\frac1{240}.
+\end{equation}
+
+\smallskip\noindent\textbf{A determinant identity.}
+Let $D_j=\det S_j$. Since $Q_j$ has rank one,
+$\det L_j=\det(S_{j-1}-Q_j)=2D_{j-1}-D_j$. Also $\Tr L_j=2-j$, so
+\[
+ D_j=2D_{j-1}+\lambda_j^2+(j-2)\lambda_j .
+\]
+Here $D_1=0$. Since $\det L_*=1-n+D_n$ and $\Tr L_*=2-n$, we get the exact identity
+\begin{equation}\label{ellipsoid}
+ \sum_{j=2}^n2^{n-j}\big(\lambda_j^2+(j-2)\lambda_j\big)
+       +\lambda_*^2+(n-2)\lambda_*=n-1.
+\end{equation}
+
+For $n\ge5$ put $T=\sum_{j=2}^n\lambda_j+\lambda_*$. The linear coefficients for $3\le j<n$ are at least $n-1$ since $2^{n-j}(j-2)\ge2(n-3)$. For $j=2$ use
+$2^{n-2}\lambda_2^2\ge(n-1)\lambda_2-(n-1)^2/2^n$. For the last two terms use
+$\lambda^2+(n-2)\lambda\ge(n-1)\lambda-1/4$. Thus
+\[
+ T\le1+\frac{n-1}{2^n}+\frac1{2(n-1)}\le\frac54.
+\]
+This proves \eqref{smallcap} when $n\ge5$.
+
+If $A_1=I$ then $p=1$ and
+\[
+ w_1+w_2
+ \le\Tr(Q_1\sigma_1)+\Tr((I-Q_1)\sigma_2)\le1 .
+\]
+For $n=3$, \eqref{ellipsoid} gives $\lambda_3+\lambda_*\le\sqrt5-1$ by convexity. For $n=4$ the same completion of squares as above gives
+$\lambda_3+\lambda_4+\lambda_*\le1+(1/8+1/2)/3=29/24$, using $2(t^2+t)\ge3t-1/8$. Thus \eqref{smallcap} holds in either case.
+
+\smallskip\noindent\textbf{Four rank-one projections.}
+It remains to consider $A_1=|a\rangle\langle a|$ with $a$ a unit vector. For $L=L_j$ set $k=j-1$, and for $L=L_*$ set $k=n-1$. Write $\lambda=\lambda_{\max}(L)$, $M=I-L$, and let $\mu$ be the largest number with $M\ge\mu A_1$. Positivity of the term implies $\mu<1$ and $w\le1-\mu$. We claim
+\begin{equation}\label{slope}
+ w\le(1-t)\lambda+t\langle a,L a\rangle
+ \qquad\left(0\le t\le\frac{1-\lambda}{k+\lambda}\right).
+\end{equation}
+Indeed, for $\lambda<1$ the eigenvalues of $M$ are $1-\lambda$ and $k+\lambda$. By \eqref{ray}, with equality in the optimal coefficient,
+\[
+ \mu=\frac{(1-\lambda)(k+\lambda)}{k+\langle a,L a\rangle}.
+\]
+Subtracting $1-\lambda$ gives at least
+$(1-\lambda)(\lambda-\langle a,L a\rangle)/(k+\lambda)$, which proves \eqref{slope}. For $\lambda=1$ the claim just says $w\le1$.
+
+Take $n=4$ and write $b=\lambda_2$, $c=\lambda_3$, $r=\lambda_4$, $s=\lambda_*$. By replacing $Q_4$ by $I-Q_4$ and exchanging the last two terms we may assume $r\ge s$. Put $T=b+c+r+s$. If $T\le319/240$ then \eqref{smallcap} follows immediately. Otherwise \eqref{ellipsoid} gives
+\[
+ 4(b-3/8)^2+2(c-1/4)^2+(r-1/2)^2+(s-1/2)^2
+    =3+\tfrac{19}{16}-3T<\tfrac15 .
+\]
+Thus $b<3/5$ and $c<7/10$. Also $2s^2+4s\le3$ gives $s<3/5$. To bound $r$, complete squares at slope $5/2$ in $b,c,s$ to get
+\[
+ 3\ge\tfrac52 T-\tfrac{31}{64}+r^2-r/2 .
+\]
+For $T>319/240$ this implies $r<3/4$.
+
+We may now use \eqref{slope} with
+\[
+ t_2=\tfrac14,\quad t_3=\tfrac19,\quad
+ t_4=\tfrac{1-r}{9},\quad t_*=\tfrac19 .
+\]
+The corresponding weighted sum of the $L$ matrices is at most $I/9$. Indeed the coefficient of every $Q_i$ is nonpositive, using $t_2\le t_3+t_4+t_*$ for $Q_2$. Thus
+\begin{align*}
+ w_2+w_3+w_4+w_*
+ &\le \tfrac19+\tfrac34 b+\tfrac89(c+r+s)+\tfrac19r^2\\
+ &\le \tfrac{3059}{2304}<\tfrac{319}{240}.
+\end{align*}
+For the second inequality subtract one third of the left side of \eqref{ellipsoid}, add one, and maximize each of the four resulting concave quadratics separately. This proves \eqref{smallcap} for $n=4$.
+
+\smallskip\noindent\textbf{Three rank-one projections.}
+Take $n=3$. Neither $Q_1=Q_2$ nor $Q_1+Q_2=I$ is possible since every retained term is positive. As in Theorem~\ref{three}, choose perpendicular Pauli axes with
+\[
+ S_2=I+c\sigma_z,\qquad I-L_2=I-s\sigma_x,\qquad
+ c,s>0,\quad c^2+s^2=1 .
+\]
+Let $\mathbf b$ and $\mathbf n$ be the unit Bloch vectors of $A_1$ and $Q_3$. Set $x=b_x$, $z=b_z$, $r=n_z$, $q=\mathbf b\cdot\mathbf n$ and $d_0=3/2-cz$. Since $S_2$ is positive definite, \eqref{ray} gives the optimal coefficients for the three matrices
+\[
+ \mu_2=\frac{c^2}{1+sx},\qquad
+ \mu_3=\frac{1+s^2+cr}{d_0+q/2},\qquad
+ \mu_*=\frac{1+s^2-cr}{d_0-q/2}.
+\]
+Indeed $I-L_3=S_2+I-Q_3$ and $I-L_*=S_2+Q_3$. Since $\mu_3,\mu_*<1$, adding their numerator and denominator inequalities gives $d_0>1+s^2$, hence $cz<1/2$.
+
+Now $rq\le(1+z)/2$, by applying $4rq\le(r+q)^2$ and Cauchy--Schwarz to $\mathbf n\cdot(\mathbf e_z+\mathbf b)$. Also
+$1+sx\le H=1+\tfrac23(1-c^2)+\tfrac38(1-z^2)$. It follows that
+\begin{align*}
+ \mu_2+\mu_3+\mu_*
+ &\ge\frac{c^2}{H}+
+ \frac{2(2-c^2)d_0-crq}{d_0^2-q^2/4}\\
+ &\ge\frac{c^2}{H}+\frac{2(2-c^2)}{d_0}
+       -\frac{c(1+z)}{2d_0^2}.
+\end{align*}
+Here the numerator of the combined fraction is positive.
+
+We include the finite arithmetic for the last scalar estimate. Form the polynomial
+\[
+ F(c,z)=c^2d_0^2+2(2-c^2)d_0 H-c(1+z)H/2-\tfrac53H d_0^2.
+\]
+It has degree at most five in $c$ and four in $z$. The following three rectangles cover $0\le c\le1$, $|z|\le1$, $cz<1/2$. The last column gives the minimum of the $30$ tensor-product Bernstein coefficients of bidegree $(5,4)$ on each rectangle.
+\[
+ \begin{array}{c|c|c}
+ c & z & \text{minimum}\\ \hline
+ [0,3/4] & [-1,1] & 39/128\\
+ {[3/4,1]} & [-1,-1/2] & 109/1920\\
+ {[3/4,1]} & [-1/2,2/3] & 5681/23040
+ \end{array}
+\]
+To reproduce each entry, substitute $c=c_0+(c_1-c_0)X$, $z=z_0+(z_1-z_0)Y$ using the listed endpoints, and write the result as $\sum a_{ij}X^iY^j$. The coefficient at $(k,l)$ is
+\[
+ \sum_{i=0}^k\sum_{j=0}^l a_{ij}
+ \frac{\binom{k}{i}\binom{l}{j}}{\binom5i\binom4j}
+ \qquad (0\le k\le5,\ 0\le l\le4).
+\]
+This follows from the binomial theorem applied to $X^i(X+1-X)^{5-i}$ and the analogous identity for $Y^j$ with exponent $4-j$. Since the Bernstein basis is nonnegative and sums to one, $F\ge109/1920$. As $H d_0^2\le(49/24)(5/2)^2=1225/96$, we have
+\[
+ \mu_2+\mu_3+\mu_*\ge\frac53+\frac{109}{24500}>
+ \frac53+\frac1{240}.
+\]
+Using $w_1\le1$ and $w_j\le1-\mu_j$ for the other three terms gives \eqref{smallcap}. This completes the proof.
+\end{proof}
+In particular the cubic onset of Theorem~\ref{cubic} holds unchanged for $V_{2,N}$ for every $N\ge3$.
+
+\section{How far can the dimension window extend?}\label{windowend}
+
+Theorem~\ref{main} gives a universal interval where $N$ levels are necessary. We next give a limitation on any such interval and an exact variational formula for its endpoint.
+
+\begin{thm}\label{dminus}
+Let $N=d+1$, $d\ge2$. The critical efficiency for Schmidt number at most $d$ is
+\[
+ \eta_{\rm c}=\frac1{N-c_d},\qquad \frac1{\mathrm e}\le c_d\le\frac23.
+\]
+There is a strict violation exactly when $\eta>\eta_{\rm c}$. The following formula involves only $d$ vectors in dimension $d$. For unit $a$ take $u_1,\ldots,u_d$ with $\langle a,u_i\rangle=1$. Put $U_i=|u_i\rangle\langle u_i|$, $S_i=\sum_{j=1}^i U_j$ and
+\[
+ f_i=\norm{u_i}^2-\max(0,\lambda_{\max}(U_i-S_{i-1})).
+\]
+Then
+\begin{equation}\label{variational}
+ c_d=\inf\left(\sum_{i=2}^{d} f_i+\lambda_{\min}(S_d)\right).
+\end{equation}
+In particular the sequence $c_d$ is nonincreasing.
+\end{thm}
+\begin{proof}
+First define $c_d$ by \eqref{variational}. In dimension two take $a=(1,0)$ and $u_1=(1,1/3)$, $u_2=(1,-1/3)$. Then $f_2=4/9$ and the smaller eigenvalue is $2/9$. To pass to dimension $d+1$, add one orthogonal direction $e$, replace $a$ by $\sqrt{1-t^2}a+te$ with $0<t<1$, rescale the first $d$ vectors by $1/\sqrt{1-t^2}$ and set $u_{d+1}=e/t$. The extra $f_{d+1}$ vanishes, and taking $t\to0$ proves monotonicity. Thus $c_d\le2/3$.
+
+\paragraph{A realization.}
+For a list of $N$ vectors with the same unit reference $a$ and $\langle a,u_y\rangle=1$, choose $A_1=|a\rangle\langle a|$. Minimizing
+$\sum_y\langle u_y,M_y u_y\rangle$ separately over $P_x$ for $x\ge2$ gives $\sum_{x=2}^N f_x$, since $U_x-S_{x-1}$ has at most one positive eigenvalue. The final $f_N$ is at least $\min(1,\lambda_{\min}(S_d))$. Indeed the choice $P_N=0$ costs $\norm{u_N}^2\ge1$, and any nonzero projection costs at least $\Tr(P_NS_d)\ge\lambda_{\min}(S_d)$.
+
+For the matching upper bound on the infimum, choose a unit direction $b$ arbitrarily close to a bottom eigenvector of $S_d$, with $\langle a,b\rangle\ne0$, and take $u_N=b/\langle a,b\rangle$, $P_N=|b\rangle\langle b|$. This costs $\langle b,S_db\rangle$. Therefore the infimum of the full cost is $c_d$, using $c_d<1$.
+
+Each fixed list is physically realizable in a limit. Use a basis starting with $a$ on Alice and the Schmidt amplitudes of Section~\ref{simplexsec}. In these coordinates Bob projects onto the normalization of the complex conjugate of
+$a+\epsilon\sqrt{(d-1)/(1-\epsilon^2)}(u_y-a)$ at $y$. Alice's unnormalized conditional vector is $\epsilon u_y$ divided by that normalization factor, which tends to one. Hence the score divided by $\epsilon^2$ tends to $\delta-\sum_{y=2}^N f_y$, with $\delta=N-1/\eta$. This proves violation for every $\delta>c_d$ and also gives $c_d\ge1/\mathrm e$ by \eqref{window}.
+
+\paragraph{Necessity.}
+Suppose $\delta\le2/3$ and there is a violation on a pure state of Schmidt rank at most $d$. We can again take projectors on the compressed supports. The $N$ summands before subtracting $p/\eta$ must all be positive since each is at most $p$. At the first step of Lemma~\ref{trace}, $R_N=0$, so the full trace is $\operatorname{rank}P_N$. If this rank were at least two we could retain an extra unit in the telescoping bound, giving
+\[
+ d\ge1+\sum_y\varphi(\lambda_y)>1+N-\mathrm e\delta>N-1 .
+\]
+This is impossible. Thus $P_N$ has rank one.
+
+Optimizing Bob's positive projector at $N$ now allows rank one, since $A_1-I+P_N\le P_N$ and taking the partial expectation against a pure state is a congruence up to transpose. Holding Bob fixed, optimize the actual $A_1$. The operator on Bob's side multiplying it is $\sum_yB_y-I/\eta\le B_N$. This too permits a rank-one optimum, so write $A_1=|a\rangle\langle a|$. Reoptimizing each $B_y$ allows all of them to have rank one since $A_1-M_y\le A_1$. In each step zero rank is excluded by strict violation.
+
+Consequently $\sigma_y=p_y U_y$ with $\langle a,u_y\rangle=1$ and $0<p_y=\Tr A_1\sigma_y\le p$. Positivity of each contribution yields
+\[
+ \frac{I_{NN22}(\eta)}p
+ \le\delta-\sum_y\langle u_y,M_yu_y\rangle
+ \le\delta-c_d .
+\]
+A smaller support may be padded to dimension $d$. The same nonviolation bound at $\delta\le c_d$ holds for mixtures. This proves the theorem.
+\end{proof}
+We now prove the equality for every $d\ge2$.
+
+\section{An exact dimension gap}\label{exactgap}
+
+We prove $c_d=2/3$ by an inequality for Gram matrices. This gives the full efficiency interval over which the least Schmidt number required is $N$.
+
+\begin{thm}\label{gramgap}
+Let $G\succeq \mathbf1\mathbf1^*$ be a complex Hermitian matrix of order $d$, where $\mathbf1$ is the all-ones column. Take $U=G^{1/2}$ with columns $u_i$, and set $D_i=e_ie_i^*-\sum_{j<i}e_je_j^*$ in the coordinate basis. Then
+\[
+ \mathcal F(G)+\lambda_{\min}(G)\ge\frac23,
+ \qquad
+ \mathcal F(G)=\sum_{i=1}^d\big(G_{ii}-\lambda_{\max}(UD_iU^*)_+\big).
+\]
+Here the positive part is taken on the scalar eigenvalue. The constant is best possible for every $d\ge2$.
+\end{thm}
+The expression depends only on the Gram matrix and can be evaluated with any realization of its columns, including rectangular ones. The summands are precisely $f_i$ of Theorem~\ref{dminus}, with $f_1=0$. Every list in that theorem has Gram matrix at least $\mathbf1\mathbf1^*$ by projection onto $a$. Thus the inequality will give $c_d\ge2/3$, and sharpness follows from $c_d\le2/3$ there.
+
+\subsection{Existence of a limiting stationary configuration}
+
+Suppose there is a counterexample and take the smallest possible $d$. Clearly $d\ge2$. A singular $G$ cannot be a counterexample. Indeed, realize the columns in dimension $d-1$. The last summand is at least $\min(1,\lambda_{\min}(\sum_{j<d} u_j u_j^*))$ by the projection argument of Theorem~\ref{dminus} since $G_{dd}\ge1$. The other summands are nonnegative and the leading $(d-1)$-by-$(d-1)$ Gram matrix satisfies the induction hypothesis. Its eigenvalues are precisely those of $\sum_{j<d} u_j u_j^*$ in this realization.
+
+For $\epsilon>0$ minimize
+\[
+ \mathcal F(G)+\lambda_{\min}(G)+\epsilon\Tr G
+ \quad\text{over }G\succeq\mathbf1\mathbf1^* .
+\]
+This objective is continuous and coercive, so there is a minimizer. For all sufficiently small $\epsilon$ its value $C_\epsilon$ is at most a fixed constant strictly below $2/3$, by testing at a fixed counterexample. Thus every such minimizer is positive definite. The trace penalty avoids making any compactness assumption about the unregularized problem.
+
+At a minimizer fix a unit eigenvector $z$ of $G$ for $r=\lambda_{\min}(G)$. Replacing $\lambda_{\min}(G)$ by $z^*Gz$ retains a minimum there. Each $UD_iU^*$ has exactly one positive eigenvalue $\lambda_i$ by congruence, and we take a corresponding unit eigenvector $v_i$. Define
+\[
+ b_i=\sqrt{\lambda_i}\,U^{-1}v_i,\qquad B=(b_1,\ldots,b_d).
+\]
+Then $D_iG b_i=\lambda_i b_i$, so $B$ is upper triangular. Also $b_i^*D_i b_i=1$ by the eigenvector identity $D_i U^*v_i=\lambda_i U^{-1}v_i$. Thus
+\begin{equation}\label{triangular}
+ |B_{ii}|^2=1+\sum_{j<i}|B_{ji}|^2 .
+\end{equation}
+The derivative of $\lambda_i$ with respect to the Gram matrix in a Hermitian direction $K$ equals $b_i^*K b_i$. Indeed differentiating $UD_iU^*$ at the simple top eigenvalue gives
+$2\operatorname{Re}\langle v_i,\dot U D_i U^*v_i\rangle
+= b_i^*(\dot U^*U+U^*\dot U)b_i$.
+
+
+It follows that
+\[
+ H=(1+\epsilon)I+zz^*-BB^*\succeq0,\qquad
+ (G-\mathbf1\mathbf1^*)H=0.
+\]
+Indeed all positive semidefinite increments are feasible, and moving toward $\mathbf1\mathbf1^*$ gives the opposite inequality on the trace product with $G-\mathbf1\mathbf1^*$. A zero trace product of two positive semidefinite matrices forces their product to vanish. Moreover $\Tr GH=C_\epsilon>0$ by homogeneity, since $b_i^*G b_i=\lambda_i$. Since $G$ is invertible, $H$ has rank one, with range spanned by $p=G^{-1}\mathbf1$ and $\mathbf1^*p=1$. Hence $H=C_\epsilon pp^*$.
+
+The entries of $p$ are real and nonnegative. Indeed, using $GH=C_\epsilon\mathbf1 p^*$ and the coordinate formula for $b_i$, we have
+\[
+ C_\epsilon\overline{p_i}
+ =\epsilon G_{ii}+r|z_i|^2+
+ \norm{(I-v_i v_i^*)u_i}^2+\sum_{j>i}|\langle v_j,u_i\rangle|^2 .
+\]
+To see the last equality, $G b_j=\sqrt{\lambda_j}U^*v_j$, while $(b_j)_i$ is $(G b_j)_i/\lambda_j$ for $i=j$, its negative for $i<j$, and zero for $i>j$. Also $r\,p^*z=\mathbf1^*z$ by the eigenvector equation.
+
+Now take a subsequence as $\epsilon\downarrow0$. The numbers $C_\epsilon$, the vectors $p,z$ and the matrices $B$ are bounded, the latter by the formula for $H$. Write $\kappa$ for the limit of $C_\epsilon$ and retain the other letters for limiting quantities. We have
+\begin{equation}\label{limiting}
+ R=BB^*-I=zz^*-\kappa pp^*,\qquad
+ \norm z=1,\quad p_i\ge0,\quad\sum_i p_i=1,\quad
+ \Re((\mathbf1^*z)(z^*p))\ge0 ,
+\end{equation}
+where $0\le\kappa<2/3$ and \eqref{triangular} persists. This passage uses no bound on $G$ itself.
+
+\subsection{A coordinate inequality for triangular factors}
+
+We claim that \eqref{triangular} and \eqref{limiting} force
+\begin{equation}\label{coord}
+ 0\le R_{ii}\le\tfrac12\Tr R,\qquad
+ (R^2-R)_{ii}\ge2 R_{ii}^2\quad\text{for every }i .
+\end{equation}
+Let $B_k$ be the leading block of $B$ of order $k$, and $R_k=B_k B_k^*-I$. By \eqref{triangular}, a diagonal entry of $R_k$ is the sum of the squares of the moduli of the strictly upper triangular entries incident to that index. Every such square is counted twice in the trace. In particular every diagonal is nonnegative, at most half the trace, and $\Tr R_k\le\Tr R\le1$.
+
+Since $I+R_k$ is the Schur complement of the trailing block of
+$I+R$, we have $\operatorname{rank}R_k\le\operatorname{rank}R\le2$
+and $R_k$ is bounded above by the corresponding principal block
+of $R$. In particular $R_k$ has at most one positive eigenvalue.
+The rank bound follows directly from the Schur complement formula,
+which writes $R_k$ as the product of the first $k$ rows of $R$
+with a matrix.
+
+For fixed $k$ write $M=R_k$, $M'=R_{k-1}$. For any matrix in this
+sequence put $d_i(M)=(M^2-M)_{ii}-2M_{ii}^2$. We prove $d_i(M)\ge0$
+by induction starting at $R_1=0$. Fix $i<k$, abbreviate
+\[
+ r=M_{ii},\quad q=M_{kk},\quad t=1+q,\quad a=|M_{ik}|^2,\quad \delta=a-rq\ge0,
+\]
+\[
+ P=\sum_{j\ne i,k}M_{jj},\qquad b=\sum_{j\ne i,k}|M_{jk}|^2.
+\]
+Indeed $\delta\ge0$ since a positive principal determinant of order
+two with nonnegative diagonal would give two positive eigenvalues.
+The last column of $B_k$ gives $a+b=q(1+q)$, so $d_k(M)=0$.
+Taking the Schur complement in $I+M$ gives
+$\sigma=M'_{ii}=r-a/t=(r-\delta)/t$.
+Since every principal determinant of order three vanishes,
+\[
+ 2\Re(M_{ij}M_{jk}M_{ki})=r|M_{jk}|^2+q|M_{ij}|^2+\delta M_{jj}
+ \qquad(j\ne i,k).
+\]
+Expand $d_i(M')$ using $M'_{ij}=M_{ij}-M_{ik}M_{kj}/t$.
+Summing the preceding identity gives
+\[
+ d_i(M)=t\,d_i(M')+
+ r(q-r)+t\sigma^2+\delta P+\sigma b
+ =t\,d_i(M')+\delta(P-\sigma)+b(\sigma+r/t).
+\]
+But $P\ge\Tr M'-\sigma\ge\sigma$ by the diagonal bounds already
+proved. This proves \eqref{coord}.
+
+If $\kappa=0$, then $R$ is a projection of trace one, contradicting \eqref{coord}. Hence $0<\kappa<2/3$. Substituting $R=zz^*-\kappa pp^*$ into \eqref{coord} gives exactly the coordinate bounds used next.
+
+\subsection{The scalar contradiction}
+Suppose $0<\kappa<C=2/3$, $p_i\ge0$, $\sum_i p_i=1$ and
+$\sum_i|z_i|^2=1$. Put
+\[
+ U=\sum_i p_i^2,\quad W=\kappa U,\quad
+ x_i=|z_i|^2,\quad q_i=x_i-\kappa p_i^2,\quad Q=1-W=\sum_i q_i.
+\]
+The contradiction will follow from these conditions, written out in scalar form.
+\begin{align}
+ 0&\le q_i\le Q/2,\qquad
+ \Re\left(\sum_i z_i\sum_j p_j\overline{z_j}\right)\ge0,\label{sc:basic}\\
+ 2 q_i^2&\le \kappa(1+W)p_i^2
+ -2\kappa p_i\Re\left(z_i\sum_j p_j\overline{z_j}\right).
+ \label{sc:row}
+\end{align}
+In this subsection the scalar $U$ is unrelated to the square root of the Gram matrix. An index with $p_i=0$ has $z_i=0$ and may be dropped.
+Division by $2p_i$ and summation give
+\[
+ H:=\sum_i\frac{q_i^2}{p_i}-\frac C2(1+W)<0.
+\]
+Since $\sum_i q_i^2/p_i\ge Q^2$, this requires $W>1/3$ and $U>1/2$.
+There are at least two indices as $Q>0$. Relabel so that
+$t=p_1\ge y=p_2\ge p_3\ge\cdots$, and put $s=1-t-y$.
+Then $t\ge U>1/2$. Define
+\[
+ Q_0=1-C(t^2+(1-t)^2),\quad
+ a=\frac{Q_0}{2t},\quad b=\frac{Q_0}{2(1-t)},\quad
+ A=\frac74,\quad D_i=Q/2-q_i.
+\]
+For any real $m_i$, $q_i^2/p_i\ge 2m_iq_i-m_i^2 p_i$.
+First take $m_1=a$ and $m_i=b$ otherwise. Expanding yields
+\[
+ 0>H\ge H_0+(a+b+C/2)(Q-Q_0)+2(b-a)D_1,
+\]
+where
+\[
+ H_0=\frac{Q_0^2}{4t(1-t)}-\frac C2(2-Q_0)
+ =\frac{(2t-1)^2(1-8t(1-t))}{36t(1-t)} .
+\]
+Here $Q-Q_0\ge C(1-t)s$ by $U\le t^2+y(1-t)$.
+Thus $t(1-t)>1/8$, so $t<6/7$ and $a\le b<A$. For the latter, $b=1/(6(1-t))+2t/3<7/6+4/7<7/4$. Moreover
+\[
+ s< Z:=\frac{-H_0}{C(1-t)(a+b+C/2)}
+ =\frac{(2t-1)^2(8t(1-t)-1)}{4(1-t)(1+6t(1-t))}<\frac19 .
+\]
+Indeed, for $t\le4/5$ the numerator is at most $1/8$ and the denominator
+at least $7/5$. For $t>4/5$ the numerator is at most $63/625$
+and the denominator exceeds one, using $1-t>1/7$ and $t(1-t)>1/8$. Write $Y=1-t-Z>0$, so $y\ge Y$.
+
+\paragraph{Using the two largest weights.}
+For $i=1,2$ let $v=p_i$ and $R=v^2+(1-v)^2-U\ge0$. We claim
+\begin{equation}\label{sc:Di}
+ 2D_i\ge \frac{(2v-1)^2}{18}
+  + C R\left(1-C+2Cv+\frac{v}{2(1-v)}\right).
+\end{equation}
+By Cauchy--Schwarz,
+\[
+ \Re\left(z_i\sum_j p_j\overline{z_j}\right)
+ \ge v x_i-\sqrt{(U-v^2)x_i(1-x_i)}
+ \ge v x_i-\frac12\left(1-v-\frac{R}{2(1-v)}\right).
+\]
+Substitute this into \eqref{sc:row}, using $x_i=q_i+\kappa v^2$ and
+$q_i=Q/2-D_i$. On expanding, and using
+$2(Q+\kappa v^2)D_i-2D_i^2\le2D_i$, one gets
+\begin{align*}
+ 2D_i&\ge\frac{1-3\kappa/2}{2}
+ +\frac{\kappa^2-\kappa/2}{2}(2v-1)^2
+ +\kappa R\left(1-\kappa+2\kappa v+\frac{v}{2(1-v)}\right)
+ +\frac{\kappa^2 R^2}{2}.
+\end{align*}
+Omit the last term. The remaining right-hand side minus its value
+at $\kappa=C$, divided by $C-\kappa$, equals
+\[
+ \frac34-\frac{C+\kappa-1/2}{2}(2v-1)^2
+ -R\left(1+(C+\kappa)(2v-1)+\frac{v}{2(1-v)}\right).
+\]
+For $v=t$, the first two terms sum to at least $13/24$ since $(2t-1)^2<1/2$.
+The subtracted quantity is at most
+$(1-t)^2(1+4(2t-1)/3)+t(1-t)/2\le3/8$.
+For $v=y$, the first two sum to at least $1/3$ and the subtracted quantity
+is at most $3R/2\le3s<1/3$, since $R\le2ts+s^2\le 2s$. This proves \eqref{sc:Di}.
+
+\paragraph{Finishing the estimate.}
+Use the tangent inequality again, now with $m_1=a$, $m_2=b$ and
+$m_i=A$ otherwise. Thus
+\[
+ H\ge H_0+(a+b+C/2)(Q-Q_0)+2(A-a)D_1+2(A-b)D_2+(b^2-A^2)s.
+\]
+Since $U\le t^2+y^2+s^2$, we have $Q-Q_0\ge 2CYs$.
+Likewise $R\ge2Ys$ for $i=1$ and $R\ge2ts$ for $i=2$.
+Apply \eqref{sc:Di}, dropping the final fraction inside the parentheses
+for $i=2$, and using $(2y-1)^2\ge(2t-1)^2$. This gives
+\begin{align*}
+ H&\ge H_0+(2A-a-b)\frac{(2t-1)^2}{18}+Vs\\
+ &=\frac{(2t-1)^2(2-7t(1-t))}{108t(1-t)}+Vs,\\
+ V&=2CY(a+b+C/2)+b^2-A^2\\
+ &\qquad +2CY(A-a)\left(1-C+2Ct+\frac{t}{2(1-t)}\right)
+ +2Ct(A-b)(1-C+2CY).
+\end{align*}
+Finally $V>0$. A short exact check is included for reproducibility.
+Multiplying $V$ by $432t(1-t)^2(1+6t(1-t))$ yields
+\[
+ P(t)=-4608t^7-1424t^6+30898t^5-41734t^4+
+ 19627t^3-2274t^2-447t+80.
+\]
+For $(l,r)=(1/2,3/4)$ or $(3/4,6/7)$, expanding
+$(1+u)^7 P((l+ru)/(1+u))$ gives all eight coefficients strictly
+positive. Hence $H>0$, the required contradiction.
+
+This proves Theorem~\ref{gramgap}. Combining it with Theorem~\ref{dminus} gives the advertised exact result.
+\begin{cor}\label{endcor}
+For every $N\ge3$ the least Schmidt number permitting a strict violation is exactly $N$ if and only if
+\[
+              \frac1N<\eta\le\frac{3}{3N-2}.
+\]
+For every $\eta>3/(3N-2)$ there exists a violating strategy of Schmidt rank at most $N-1$.
+\end{cor}
+
+\paragraph{Nonattainment in higher dimension.}
+For completeness, among $d\ge2$ the sharp constant in the Gram matrix inequality is attained only for $d=2$. First consider a positive definite
+Gram matrix attaining $C=2/3$, and set the trace regularizer equal to
+zero. Then the preceding argument still rules out $t>1/2$. Indeed
+$H\le0$ and all preliminary bounds remain valid with weak inequalities,
+whereas the final lower bound is strictly positive when $t>1/2$.
+Thus $1/2\le U\le t\le1/2$, forcing two entries of $p$ equal to $1/2$
+and all others zero. The corresponding $q_i$ are both $1/3$, since
+$Q=2/3$, $q_i\le Q/2$ and $q_i=0$ on the complement. The two nonzero
+entries of $z$ have modulus $1/\sqrt2$ and opposite phases by
+\eqref{sc:row}. In particular $\sum_i z_i=0$ for every unit bottom
+eigenvector $z$ of $G$.
+
+If $p_i=0$, then $q_i=0$ makes every off-diagonal entry in row and
+column $i$ of $B$ zero. The eigenvector equation for column $i$ gives
+$G_{ji}=0$ for $j<i$. For $j>i$, the $i$th row of the eigenvector
+equation for column $j$ gives $(G b_j)_i=0$, whence $G_{ij}=0$
+by induction over $j$. This contradicts $(Gp)_i=1$.
+Thus an invertible minimizer requires $d=2$.
+
+For $d=2$, $Gp=\mathbf1$ and the antisymmetric eigenvector give diagonal entries $1+r/2$ and real off-diagonal entries $1-r/2$, where $r=\lambda_{\min}(G)$. Then $f_2+r=1+3r/2-\sqrt{2r}$, so equality requires $r=2/9$. This gives the minimizing pair in Theorem~\ref{dminus} up to a unitary.
+
+To exclude singular minimizers use induction, starting with the fact that a single column has objective at least one. Equality for a singular $G$ requires a minimizing leading principal submatrix of order $d-1$, as in the dimension reduction at the start of the proof. Thus this leading submatrix is invertible, $d=3$, and the first two vectors in a two-dimensional realization form the pair just found. Since $G\succeq\mathbf1\mathbf1^*$ there exists a vector $a$ of norm at most one with $\langle a,u_i\rangle=1$ for every $i$. Indeed the linear functional on their span taking $\sum t_i u_i$ to $\sum t_i$ is well defined and contractive. For our first two vectors $a$ is their average and is orthogonal to the bottom eigenspace of $S_2$. Equality $f_3=\lambda_{\min}(S_2)=2/9$ forces the optimizing projection to be onto this bottom eigenspace and to contain $u_3$ in its range. That contradicts $\langle a,u_3\rangle=1$. This completes the equality analysis.
+
+\section{Sharp onset one dimension below full rank}\label{sharp-onset}
+
+Put $d=N-1$, $m=N-2$ and $\gamma=N-2/3-1/\eta$.
+The coefficient of the cubic term is a finite minimization over
+two real vectors of length $m$. For $t_k>0$, $R_k\ge0$, $\|R\|=1$,
+define
+\begin{align}
+ A(t,R)&=\frac12\|t\|^2-\frac29(t^*R)^2
+   -\frac8{81}\sum_{k<l}t_k^2 R_k^2R_l^2,\label{sharp:A}\\
+ B(t)&=\left(\Tr\sqrt{
+ D_t^{-1}\left(I-\frac{\mathbf1\mathbf1^*}{m+4/3}\right)D_t^{-1}
+ }\right)^2,\qquad D_t=\operatorname{diag}(t),\label{sharp:B}\\
+ K_m&=\min_{t,R} A(t,R)B(t).
+\end{align}
+The product is invariant under scaling $t$. This minimum is positive
+and attained: $A(t,R)\ge(1/2-2/9-2/81)\|t\|^2$ since
+$R_k^2\sum_{l>k}R_l^2\le1/4$, and $B(t)$ diverges if a coordinate
+of a unit vector $t$ approaches zero.
+
+\begin{thm}\label{sharp-cubic}
+For fixed $N\ge3$, the maximum $V_{N-1,N}$ over Schmidt number at most $N-1$
+as $\gamma\downarrow0$ is
+\[
+ V_{N-1,N}(\eta)=\frac{\gamma^3}{27K_{N-2}}+o(\gamma^3).
+\]
+\end{thm}
+For $N=3$ the factors are $5t^2/18$ and $4/(7t^2)$, giving $7/30$.
+
+\subsection{The limiting configuration}
+
+The rank-one reduction of Theorem~\ref{dminus} continues to hold
+for a positive maximum at sufficiently small $\gamma>0$, since
+$2/3+\gamma<2/\mathrm e$. The Schmidt rank must be $d$ by the
+trace estimate, since $d-1=N-2<N-\mathrm e(2/3+\gamma)$.
+Take $A_1=aa^*$, $p=a^*\rho a$ and $\sigma_i=p q_i u_i u_i^*$
+with $q_i\in(0,1]$ and $a^*u_i=1$. Put $P_1=I$.
+For $i\ge2$ an optimal $P_i$ may be taken of rank one since
+its coefficient $\sigma_i-\sum_{j<i}\sigma_j$ has positive index
+at most one. A zero choice would make the $i$th contribution
+nonpositive. Write $P_i=v_i v_i^*$ for unit $v_i$ and put
+\[
+ g_i=\|(I-P_i)u_i\|^2+\sum_{j>i}\|P_j u_i\|^2,
+ \qquad C=2/3,\quad G=\sum_i g_i.
+\]
+The normalized score is
+\begin{equation}\label{sharp:score}
+ \frac{I_{NN22}(\eta)}p
+ =\gamma-(G-C)-\sum_i (1-q_i)(1-g_i).
+\end{equation}
+Here $G\ge\sum f_i\ge C$ and $q_i(1-g_i)\ge1-C-\gamma$
+by positivity of the score. Thus $G\to C$ and $q_i\to1$.
+
+Consider any such sequence. Pass to subsequences throughout.
+Split the indices into those with bounded columns and the ordered
+set $K$ with $\|u_k\|\to\infty$. The set $K$ is nonempty:
+otherwise a finite limiting list of $N$ columns in dimension $N-1$
+would attain the Gram bound at a singular matrix.
+For $k\in K$ put
+$t_k=1/\|u_k\|$, $b_k=t_k u_k$. Choose phases so $v_k^*b_k\ge0$,
+and use $v_1=b_1$ if $1\in K$ for statements about directions.
+Then $v_k-b_k\to0$. For any $l>k$ we have $v_l^* b_k\to0$
+since $g_k$ is bounded. Consequently the limiting $b_k$ form
+an orthonormal family in $a^\perp$, where $a$ also denotes its limit.
+Write $E$ for their span. There are at least two bounded columns.
+
+For a bounded column $u_i$ at the limit, let $\xi_i$ be its projection
+onto the large directions preceding $i$, and put $w_i=u_i-\xi_i$.
+Then $a^*w_i=1$. Denote the matrix of the $w_i$ in their relative order
+by $W$. Every bounded projector direction is orthogonal to all
+preceding large directions. Hence at the limit
+\begin{align*}
+ \sum_{i\notin K}g_i
+ &\ge\sum_{i\notin K}\|\xi_i\|^2+
+       \sum_{i\notin K}\|\Pi_E w_i\|^2+\mathcal F(W^*W)\\
+ &\ge\sum_{i\notin K}\|\xi_i\|^2+
+       \lambda_{\min}(W^*W)+\mathcal F(W^*W).
+\end{align*}
+In the first line the earlier components are paid by the term
+$I-P_i$, the later ones by the large projectors, and optimization
+over the bounded projectors gives $\mathcal F$. In the second line,
+$\Pi_{E^\perp} W$ has more columns than rows in $E^\perp$,
+so test a unit vector in its kernel. The Gram equality case now
+forces precisely two bounded columns $X=u_i$, $Y=u_j$ with $i<j$.
+Their limits are $a+R/3$, $a-R/3$, with $R$ a unit vector in $E$
+supported on the directions after $j$. Indeed $\xi_i=\xi_j=0$
+and $E^\perp$ now has dimension one. Equality in the pair optimization
+gives the limiting $v_j=(a-R)/\sqrt2$ up to phase, and the first
+bounded column pays zero own-projector loss. Therefore
+\begin{equation}\label{sharp:limits}
+ g_i,g_j\to1/3,\qquad D^2:=\sum_{k\in K}g_k\to0,
+ \qquad |K|=m.
+\end{equation}
+
+\subsection{The angular cost}
+We prove
+\begin{equation}\label{sharp:angle}
+ G-C\ge\min_{R\ge0,\ \|R\|=1} A(t,R)-o(\|t\|^2).
+\end{equation}
+The entries of $t$ follow the relative order of $K$. Write
+$\epsilon=\|t\|$. For $k<l$ in $K$ put $s_{kl}=v_k^*v_l$.
+Then
+\begin{equation}\label{sharp:D}
+ D^2\ge(1-o(1))\sum_{k<l\,\in K}\frac{|s_{kl}|^2}{2t_k^2}.
+\end{equation}
+Indeed, for each $k$ use
+$|s_{kl}|^2\le2|b_k^*v_l|^2+2|(v_k-b_k)^*v_l|^2$.
+The later $v_l$ in $K$ are asymptotically orthonormal, and
+$\|v_k-b_k\|^2=(1+o(1))t_k^2\|(I-P_k)u_k\|^2$.
+
+Orthonormalize the $v_k$ for $k\in K$ in reverse order to obtain
+$e_k$, and complete them by $e_0$ with $a^* e_0>0$.
+In these moving coordinates let $E$ be the span of the $e_k$.
+Then $v_k=e_k+O(t_kD)$, $b_k=e_k+O(t_kD)$, and
+\[
+ v_k=e_k+\sum_{l>k,\ l\in K}\overline{s_{kl}}e_l+O(\epsilon^2D^2),
+ \qquad
+ a=\alpha e_0+t+O(\epsilon D)_{E},
+ \qquad \alpha=1-\|t\|^2/2+o(\epsilon^2).
+\]
+These formulas follow by successive orthogonal projections using
+$|s_{kl}|=O(t_kD)$. Let $\xi,\zeta$ be the projections of $X,Y$
+onto the $e_k$ preceding their respective indices, and write
+\[
+ X'=X-\xi=(\beta_X,M+n),\quad
+ Y'=Y-\zeta=(\beta_Y,M-n),\quad n=(1/3+\nu)R,
+\]
+where $R\in E$ is a complex unit vector tending to the limiting
+direction above, and $\nu$ is real. Put
+\[
+ L^2=\epsilon^2+D^2+\|M\|^2+\nu^2+\|\xi\|^2+\|\zeta\|^2=o(1).
+\]
+
+Let $f(X',Y')$ denote the two-column cost $f_2$. Separating the
+large projectors from the two bounded ones yields
+\begin{align}
+ G\ge{}&D^2+f(X',Y')+\|\Pi_E X\|^2+\|\Pi_E Y\|^2\notag\\
+ &+\frac49\sum_{k<l\,\in K}\Re(\bar R_k s_{kl}R_l)+o(L^2).
+ \label{sharp:split}
+\end{align}
+To verify this, a bounded projector direction has inner product
+$O(\epsilon D)$ with any earlier $e_k$, by the bound
+$|v_j^* b_k|\le t_kD$ and its analogue for $i$.
+Thus removing $\xi,\zeta$ costs their squared norms in the respective
+own-projector terms, up to $o(L^2)$, and changes $|v_j^*X|^2$
+by $o(L^2)$. The projector at $j$ can then be optimized on $X',Y'$.
+In the terms $|v_k^*X|^2$, $|v_k^*Y|^2$ replace $v_k$ by its expansion
+above. The zeroth-order parts pay the remaining components of the
+two squared projection norms. In the linear correction it suffices to
+use the limiting components $\pm R/3$ since $s_{kl}=O(\epsilon D)$.
+All earlier directions of $R$ tend to zero. This proves
+\eqref{sharp:split}.
+
+Put $b=(\beta_X+\beta_Y)/2$, $c=(\beta_X-\beta_Y)/2$.
+The reference constraint gives
+\[
+ b=1+\|t\|^2/2-t^*M-t^*(\xi+\zeta)/2+o(L^2),
+ \qquad c=-t^*R/3+O(L^2).
+\]
+With $J=|b|^2+\|M\|^2$, $H=|c|^2+\|n\|^2$ the exact
+two-column cost is
+\[
+ f(X',Y')=J+H-2\sqrt{JH-\left(\Im(\bar b c+M^* n)\right)^2}.
+\]
+Expand at $J=1$, $H=1/9$. Adding the two projection norms and
+subtracting $C$ gives, up to $o(L^2)$,
+\begin{align}
+ &\frac23\|t\|^2+3\nu^2+\frac83\|M\|^2
+ -\frac43\Re(t^*M)-\frac23\Re(t^*(\xi+\zeta))
+ +\|\xi\|^2+\|\zeta\|^2\notag\\
+ &\hspace{25mm}-\frac29|t^*R|^2+
+ \frac13\left(\Im((M-t)^*R)\right)^2 .
+ \label{sharp:hessian}
+\end{align}
+
+Completing squares in \eqref{sharp:D} and \eqref{sharp:split} gives
+\[
+ D^2+\frac49\sum_{k<l\,\in K}\Re(\bar R_k s_{kl}R_l)
+ \ge-\frac8{81}\sum_{k<l\,\in K}t_k^2 |R_k|^2|R_l|^2+o(L^2).
+\]
+We can take $L=O(\epsilon)$ whenever $(G-C)/\epsilon^2$ is bounded,
+the only regime necessary to prove \eqref{sharp:angle}. Indeed the
+linear correction in \eqref{sharp:split} is $O(\epsilon D)$ and
+\eqref{sharp:hessian} is bounded below by
+$c_0(\nu^2+\|M\|^2+\|\xi\|^2+\|\zeta\|^2)-O(\epsilon^2)$
+for some $c_0>0$. Hence all displayed errors are $o(\epsilon^2)$
+in this regime.
+
+Let $S\subset K$ consist of the directions after $j$ and let
+$T=K\setminus S$. Minimize \eqref{sharp:hessian} coordinatewise,
+dropping its nonnegative imaginary square. Before $i$, $M_k=0$,
+giving coefficient $4/9$ on $t_k^2$ after minimization over
+$\xi_k,\zeta_k$. Between $i$ and $j$, $\xi_k=0$, giving $7/18$.
+On $S$ both vanish, giving $1/2$. In the negative terms we may
+replace $R$ by its entrywise moduli, restricted to $S$ and normalized,
+at a cost $o(\epsilon^2)$ in the lower bound. Consequently
+\[
+ G-C\ge\frac7{18}\|t_T\|^2+
+       \min_{R_S} A(t_S,R_S)-o(\epsilon^2).
+\]
+Here $S$ is nonempty since the limiting direction is supported on it.
+
+To compare with the full minimum, take a minimizing $R_S$, and write
+$b=t_S^*R_S$, $D_0=\sum_{k<l\,\in S}t_k^2 R_k^2 R_l^2$.
+Comparison with $t_S/\|t_S\|$ gives
+$b^2+4D_0/9\ge\|t_S\|^2$. Since $D_0\le\|t_S\|^2/4$,
+we have $D_0\le9b^2/32$. For $h=\|t_T\|^2$ test
+$R'=(t_T,bR_S)/\sqrt{h+b^2}$ in the original order.
+The squared dot product increases by $h$, while the sum $D_0$
+can decrease by at most
+$D_0(1-b^4/(b^2+h)^2)\le2h D_0/b^2\le9h/16$.
+Therefore
+\[
+ \min_R A(t,R)\le A(t,R')\le A(t_S,R_S)+h/3 .
+\]
+This proves \eqref{sharp:angle}.
+
+\subsection{The cost of steering}
+
+For $c=\rho a/p$ write $\rho=pcc^*+H$, where $a^*c=1$ and
+$H$ is strictly positive on $a^\perp$ and zero on $a$.
+For a rank-one Bob projector, the maximal coefficient of a specified
+conditional ray $u_i$ gives
+\[
+ q_i^{-1}=p\,u_i^*\rho^{-1}u_i
+ =1+p(u_i-c)^*H^{-1}(u_i-c),
+\]
+with $H^{-1}$ restricted to $a^\perp$. This follows by congruence
+in a purification with coefficient matrix $\sqrt\rho$.
+Let $W_i=q_i(1-g_i)$, let $\bar u$ be the weighted mean of the
+$u_i$ with these weights and put
+$\Sigma=\sum W_i(u_i-\bar u)(u_i-\bar u)^*$.
+Then
+\begin{align*}
+ \sum_i(1-q_i)(1-g_i)
+ &=p\sum_i W_i (u_i-c)^*H^{-1}(u_i-c)\\
+ &\ge p\Tr(H^{-1}\Sigma)\ge p(\Tr\sqrt\Sigma)^2.
+\end{align*}
+The second inequality is Hilbert--Schmidt Cauchy--Schwarz and
+$\Tr H\le1$.
+
+The weights converge to $2/3$ on each bounded column and one on
+the others. Thus $(\Tr\sqrt\Sigma)^2=(1+o(1))B(t)$.
+Indeed divide the columns by $M=\max_{k\in K}t_k^{-1}$.
+The two bounded columns vanish and the others differ from
+$e_k/(Mt_k)$ by $o(1)$ in the moving basis. The resulting covariance
+therefore differs in norm by $o(1)$ from the matrix inside
+\eqref{sharp:B}, divided by $M^2$ and extended by zero on $e_0$.
+Its trace is bounded below by a positive constant, so continuity gives
+the relative estimate even for unequal scales.
+
+Combining \eqref{sharp:score} and \eqref{sharp:angle} gives
+\[
+ I_{NN22}(\eta)\le p\left(\gamma-
+       (2\sqrt{K_m}-o(1))\sqrt p\right)
+ \le \left(\frac1{27K_m}+o(1)\right)\gamma^3 .
+\]
+
+\subsection{Attaining the coefficient}
+
+Choose minimizing real $t,R$ scaled so $A(t,R)=\gamma/3$, and set
+$p=\gamma^2/(9K_m)$. Use the bounded columns first and index the
+remaining columns in their order by $k=1,\ldots,m$.
+In a real orthonormal basis $e_0,e_1,\ldots,e_m$ let
+\[
+ a=\sqrt{1-\|t\|^2}e_0+t,\quad
+ X=(\beta_X,t/4+R/3),\quad Y=(\beta_Y,t/4-R/3),
+\]
+where $\beta_X,\beta_Y$ ensure unit overlap with $a$.
+Take $P_2$ optimal for the two-column cost. For $k<l$ put
+$s_{kl}=-4t_k^2 R_k R_l/9$. Use the projectors onto the
+normalizations of $e_k+\sum_{l>k}s_{kl}e_l$ for the remaining settings,
+and as columns use
+$e_k+\tfrac12\sum_{l>k}s_{kl}e_l$ divided by their overlaps with $a$.
+The reciprocals of their norms are $t_k(1+O(\gamma))$.
+For each such column its own projector loss and the penalties from
+later projectors both equal
+$\sum_{l>k}s_{kl}^2/(4t_k^2)+o(\gamma)$.
+Consequently \eqref{sharp:split}--\eqref{sharp:hessian} give
+$G-C=A(t,R)+o(\gamma)$, since the nonorthogonality correction
+and these losses attain the completed squares.
+
+Finally form $c$ and $\Sigma_0$ as the mean and covariance with
+weights $2/3,2/3,1,\ldots,1$ and set
+\[
+ H=(1-p\|c\|^2)\frac{\sqrt{\Sigma_0}}{\Tr\sqrt{\Sigma_0}},
+ \qquad \rho=pcc^*+H .
+\]
+The covariance has rank $m$ on $a^\perp$ for small $\gamma$ by its
+rescaled limit in \eqref{sharp:B}, and $p\|c\|^2=O(\gamma)$.
+Thus $\rho$ is a full-rank density matrix and $H^{-1}$ on that
+subspace remains bounded. A purification realizes all the conditional
+rays with the coefficients $q_i$ above by rank-one Bob projections.
+Then $q_i\to1$ and $W_i$ approach the chosen weights.
+The steering loss equals $(1+o(1))pB(t)=\gamma/3+o(\gamma)$ by
+the formula for $H$ and $A(t,R)B(t)=K_m$.
+Substitution in \eqref{sharp:score} attains the claimed coefficient
+and proves Theorem~\ref{sharp-cubic}.
+\subsection{How the coefficient depends on the number of settings}
+Write
+\[
+ a=5/18,\qquad b=16/45,\qquad
+ \alpha_m=1-\frac{1-\sqrt{4/(3m+4)}}{m}.
+\]
+The minimum defining $K_m$ satisfies explicit bounds
+\begin{equation}\label{large:bounds}
+ a\alpha_m^2(m-b/6)^3\le K_m\le
+ a\alpha_m^2 m^3\left(1-\frac{b(m-1)}{2m^2}\right).
+\end{equation}
+For the upper bound set $t=R=\mathbf1/\sqrt m$.
+For the lower bound write $J=I-\mathbf1\mathbf1^*/(m+4/3)$.
+The trace norm of $J^{1/2}D_t^{-1}$ is $\sqrt{B(t)}$
+and dominates its trace, which equals $\alpha_m\sum_k 1/t_k$.
+Put $w_k=R_k^2\sum_{l>k}R_l^2$. By Cauchy--Schwarz,
+$A(t,R)\ge a\sum_k(1-bw_k)t_k^2$.
+H\"older's inequality gives
+\[
+ A(t,R)B(t)\ge a\alpha_m^2
+   \left(\sum_k(1-bw_k)^{1/3}\right)^3 .
+\]
+Since $0\le bw_k\le b/4<1/10$, Taylor's theorem gives
+$(1-bw_k)^{1/3}\ge1-bw_k/3-b^2w_k^2/6$.
+Now $\sum w_k=(1-\sum R_k^4)/2$ and $\sum w_k^2\le\sum R_k^4$.
+This proves \eqref{large:bounds}. In particular
+\[
+ \frac1{27K_m}=\frac{2}{15m^3}
+ \left(1+\frac{98}{45m}-\frac{4}{\sqrt3\,m^{3/2}}+O(m^{-2})\right).
+\]
+This concerns the coefficients after taking the onset limit at fixed
+$N=m+2$. It makes no uniformity assertion for the onset remainder.
+\subsection{Uniqueness of the optimizing shape}
+
+The minimizer in $K_m$ is unique up to scaling $t$. We give the
+argument for $m\ge2$. Put $\beta=4/9$ and
+\[
+ D(t,R)=\sum_{i<j}t_i^2R_i^2R_j^2,\qquad
+ L(t,R)=(t^*R)^2+\beta D(t,R),\qquad F(t)=\max_R L(t,R),
+\]
+where $R\ge0$ is a real unit vector. Every maximizing $R$ has
+strictly positive entries by first variation at a zero coordinate.
+Since $B$ is symmetric in $t$, an optimal $t$ is decreasing:
+exchanging adjacent inverted entries together with the corresponding
+entries of $R$ strictly increases $D$ and preserves the other terms.
+For sorted $t$, $L$ is strictly concave in the squared coordinates
+$r_i=R_i^2$ on the positive simplex. Indeed $(t^*R)^2$ is a sum
+of linear terms and positively weighted geometric means, with
+strictness on the simplex. Concavity of $D$ follows because whenever
+$\sum_i x_i=0$ and $S_i=\sum_{j\le i}x_j$,
+\[
+ 2\sum_{i<j}t_i^2x_ix_j
+ =-\sum_{i<m}(t_i^2-t_{i+1}^2)S_i^2-\sum_i t_i^2 x_i^2.
+\]
+Thus $R$ is unique. At a tie in $t$ the corresponding adjacent
+$R$ entries are equal by uniqueness. Oppositely perturbing the tied
+$t$ entries increases $D$ to first order while $B$ and the other
+terms are stationary. Thus optimal $t$ is strictly decreasing.
+
+Normalize $\|t\|=1$ temporarily. For $m\ge3$ every optimum lies in the
+convex subcone $t_1\le\sum_{i>1}t_i/\sqrt{m-1}$, hence $t_1^2\le1/2$.
+Indeed \eqref{large:bounds} and $A\ge a(1-b/4)$ give
+\[
+ (\textstyle\sum 1/t_i)^2/m^3
+ \le\frac{1-b(m-1)/(2m^2)}{1-b/4},
+ \qquad b=16/45.
+\]
+If $t_1\ge\sum_{i>1}t_i/\sqrt{m-1}$, then the left side is
+at least $2(1+(m-1)^{3/2})^2/m^3$. To see this, bound
+$\sum_{i>1}1/t_i$ below by
+$(m-1)^{3/2}/\min(t_1,\sqrt{1-t_1^2})$ and minimize over $t_1$.
+This contradicts the preceding inequality at $m=3$, and for $m\ge4$
+the lower bound is increasing and exceeds $45/41$.
+For $m=2$ the same comparison shows $t_1^2<2/3$, since otherwise
+the left side would be at least $3(3+2\sqrt2)/16>43/41$.
+The corresponding cone is $t_1<\sqrt2 t_2$.
+In this case $1/2\le r_1\le t_1^2$, since both terms of $L$
+are increasing to the left of $1/2$ and decreasing to the right of $t_1^2$.
+
+We prove strict convexity of $A_{\min}(t)=\|t\|^2/2-2F(t)/9$ on
+the indicated ordered subcone. Set $s=t^*R$ at the maximizing $R$,
+$v_i=\sum_{j>i}r_j$, $h_i=t_i^2v_i+\sum_{j<i}t_j^2r_j$,
+and $\lambda=s^2+2\beta D$. Comparing with $R=t$ gives
+$s^2+\beta D\ge1$, so $\lambda-(1-s^2)\ge1$ and
+$1-s^2\le\beta D\le1/9$.
+For any unit tangent $\delta\perp R$,
+$\sum h_i\delta_i^2\le1/2$ by $t_1^2\le1/2$ or, when $m=2$,
+by $\sum h_i\delta_i^2=t_1^2(r_1^2+r_2^2)\le(2/3)(5/9)$.
+Thus
+\[
+ \lambda-L_{RR}[\delta,\delta]/2
+ \ge\lambda-(1-s^2)-\beta/2\ge7/9,
+\]
+using the negative sum identity above for $x_i=R_i\delta_i$.
+The constrained maximum is nondegenerate. Its uniqueness, compactness
+and the implicit function theorem give a smooth local maximizer as
+$t$ varies.
+
+For a unit tangent $w\perp t$, $L_{tt}[w,w]/2\le1-s^2+\beta/4$.
+The mixed derivative $L_{Rt}w/2$ projected on $R^\perp$ has norm
+at most $s+\beta/2$. Indeed the first term
+$sw+(R^*w)t$ after projection has norm at most $s$:
+on the $t,R$ plane the corresponding singular value is
+$|1-2s^2|\le s$. For the other term use
+\[
+ D_{Rt}w/2=2\sum_i t_i w_i
+ \left(R_i v_i e_i+r_i\sum_{j>i}R_j e_j\right).
+\]
+Each parenthesis has projected squared norm
+$r_i v_i(r_i+v_i-4r_i v_i)\le1/16$.
+Consequently maximizing the second variation over the tangent
+at $R$, equivalently differentiating the optimum, gives
+\[
+ F_{tt}[w,w]/2
+ \le 1-s^2+\beta/4+\frac{(s+\beta/2)^2}{7/9}
+ \le128/63 .
+\]
+The middle expression increases up to $s=1$.
+By homogeneity $F_{tt}[t,t]/2=F\le10/9$,
+and the radial-tangent mixed norm is at most
+$s\sqrt{1-s^2}+\beta/4\le4/9$ by $F_t=L_t$.
+Since $(9/4-10/9)(9/4-128/63)>(4/9)^2$,
+the full Hessian $F_{tt}/2$ is strictly below $(9/4)I$.
+This proves the claimed strict convexity.
+
+Finally $\sqrt B=\|J^{1/2}D_t^{-1}\|_1$ with $J$ as in
+\eqref{large:bounds} is convex, since the trace norm here is a
+convex function of the nonnegative reciprocal coordinates, increasing
+in each by positive semidefinite order after multiplying by the
+adjoint. Hence $B$ is convex. The strictly convex sum
+$A_{\min}+B$ has at most one minimizer in the cone.
+Minimizing this sum is equivalent to minimizing the product after
+balancing the scales $A_{\min}=B$, proving uniqueness up to scale.
+
+\subsection{Limiting state at the sharp coefficient}
+
+For pure states of Schmidt rank at most $N-1$ attaining the leading
+coefficient, the limiting Schmidt spectrum is unique. More precisely,
+if $t_*$ is the optimizing vector normalized by
+$A_{\min}(t_*)=1/3$, set
+\[
+ Q_*=D_{t_*}^{-1}
+  \left(I-\frac{\mathbf1\mathbf1^*}{m+4/3}\right)D_{t_*}^{-1}.
+\]
+In suitable bases the reduced density matrices tend to
+$0\oplus\sqrt{Q_*}/\Tr\sqrt{Q_*}$.
+
+Indeed we may maximize the measurements on the fixed state.
+The unique maximum of the scalar cubic upper bound forces
+$p/\gamma^2\to1/(9K_m)$. Positivity of the score and the angular
+and steering bounds then force $\|t\|^2=O(\gamma)$ and
+$\max 1/t_i^2=O(1/\gamma)$. Equality to leading order in
+the arithmetic-geometric mean and product bounds requires
+$A_{\min}(t)/\gamma\to1/3$ and
+$A_{\min}(t)B(t)\to K_m$.
+Thus $t/\sqrt\gamma\to t_*$ by compactness and uniqueness.
+The bounded columns must occur first, since the estimate for a
+nonempty earlier set $T$ in the angular argument incurs a strict
+additional loss of $\|t_T\|^2/18$.
+In the moving basis $\gamma\Sigma\to0\oplus Q_*$.
+Equality in the steering bound to leading order implies
+$\Tr H\to1$ and, with $Q=\gamma\Sigma$,
+\[
+ \left\|Q^{1/2}H^{-1/2}
+ -\frac{\Tr\sqrt Q}{\Tr H}H^{1/2}\right\|_2^2
+ =\Tr(H^{-1}Q)-\frac{(\Tr\sqrt Q)^2}{\Tr H}\to0,
+\]
+where $\|\cdot\|_2$ is the Hilbert--Schmidt norm and the inverse
+is restricted to $a^\perp$.
+Right multiplication by $H^{1/2}$ identifies the limit of $H$,
+and $\rho-H$ has trace tending to zero. This proves the assertion.
+
+\section{The unrestricted quantum value near the threshold}\label{unrestricted}
+
+The simplex construction also gives the exact leading term of the best quantum value, with no bound on dimension. Write $V_{\infty,N}(\eta)$ for the supremum of \eqref{functional} over unrestricted quantum strategies. This section also allows commuting measurements between the two parties.
+
+\begin{thm}\label{quadratic}
+Set $\delta=N-1/\eta$ and assume $0<\delta\le (N-1)/24$. Then
+\begin{equation}\label{uniform}
+ \frac{\delta^2}{4N(N-1)^2}
+ \ \le\ V_{\infty,N}(\eta)\ \le\
+ \frac{\delta^2}{4N(N-1)^2}
+ \left[\left(1-\frac{3\delta}{2N}\right)^2-\frac{18\delta}{N-1}\right]^{-1}.
+\end{equation}
+In particular the simplex strategy is optimal to leading order, with a relative error $O(\delta/(N-1))$ uniform in $N$.
+\end{thm}
+\begin{proof}
+For the lower bound use \eqref{simplex} with $d=N$ and $p=\epsilon^2$. The value there equals
+\[
+ \delta p-\frac{N(N-1)^2 p^2}{1+N(N-2)p}.
+\]
+Take $p=\delta/(2N(N-1)^2)$.
+
+For the upper bound we use a vector state $\psi$ and projections for every binary measurement. This suffices also in the commuting model. One may use the vector representation of the state and projective dilations on separate local ancillas for the two parties. Explicitly, an effect $L$ dilates to the projection with block rows
+$(L,\sqrt{L(I-L)})$ and $(\sqrt{L(I-L)},I-L)$, using the first summand as the original space. Functional calculus preserves cross-party commutation. The same ancilla may be used for all settings on a given party.
+
+Keep $P_y,R_y,M_y$ from Section~\ref{reduction} and put $P=A_1$, $v_y=B_y\psi$, $p=\norm{P\psi}^2$. Define two nonnegative losses
+\[
+ D=\sum_y\norm{P(I-B_y)\psi}^2,\qquad
+ E=\sum_y\langle v_y,M_yv_y\rangle.
+\]
+Then \eqref{functional} reads $I_{NN22}(\eta)=\delta p-D-E$.
+
+\smallskip\noindent\textbf{Sequential discrimination.}
+On Alice's space define
+\[
+ K_y=P_y(I-P_{y+1})\cdots(I-P_N),\qquad F_y=K_y^*K_y.
+\]
+These are the effects of testing $P_N,P_{N-1},\ldots,P_1$ until the first acceptance. Since $P_1=I$, telescoping gives $\sum_y F_y=I$. We will use the projective union bound of Gao~\cite{Gao},
+\begin{equation}\label{gao}
+ \sum_y\langle v_y,(I-F_y)v_y\rangle\le4E.
+\end{equation}
+
+For completeness, write $K_y=L_m\cdots L_1$ with projections $L_j$ in testing order. Put $h_0=v_y$, $h_j=L_jh_{j-1}$, $d_j=h_{j-1}-h_j$. Then
+\[
+ \ell=\norm{h_0}^2-\norm{h_m}^2=\sum_j\norm{d_j}^2
+ \le 2\operatorname{Re}\sum_j\langle(I-L_j)h_0,d_j\rangle
+ \le 2\sqrt{\ell\langle v_y,M_yv_y\rangle}.
+\]
+The first inequality uses $d_j=(I-L_j)d_j$, and the second uses $\sum_j(I-L_j)=M_y$. Summing the resulting bounds proves \eqref{gao}.
+
+\smallskip\noindent\textbf{A bounded test on each branch.}
+Define
+\[
+ C_y=\frac{\sqrt N}{2}(3P-NP F_yP)_+,\qquad T_y=C_yP F_y .
+\]
+Then
+\begin{equation}\label{tangent}
+ 0\le C_y\le\tfrac32\sqrt N P,\qquad
+ \sum_y C_y\ge N\sqrt N P,\qquad
+ \sum_y T_y^*T_y\le I .
+\end{equation}
+The second estimate follows by dropping the positive parts. For the third, on the range of $P$ use the scalar bound
+$\sqrt N(3-Nx)_+/2\le x^{-1/2}$ for $x>0$. This is the positive part of the tangent line to the convex function $x^{-1/2}$ at $1/N$. It gives $C_yP F_yP C_y\le P$, including at eigenvalue zero. Thus $C_yP F_y^{1/2}$ is a contraction and $T_y^*T_y\le F_y$.
+
+\smallskip\noindent\textbf{Centering over Bob's settings.}
+Put $J_{iy}=\boldsymbol{1}_{i=y}-1/N$, the entries of the orthogonal projection onto the zero-sum subspace. By \eqref{tangent} and Cauchy--Schwarz,
+\begin{align}
+ \sqrt D
+ &\ge\left|\sum_{i,y}J_{iy}\langle P(I-B_y)\psi,T_i\psi\rangle\right| \notag\\
+ &=\left|\sum_{i,y}J_{iy}\langle Pv_y,T_iv_y\rangle\right| . \label{centered}
+\end{align}
+Indeed $\sum_y\|\sum_i J_{iy}T_i\psi\|^2\le\sum_i\|T_i\psi\|^2\le1$. In the second line the constant term vanishes by centering, and $B_y$ commutes with Alice's operators and is a projection.
+
+Replace $F_i v_y$ inside $T_i v_y$ by $\boldsymbol{1}_{i=y}v_y$. The resulting expression inside the absolute value is
+\begin{align*}
+ \left(1-\tfrac1N\right)\sum_y\langle Pv_y,C_yPv_y\rangle
+ &\ge\left(1-\tfrac1N\right)
+     \left(N\sqrt N p-\tfrac32\sqrt N D\right)\\
+ &=\sqrt N(N-1)\left(p-\frac{3D}{2N}\right)
+\end{align*}
+by \eqref{tangent} and cross-party commutation. For the replacement error, use
+\[
+ \sum_i\norm{(F_i-\boldsymbol{1}_{i=y} I)v_y}^2
+ \le 2\langle v_y,(I-F_y)v_y\rangle ,
+\]
+which follows from $F_i^2\le F_i$ and $\sum_iF_i=I$. Also $\norm{Pv_y}^2\le p$ and $\sum_i J_{iy}^2=1-1/N$. Hence by Cauchy--Schwarz over $(i,y)$, \eqref{gao} bounds the error by
+\[
+ \tfrac32\sqrt N\,\sqrt{(N-1)p}\sqrt{8E}
+ =3\sqrt{2N(N-1)pE}.
+\]
+Thus \eqref{centered} yields the dimension-independent inequality
+\begin{equation}\label{transition}
+ \sqrt{N}(N-1)\left(p-\frac{3D}{2N}\right)
+ \le\sqrt D+3\sqrt{2N(N-1)pE}.
+\end{equation}
+
+\smallskip\noindent\textbf{Optimizing the score.}
+For a positive score, $D+E<\delta p$. By \eqref{transition},
+\begin{align*}
+ N(N-1)^2\left(1-\frac{3\delta}{2N}\right)^2p^2
+ &\le (D+E)\big(1+18N(N-1)p\big)\\
+ &\le D+E+18N(N-1)\delta p^2.
+\end{align*}
+Substituting this lower bound on $D+E$ into the score gives a concave quadratic in $p$. Its coefficient of $-p^2$ is $N(N-1)^2$ times the bracket of \eqref{uniform}, strictly positive throughout the indicated range. Maximization proves the upper bound.
+\end{proof}
+
+\section{State extraction near the unrestricted threshold}\label{selftest}
+
+There is an additional consequence of the sharp coefficient in Theorem~\ref{quadratic}. Near equality forces the source state to approach a maximally entangled vector of Schmidt rank $N-1$ up to local isometries. In the same local coordinates we can identify the direction selected by Alice's rare positive answer at setting one. The error estimates below are uniform in $N$.
+
+Work in the finite-dimensional tensor-product model, with no bound on local dimensions. Write the strategy as a unit vector $\psi$ on Alice, Bob and an optional inaccessible reference purifying the shared state. All isometries act trivially on the reference, whose identity factors are suppressed. Use local projective dilations for binary effects. The statement concerning the rare event is about the normalized projection in the chosen projective realization. It does not characterize an arbitrary physical measurement instrument.
+
+Put
+\[
+ |m\rangle=N^{-1/2}\sum_{i=1}^N|i\rangle,\qquad
+ J=I-|m\rangle\langle m|,\qquad
+ |\Phi_\perp\rangle=\frac1{\sqrt{N-1}}\sum_{i,j=1}^N J_{ij}|i\rangle|j\rangle .
+\]
+This is a normalized maximally entangled vector on two copies of $m^\perp$.
+
+\begin{thm}\label{extract}
+Let $N\ge2$ and $\delta=N-1/\eta>0$. Suppose
+\[
+ I_{NN22}(\eta)\ge(1-\zeta)\frac{\delta^2}{4N(N-1)^2},
+ \qquad \zeta\ge0,\qquad h=\frac{\delta}{N-1}+\zeta\longrightarrow0 .
+\]
+With $p=\norm{P\psi}^2$ and $w=P\psi/\sqrt p$ as in Section~\ref{unrestricted}, there are local isometries $V_A,V_B$ and one auxiliary unit vector $\chi$ such that
+\begin{align*}
+ \norm{(V_A\otimes V_B)\psi-|\Phi_\perp\rangle\otimes\chi}
+      &=O(\sqrt h),\\
+ \norm{(V_A\otimes V_B)w-|m\rangle|m\rangle\otimes\chi}
+      &=O(\sqrt h).
+\end{align*}
+Also $p=(1+O(\sqrt h))\delta/(2N(N-1)^2)$. The implicit constants are absolute.
+\end{thm}
+\begin{proof}
+Throughout write $a=\sqrt N(N-1)$ and keep the notation of Section~\ref{unrestricted}. The last quadratic bound in that section gives
+\[
+ \delta p-a^2(1-O(h))p^2
+ \ge(1-\zeta)\delta^2/(4a^2).
+\]
+Completing the square proves the claim on $p$. In particular $N^2p=O(h)$. Moreover,
+\begin{equation}\label{smalllosses}
+ D+E\le\delta p-\frac{(1-\zeta)\delta^2}{4a^2}
+       \le\frac{a^2p^2}{1-\zeta}.
+\end{equation}
+Let $d'=D/(a^2p^2)$ and $e'=E/(a^2p^2)$. By \eqref{transition},
+\[
+ 1-O(h)\le\sqrt{d'}+O(\sqrt{h e'}).
+\]
+Here $D/(Np)\le\delta/N$ and $N(N-1)p=O(h)$. Squaring and using $d'+e'\le1+O(h)$ yields $e'\le O(h)+O(\sqrt{h e'})$, hence
+\begin{equation}\label{sharp}
+ E=O(a^2p^2 h),\qquad D=a^2p^2(1+O(h)).
+\end{equation}
+
+\smallskip\noindent\textbf{Near equality in the centered estimate.}
+Define, for $t\ge0$,
+\[
+ c(t)=
+ \begin{cases}
+ (3-t)/2+3(t-1)^2/8,&0\le t\le1,\\
+ t^{-1/2},&t>1,
+ \end{cases}
+ \qquad g(t)=c(t)-(3-t)/2 .
+\]
+Then $0\le c(t)\le 2$, $tc(t)^2\le1$, and
+\begin{equation}\label{curvebounds}
+ g(t)\ge0,\qquad
+ |c(t)-1|^2\le3g(t),\qquad |tc(t)-(t+1)/2|\le 2g(t).
+\end{equation}
+For $0<t\le1$ the second derivative of $t^{-1/2}$ is at least $3/4$, so $c(t)\le t^{-1/2}$. The other bounds follow by substitution, using $g(t)=(\sqrt t-1)^2(\sqrt t+2)/(2\sqrt t)$ for $t>1$.
+
+On the range of $P$ put $L_i=N P F_iP$. In place of $C_i$ take
+$\widehat C_i=\sqrt N c(L_i)$ extended by zero off $P$. As in \eqref{tangent}, $\widehat T_i=\widehat C_i P F_i$ satisfy
+\[
+ \sum_i\widehat T_i^*\widehat T_i\le I,\qquad
+ \sum_i\widehat C_i=N\sqrt N P+\sqrt N\sum_i g(L_i)
+ \quad\text{on the range of }P .
+\]
+Set $x_i=\widehat T_i\psi$, $\overline B=N^{-1}\sum_j B_j$, and
+\[
+ y_i=\frac{(B_i-\overline B)w}{a\sqrt p}.
+\]
+Then $\sum_i\norm{x_i}^2\le1$ and $\sum_i\norm{y_i}^2\le d'=1+O(h)$ by centering. Repeating \eqref{centered} before taking absolute values gives
+\begin{align*}
+ ap\operatorname{Re}\sum_i\langle y_i,x_i\rangle
+ &=\operatorname{Re}\sum_{i,j}J_{ij}\langle Pv_j,\widehat T_i v_j\rangle\\
+ &\ge ap\left(1+\frac1N\sum_i\langle w,g(L_i)w\rangle\right)
+       -O(\sqrt N D+N\sqrt{pE}).
+\end{align*}
+Indeed the replacement error only uses $\norm{\widehat C_i}\le2\sqrt N$, and the extra positive term comes from their sum on $P\psi$. The last error is $O(aph)$ by \eqref{sharp} and $N^2p=O(h)$. Cauchy--Schwarz and the preceding norm bounds give
+\begin{equation}\label{sat}
+ \frac1N\sum_i\langle w,g(L_i)w\rangle=O(h),\quad
+ \sum_i\norm{x_i-y_i}^2=O(h),\quad
+ 1-\sum_i\norm{x_i}^2=O(h).
+\end{equation}
+
+\smallskip\noindent\textbf{The vectors and transfer operators.}
+Let $f_1,\ldots,f_{N-1}$ be a real orthonormal basis of $m^\perp$, and put $f_0=m$. Define
+\[
+ z_0=w,\quad H_0=\overline B,\quad
+ z_\alpha=\sqrt{N-1}\sum_i f_{\alpha i}x_i,\quad
+ H_\alpha=\frac{\sqrt{N-1}}{a\sqrt p}\sum_i f_{\alpha i}B_i
+ \quad (1\le\alpha<N).
+\]
+Each $H_\alpha$ acts only on Bob and is Hermitian. Their operator norms need not be bounded uniformly. Set $d_0=\sqrt N$ and $d_\alpha=1$ for $\alpha\ge1$. We claim
+\begin{align}
+ \sum_{\beta=0}^{N-1}d_\beta^2\norm{z_\beta-H_\beta w}^2
+       &=O(Nh),\label{to}\\
+ \sum_{\alpha=1}^{N-1}\sum_{\beta=0}^{N-1}
+ \norm{H_\beta z_\alpha-\boldsymbol{1}_{\alpha=\beta}w}^2
+       &=O(Nh).\label{back}
+\end{align}
+For \eqref{to} use \eqref{sat} and orthogonality of the $f_\alpha$, with $\norm{(I-\overline B)w}^2\le D/(Np)$ for $\beta=0$.
+
+For \eqref{back}, put $Z_{ij}=B_i x_j-\boldsymbol{1}_{i=j}\sqrt{Np}\,w$. Since $B_i x_j=\widehat C_j P F_j v_i$, we have
+\begin{align*}
+ \sum_{i,j}\norm{Z_{ij}}^2
+ &\le O(NE+ND)+3p\sum_i\norm{(\widehat C_i-\sqrt N I)w}^2\\
+ &=O(N^2 p h).
+\end{align*}
+Indeed replace $F_j v_i$ by $\boldsymbol{1}_{i=j}v_i$ using \eqref{gao} and the replacement estimate of Section~\ref{unrestricted}. Then replace $Pv_i$ by $\sqrt p\,w$ using $\sum_i\norm{Pv_i-\sqrt p\,w}^2=D$. The remaining sum is bounded by \eqref{curvebounds} and \eqref{sat}. We also used $D+E\le\delta p\le Nph$. For $\alpha,\beta\ge1$ the vector in \eqref{back} equals
+\[
+ \frac1{\sqrt{Np}}\sum_{i,j}f_{\beta i}f_{\alpha j}Z_{ij}.
+\]
+Thus the squared norms for these indices sum to $O(Nh)$ by orthogonality. For $\beta=0$ the sum of squares is at most
+\[
+ (N-1)\sum_j\norm{\overline B x_j}^2\le\sum_{i,j}\norm{B_i x_j}^2
+    =O(N^2 p)=O(h).
+\]
+This proves \eqref{back}.
+
+\smallskip\noindent\textbf{Simultaneous alignment on Bob.}
+We show that there is a single local isometry $V_B$ on Bob such that
+\begin{equation}\label{align}
+ \sum_{\alpha=0}^{N-1} d_\alpha^2
+  \norm{(I\otimes V_B)z_\alpha-|f_\alpha\rangle_B\otimes w}^2
+ =O(Nh)
+\end{equation}
+with factors ordered as appropriate. For clarity all the following matrix errors are measured in Hilbert--Schmidt norm. Represent $d_\alpha z_\alpha$ by its coefficient matrix $X_\alpha$ with rows on Alice and the inaccessible reference, and columns on Bob. Write $W=X_0/\sqrt N$, $K_\beta=H_\beta^\top$, and stack the $X_\alpha$ vertically into $X$. Set $Y=\operatorname{diag}(d_\alpha)\otimes W$, the stacked target matrix in Bob's output basis $f_\alpha$. The desired conclusion is simultaneous alignment of these two stacks by an isometry on their column spaces.
+
+From \eqref{to} and \eqref{back}, define
+\[
+ A_\beta=X_\beta-d_\beta W K_\beta,\qquad
+ B_{\alpha\beta}'=X_\alpha K_\beta-\boldsymbol{1}_{\alpha=\beta}W
+ \quad(\alpha\ge1)
+\]
+and put $B_{0\beta}'=0$. The vertical stack $A$ and the block matrix $B'$ both have Hilbert--Schmidt norm $O(\sqrt{Nh})$. Since $K_\beta$ is Hermitian, for $\alpha\ge1$ the blocks of $\mathcal D=XX^*-YY^*$ obey
+\[
+ \mathcal D_{\alpha\beta}
+   =X_\alpha A_\beta^*+B_{\alpha\beta}'d_\beta W^*.
+\]
+Let $\Pi$ be the orthogonal projection which suppresses row block zero and let $D_0=I-\Pi/2$. Since $\mathcal D$ is Hermitian and $\mathcal D_{00}=0$,
+\[
+ \mathcal D=E_0+E_0^*,\qquad E_0=\Pi\mathcal D D_0
+          =\Pi X A^*D_0+\Pi B'Y^*D_0 .
+\]
+Here $\Pi X=X-Y\iota_0$ where $\iota_0$ includes the first column block, and $Y^*D_0=D_0'Y^*$ for the same diagonal weights on the column blocks. Consequently with
+\[
+ A'=D_0A,\qquad C'=\Pi B'D_0'-D_0A\iota_0^*,
+\]
+we have $\mathcal D=XA'^*+A'X^*+C'Y^*+YC'^*$, with $\norm{A'}_2,\norm{C'}_2=O(\sqrt{Nh})$. Completing squares gives
+\[
+ (X-A')(X-A')^*-(Y+C')(Y+C')^*=A'A'^*-C'C'^* .
+\]
+The right hand side has trace norm $O(Nh)$. Thus the shifted stacks admit simultaneous alignment to Hilbert--Schmidt error $O(\sqrt{Nh})$, as follows.
+
+For positive matrices $U,V$, let $S=\operatorname{sign}(U-V)$. Then
+\[
+ \|U^2-V^2\|_1\ge\Tr S(U^2-V^2)
+ =\Tr |U-V|(U+V)\ge\Tr (U-V)^2.
+\]
+Use $U^2-V^2=(U-V)U+V(U-V)$ for the equality, and take diagonal entries in an eigenbasis of $U-V$ for the last bound. Apply this inequality to the positive square roots of the two shifted Gram matrices. Each shifted stack differs from its positive square root only by a unitary on the right after padding by unused columns, by singular value decomposition. This proves the claimed alignment for the shifted stacks, and hence for $X,Y$ by the triangle inequality. Right multiplication corresponds to a single local isometry on Bob, giving \eqref{align}.
+
+\smallskip\noindent\textbf{Extraction on Alice.}
+Take the local Alice isometry
+\[
+ V_A\xi=\sum_{i=1}^N |i\rangle\otimes\widehat T_i\xi+
+ |\perp\rangle\otimes\left(I-\sum_i\widehat T_i^*\widehat T_i\right)^{1/2}\xi .
+\]
+By \eqref{sat} the residual branch for $\psi$ has norm $O(\sqrt h)$, and
+$N^{-1/2}\sum_i x_i=O(\sqrt h)$ since $\sum_i y_i=0$. Hence
+\[
+ (V_A\otimes I)\psi
+ =\frac1{\sqrt{N-1}}\sum_{\alpha=1}^{N-1}|f_\alpha\rangle\otimes z_\alpha
+    +O(\sqrt h).
+\]
+Using $\sum_i L_i=NP$, \eqref{curvebounds} and \eqref{sat} gives
+\[
+ \langle m\otimes w,(V_A\otimes I)w\rangle
+   =\frac1N\sum_i\langle w,L_i c(L_i)w\rangle=1+O(h).
+\]
+Thus $(V_A\otimes I)w=|m\rangle\otimes w+O(\sqrt h)$. Inserting \eqref{align} into both vector identities proves the theorem with $\chi=w$. Indeed the first squared error uses the average of the terms with $\alpha\ge1$ and the second uses $d_0^2=N$.
+\end{proof}
+
+\subsection{Consequences at the exact dimension cutoff}
+
+The interval in Corollary~\ref{endcor} has length $2/[N(3N-2)]$. Its upper endpoint $\eta=3/(3N-2)$ corresponds to $\delta=2/3$. Theorem~\ref{quadratic} therefore gives
+\[
+ V_{\infty,N}\left(\frac3{3N-2}\right)
+   =\frac{1+O(1/N)}{9N(N-1)^2}.
+\]
+In the independent detection model before division by $\eta$, the corresponding score is asymptotic to $1/(9N^4)$. These statements refer to the normalization of \eqref{functional}.
+
+At this endpoint an asymptotically optimal sequence still requires Schmidt number at least $N$ at each positive violation, while the extracted state approaches a maximally entangled vector of rank $N-1$. There is no contradiction. The necessary extra Schmidt direction can have vanishing weight. In the simplex construction this weight is $p=1/(3N(N-1)^2)$. Theorem~\ref{extract} identifies the normalized direction selected by the rare event in the same local coordinates.
+
+\begin{cor}\label{optimalrate}
+The power $1/2$ in the vector-norm estimate of Theorem~\ref{extract} cannot be increased uniformly, even restricting to the upper endpoint of Corollary~\ref{endcor} and $\zeta=0$.
+\end{cor}
+\begin{proof}
+Let $d=N-1$ be even and tend to infinity. In the simplex construction with $N$ labels take $p=1/(3Nd^2)$ and replace the uniform Schmidt distribution on $a^\perp$ by probabilities $r_j=(1+t)/d$ for half the coordinates and $(1-t)/d$ for the other half, with $t=1/\sqrt{6d}$. The state has squared Schmidt coefficients $p$ and $(1-p)r_j$. Put $R=\operatorname{diag}(r_j)$ on $a^\perp$. Keep Alice's projectors and take Bob's positive projector at $y$ onto the normalization of
+\[
+ a+\sqrt{\frac{pd}{1-p}}\,R^{-1/2}u_y,
+\]
+where $u_y$ are the unit simplex vectors. The conditional vector is still proportional to $a+\sqrt d\,u_y$, so $E=0$. Write
+\[
+ x_y=\frac{pd}{1-p}\langle u_y,R^{-1}u_y\rangle,\qquad
+ \overline x=N^{-1}\sum_y x_y=\frac{pd^2}{(1-p)(1-t^2)}.
+\]
+Here we used $\sum_y |u_y\rangle\langle u_y|=(N/d)I$ on $a^\perp$ and $\Tr R^{-1}=d^2/(1-t^2)$. By concavity,
+\[
+ D=p\sum_y \frac{x_y}{1+x_y}\le Np\frac{\overline x}{1+\overline x}
+   =\frac{p^2Nd^2}{(1-p)(1-t^2)+pd^2}\le p^2Nd^2,
+\]
+since $p(d^2-1)=(d-1)/(3d^2)\ge t^2$. Thus the hypothesis of Theorem~\ref{extract} holds with $\zeta=0$ and $h=2/(3d)=4t^2$.
+
+Any local isometries preserve the Schmidt coefficients of the source vector. For an auxiliary unit vector with nonincreasing Schmidt coefficients $\gamma_1,\gamma_2,\ldots$ (padded by zeros), the target $|\Phi_\perp\rangle\otimes\chi$ has Schmidt coefficients $\gamma_j/\sqrt d$, each repeated $d$ times. The absolute overlap is at most the scalar product of the sorted Schmidt coefficients. Indeed one can write both Schmidt expansions and bound the absolute product of two basis overlaps by the average of their squares. The resulting coefficient matrix is doubly substochastic. For positive decreasing lists the upper bound follows by decomposing each into nonnegative linear combinations of initial-segment indicators.
+
+Here $\sqrt p$ is the smallest source coefficient, so the squared overlap is bounded by
+\begin{align*}
+ \left(\sqrt{1-p}\,\gamma_1\frac{\sqrt{1+t}+\sqrt{1-t}}2
+            +\sqrt{p/d}\,\gamma_2\right)^2
+ &\le(1-p)\frac{1+\sqrt{1-t^2}}2+\frac pd\\
+ &\le 1-\frac{t^2}{4}.
+\end{align*}
+Thus the vector distance is at least $t/2=\sqrt h/4$ for every choice of isometries and auxiliary vector.
+\end{proof}
+
+
+\begin{thebibliography}{9}
+\bibitem{VPB}
+T. V\'ertesi, S. Pironio and N. Brunner,
+\emph{Closing the Detection Loophole in Bell Experiments Using Qudits},
+Phys. Rev. Lett. \textbf{104}, 060401 (2010),
+\href{https://arxiv.org/abs/0909.3171}{arXiv:0909.3171}.
+
+\bibitem{NTV}
+M. Navascu\'es, G. de la Torre and T. V\'ertesi,
+\emph{Characterization of Quantum Correlations with Local Dimension Constraints and Its Device-Independent Applications},
+Phys. Rev. X \textbf{4}, 011011 (2014),
+\href{https://arxiv.org/abs/1308.3410}{arXiv:1308.3410}.
+\bibitem{Gao}
+J. Gao,
+\emph{Quantum union bounds for sequential projective measurements},
+Phys. Rev. A \textbf{92}, 052331 (2015),
+\href{https://arxiv.org/abs/1410.5688}{arXiv:1410.5688}.
+\end{thebibliography}
+\medskip
+{\small\color{soft}\textbf{Provenance.} Kirill Romashov initiated and directed this research. OpenAI ChatGPT was used extensively to develop proofs, run calculations, check arguments and draft the text. This manuscript is circulated for independent verification. Priority has not been established.}
+\end{document}
+

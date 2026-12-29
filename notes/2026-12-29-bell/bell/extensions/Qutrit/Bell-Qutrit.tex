@@ -1,0 +1,338 @@
+\newcommand{\shortname}{Four binary tests for a maximally entangled qutrit pair}
+\newcommand{\longname}{A four-setting Bell test for qutrit entanglement\\[4pt] from the first violation to the optimum}
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}\shortname}
+\fancyhead[R]{\small\color{soft}Working paper \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Kirill Romashov, working draft prepared with ChatGPT},pdftitle={\shortname}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy}\longname\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Research draft for independent verification}
+\end{center}
+\begin{abstract}
+We give a Bell inequality with four binary settings per party for which the local and Schmidt-number-two bounds coincide. Any strict violation certifies Schmidt number at least three. At the quantum optimum the same functional robustly self-tests a maximally entangled qutrit pair and four projections per party. A one-parameter family has a second, four-dimensional optimal strategy at an endpoint. We classify the optimum there. The proof uses a two-dimensional Bloch estimate and reflection of the spectra of two sums of projections. We supply a sequential finite-sample test. Under a specified independent ideal model, 440,000 trials give over 95 percent probability of rejecting the two-dimensional null at significance $10^{-6}$.
+\end{abstract}
+
+\paragraph{A score with integer coefficients.}
+Use $r=(52,52,52,-63)$, $p_i,q_j$ for probabilities of answer one and $p_{ij}$ for the probabilities of two ones. Report
+\[
+ \boxed{\quad
+ 100-\left(961-31\sum_i r_i(p_i+q_i)
+       +\sum_{ij}r_i r_j p_{ij}
+       +7600\sum_i(p_i+q_i-2p_{ii})\right) .
+ \quad}
+\]
+The bound for Schmidt number at most two is zero. The quantum maximum is 100. In the notation below this score is $100(1-F)$ at $L=31/10$. For the ideal behavior all eight marginals and four same-input joint probabilities are $1/3$. The twelve others are $147/2704$ within the first three settings and $47/234$ involving the last setting. One can verify the score directly. The few local optimizers do not span a facet, so this is separate from Problem 26.B.
+
+\paragraph{Context and scope.}
+The threshold for any violation was studied for a growing number of measurements in \cite{vpb}. Fixed-size self-tests of maximally entangled states and measurements appear in \cite{mps,vol}. Our aim is to combine the two requirements in one explicit test and give a finite-trial protocol. The analysis uses the tensor-product model, local measurements and arbitrary mixed states. Schmidt number at most two means the closed convex hull of pure states of Schmidt rank at most two.
+
+\section{Excluding all strategies of Schmidt number two}\label{schmidt}
+
+Let $3\le L\le 31/10$ and
+\[
+ a=2L-1,\qquad b=3L-3,\qquad w=(a,a,a,-b),\qquad K=76.
+\]
+Use the probabilities of answer one for four binary settings per party, with the same weights on each side. The loss is
+\begin{align}
+ M&=\sum_{i=1}^4(p_i+q_i-2p_{ii}),\nonumber\\
+ F&=L^2-L\sum_i w_i(p_i+q_i)+\sum_{ij}w_iw_j p_{ij}+K M .\label{function}
+\end{align}
+Here $M$ counts the total probability of disagreement on identical settings, with each setting used once. For a common deterministic word let $m$ count its first three ones and $k$ be its last bit. The residual $am-bk-L$ has modulus at least one, with equality at $(m,k)=(2,1)$, by direct substitution. Distinct words across the parties are covered by the proof below.
+
+\begin{thm}\label{cut}
+Every strategy of Schmidt number at most two has $F\ge1$. The quantum minimum is zero.
+\end{thm}
+
+For a projective strategy write $C=\sum_i w_i P_i-L I$ on either side and let $E$ be the average squared norm of the two residuals acting on a purification. Polarization and Cauchy--Schwarz give
+\begin{equation}\label{pol}
+ F\ge E+\left(K-\frac{3a^2+b^2}{2}\right)M\ \ge E+15 M.
+\end{equation}
+In fact the bracket is at least $15.595$. The argument for unrestricted dimension allows arbitrary binary effects by simultaneous local dilation from a common embedding. Each effect is the compression of a projection and different settings can use the same initial embedding. This already proves $F\ge0$. Attainability is proved in Section~\ref{path}.
+
+For the Schmidt bound it suffices to treat a pure state of rank at most two, by convexity and continuity. Compress effects to the two supports and pad to two dimensions. Here we may restrict to projective measurements without dilation since each binary effect is a convex combination of projections by its spectral decomposition and the score is separately affine.
+Let $Z=\operatorname{diag}(z_1,z_2)$ be the matrix of nonnegative Schmidt amplitudes, $\tr Z^2=1$. Transpose Bob's projections in these bases. The average of the two commutator costs $W=\sum_i\|[Z,P_i]\|_2^2$ is at most $M$, using the Hilbert--Schmidt norm. Indeed off-diagonal entries $u,v$ contribute
+\[
+ |z_2u-z_1v|^2+|z_1u-z_2v|^2
+ =(z_1-z_2)^2(|u|^2+|v|^2)+2z_1z_2|u-v|^2
+\]
+to the squared distance between the local projections acting on the state, and the first term gives their averaged commutator contribution. We prove the one-sided estimate
+\begin{equation}\label{oneside}
+               \tr Z^2 C^2+15 W\ge1 .
+\end{equation}
+
+Write $C=h I+\mathbf r\cdot\boldsymbol\sigma$ in the Pauli basis. For every rank-one projection write $P_i=(I+\mathbf u_i\cdot\boldsymbol\sigma)/2$, with $\mathbf u_i$ a real unit vector. Define
+\[
+ H=|h|,\qquad x=|r_z|,\qquad S=\sum_{i:\,\operatorname{rank}P_i=1}(1-u_{i,z}^2),
+ \qquad A=H^2+|\mathbf r|^2-1 .
+\]
+Then $W=\frac12 S(1-\sqrt{1-p^2})$ for $p=z_1^2-z_2^2$. The left side of \eqref{oneside} minus one is bounded below by
+\[
+ A+\tfrac{15}{2} S-\sqrt{4H^2x^2+(\tfrac{15}{2}S)^2}.
+\]
+It suffices to check
+\begin{equation}\label{bloch}
+        A\ge0,\qquad 4H^2x^2\le A(A+15 S).
+\end{equation}
+Let $m$ now be the sum of the first three ranks and $k$ the last rank. Then $2h=am-bk-2L$. At $(m,k)=(1,0)$ both eigenvalues of $C$ have modulus at least two, so \eqref{oneside} holds directly. In all other cases $H\ge1$. Indeed the only cases with $1\le H<3/2$ are
+\[
+  (m,k)=(2,1),\quad H=(L-1)/2,\qquad
+  (m,k)=(4,2),\quad H=1,
+\]
+as one checks by the three possible values of $k$.
+
+Suppose $4H^2x^2>A^2$, so $x>0$. Put $B=H^2+x^2-1>0$. The needed extra term per unit of $A$ satisfies
+\begin{equation}\label{factor}
+ \frac{4H^2x^2}{A}-A\ \le\
+ \frac{4H^2x^2}{B}-B=
+ (1-(H-x)^2)\left(1+\frac{2Hx}{H^2+x^2-1}\right).
+\end{equation}
+In particular $|H-x|<1$. Round each unit vector to the nearer pole along the $z$-axis and denote the resulting absolute $z$ component of the residual by $x_0$. Then
+\[
+ |x_0-x|\le \frac b2 S,\qquad |H-x_0|\ge1,
+\]
+since the rounded diagonal entries are residuals of deterministic words.
+
+If $H\ge3/2$, the second factor in \eqref{factor} is bounded by $1+H/\sqrt{H^2-1}\le1+3/\sqrt5$. The first factor is at most $2|x_0-x|$. The resulting product is less than $15 S$ when $S>0$, and zero or less for $S=0$.
+At $(2,1)$ we have $x_0\ge a-b/2=(L+1)/2=H+1$ by considering whether the first two rank units are in one or two projections. The product in \eqref{factor} is bounded by
+\[
+ (H+1-x)(1-H+x)(1+2H/x)
+ \le (x_0-x)(2+2H)\le b(1+H)S\le 15 S .
+\]
+
+At $(4,2)$ the first three ranks are either $2,2,0$ or $2,1,1$ in some order. Only the latter can have $x>0$. Write $\mathbf r=a(\mathbf u+\mathbf v)/2$ for the two unit vectors. As $|\mathbf r|^2=A<2x\le2|\mathbf r|$, we have $c=|\mathbf r|/a<2/5$. Let $\mathbf e=\mathbf r/|\mathbf r|$ and write $\mathbf u,\mathbf v=c\mathbf e\pm\sqrt{1-c^2}\,\mathbf f$ with $\mathbf f$ a perpendicular unit vector. Consequently
+\[
+ S=2(1-c^2 e_z^2-(1-c^2)f_z^2)
+      \ge2(1-c^2)e_z^2,\qquad
+ 4x^2/A=4e_z^2\le15S .
+\]
+This completes \eqref{bloch}, hence \eqref{oneside}. Averaging and using \eqref{pol} proves the Schmidt bound.
+
+
+\section{The optimum and its dimension}\label{path}
+
+\begin{thm}\label{rigid}
+For $3<L\le31/10$, the unique optimal behavior self-tests
+$\Phi_3=3^{-1/2}\sum_{j=0}^2\ket{j,j}$ and four real rank-one projections, with vector errors $O_L(\sqrt{F})$ on the state, the individual effects and products on opposite parties. At $L=3$ there is an additional irreducible optimum of dimension four. Every optimal behavior there is a convex combination of the two indicated behaviors.
+\end{thm}
+
+To exhibit the qutrit optimum set
+\[
+ \alpha=\frac{L-1}{2L-1},\qquad \beta=\frac{1+2\alpha}{3}.
+\]
+Take three real unit vectors with pairwise inner products $\alpha$, and their normalized sum as the fourth vector. The Gram matrix of the first three is positive definite with eigenvalues $1-\alpha,1-\alpha,1+2\alpha$. Thus $a(P_1+P_2+P_3)-bP_4=LI$ for the projections onto these vectors. On $\Phi_3$ take the same projections on both sides. Then $M=0$, the defect vanishes, and
+\begin{equation}\label{data}
+ p_i=q_i=p_{ii}=\tfrac13,\quad
+ p_{ij}=\alpha^2/3\ (i\ne j,\ i,j\le3),\quad p_{i4}=p_{4i}=\beta/3\ (i\le3).
+\end{equation}
+This completes Theorem~\ref{cut}.
+
+\subsection{Two sums of projections}
+Use the operators
+\[
+ X=a(P_1+P_2),\qquad
+ Y=L I+bP_4-aP_3=(L-a)I+bP_4+a(I-P_3).
+\]
+Thus $C=X-Y$. For clarity we give the reflection calculation used in the proof. Consider $H=oI+pP+qQ$ with $p\ge q>0$, set $A=(p+q)/2$, $e=(p-q)/2$, $T=H-oI$ and $D=pP-qQ$. The spectrum of $T$ lies in $[0,q]\cup[p,2A]$.
+Indeed $T-AI$ is the sum of two scaled involutions and has absolute value bounded below by $eI$. Define
+\[
+ d(t)=\frac{et}{t-A},\qquad f(t)^2=t(2A-t)\left(1-\frac{e^2}{(t-A)^2}\right),
+ \qquad U=D-d(T)
+\]
+with $d=0$ and the parentheses equal to one throughout if $e=0$. One has
+\[
+ UH=(2(o+A)I-H)U,\qquad U^2=f(T)^2 .
+\]
+These follow by expanding $TD+DT=2AD+2eT$, $D^2=2AT+2eD-T^2$, and using $d(t)+d(2A-t)=2e$. Conversely, given $H$ and self-adjoint $U$ satisfying the displayed rules in this spectral range, the two operators $(T+D)/(2p)$ and $(T-D)/(2q)$ are projections by the same identities. We use $f\ge0$. Both $d$ and $f^2$ are Lipschitz on the allowed spectrum.
+
+Outside the stops, where $f$ vanishes, $\operatorname{sign}(U)$ exchanges spectral positions by reflection. The three data for each operator, in the unshifted $H$ coordinate, are
+\[
+\begin{array}{c|c|c|c}
+ H & I_H\text{ (allowed)}& B_H\text{ (stops)}& r_H(x)\\ \hline
+ X &[0,4L-2]&0,\ 4L-2&4L-2-x\\
+ Y &[1-L,L]\cup[2L-2,4L-3]&1-L,\ L,\ 2L-2,\ 4L-3&3L-2-x .
+\end{array}
+\]
+
+Starting from any candidate point, follow either reflection and alternate, stopping on reaching a stop of the type to be used. At every step the current point must belong to both allowed sets. Otherwise the chain fails. Two successive steps translate by $L$ or $-L$, so every surviving chain has two ends. For all $L$ in the stated interval one chain is
+\begin{equation}\label{qpath}
+                 0\ \xleftrightarrow{Y}\ 3L-2\ \xleftrightarrow{X}\ L .
+\end{equation}
+Two stops $4L-2,1-L$ are outside the intersection. For $L>3$ the remaining tests fail by
+\[
+ 2L-2\to2L\to L-2\to3L\to-2,\qquad
+ 4L-3\to1\to3L-3\to L+1
+\]
+since $L<L+1<2L-2$. For $L=3$ they give the second chain
+\begin{equation}\label{fourpath}
+          4\ \xleftrightarrow{X}\ 6\
+            \xleftrightarrow{Y}\ 1\ \xleftrightarrow{X}\ 9 .
+\end{equation}
+Write $\Lambda$ for the union of surviving labels. On either chain use $X=Y$ diagonal in the displayed order and let each $U_H$ swap endpoints of edges of its type with modulus $f_H(x)=f(x-o)$, and vanish on its unpaired labels. The converse calculation produces real projections. With the maximally entangled vector on this chain these are optimal. The three-dimensional realization is equivalent to the Gram construction above, as also follows from the extraction below.
+
+\subsection{Propagation of scalar equations}
+
+Fix a purification $\psi$ of the dilated strategy, let $\epsilon=F$, and write $\|T\|_\psi=\|T\psi\|$. Use $S\simeq T$ for $\|S-T\|_\psi=O_L(\sqrt\epsilon)$, with constants also allowed to depend on the fixed expressions being compared. All local factors below have bounded operator norm for fixed $L$. By \eqref{pol} every projection is equivalent in this sense to its counterpart on the other side. The two $X$ and the two $Y$ are all equivalent, since the local defects are small. A fixed Lipschitz function of any of these four variables is equivalent to the same function of every other one. For opposite parties this follows by the joint spectral theorem, and the same-side assertion uses an intermediate opposite variable. Extend functions across spectral gaps by linear interpolation as needed.
+
+A local relation can be multiplied on the left by bounded factors. It can also be multiplied on the right by a fixed product of the projections and the Lipschitz functions just described. Transfer the product to the other side in reverse order, commute it past the local relation and use the norm bound. This applies in particular to $U_H$.
+
+Start on the real line with $g_0(x)=\dist(x,I_X)+\dist(x,I_Y)$. Extend $f_H^2$ from $I_H$ by zero across the gaps and outside. For $k\ge0$ put
+\[
+  g_{k+1}(x)=g_k(x)+\sum_{H=X,Y}f_H(x)^2\,g_k(r_H(x)).
+\]
+These nonnegative functions are Lipschitz on compact intervals. We have $g_k(X)\simeq g_k(Y)\simeq0$ on either side. The base follows from transfer, and induction follows by sandwiching the equation $g_k(H)\simeq0$ between $U_H$ on both sides, since the result is $f_H(H)^2g_k(r_H(H))$.
+
+The zeros of $g_{12}$ are precisely $\Lambda$. A zero forces membership of the point and every reflection reachable within twelve steps without using a stop in the current direction. Six consecutive translations by $L$ in the same direction cannot stay in the intersection of length at most $4L-3$. Hence both alternating paths must terminate, and the preceding endpoint list applies. Conversely every point on a surviving chain remains a zero.
+
+For $L>3$ there is a constant $c_L>0$ with
+\[
+ g_{16}(x)\ge c_L\dist(x,\Lambda),\qquad x\in I_X\cup I_Y.
+\]
+To see this at the stop $0$, the reflected point $r_X(0)$ is outside $\Lambda$, so $g_{12}(r_X(0))>0$, and $f_X^2$ has a simple zero from inside its interval. On the other side the distance to $I_X$ suffices. At $L$ use $Y$ instead, since $r_Y(L)=2L-2$ is outside $\Lambda$ and $f_Y^2$ has a simple one-sided zero at $L$.
+Reflection along a nonzero edge transfers the bound to the middle label, and compactness supplies a positive bound away from these three neighborhoods. We conclude that
+\begin{equation}\label{distance}
+ \|\dist(H,\Lambda)\|_\psi=O_L(\sqrt\epsilon).
+\end{equation}
+For $L=3$ we need only the exact case. If $\epsilon=0$ the spectral measure on $\psi$ is supported on the zeros of $g_{12}$, so \eqref{distance} holds with zero right side. In the rest of the proof all comparisons at $L=3$ are exact on the state.
+
+\subsection{Extracting the chain}
+
+Round $X$ on each side to the nearest label, breaking ties in a fixed order, and denote the spectral projections by $E_l$, $l\in\Lambda$. They sum to the identity. Each is equivalent to the corresponding nearest-label projection of $Y$, and to either on the other side. Indeed on a compact spectral interval any nearest-label indicator differs from a fixed Lipschitz interpolant with the same label values by at most a constant times $\dist(x,\Lambda)$. The right multiplication rule now applies to these projections as well. In particular for either $H$ and any Lipschitz $u$ on its spectrum,
+\[
+                 u(H)\simeq\sum_l u(l)E_l .
+\]
+
+For each type write $R_H=\operatorname{sign}(U_H)$ with value $+1$ at zero, a unitary involution. If labels $l,k$ are joined by an edge of this type, we have
+\begin{align}
+ U_H E_l &\simeq f_H(l) R_H E_l,\nonumber\\
+ R_H E_l &\simeq E_k R_H E_l,\qquad
+ (R_H E_l)_A \simeq (R_H E_k)_B .\label{edgetransfer}
+\end{align}
+For the first line use $U_H=R_H f_H(H)$ and the bound $|f_H(x)-f_H(l)|\le C_l|x-l|$, by Lipschitz continuity near $l$ and boundedness elsewhere. Here $f_H(l)>0$. For the support assertion use
+$(H-kI)U_HE_l=-U_H(H-lI)E_l\simeq0$ and transfer the rounded projection of $H$ back to $E_k$ by right multiplication with $U_HE_l$.
+Here the norm of the component outside the nearest $k$ interval is bounded by the residual divided by half the minimum label spacing.
+
+At a stop $l$ of this type, $U_HE_l\simeq0$. For $L>3$ use $p(x)=\prod_{k\in\Lambda}(x-k)$ and use $p(H)\simeq0$ multiplied on the right by $U_HE_l$ to get
+\[
+          0\simeq p(H)U_HE_l=U_H p(r_H(H))E_l
+                         \simeq p(r_H(l))U_HE_l .
+\]
+The scalar is nonzero at either unpaired label. For $L=3$ the exact support statement and $U_H^2=f_H(H)^2$ suffice. This step avoids losing a square root at an endpoint.
+
+The last comparison in \eqref{edgetransfer} follows by sending $U_H E_l$ to $E_l U_H$ on the opposite side. Expanding the identity on the right into all $E_j$ shows $E_l U_H\simeq U_H E_k$, using the support assertion for all paired labels and the stop estimate. Divide by $f_H(l)=f_H(k)>0$. No continuity of the sign function is required.
+
+For each label let $T_l$ be the product of the local involutions taking it along its chain back to the first label, in travel order. At a first label take $T_l=I$. Define local isometries by
+\[
+                        V\xi=\sum_{l\in\Lambda}\ket l\otimes T_l E_l\xi .
+\]
+The squared norm is preserved by orthogonality of the label register. On the transformed state the unequal-label terms have total norm $O_L(\sqrt\epsilon)$ by the consistency of the $E_l$. Its equal-label coefficient vectors are, up to that error, $\xi_l=(T_l\otimes T_l)(E_l\otimes I)\psi$, with the appropriate local versions of the two factors. These vectors agree to the same accuracy along every edge.
+Indeed if $k$ precedes $l$, then $T_l=T_k R_H$ and
+$(R_H\otimes R_H)(E_l\otimes I)\psi$ is close to $(I\otimes E_k)\psi$ by \eqref{edgetransfer} and $R_H^2=I$. This gives the state claim after normalizing the common coefficient vector for the three-label chain. The proof for small errors suffices, as a larger constant covers errors bounded away from zero.
+
+For $U_H$ acting on Alice, expand $U_H=\sum_l U_HE_l$. An edge from $l$ to $k$ sends the summand to label $k$ with factor $f_H(l)$, since $T_k R_H=T_l$ on that edge. A stop contributes zero to the required accuracy. Thus
+\[
+ V_A U_H\psi \simeq \widehat U_H V_A\psi
+\]
+where the displayed relation denotes the corresponding vector estimate and $\widehat U_H$ acts by the specified weighted swaps on the label register. The estimate for the diagonal parts follows from \eqref{distance}. This proves the claim for each projection by the formulas for $P,Q$, and likewise on Bob's side. Products follow because the defect of either local intertwining relation commutes with the other party's projection, which is a contraction. For a general effect, compressing a dilated projection changes its vector on the embedded state by at most $\sqrt{M}$, since the opposite projection acting on that state belongs to the range of the initial local embedding. The two-party product changes by at most $2\sqrt M$ by the same contraction argument. Restrict the isometries to the initial embeddings.
+
+At $L=3$ each chain has its own coefficient vector and all extracted projections preserve the two orthogonal chains. This gives a convex combination of their behaviors. The two behaviors are distinct, since the rank of the fourth projection on the four-dimensional chain is three, as follows by tracing $X=Y$ there. Each chain is irreducible since its position operator has simple spectrum and the weighted swaps join all positions. This completes Theorem~\ref{rigid}. \hfill$\square$
+
+\section{A finite trial test of the Schmidt bound}\label{stat}
+
+We fix $L=31/10$. The construction below is a direct test supermartingale, related to the prediction-based-ratio approach to Bell experiments \cite{pbr}. It uses all trials. It has no detection or fair-sampling correction. It certifies a rejection of a specified null hypothesis, without giving a confidence bound on self-testing fidelity.
+
+\paragraph{Assumptions.}
+Independently on both sides, sample settings from the distribution
+\[
+             \pi=(15,15,15,19)/64
+\]
+using fresh randomness independent of the devices and past trials. Conditional on the entire past and before these settings are drawn, the null says the current conditional behavior has a tensor-product realization of Schmidt number at most two with local measurements. The state and measurements can depend on the past. Require one binary answer per side for every trial, including a fixed in-advance assignment for any failure to report. The alternative calculation below assumes independent identical trials with the specified behavior. Independence across trials is unnecessary for the null bound.
+
+\paragraph{Single-trial statistic.}
+For answers $x,y\in\{0,1\}$ let
+\[
+ A_{ij}(x,y)=w_iw_jxy+h_{ij}x+h_{ji}y+
+ K\I_{\{i=j,\ x\ne y\}},\qquad
+ f_{ij}(x,y)=\frac{A_{ij}(x,y)-\mu_{ij}}{\pi_i\pi_j},
+\]
+where $\mu_{ij}$ is the conditional expectation of $A_{ij}$ in the ideal behavior \eqref{data}. Use $u=-15/2$, $v=13$, $z=27/2$, and
+\[
+ h_{ij}=\begin{cases}
+ -La-2u-v&i=j\le3,\\
+ u&i\ne j,\ i,j\le3,\\
+ v&i\le3,\ j=4,\\
+ z&i=4,\ j\le3,\\
+ Lb-3z&i=j=4.
+ \end{cases}
+\]
+The row sums are $-Lw_i$, and $\sum\mu_{ij}=-L^2$. Thus the conditional expectation of $f$ is exactly $F$. The choices distribute the marginal terms among cells for lower variance.
+Before taking data choose one of the denominators $D$ in the table below. Multiply the running value, initially one, at each trial by
+\[
+                          T=1+(1-f)/D .
+\]
+The largest of the 64 possible values of $f$ is $708608/625$, so every factor is positive. Its conditional expectation under the null is at most one by Theorem~\ref{cut}. The probability of ever reaching $10^6$ is at most $10^{-6}$. Indeed the expectation of the product stopped at the first crossing or a fixed horizon is at most one by induction. Bound the crossing probability by nonnegativity and let the horizon increase. Choosing a denominator after seeing the record without a correction would invalidate this argument.
+
+\paragraph{Power in a specified model.}
+With probability $p$ replace the ideal answer pair by independent uniform bits. This mixes entire behaviors. The resulting score is
+\[
+ F=p\left((L/2)^2+2K\right)=p\,\frac{61761}{400}.
+\]
+Thus the violation persists for $p<400/61761$ or about $0.648\%$. This model differs from depolarization of the shared state. For independent identical trials write $m=\mathbb E_p T^{-1/2}$. The probability of failing to cross by trial $N$ is at most $1000\,m^N$, by Markov's inequality at that trial. Each row uses its own prespecified $D$.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$p$&$D$&upper bound on $10^{10}m$ & $N$ & failure bound\\
+\midrule
+$0$&10,000&9,999,772,484&440,000&0.044911\\
+$0.001$&14,000&9,999,839,388&620,000&0.047344\\
+$0.003$&24,000&9,999,937,916&1,600,000&0.048520\\
+$0.005$&60,000&9,999,989,214&9,190,000&0.049560\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last column was computed from the tighter moments before the separate rounding in the third column. The bounds can be reproduced by summing 64 terms with rational probabilities. For each reciprocal square root use the next higher multiple of $10^{-22}$ obtained by integer square root. Round products upward at the same precision when exponentiating by repeated squaring. For a check independent of the last decimal places, replacing the third column by its displayed upper bound still gives a failure probability below $0.05$ in every row.
+
+These are sufficient sample sizes for the specified models and test, with no assertion of optimality. A source with unknown drift need not have this power. No trials were performed in a laboratory. Statistical rejection concerns the conditional null throughout the run. It does not certify every individual trial.
+
+\paragraph{Reproducibility.}
+The companion program \texttt{qutrit.py} verifies the 256 deterministic strategies, ideal probabilities, score conventions and statistical bounds, and supplies a reader for a complete table of trial counts. The separate script \texttt{chains.py} builds real projections in rational nonorthonormal coordinates on both chains. The analytic proofs above apply to the stated intervals without numerical assumptions.
+
+\begin{thebibliography}{9}\small
+\bibitem{vpb} T. V\'ertesi, S. Pironio and N. Brunner, \emph{Closing the Detection Loophole in Bell Experiments Using Qudits}, Phys. Rev. Lett. \textbf{104}, 060401 (2010), \href{https://arxiv.org/abs/0909.3171}{arXiv:0909.3171}.
+\bibitem{mps} L. Man\v{c}inska, J. Prakash and C. Schafhauser, \emph{Constant-sized robust self-tests for states and measurements of unbounded dimension}, \href{https://arxiv.org/abs/2103.01729}{arXiv:2103.01729}.
+\bibitem{vol} J. Vol\v{c}i\v{c}, \emph{Constant-sized self-tests for maximally entangled states and single projective measurements}, Quantum \textbf{8}, 1292 (2024), \href{https://arxiv.org/abs/2306.13498}{arXiv:2306.13498}.
+\bibitem{pbr} Y. Zhang, S. Glancy and E. Knill, \emph{Asymptotically optimal data analysis for rejecting local realism}, Phys. Rev. A \textbf{84}, 062118 (2011), \href{https://arxiv.org/abs/1108.2468}{arXiv:1108.2468}. See also Y.-C. Liang and Y. Zhang, \emph{Bounding the plausibility of physical theories in a device-independent setting via hypothesis testing}, \href{https://arxiv.org/abs/1812.06236}{arXiv:1812.06236}.
+\end{thebibliography}
+\medskip
+{\small\color{soft}\textbf{Provenance.} Kirill Romashov initiated and directed this research. OpenAI ChatGPT was used extensively to develop proofs, run calculations, check arguments and draft the text. Independent mathematical review is requested. Priority has not been established.}
+\end{document}

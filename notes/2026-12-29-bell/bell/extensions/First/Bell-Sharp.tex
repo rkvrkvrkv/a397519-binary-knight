@@ -1,0 +1,2612 @@
+\newcommand{\shortname}{From the first violation to the quantum optimum}
+\newcommand{\longname}{From the first violation to the quantum optimum\\[4pt] \large Schmidt number and robust self-testing with fixed Bell scenarios}
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}\shortname}
+\fancyhead[R]{\small\color{soft}Working paper \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Kirill Romashov, working draft prepared with ChatGPT},pdftitle={\shortname}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy}\longname\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Revised research draft for independent verification, 28 December 2026}
+\end{center}
+\begin{abstract}
+For each $n\ge2$ we construct a Bell inequality such that any strict violation certifies Schmidt number at least $n$, while its maximum robustly self-tests the maximally entangled vector of rank $n$ and all the measurements. We give two versions. One uses four binary settings per party, the other three ternary settings. Both use a single affine functional with rational coefficients and have rational ideal probabilities. Both vector errors are $O(n^{3/2}\sqrt\epsilon)$ at deficit $\epsilon$ in our unscaled normalization. For the binary test the dependence on dimension is optimal even for state extraction alone. A trace-norm criterion gives a sharp displacement threshold in each family, with a matching strategy of Schmidt rank $n-1$ at the endpoint for $n\ge3$. We determine the exact minimum on every maximally entangled input for both tests. For state extraction on pure inputs we find the optimal constants for every $n$. Finally we combine binary tests into a single inequality whose first violation certifies the least common multiple of their thresholds.
+\end{abstract}
+
+\section{One inequality at two thresholds}
+
+Let $n\ge2$, and write
+\[
+ d=n-1, \qquad t=\begin{cases}\min\big(\frac12,\frac{4n}{(4n+1)d}\big)&\text{binary},\\[3pt]\min\big(\frac12,\frac1d\big)&\text{ternary},\end{cases}\qquad \Phi_n=\frac1{\sqrt n}\sum_{j=0}^{n-1}\ket{j,j}.
+\]
+Given settings $i,j$ and answers $a,c$, write $p_{ia}$ and $q_{jc}$ for marginals and $p_{ia,jc}$ for the corresponding joint probability. For weights $w_{ia}$, scalar $\lambda$ and penalty parameter $b$ specified below, define
+\begin{align}
+ M&=\sum_{ia}(p_{ia}+q_{ia}-2p_{ia,ia}),\nonumber\\
+ F&=\lambda^2-\lambda\sum_{ia}w_{ia}(p_{ia}+q_{ia})
+      +\sum_{ia,jc}w_{ia}w_{jc}p_{ia,jc}+5b^2 M .\label{observed}
+\end{align}
+The score is $t^2-F$. Its local bound and its quantum maximum require no optimization software.
+
+\begin{thm}\label{both}
+Use either the four binary inputs of Section~\ref{fourproof} or the three ternary inputs of Section~\ref{third}, on each side. In each case
+\[
+ \boxed{\quad F\ \ge\ t^2\quad\text{for Schmidt number less than }n .\quad}
+\]
+Equality is possible classically. The unrestricted quantum minimum of $F$ is zero, attained on $\Phi_n$ with real projective measurements $\widehat P_{ia}$.
+
+For any purification $\psi$ of a strategy with $F=\epsilon$, local isometries with joint action $J$ and a residual unit vector $\omega$ satisfy
+\begin{align*}
+ \|J\psi-\Phi_n\otimes\omega\|&\le C_n\sqrt{\epsilon},\\
+ \|J(E_{ia}\otimes I)\psi-[(\widehat P_{ia}\otimes I)\Phi_n]\otimes\omega\|
+     &\le C_n\sqrt{\epsilon}
+\end{align*}
+for each Alice effect $E_{ia}$, likewise for Bob and for products of opposite-party effects. We can take $C_n=O(n^{3/2})$ for both scenarios, independently of the dimensions of the devices.
+\end{thm}
+
+The residual vector can include the purifying space, which the local isometries do not access. The estimates concern the action of the effects on the state, with no assertion about the instruments after recording outcomes. The local equality in each case comes from a single deterministic word shared by both parties. It is the only local optimizer, since in dimension one the nonreference defects have modulus strictly greater than $t$ by the proofs of Theorems~\ref{bincap} and \ref{balcrittheorem}, and equality requires agreement on identical inputs. At $n\ge3$ we take the largest displacement in $(0,1/2]$ consistent with the Schmidt bound in each construction. The endpoints have additional optimizers of Schmidt rank $d$. For $n=3$ in the ternary family the endpoint coincides with the end of our parameter range. These examples therefore do not resolve the question about quantum violations of all nontrivial local facets.
+
+For the optimum pure-state constants see Theorem~\ref{pureasymptotic}. They concern state extraction alone. The simultaneous test in Theorem~\ref{simult} uses additional inputs to improve the asymptotic dependence of the normalized gap along a sequence of ranks.
+
+\paragraph{Context.}
+The minimum dimension needed for any violation was studied for growing numbers of settings by V\'ertesi, Pironio and Brunner \cite{vpb}. Robust constant-size self-tests in odd dimensions were obtained by Man\v{c}inska, Prakash and Schafhauser \cite{mps}. Vol\v{c}i\v{c} \cite{vol} gave four-input self-tests for maximally entangled states of all dimensions. The issue here is to impose a threshold already at the first positive score and still certify the exact maximally entangled state and measurements at the maximum of the same score. For the ternary construction we use the complement operation from the spectral problem for $\widetilde E_6$ \cite{ost,pop}. The needed facts are proved here.
+
+\paragraph{Normalization.}
+Both families have $b$ of order $n$. After division by $b^2$ all coefficients are bounded and the distance in score between the quantum and local bounds is of order $n^{-4}$. The sign assertion is an exact statement about probabilities. With finite samples the uncertainty of the estimated score must be accounted for. The square-root power in the robustness statement cannot be increased at fixed $n$. Mix the ideal strategy with probability $r$ of the local optimizer using a shared classical flag. Then $\epsilon=r t^2$ and the extracted overlap probability with $\Phi_n$ is at most $1-r(1-1/n)$ by linearity and the product-state bound. This lower bounds squared distance to the target subspace on any purification.
+
+\paragraph{Example and noise model.}
+For $n=3$ the binary test uses
+\[
+ (w_{11},w_{21},w_{31},w_{41})=(3,3,-48/13,-45/13),\quad b=5,\quad\lambda=6/13 .
+\]
+In this case Schmidt number at most two implies $F\ge36/169$. For the ternary test with $n=3$ we have $b=25$, $\lambda=32$ and the corresponding bound is $F\ge1/4$. For $r$ outcomes per setting and $m$ settings, replacing the entire ideal behavior with probability $p$ by independent uniform answers gives
+\[
+ F=p\left[\left(\frac1r\sum_{ia}w_{ia}-\lambda\right)^2
+                  +10b^2m(1-1/r)\right].
+\]
+The two tests at $n=3$ therefore require, respectively,
+$p<144/338729$ and $p<9/450484$ for a strict violation in this particular mixture. This is a stringent requirement. The model describes noise on outcomes, distinct from mixing a maximally mixed state into the source. Our accompanying script calculates all probabilities in this example with rational arithmetic.
+
+\section{A bound at a deterministic strategy}\label{wall}
+
+Work throughout in the tensor product model, with arbitrary positive operator valued measurements and mixed states. Schmidt number at most $d$ means membership in the closed convex hull of pure states of Schmidt rank at most $d$. Write $\|\cdot\|_1$ for the unnormalized trace norm and $\|\cdot\|_2$ for the Hilbert--Schmidt norm.
+
+Consider up to four settings on each side, with the same finite alphabets on the two sides. There are at most three outcomes per setting. Fix real weights $w_{ia}$ of range at most $b$ within each setting, where $b\ge1$. Choose a reference outcome $s_i$ for each setting. 
+For projective tuples use the defect $C=\sum_{ia}w_{ia}P_{ia}-\lambda I$. A tuple is called reference if $P_{i,s_i}=I$ for every setting.
+\subsection{Polarization and rounding}\label{mean}
+It suffices to prove the bounds on pure states by convexity and continuity. Compress to their Schmidt supports, and dilate to projective measurements on both sides. For each input the isometry $\xi\mapsto\sum_a\sqrt{E_{ia}}\,\xi\otimes\ket a$ for the effects $E_{ia}$ can be implemented from a common initial embedding by a unitary, extending the spaces if needed. Pull back the coordinate projections. Pad the two finite-dimensional spaces to the same size, use Schmidt bases with nonnegative amplitudes $z_j$ and set $Z=\operatorname{diag}(z_j)$. Use transposed projections on Bob in matrix calculations. For either side put
+\[
+ E_P=\|CZ\|_2^2,\quad W_P=\sum_{ia}\|[Z,P_{ia}]\|_2^2,\quad
+ B_P=\sum_i\tr Z^2(I-P_{i,s_i}).
+\]
+Denote their respective two-party averages by $E,W,B$. Then
+\begin{equation}\label{polar}
+ F\ge E+ \tfrac{11}{3}b^2 M,\qquad W\le M .
+\end{equation}
+In fact the sum of the squared weights after subtracting their per-setting means is at most $8b^2/3$, by convexity and inspection at the endpoints. Polarize the cross term and bound $\|(C_A-C_B)\psi\|^2$ by this weight bound times $M=\sum_{ia}\|(P_{ia,A}-P_{ia,B})\psi\|^2$. The same polarization estimate holds with a scalar added to both operators, without restriction on rank, also on a purification. For $W$, entries $p,q$ at an unordered pair of Schmidt indices of amplitudes $x,y$ contribute to $M$ by
+\[
+ |yp-xq|^2+|xp-yq|^2=(x-y)^2(|p|^2+|q|^2)+2xy|p-q|^2 .
+\]
+The first term gives precisely their contribution to $W$.
+
+Fix one party. For a projection $T$ of rank $1\le k\le d$ define
+\[
+ U=\sum_i\tr T(I-P_{i,s_i}),\qquad
+ \ell_i=\sum_a\tr T P_{ia}(I-T)P_{ia}T,\qquad
+ \ell=\sum_i\ell_i .
+\]
+Round each measurement on the space of $T$ as follows. In setting $i$ take $T'$ on $k$ leading eigenvectors of $L=\sum_a P_{ia}TP_{ia}$, choosing them within outcome blocks. We have
+\[
+ \delta=k-\tr TT'=k-\tr LT'\le k-\tr L^2=\ell_i,
+\]
+because $0\le L\le I$ and $\tr L=k$. Write $T'|_{\mathrm{ran}\,T}=JZ_0$ in polar form with $J$ extended to a unitary between the two spaces. Then $\tr(I-Z_0)\le\tr(I-Z_0^2)=\delta$. Pull the projections on $T'$ back by $J$. Their weighted sum differs in trace norm from the compression of the original weighted sum by at most $3b\delta/2$. Indeed first center the weights in their range so the norm is at most $b/2$. The $T'$ part of the compression has two extra factors $Z_0$, costing at most $b\tr(I-Z_0)$. The orthogonal part costs at most $b\delta/2$ by the Hilbert--Schmidt product inequality. Centering does not change the difference.
+
+
+\section{A sharp trace-norm criterion}\label{balcritical}
+
+Use the general notation of Section~\ref{mean}, with a scalar
+included in the operator. Write
+\[
+ C=\sum_{ia}w_{ia}P_{ia}-\lambda I,\qquad
+ t=\left|\sum_i w_{i,s_i}-\lambda\right|,\qquad
+ H_m=\sum_{i=1}^m i^{-1},\quad H_0=0 .
+\]
+Changing all signs if necessary, take the reference defect to be $t$.
+
+\begin{lem}\label{balexactcut}
+Suppose $0<dt\le1$ and $b\ge2$. In every dimension $1\le k\le d$
+assume that every nonreference projective tuple has
+$\|C\|_1\ge dt$. Then
+\begin{equation}\label{balcut}
+ \|CZ\|_2^2+\tfrac12(5+21 H_{d-1})b
+      \sum_{ia}\|[Z,P_{ia}]\|_2^2\ \ge\ t^2
+\end{equation}
+for every projective tuple and positive semidefinite $Z$ of rank
+at most $d$ with $\tr Z^2=1$. In particular the loss
+\eqref{observed} is at least $t^2$ on Schmidt number at most $d$ if
+$(11/3)b\ge(5+21H_{d-1})/2$, for example if $b\ge d+2$.
+\end{lem}
+
+\begin{proof}
+Order the eigenvalues $z_i$ of $Z$ decreasingly in an orthonormal
+basis $e_i$, padding by zeros as needed. For $1\le j\le d$ use
+the rank-$j$ initial cut, with leakage $\ell_j$ and departure
+$U_j$ defined as in Section~\ref{mean}. Put $U_0=\ell_0=0$ and
+\[
+ a_i=\|Ce_i\|-t,\quad A_j=\sum_{i\le j}a_i,\quad
+ X^2=\sum_{i=1}^d z_i^2 a_i^2,\quad
+ V=\sum_{j=1}^d\ell_j(z_j-z_{j+1})^2 .
+\]
+Writing $\delta_j=z_j-z_{j+1}$ we have
+\begin{align}
+ \|CZ\|_2^2-t^2
+   &=X^2+2t\sum_{j=1}^d A_j(z_j^2-z_{j+1}^2),\label{balabel}\\
+ 2V &\le\sum_{ia}\|[Z,P_{ia}]\|_2^2 .\nonumber
+\end{align}
+Indeed each squared difference $(z_i-z_l)^2$ for $i<l$ dominates
+the sum of the intervening $\delta_j^2$.
+
+For any cut, write $\ell,U$ for its leakage and departure.
+Always $\ell\le2U$, and $\ell\ge U$ if $U\le1/2$. In fact, for
+each setting the positive compressions of the nonreference
+outcomes and of the complement of the reference outcome have
+total trace twice that setting's contribution to $U$. Each has
+norm at most $U$. The trace sum of $R-R^2$ for these compressions
+$R$ is exactly the leakage. Also $A_j\ge-bU_j$ by taking diagonal
+entries of $C$. On any block $I$ of indices with nonreference
+rounded tuple the triangle inequality and rounding give
+\begin{equation}\label{baltraceblock}
+ \sum_{i\in I}\|Ce_i\|\ge dt-\tfrac32 b\ell .
+\end{equation}
+Here the sum bounds the trace norm of the compression by its
+rank-one column decomposition. A reference rounded tuple gives
+$U\le\ell$, while a nonreference one gives $U\ge1-\ell$. For
+the latter, in some setting the rounding subspace $T'$ meets the
+nonreference space in at least one unit vector, and the total trace
+of $I-T$ on $T'$ is at most that setting's leakage.
+
+Choose the largest $h\in\{0,\ldots,d\}$ with
+$U_h\le ht/(8b)$ and put $Y=\sqrt h\,t z_{h+1}$. For $j\le h$
+we have $U_j\le1/8$ and $\ell_j\ge U_j$. With $u_i=U_i-U_{i-1}$,
+\[
+ \sum_{i\le h} u_i (z_i-z_{h+1})^2
+ \le h\sum_{j\le h}U_j\delta_j^2\le h V .
+\]
+Hence the terms through $h$ in the sum in \eqref{balabel},
+including the factor $2t$, are bounded below by
+\begin{align*}
+ -2tb\sum_{i\le h}u_i(z_i^2-z_{h+1}^2)
+ &\ge -2tbh V-4bY\sqrt{U_h V}\\
+ &\ge -5 b V-Y^2/6 .
+\end{align*}
+The last step uses $24b^2 U_h\le3b$.
+
+For $j>h$ call the index good if
+\[
+ \ell_j< \frac{2t}{9b}\min(j,d-j+h).
+\]
+Then the full initial cut at $j$ rounds to a nonreference tuple
+since $U_j>jt/(8b)$. Indeed a reference rounding would give
+$U_j\le\ell_j<1/9$, so the same trace calculation as above gives
+$\ell_j\ge2(1-U_j)U_j\ge16 U_j/9>2jt/(9b)$.
+The block $h<i\le j$ also rounds to a nonreference tuple. Otherwise
+$U_j\le U_h+\ell_h+\ell_j$ because its leakage is at most
+$\ell_h+\ell_j$. This would contradict $U_j\ge1-\ell_j$, as
+$U_h,\ell_j\le1/8$ and $\ell_h\le2U_h$. Thus by
+\eqref{baltraceblock} and $A_h\ge-bU_h$,
+\[
+ A_j\ge (d-j+h)t-4bU_h-\tfrac32 b\ell_j\ge ht/6 .
+\]
+Here and below take $A_0=0$.
+
+For $h=0,\ j=d$, which is never good, use directly
+$A_d\ge-3b\ell_d/2$ by \eqref{baltraceblock} or $U_d\le\ell_d$.
+This costs at most $3bV$ in \eqref{balabel}. On the other
+nongood indices $j>h$, forming a set $\mathcal B$, write
+\[
+ L=\sum_{j\in\mathcal B}\frac j{\ell_j}
+ \le\frac{9b}{2t}\sum_{j\in\mathcal B}\frac d{d-j+h}
+ \le\frac{9bd}{2t}H_{d-1}.
+\]
+Compare the remaining terms in \eqref{balabel} to the baseline
+$A_j=ht/6$ on all $j>h$, which gives $Y^2/3$ after telescoping.
+On $\mathcal B$ we have $z_j|A_j|\le\sqrt j X$ and
+$ht z_j\le\sqrt j Y$. The loss against this baseline is at most
+\begin{align*}
+ 4t(X+Y/6)\sum_{j\in\mathcal B}\sqrt j\,\delta_j
+ &\le4t(X+Y/6)\sqrt{LV}\\
+ &\le X^2+Y^2/6+\tfrac{14}3 t^2 LV\\
+ &\le X^2+Y^2/6+21 b H_{d-1}V .
+\end{align*}
+The $3bV$ cost above occurs only at $h=0$, when the $5bV$ cost
+is absent. This proves \eqref{balcut} by \eqref{balabel}. The Bell inequality
+follows by averaging \eqref{balcut} and using \eqref{polar} with
+the offset included, then convexity and continuity. For the stated
+sufficient size note that $(22/3)(d+2)-5-21 H_{d-1}$ has
+minimum $1/6$ at $d=3$, by successive differences.
+\end{proof}
+
+If $(11/3)b>(5+21H_{d-1})/2$, equality for a pure strategy of
+Schmidt rank at most $d$ requires $M=0$. Thus both tuples commute
+with $Z$ and agree up to transpose on every positive eigenspace
+of $Z$. There, on a nonreference block of dimension $k$, the
+average squared defect is at least $(dt/k)^2$ by Cauchy--Schwarz.
+Consequently equality either uses only the reference or has a
+single block of dimension $d$ on which $C^2=t^2 I$.
+
+
+\section{The binary construction}\label{fourproof}
+
+Use the four settings and two outcomes $0,1$, with $w_{i0}=0$.
+Put $a=n$, $h=t/4$ and
+\[
+ (h_X,h_Y)=
+ \begin{cases}(h,0)& n\text{ even},\\(0,h)&n\text{ odd},\end{cases}
+ \quad L=1+h/n,\qquad c=n+L-t .
+\]
+Our four weights for output 1 are
+\[
+ (a+h_X,\ a-h_X,\ -c-h_Y,\ -c+h_Y).
+\]
+Use $\lambda=t$ and $b=n+2$ in \eqref{observed}. For positive-outcome projections write
+\[
+ X=(a+h_X)P_1+(a-h_X)P_2,\qquad
+ Y=(c+h_Y)P_3+(c-h_Y)P_4,\qquad Z=Y+tI .
+\]
+
+\subsection{Two weighted projections}
+
+We give details of the robustness argument. The same calculation serves both $X$ and $Z$, with their respective scalar offsets removed. In this calculation let $A>0$, $0\le e\le A/4$, $p=A+e$, $q=A-e$, and
+\[
+ H=pP+qQ,\qquad D=pP-qQ .
+\]
+As $2(H-AI)$ is a sum of two unitary reflections with weights $p,q$, the spectrum of $H$ is in $\mathcal I=[0,q]\cup[p,2A]$. Put
+\[
+ d(x)=\frac{ex}{x-A},\qquad
+ f(x)^2=x(2A-x)\left(1-\frac{e^2}{(x-A)^2}\right),\quad f(x)\ge0 .
+\]
+At $e=0$ take $d=0$ and omit the subtracted fraction everywhere. With $U=D-d(H)$ one has
+\begin{equation}\label{two}
+ HU=U(2AI-H),\qquad U^2=f(H)^2 .
+\end{equation}
+Indeed $HD+DH-2AD=2eH$ and $D^2=2AH+2eD-H^2$. Use $d(x)+d(2A-x)=2e$. Conversely, given $H$ and self-adjoint $U$ satisfying \eqref{two} with this spectrum, $D=U+d(H)$ obeys the two identities for $D$, and $(H+D)/(2p),(H-D)/(2q)$ are projections by addition and subtraction.
+
+In the original spectral coordinate the two reflections and their stopping sets (the zeros of $f$) are
+\begin{equation}\label{stops}
+\begin{array}{c|c|c}
+ &r(x)& \text{stopping set}\\ \hline
+ X&2a-x&0,\ 2a,\ [a\pm h_X]\\
+ Z&2a+2L-x&t,\ 2c+t,\ [a+L\pm h_Y]
+\end{array}
+\end{equation}
+Square brackets mean the two points occur only when the corresponding $h$-parameter is nonzero. We use $f_X,d_X,f_Z,d_Z$ for the functions with the proper offsets, so for $Z$ they are evaluated at $x-t$.
+
+\subsection{The exact binary threshold}\label{binthreshold}
+
+Allow $0<t\le1/2$ in the binary construction. Put
+\[
+ d=n-1,\qquad t_B=\frac{4n}{(4n+1)d},\qquad h=t/4,\qquad L=1+h/n.
+\]
+
+\begin{thm}\label{bincap}
+The loss with these parameters is at least $t^2$ on Schmidt number at most $d$ if and only if $t\le t_B$. Below $t_B$ the only such behavior attaining equality is the reference behavior. For $t=t_B$ an additional strategy uses $\Phi_d$. For $t>t_B$ the same construction gives a strict violation in rank $d$.
+\end{thm}
+\begin{proof}
+Write $C=X-Z$ for the scalar defect. The reference word $0000$ has defect $-t$. Suppose $t\le t_B$, equivalently
+\[
+ dt\le 1-dh/n=L-h .
+\]
+We prove that $\|C\|_1<dt$ in dimension $r\le d$ forces all four projections to vanish. Let $p$ be the sum of ranks of the first pair and $q$ the sum for the second pair. If $q>r$, the second pair has a common range vector on which $C$ has expectation at most $-2L+t<-1$. Thus $q\le r$. The trace is
+\[
+ \tr C=n(p-q)-qL-(r-q)t+\xi,\qquad |\xi|\le rh ,
+\]
+where $\xi$ is the signed rank difference of the skewed pair times $h$. If $p\le q$ and $q\ge1$ then $|\xi|\le qh$, so $\tr C\le-q(L-h)\le-dt$. If $p=q=0$ we have the reference. If $p-q\ge2$ then $\tr C\ge2n-dL-dh>1$, using $qL+(r-q)t\le dL$, $dh\le1/4$. For $p=q+1$ and $q\le d-1$ the same argument gives
+\[
+ \tr C\ge n-(d-1)L-t-dh>1
+\]
+since $t\le1/2$ and $(d-1)h/n<h\le1/8$.
+
+
+This leaves $r=q=d$ and $p=d+1$. Remove the skew only from the two individual coefficients of the skewed pair, keeping $L,c,t$ fixed. The resulting matrices $X_0,Z_0$ differ by norm at most $\|C\|+h<L$. Let $\lambda_j,\mu_j$ be their increasing eigenvalue lists and $e_j=\lambda_j-\mu_j$. The min--max principle gives $|e_j|<L$. By \eqref{two} at zero skew, interior eigenvalues of either sum are paired around its center, with possible singletons at the center. The rank sums give one extra upper endpoint for $X_0$ and balanced endpoints for $Z_0$. Thus
+\[
+ \lambda_d=2a,\qquad \lambda_j+\lambda_{d-j}=2a\quad (j<d),\qquad
+ \mu_j+\mu_{d+1-j}=2(a+L).
+\]
+Here and below lists start at one. Hence for $1\le j<d$,
+\[
+ \lambda_{j+1}-\lambda_j=2L+e_{j+1}+e_{d-j}>0,\qquad
+ \mu_{j+1}-\mu_j=2L+e_j+e_{d-j}>0.
+\]
+So the spectra are simple. In the skewed pair the sum of the two ranks is even. Each difference of ranks is the trace of the unweighted difference of projections, which has zero diagonal outside the central eigenspace by \eqref{two}. The center has multiplicity at most one, so this even integer must be zero. Therefore $\xi=0$ and
+\[
+ \tr C=n-dL=L-h\ge dt ,
+\]
+a contradiction. Application of Lemma~\ref{balexactcut} proves the assertion. For $t<t_B$ the trace-norm inequality is strict on nonreference tuples even if we start with $\|C\|_1\le dt$, by the same argument. The equality criterion and compactness of the convex hull of pure behaviors of Schmidt rank at most $d$ give the claimed uniqueness.
+
+
+For the converse take
+\[
+ s=n/d-L=1/d-h/n,\qquad
+ \lambda_j=2jn/d,\qquad \mu_j=\lambda_j-s,\quad 1\le j\le d .
+\]
+Use these as diagonal entries of the original $X,Z$. For $X$ pair $j$ with $d-j$ except at the upper endpoint $d$. For $Z$ pair $j$ with $d+1-j$. The indicated reflections hold exactly. The closest points to the center of the skewed pair are at distance at least $n/d$, and the $Z$ list runs from $n/d+L$ to $2a-s$, inside its allowed outer endpoints. Thus \eqref{two} gives real projections by swapping each reflected pair with modulus $f$. On the upper endpoint use zero for $U$, and at the unskewed center use $+f$ or $-f$. This realizes $C=sI$ and gives $F=s^2$ on $\Phi_d$. Since $s=t$ precisely at $t=t_B$, and $0<s<t$ above it, this proves Theorem~\ref{bincap}.
+\end{proof}
+
+
+\paragraph{Equality on the lower-rank side.}
+For $t=t_B$ in the permitted range, the two choices of sign at the unskewed center give exactly the two nonreference pure optimizers, up to local isometries on the supports. Indeed $d\ge2$ and equality requires dimension $d$ and $C^2=t^2I$ by the sharp trace-norm criterion. For $p\le q$ and $q\ge1$ we have $\tr C\le-q(L-h)-(d-q)t<-dt$. All other exclusions above still apply, since in the last case $\|C\|+h=t+h<L$. Hence $p=d+1$, $q=d$, $\tr C=dt$ and $C=tI$. The spectra at zero skew in the preceding proof are simple, with no center in the skewed pair by parity. Restoring the skew preserves each two-dimensional spectral block of that pair, with the same center, and keeps any upper endpoint fixed. Indeed the two symmetric eigenvalues in a block are now at distances $\sqrt{h^2+(1-h^2/A^2)r^2}$ from the center if they were at distance $r$ before, by \eqref{two} at zero skew. Thus strict order of the distances is preserved. The two reflected lists for $X,Z$ obey the same pairings as above. Since their differences are identically $t$, those lists are exactly the ones in the converse construction. Both operators have a common eigenbasis. The reflected edges form one path, in the order $d,1,d-1,2,\ldots$, so phases of the eigenvectors can remove all edge phases. Only the stated sign remains, and it changes a marginal rank. The Schmidt coefficients are equal and Bob's operators are transposes by equality in the criterion.
+
+
+\subsection{The ideal path}
+
+Return now to $t=\min(1/2,t_B)$. Use the $n$ labels $\Lambda$ in this order, starting at index zero:
+\[
+ x_{2j}=2a-2jL,\qquad x_{2j+1}=2(j+1)L,\qquad 0\le \text{index}<n .
+\]
+They are within $2h$ of $2n,2,2n-2,4,\ldots$ respectively and hence are separated by at least one. The first is a stop of $X$. Consecutive edges alternate $Z,X$, starting with $Z$. The last is $a+h$ for even $n$ and $a+L-h$ for odd $n$, hence is a stop of the unused reflection there. These are the only stops on the path. Indeed the unperturbed integer labels are all even, the active central stop is at the final even label before perturbation, and the other center is odd. Every label belongs to both allowed spectra, and the distance from an endpoint of an edge to any stop of the edge's own type is at least one.
+
+Take both $\widehat X$ and $\widehat Z$ diagonal with these entries. For each type take its $\widehat U$ to exchange the endpoints of every edge of that type with modulus $f$ for the pair, and to vanish on the unpaired labels. By \eqref{two} this gives the four real projections. The two parties using them on $\Phi_n$ attain zero loss. All probabilities are rational. Each projection has rational diagonal and real off-diagonal entries supported on its own edges with rational squared moduli. Different edge types have disjoint support off the diagonal.
+
+\subsection{A spectral propagation estimate}
+
+Use a common dilation and any purification $\psi$ of a strategy of loss $\epsilon$. Write $\|T\|_\psi=\|T\psi\|$. By the polarization in \eqref{polar}, with the offset included, the same-variable differences across parties for $X,Z$ and each $D$ have $\psi$-norm at most $\Delta=4\sqrt\epsilon$, and so do $X_A-Z_B,X_B-Z_A$. Indeed the same-side defect costs at most $\sqrt{2\epsilon}$, and the pair differences cost at most $\sqrt 2 b\sqrt M$. For any two commuting self-adjoint variables with this difference bound a Lipschitz function of constant $K$ costs at most $K\Delta$ in their comparison. This holds for vector-valued functions in the sum of squared norms by the joint spectral theorem.
+
+For either pair use $R=\operatorname{sign}U$, assigning $+1$ at zero. This is a unitary involution. Away from the stops, $R$ reflects spectral sets by \eqref{two}, and $U=f(H)R$. For $x,y\in\mathcal I$ let $w$ be nonnegative and at most the distance of $x$ to the nearest stop. With zero multipliers interpreted as zero, we use
+\begin{equation}\label{weighted}
+ \frac w{f(x)}\le4,\qquad
+ \frac{w|d(x)-d(y)|}{f(x)}\le 8|x-y|,\qquad
+ \frac{w|f(x)^2-f(y)^2|}{f(x)^2}\le 16|x-y| .
+\end{equation}
+For $e=0$ these follow from $f(x)^2=x(2A-x)$. Otherwise put $u=\min(x,2A-x)$, $s=q-u$, $r=|x-A|=s+e$, $r'=|y-A|$. Thus $w\le\min(u,s)$,
+\[
+ f(x)r=\sqrt{u(2A-u)s(s+2e)},\qquad f(x)^2\ge us .
+\]
+As $u+s=q\ge3A/4$, we have $f(x)r\ge Aw/4$ by splitting at $u=3A/8$. Use $|d(x)-d(y)|=eA|x-y|/(rr')$. In the product $f^2=x(2A-x)B(x)$, $B=1-e^2/r^2$, estimate the first factor difference times $B(y)$ using $2Aw/f(x)^2\le16/3$. The second contributes
+\[
+ w\frac{|B(x)-B(y)|}{B(x)}
+   =\frac{w e^2(r+r')}{s(s+2e)r'^2}|r-r'|
+   \le |x-y| .
+\]
+This proves \eqref{weighted}.
+
+For any function $\alpha$ dominated in absolute value by distance to the stops we obtain
+\begin{equation}\label{refprop}
+ \|\alpha(H_A)(R_B-R_A)\|_\psi\le28\Delta,\qquad
+ \|\alpha(H_A)\|_\psi
+ \le\|\alpha(r(H_A))\|_\psi+28\Delta .
+\end{equation}
+Here $H$ stands for $X$ or $Z$, with offset understood. For the first estimate multiply
+\[
+ f(H_A)(R_B-R_A)=U_B-U_A+R_B(f(H_A)-f(H_B))
+\]
+by $\alpha(H_A)/f(H_A)$ and use \eqref{weighted} on the commuting pair across parties. For the second, replace $R_B$ by $R_A$ in $\alpha(H_A)R_B\psi$ and reflect. The vector version holds with the same bound on the Euclidean norm of the errors when the pointwise Euclidean norm of the multipliers has the required domination.
+
+\subsection{Excluding all other chains}
+
+Let $I_X,I_Z$ be the two allowed spectral sets in their common coordinate, and $B_X,B_Z$ the stopping sets in \eqref{stops}. For $H=X$ or $Z$ let $G$ denote the other type. Define on the real line the nonnegative, 1-Lipschitz functions
+\[
+ m_{H,0}(x)=\dist(x,I_H),\qquad
+ m_{H,j+1}(x)=\max\{\dist(x,I_H),\
+     \min(\dist(x,B_H),m_{G,j}(r_H(x)))\}.
+\]
+On the spectrum of $H$ the first entry of the maximum vanishes. Apply \eqref{refprop} to the minimum, followed by transfer to the opposite-party $G$. Reflection preserves the stop set, and the reflected minimum is bounded by $m_{G,j}$. Thus on either party
+\[
+ \|m_{H,j}(H)\|_\psi\le29j\Delta .
+\]
+Put $\sigma=h/8$ and $N=4n+6$. We claim for every real $x$ that
+\begin{equation}\label{prune}
+ \min(\sigma,\dist(x,\Lambda))\le\max\{m_{X,N}(x),m_{Z,N}(x)\}.
+\end{equation}
+
+To prove the claim suppose both functions are below $\alpha\le\sigma$. Start at $x$ in either direction and take alternating reflections. At each step the current point is within $\alpha$ of the allowed set for the next reflection. Stop within $\alpha$ of a stop of that type, or continue with the other type. This follows by the recurrence. Every two reflections translate by $2L$ in a fixed direction, so a walk of $N$ steps staying in the $\alpha$-neighborhood of $[0,2c+t]$ is impossible. Joining the two walks gives a segment with stopping points at its ends. The distance between the $X$ and $Z$ stopping sets exceeds $2\alpha$, so there is at least one edge. Each visited point is within $\alpha$ of both allowed sets. Indeed the reflection used on the incoming step preserves its own spectral set. This excludes the stops $0$ and $2c+t$ at the two ends.
+
+Here are the arithmetic details identifying the segment. Modulo $2L$ the two reflections both act by $x\mapsto 2a-x$. Write $v=h$. Since $nL=a+v$, the four remaining possible stops are
+\[
+ t,\quad 2a,\quad mL,\quad mL-2v,\qquad
+ m=\begin{cases}n&n\ \mathrm{even},\\ n+1&n\ \mathrm{odd}.\end{cases}
+\]
+Their residues are $t,-2v,0,-2v$. Reflection exchanges $0,-2v$, and takes $t$ to $-2v-t$. Distinct residues in this list including $-2v-t$ are separated by at least $2h$ in circular distance. Since a segment of reflections preserves errors, its exact initial stop is carried within $2\alpha$ of the exact final stop. Thus it is carried \emph{exactly} there. A nonempty even number of alternating reflections is a nonzero translation, and an odd number exchanges distinct residues in this list. Hence the end stops must be different and neither is $t$.
+
+The two central stops cannot be the ends. They are exchanged by their own common stopping reflection. No other alternating word carries one to the other, since even words translate by nonzero multiples of $2L$ and odd words are $x\mapsto 2a+2jL-x$, one reduced word for each integer $j$. Yet the first edge at a stopping point must be of the opposite type, by alternation along the joined segment. Thus one end is $2a$. Orient the segment from this end. Its first reflection is $Z$, so it agrees with the ideal path. The endpoint must be the central stop at the end of that path. Indeed the other central stop is reached, if at all, by appending its own stopping reflection to the ideal word, which would violate the final stopping type. The uniqueness of the reduced word used here follows also from the absence of a nonidentity stabilizer of $2a$, by the same residue calculation. We conclude that $x$ lies within $\alpha$ of a label. Letting $\alpha$ decrease proves \eqref{prune}.
+
+Transfer one of the two functions across parties to compare them on the same variable. By \eqref{prune} the norm of the truncated distance on each $X$ or $Z$ is at most $(58N+1)\Delta$.
+
+\subsection{Localization at one label}
+
+We strengthen the preceding estimate in two different ways. The first is a bound on a coarser scale, the second is a bound restricted to a neighborhood of just one point. Both are needed to obtain the sharp power of $n$.
+
+Let $\Lambda_0=\Lambda\cup\{0\}$. For either $H$ and either party,
+\begin{equation}\label{coarse}
+ \|\dist(H,\Lambda_0)\|_\psi\lesssim n\Delta .
+\end{equation}
+In fact let $\mathcal R$ be the periodic set with period $2L$ and residues $0,-2h,t,-2h-t$. The two reflections preserve this set, which contains all stops, including $0,2c+t$. If $x\in[0,2c+t]$ and both $m_{H,N}(x)$ are below $\alpha\le2$, one forward walk as above must reach within $\alpha$ of some stop. Otherwise $N$ steps would stay within the $\alpha$-enlarged common interval, impossible by translation. Consequently $\dist(x,\mathcal R)\le\max_H m_{H,N}(x)$, since the distance is at most $L<2$. The set $\Lambda_0$ contains one point within $2h$ of every $2jL$ for $0\le j\le n$ by the explicit list. For $x\le2a$ a nearest multiple of $2L$ is in this list. For $x>2a$ simply use $m_{X,N}(x)\ge x-2a$. Thus on the full interval,
+\[
+ \dist(x,\Lambda_0)\le \max_H m_{H,N}(x)+2t .
+\]
+Indeed when the nearest multiple is in the indicated list, moving from a point of $\mathcal R$ to a nearest multiple costs at most $2h+t$, and then at most $2h$ to the list. When $\dist(x,\Lambda)\ge\sigma$, the maximum already dominates $\sigma=t/32$ by \eqref{prune}. For smaller distance use \eqref{prune} directly. This proves \eqref{coarse} by transfer as before.
+
+
+For every real $y$ and either spectral variable we claim
+\begin{equation}\label{localized}
+ \left\|\I_{\{|H-y|\le1/3\}}\min(\sigma,\dist(H,\Lambda))\right\|_\psi
+          \lesssim \sqrt n\,\Delta .
+\end{equation}
+Let $\phi_y$ be one at distance at most $1/3$ from $y$, zero at distance at least $1/2$, and affine between. Multiply the recursion for $\min(\sigma,m_{H,j})$ by $\phi_y$. On the spectrum the resulting function is dominated by distance to the stops. After reflection it is bounded by
+$\phi_{r_H(y)}\min(\sigma,m_{G,j-1})$. Indeed the first entry of the maximum in the recursion vanishes at the original spectral point, and reflection preserves $I_H$. Apply \eqref{refprop}, then transfer the latter function to $G$ at the other party. Iterate, moving the center by the prescribed reflection at every step. The final function vanishes on the final spectrum.
+
+The accumulated errors are $O(\sqrt N\,\Delta)$. To justify this, group the steps by parity. In one group the party and reflection are fixed and the centers progress by $2L$ in one direction, so the supports are disjoint. The reflection errors have sum of squares $O(\Delta^2)$ by the vector version of \eqref{refprop}. The functions being transferred are globally Lipschitz with constant at most $1+6\sigma$. Their vector is Lipschitz with the same bound, since the supports are disjoint intervals and at most one coordinate varies at each point. Thus the transfer errors also have sum of squares $O(\Delta^2)$. Cauchy--Schwarz gives the assertion. Combining the two starting types by one further transfer and \eqref{prune} proves \eqref{localized}.
+
+
+\subsection{Local extraction and measurement estimates}
+
+Set $r_*=1/4$. Use the functions $w_j(x)=(1-|x-x_j|/r_*)_+$ and indicators $E_j$ of their positive sets. For either spectral variable $H$ we have
+\[
+ \left\| I-\sum_j w_j(H)\right\|_\psi\lesssim n^{3/2}\Delta .
+\]
+Indeed away from $[0,r_*]$ the pointwise error is at most $4\dist(x,\Lambda_0)$, so \eqref{coarse} suffices. On $[0,r_*]$ the mass in norm is at most $O(\sqrt n\,\Delta/\sigma)$ by \eqref{localized} at zero. In particular the unassigned spectral space has this latter bound. The vector of functions $w_j$ is $4$-Lipschitz. Let $\xi_j=w_j(X_A)\psi$ and $\zeta_j=w_j(Z_A)\psi$. Then $\|(\xi_j-\zeta_j)_j\|_{\ell^2}\le 8\Delta$ by passing through $Z_B$.
+
+
+Choose the initial vertex as root and on either party let $W_j$ be the product of the reflections $R_X,R_Z$ in the order that takes vertex $j$ back to the root, first step acting first. Along an edge $\{j,l\}$ of type $H$, $W_lR_H=W_j$. For an $X$ edge we have
+\[
+ R_{X,A}R_{X,B}\xi_j-\xi_l=w_l(X_A)(R_{X,A}R_{X,B}-I)\psi .
+\]
+Apply $R_{X,B}$ on the left for the norm of the right-hand side. On all paired bins the distance to the stops of that type is at least $1/2$, so \eqref{refprop} with multipliers $w_l/2$ bounds the $\ell^2$ sum in norm by $56\Delta$. For $Z$ edges do the same with $\zeta$ and replace by $\xi$ at both ends. Consequently the consecutive differences of
+$\eta_j=(W_{j,A}\otimes W_{j,B})\xi_j$ have combined norm $O(\Delta)$.
+
+Use on each party an isometry
+\[
+ J^H=\sum_j\ket j\otimes W_j E_j(H)
+       +J_\perp\Big(I-\sum_j E_j(H)\Big)
+\]
+where the complementary isometry takes values with an unused residual flag. The product of the $J^X$ on the state differs from $\sum_j\ket{j,j}\otimes\eta_j$ by $O(n^{3/2}\Delta)$. Indeed first insert the sum of the $w_j(X_A)$ on the state. In term $j$ Alice now has fixed label $j$. Replacing Bob's isometry there by the fixed-label map $\ket j\otimes W_{j,B}$ costs in total at most
+\[
+ 2\|((I-E_j(X_B))w_j(X_A)\psi)_j\|_{\ell^2}\le8\Delta,
+\]
+by subtracting $w_j(X_B)$ inside. Replacing the $\eta_j$ by their mean costs at most $n$ times the combined norm of their consecutive differences, by telescoping. This gives distance $O(n^{3/2}\Delta)$ to $\Phi_n$ tensored with the residual space. Normalize the projected vector, at most doubling the bound, using an arbitrary residual unit vector when the projection vanishes.
+
+
+Here and below residual spaces of isometries on either party may be enlarged. We verify the action of the individual projections. Locally use $J^H$ for the pair belonging to $H$. For the diagonal functions $H/n$ and $d(H)/n$ (with offsets understood), the errors in intertwining with their ideal versions on the state are $O(n^{3/2}\Delta)$. On unassigned bins use the mass estimate and boundedness. On assigned bins use \eqref{coarse}, since the functions are uniformly Lipschitz there except possibly at the single label at the skewed central stop. On that bin $d/n$ is bounded and $O(1/h)$-Lipschitz on the allowed set by its formula. Its difference from its value at the label is therefore bounded by a constant times $\min(\sigma,|x-x_{n-1}|)/\sigma$. Use \eqref{localized}.
+
+For $U/n$ on paired bins the sign exchanges the two bin subspaces and is absorbed exactly by $W_j$. The modulus $f/n$ differs from its value at the label by at most a constant times the distance, by \eqref{weighted} with $w=1/2$ and $f/n$ bounded. On the unassigned input use boundedness. There are two unpaired inputs, at the upper endpoint of $X$ and at the central stop of the skewed pair. On the latter discard the part at distance at least $\sigma$ from the label by \eqref{localized}. On both remaining inputs $U_A$ maps into a spectral space $E$ of norm on the state at most $O(n^{3/2}\Delta)$. At the upper endpoint take $E$ on $[0,r_*]$. At the central stop take $E$ within $\sigma$ of the \emph{other} central stop, which is at distance $2h$ from the label. This fits within $1/3$ of the label as $h\le1/8$, and \eqref{localized} applies. At exact stops the modulus vanishes.
+
+
+For either such output space,
+\[
+ \|E_A U_A/n\|_\psi\le
+ \|(U_A-U_B)/n\|_\psi+\|U_B/n\|\,\|E_A\|_\psi=O(n^{3/2}\Delta).
+\]
+Here the first term uses the global Lipschitz bound $O(1/h)$ for $d/n$ on the allowed set. The images of the indicated input subspace and its orthogonal complement under $U_A$ are orthogonal since $U_A^2=f(H_A)^2$ preserves the bins. Thus the same bound holds on the indicated input. The identical argument works for Bob.
+
+This proves the intertwining bounds for the projections by their formulas, since $p,q$ have order $n$. On the state the two isometries $J^X$ and $J^Z$ differ by $O(n^{3/2}\Delta)$, as seen by inserting the two families of weights and using the comparison of $\xi,\zeta$. On a projected vector transfer the projection to the other party at additional cost at most $2\sqrt M$. Hence $J^X$ serves for all measurements. For opposite-party products, telescope the two replacements and commute the other party's contraction through each local error. Finally compression from a projective dilation back to the original effects costs at most $\sqrt M$ per effect. Indeed the component of a local projected state outside the image of the original space is bounded by comparison with the opposite-party projection, whose state lies in that image on the first party.
+
+\subsection{Optimal dimension dependence for the binary test}
+
+Even the state estimate requires a coefficient of order $n^{3/2}$ in front of $\sqrt\epsilon$. Keep all four weights fixed. Put
+\[
+ t'=\frac{n}{n+1}t,\qquad L'=c+t'-a=L-\frac{t}{n+1}.
+\]
+Thus $nL'+t'=n+h$. For the new scalar $t'$ use $n+1$ points
+\[
+ y_{2j}=t'+2jL',\qquad y_{2j+1}=2a-t'-2jL',
+              \qquad 0\le\text{index}\le n .
+\]
+They start at the lower stop of $Y+t'I$ and follow the reflections $X,Z',X,Z',\ldots$ where $Z'=Y+t'I$. The last is $a+h$ for even $n$ and $a+L'-h$ for odd $n$, hence is a stop of the unused reflection.
+
+ All even-indexed points increase by $2L'$ and all odd-indexed points decrease by the same increment. They are in $[t',2a]$. The only point at either skewed stop is the last one. Indeed for even $n$ the preceding point is $a+2L'-h$ and the penultimate even-indexed point is $a+h-2L'$. For odd $n$ the preceding point is $a-L'+h$ and the penultimate odd-indexed point is $a+3L'-h$. As $L'>2h$, all points are distinct and in the allowed spectra. Thus the same swaps as in \eqref{two} realize the new scalar. With $\Phi_{n+1}$ these projections give, in the \emph{original} test,
+\[
+ M=0,\qquad \epsilon=(t-t')^2=\frac{t^2}{(n+1)^2}.
+\]
+After local isometries this state has $n+1$ equal Schmidt coefficients. If a candidate residual vector has decreasing Schmidt coefficients $s_1,s_2,\ldots$, its tensor product with $\Phi_n$ has overlap with the transformed state at most
+\[
+ \frac{n s_1+s_2}{\sqrt{n(n+1)}}\le\sqrt{\frac{n^2+1}{n(n+1)}} .
+\]
+Indeed the overlap is at most the sum of the largest $n+1$ Schmidt coefficients divided by $\sqrt{n+1}$, by the singular value variational principle. Thus squared distance is at least $(n-1)/(n(n+1))$. Since $t\asymp n^{-1}$, the coefficient must be $\Omega(n^{3/2})$, proving sharpness in this normalization.
+
+
+
+\section{The ternary construction}\label{third}
+
+In this section write $u_i=w_{i1}$, $v_i=w_{i2}$ and $w_{i0}=0$. Apply $k=2n-1$ steps of
+\begin{equation}\label{steps}
+ \lambda'=\sum_i v_i-\lambda,\qquad
+ u_i'=\lambda'-v_i,\qquad v_i'=u_i'+u_i
+\end{equation}
+to the data
+\[
+ u=(6-t,2+t,1),\quad v=(8,4,2),\quad \lambda=4,\qquad t=\min(1/2,1/(n-1)) .
+\]
+Use the resulting weights and scalar in the loss \eqref{observed}, with $b=\max_i v_i$ at that level. We call $t=0$ the unshifted data. At levels one through three the unshifted data $(u,v,\lambda)$ are
+\[
+ ((2,6,8),(8,8,9),10),\quad
+ ((7,7,6),(9,13,14),15),\quad
+ ((12,8,7),(19,15,13),21).
+\]
+Every six steps add $11,22,33$ to $u,v,\lambda$ entrywise, by
+substitution in \eqref{steps}. Levels four through six are
+\[
+ ((7,11,13),(19,19,20),26),\quad
+ ((13,13,12),(20,24,25),32),\quad
+ ((17,13,12),(30,26,24),37).
+\]
+Write $a=(-1,1,0)$. At levels $0,1,2$ modulo three the perturbation to $(u,v)$ in units of $t$ is respectively $(a,0),(0,a),(-a,-a)$, with no change in $\lambda$. This follows by substitution. In particular $0<u_i<v_i<\lambda$ at every positive level.
+
+\subsection{Reflection of a triple}\label{reflection}
+
+A realization at a level is a triple of resolutions of the identity $P_{ia}$ by orthogonal projections, allowing zeros. Put $A_i=\sum_a w_{ia}P_{ia}$ and $H=\sum_i A_i$. A realization is exact if $H=\lambda I$. Locally let $d$ be the dimension for finite-dimensional realizations, $m_{ia}$ the ranks and $s_a=\sum_i m_{ia}$.
+
+\paragraph{The complement operation.}
+Suppose for now that $0<u_i<v_i<\lambda$, and
+$\|H-\lambda I\|<\lambda-\max_i v_i$ in operator norm. This holds for exact inputs and for the unshifted downward steps with trace-norm defect below one, since the positive-level unshifted data have integer gaps. Embed each positive spectral subspace $\mathcal K_i$ of $A_i$ by $U_i$ and put $W_i=U_i^* A_i U_i$. On $\bigoplus_i\mathcal K_i$ form the row coisometry
+\[
+ V=[V_i]_i,\qquad V_i=H^{-1/2} U_i W_i^{1/2}.
+\]
+It is defined since $H>(\max_i v_i)I$. Choose the complementary coisometry $J=[J_i]_i$ onto a space of dimension $\sum_i\dim\mathcal K_i-d$, with $J^*J=I-V^*V$. Each $J_i$ is injective, since $\|V_i\|<1$ by $H>v_i I$. Write $J_i=R_i(J_i^*J_i)^{1/2}$ with $R_i$ isometric.
+
+
+Set $T_i=R_i(\lambda I-W_i)R_i^*$. The eigenvalue $w>0$ has been carried to $\lambda-w$ with the same multiplicity, and the remaining space is at zero. Crucially,
+\begin{equation}\label{contract}
+ \left\|\sum_i T_i-\lambda I\right\|_1\le\|H-\lambda I\|_1.
+\end{equation}
+Indeed,
+\[
+ \lambda J_i^*J_i=\lambda I-W_i+V_i^*(H-\lambda I)V_i,\qquad
+ \sum_i T_i-\lambda I=-\sum_i R_i V_i^*(H-\lambda I)V_i R_i^* .
+\]
+The map following the minus sign is positive and trace preserving, since $\sum_i V_i V_i^*=I$. Apply it to the positive and negative parts separately. This proves \eqref{contract}. For exact input $T_i=\lambda J_i J_i^*$. All choices can be real for real data.
+
+\paragraph{One step in either direction.}
+To go up one level from an exact solution, first replace $A_i$ by $v_i I-A_i$, whose sum is $\lambda'I$, then use the complement operation at $\lambda'$. This gives exactly \eqref{steps}, with ranks
+\begin{equation}\label{ranks}
+ d'=2d-s_2,\qquad m'_{i1}=m_{i0},\quad
+ m'_{i2}=m_{i1},\quad m'_{i0}=d'-m_{i0}-m_{i1}.
+\end{equation}
+In reverse, use \eqref{contract} at the positive level first, then subtract each resulting operator from the preceding $v_i I$. The preceding trace-norm error is at most the initial one. The ranks obey the same relations \eqref{ranks}, read backwards. A nonzero space stays nonzero since at least one of the $\mathcal K_i$ is nonzero and its $J_i$ is injective.
+
+The integer $q=3d-s_1-2s_2$ is invariant under \eqref{ranks}, and the dimension after two forward steps is $d+q$.
+Start with the exact scalar word $020$, which remains exact at level zero after the perturbation. Its charge is one, with dimension one at levels zero and one. At level $2n-1$ this gives the desired rank $n$. Use the resulting real projections on both sides of $\Phi_n$, which gives zero loss.
+
+The second initial word $012$ remains scalar under rank propagation, with all three answers incremented cyclically at each step. Its initial scalar defect is $t$. This defect is unchanged on a scalar word with one occurrence of each answer, since $w'_{i,a+1}=\lambda'-v_i+w_{ia}$ for $a<2$ and $w'_{i0}=0$. In the sum of the three expressions one occurrence of $\lambda'$ must accordingly be subtracted. Take this propagated word as the reference $s$.
+
+\subsection{The exact ternary threshold}\label{balendpoint}
+
+Vary the displacement $t$ in Section~\ref{third} over
+$0<t\le1/2$, using the resulting $b$ and writing $F_t$ for the
+loss. Keep $d=n-1$.
+
+\begin{thm}\label{balcrittheorem}
+The inequality $F_t\ge t^2$ holds on Schmidt number at most $d$
+if and only if $t\le1/d$. If $t<1/d$ the only such behavior
+attaining equality is the reference behavior. For $t=1/d$ there
+is one additional pure equality strategy, up to local isometries
+on the supports. It uses $\Phi_d$. The same construction gives
+$F_t=1/d^2<t^2$ when $t>1/d$.
+\end{thm}
+
+\begin{proof}
+Write $C=\sum_{ia}w_{ia}P_{ia}-\lambda I$ with the displaced
+parameters. In dimension $r\le d$,
+\begin{equation}\label{balraw}
+ \|C\|_1<1\quad\Longrightarrow\quad
+ \text{every measurement returns its reference outcome.}
+\end{equation}
+Indeed, every positive level still has $\lambda-v_i\ge1$ by the
+weight table, so descent to level zero applies. There the first
+measurement has only outcome zero, and outcome zero is absent in
+the second. The top space at setting two has zero intersection
+with the positive space at setting three, since $H<5I$.
+For the bottom dimension $r_0$ and ranks $m_{ia}$ this gives
+$m_{31}+m_{32}\le m_{21}$. The charge is
+\[
+ q=r_0+m_{21}-m_{31}-2m_{32}\ge r_0-m_{32}\ge0 .
+\]
+If $q\ge1$ then $r=r_1+dq\ge d+1$ by the nonzero dimension $r_1$
+at level one. Otherwise $m_{32}=m_{21}=r_0$, giving the assertion.
+Since $b\ge4d$ by the weight table, Lemma~\ref{balexactcut} gives
+the stated bound when $t\le1/d$, with only the reference possible
+for pure equality when $t<1/d$. This last conclusion extends to
+the closed convex hull. Indeed the pure behaviors at bounded
+Schmidt rank form a compact set by compression to the support,
+and their finite-dimensional convex hull is compact.
+
+For the other strategy change only the final scalar in the exact
+construction by $-1/d$. At $j$ steps below the top the parameter
+changes in $u_i,v_i,\lambda$ are
+\[
+ -\frac{1}{d}\big(\lfloor j/2\rfloor,j,1+j+\lfloor j/2\rfloor\big)
+\]
+by the inverse recurrence. At level two, where $j=2d-1$, both the
+third upper weight and scalar are $12+1/d$. Start with the scalar
+word $002$. All gaps $u_i,v_i-u_i$ from level two on stay positive.
+Indeed before this last change both gaps are at least two there,
+and each decreases by at most one. Every next scalar exceeds the
+preceding upper weights because all next middle weights are positive.
+Thus the forward complement construction works. The initial charge
+is one and the first step adds zero to the dimension. The remaining
+$2d-2$ steps add $d-1$. At the top the original scalar defect is
+$-I/d$. Use the resulting real projections on both sides of $\Phi_d$.
+
+We verify uniqueness at the endpoint $t=1/d$, where $d\ge2$.
+The equality discussion following Lemma~\ref{balexactcut} reduces
+a nonreference pure optimizer to $C^2=d^{-2}I$ in dimension $d$.
+Descend with the original displaced data, without the last change
+of scalar. Each downward step preserves the signed trace of the
+defect, by the two sign changes in \eqref{contract} and subtraction
+from the older upper weights. The trace norm stays at most one.
+If a step cannot proceed because $H\not>(\max_i v_i)I$, the defect
+has an eigenvalue at most $-1$ there. Its trace is therefore $-1$,
+forcing $C=-I/d$ at the top. The operation works whenever that
+strict inequality holds, by its coisometry proof.
+
+Otherwise we reach level zero with $3I\le H\le5I$.
+Again $m_{10}=r_0$ and $m_{20}=0$. Now only the intersection of
+the two upper spaces of settings two and three is ruled out, giving
+$m_{32}\le m_{21}$. Hence
+$q=m_{30}+m_{21}-m_{32}\ge0$. Since $d=r_1+dq$ this gives
+$q=0$, $m_{30}=0$, $m_{21}=m_{32}$, and $r_0=r_1=d$ by
+\eqref{ranks}. The defect trace is
+$t d+(1-t)m_{31}$, so $m_{31}=0$, giving the reference.
+Thus a nonreference optimizer has $C=-I/d$.
+
+For this scalar relation descend exactly with the modified data
+to level two, where the space of the third upper outcome reduces
+all settings and is made of copies of $002$, by positivity.
+On its orthogonal complement the third upper weight is absent.
+If that space were nonzero the complement operation could be used
+once more, since every occurring positive weight is strictly
+below the scalar. After subtraction from the preceding upper
+weights, the relation at level one has
+\[
+ u=(1,5,7),\qquad v=(6-t,6+t,7),\qquad \lambda=7-t .
+\]
+The third operator must be zero and the first two would commute
+with sum $(7-t)I$. The only possible pair is $(0,6+t)$ in the exceptional case
+$t=1/2$. This gives the word $020$, of charge one, and hence
+requires dimension at least $1+d$ at the top. Indeed its
+level-two ranks are those of $101$, by subtraction in the
+complement construction. The ranks propagate additively under
+\eqref{ranks}. Thus level two consists entirely of copies of $002$, and the
+dimension formula allows just one copy. Finally the upward and
+downward operations on exact relations are inverse up to unitary
+equivalence. In fact for complementary rows $V,J$ the new positive
+operators are $\lambda J_iJ_i^*$ at the complement scalar
+$\lambda$, so their row can be taken to be $J$ in suitable column
+bases. Its complement can be taken to be $V$. This recovers the
+old positive operators $\lambda V_iV_i^*$ before the subtraction.
+This proves uniqueness.
+\end{proof}
+
+
+\paragraph{Exact probabilities.}
+All the ideal probabilities are rational. For different settings $i,j$, let $G_{ia,jc}=\tr(P_{ia}P_{jc})$. In a forward step, for $a,c\in\{0,1\}$,
+\[
+ G'_{i,a+1;j,c+1}=
+ \frac{v_i-w_{ia}}{w'_{i,a+1}}\frac{v_j-w_{jc}}{w'_{j,c+1}}G_{ia,jc}.
+\]
+Indeed each projected coordinate space in the complement has the scalar Gram factor $w'_{i,a+1}/\lambda'$. For different settings the off-diagonal blocks of the complement are the negatives of the corresponding blocks of the original Gram projection. Squaring the resulting overlaps gives the formula. Recover the remaining entries from the ranks and sums. On $\Phi_d$ with real projections divide by $d$ for probabilities. The accompanying script recomputes these data without constructing a matrix of dimension $d$.
+
+
+
+\section{Polynomial robustness for three ternary settings}\label{polyrigid}
+
+We give a quantitative extraction argument using the ranks under
+reflection and a local isometry built from a spectral cutoff.
+No bound on the dimension of either device is required.
+
+\begin{thm}\label{polybound}
+For $u=(6-t,2+t,1)$, $v=(8,4,2)$, $\lambda=4$,
+$t=1/\max(2,n-1)$ and $k=2n-1$ forward steps, the ideal strategy
+from $020$ is robustly self-tested with vector error
+$O(n^{3/2}\sqrt{\epsilon})$, with an absolute implied constant.
+Here $\epsilon$ denotes the nonnegative penalty for these data.
+The estimate holds on any purification and for single effects
+and products of opposite-party effects.
+\end{thm}
+
+Write $Q_{ia}$ for the real ideal tuple in dimension $n$, $P_{ia}$
+for an arbitrary tuple of three projection valued measurements on a
+Hilbert space $\HH$, and $w_{ia},\lambda_k$ for the final weights
+and scalar. Use $b=\max w_{ia}$, normalize $t_{ia}=w_{ia}/b$ and set
+\[
+ C=\sum_{ia}t_{ia}P_{ia}-(\lambda_k/b)I .
+\]
+The six-step recurrence and the bounded displacement give $b\asymp n$,
+and each consecutive weight gap in these units is bounded below by
+an absolute positive constant $\gamma$.
+
+
+For $Z\ge0$ Hilbert--Schmidt on
+$\HH$ put
+\[
+ e^2=\|CZ\|_2^2+\sum_{ia}\|[Z,P_{ia}]\|_2^2 ,
+\]
+using $\|\cdot\|_2$ for the Hilbert--Schmidt norm and $\|\cdot\|$ for
+operator norm. Our local objective is a map $V$ from $\HH$ to
+$\mathbb C^n\otimes\mathcal K$ and an isometry $J$ of the same
+type after enlarging $\mathcal K$ if necessary, with
+\begin{equation}\label{polygoal}
+ \begin{split}
+ \|V\|&\lesssim\sqrt n,\qquad
+ \|(J-V)Z\|_2\lesssim n^{5/2}e,\\
+ \|(VP_{ia}-(Q_{ia}\otimes I)V)Z\|_2
+   &\lesssim n^{3/2}e .
+ \end{split}
+\end{equation}
+All implicit constants in this section are absolute.
+
+\subsection{Two orientations of the comparison operator}
+
+For a real tuple $R$ in dimension $m$, define on $\HH\otimes\mathbb C^m$
+\begin{equation}\label{polyD}
+ D_\pm(P,R)=\sum_{i,\ \pm(a-c)>0}
+       |t_{ia}-t_{ic}|\,P_{ia}\otimes R_{ic}.
+\end{equation}
+If $\sum w_{ia}R_{ia}=(\lambda_k+\delta)I$, then
+\[
+ D_+(P,R)-D_-(P,R)=(C-(\delta/b)I)\otimes I_m.
+\]
+Use $D_\pm=D_\pm(P,Q)$, $L=D_++D_-$ and $W=Z\otimes I_n$.
+In particular $D_\pm=L/2\pm(C\otimes I_n)/2$.
+All the operators in \eqref{polyD} and $L$ are between zero and $3I$.
+Writing $Y_{ia}=P_{ia}\otimes I-I\otimes Q_{ia}$ gives
+\begin{equation}\label{polyY}
+ \tfrac{\gamma}2\sum Y_{ia}^2\ \preceq\ L\ \preceq\ \tfrac12\sum Y_{ia}^2,
+\end{equation}
+since $\sum_a Y_{ia}^2$ counts every unequal pair of outcomes twice.
+
+\subsection{Seven auxiliary tuples and two rank identities}
+
+For any formal three-by-three array $p$ with common row sum $d_p$ and
+another such array $r$, put
+\[
+ \chi(p,r)=d_pd_r-\sum_{i,\ a>c}p_{ia}r_{ic}.
+\]
+Write $T$ for the linear transformation \eqref{ranks}. It is invertible
+and $\chi(Tp,Tr)=\chi(p,r)$ by substitution. Indeed from $p'=Tp$
+recover $d_p=\sum_i(p'_{i1}+p'_{i2})-d_{p'}$ and the zero and middle
+entries in each row. Let $q$ denote the ranks of $Q$.
+
+For each row of the next table start with the given scalar word at
+the indicated level, and use \eqref{ranks} up to level $k$.
+Each tuple has dimension $m$ and exact sum
+$(\lambda_k+\delta)I$ for the final displaced weights. The sign
+is the orientation of \eqref{polyD}. With $r$ the comparison ranks,
+put $\chi_R(p)=\chi(p,r)$ for $+$ and $\chi_R(p)=\chi(r,p)$ for $-$.
+The last two columns give coefficients $\mu_R^\pm$ multiplied by $n$.
+\[
+\begin{array}{c|c|c|c|c|c|cc}
+ R&\text{level}&\text{word}&m&m\delta&\text{sign}&n\mu_R^+&n\mu_R^-\\ \hline
+ A&1&110&n&-2&+&n&n\\
+ B&0&010&2n&-2+t&+&0&n-1\\
+ C&0&011&n+1&-1+t&+&n+1&n+1\\
+ D&0&021&1&1&-&1&0\\
+ E&0&100&2n&2-t&-&2n+2&2n+1\\
+ F&1&200&n&-2-t&+&n&n\\
+ S&0&012&1&t&-&1&1
+\end{array}
+\]
+
+\paragraph{Existence with the stated scalar shifts.}
+Use the final displaced weights and shift the final scalar by $\delta$.
+At $j$ levels below the top the additional changes to the displaced
+parameters are
+$\delta(\lfloor j/2\rfloor,j,1+j+\lfloor j/2\rfloor)$ in
+$(u_i,v_i,\lambda)$, by the inverse recurrence
+$(x,y,z)\mapsto(y-x,z-x,2z-3x)$ on common shifts.
+The starting scalar equation holds in each row by substitution.
+Equivalently the trace defect is invariant under simultaneous
+parameter and rank recurrence, and $m\delta$ is precisely the
+uncorrected trace defect at the seed.
+For positive corrections there is no decrease of the weight gaps.
+For $B,C$ the changes in the gaps are strictly smaller than one,
+and the displaced gaps at every level are at least one.
+For $A,F$ the changes in the gaps at levels at least two are at
+most $(n-1)(2+t)/n<2$. The displaced gaps there are at least two.
+
+At the level-one seeds of $A,F$ one unused middle weight may
+exceed its upper weight. The complement step uses only the actual
+positive weights of $v_iI-A_i$. For $A$ they are respectively
+$4-t+2/n,\ t+2/n,\ 5+4/n$. For $F$ the first complemented
+operator is zero and the others have weights
+$8+t-(2n-2)(2+t)/n$ and $9-(2n-2)(2+t)/n$, both positive.
+All active weights are strictly below the next scalar, in these
+steps and subsequently, since the next middle weights are positive.
+Thus the usual forward construction, putting unoccupied spectral
+blocks at zero multiplicity, gives the required real tuples.
+
+\paragraph{The identities.}
+The table has been chosen so that
+\begin{equation}\label{polychi}
+ d_p/n-\chi(p,q)=\sum_R\mu_R^+\chi_R(p),\qquad
+ d_p/n-\chi(q,p)=\sum_R\mu_R^-\chi_R(p).
+\end{equation}
+Here is a direct check. Write $p^0$ for the array obtained by
+$k$ inverse rank steps and $d_0$ for its row sum.
+Use $x_i=p^0_{i1}$, $y_i=p^0_{i2}$, $z_i=x_i+y_i$.
+Then $d_p=(3n-1)d_0-(n-1)\sum_i x_i-(2n-1)\sum_i y_i$.
+By invariance of $\chi$ the two target forms are
+$d_0-z_1-z_3$ and $y_2$ respectively. In table order the seven
+forms are
+\[
+ \begin{array}{lll}
+ d_0-z_1-z_2,&d_0-z_1-y_2-z_3,&d_0-z_1-y_2-y_3,\\
+ -d_0+y_2+z_3,&z_1,&-y_1,\\
+ -d_0+z_2+y_3.&&
+ \end{array}
+\]
+Substitution proves \eqref{polychi}. Every auxiliary form vanishes
+at $p=q$, and $\chi(q,q)=1$. These identities apply unchanged to
+operator entries $p_{ia}=P_{ia}$ with $d_p=I$.
+
+The auxiliary sizes are at most $2n$, the coefficients are nonnegative
+and bounded by three, and every $|\delta|/b$ is at least an absolute
+constant times $n^{-2}$, including the last row.
+
+
+\subsection{Counting small eigenvalues by a directed energy}
+
+For any comparison $R$ used above, including the target, write
+$L_R(P)=D_+(P,R)+D_-(P,R)$.
+There is an absolute constant such that for every $x\ge0$
+\begin{equation}\label{balcount2}
+ \#\{\text{eigenvalues of }L_R(R)\text{ in }[0,x]\}
+        \ \lesssim\ (1+n^2x)(1+\log(1+n^2x))^2 .
+\end{equation}
+Only the six rows $Q,A,B,C,E,F$ with dimensions of order $n$
+require a proof. We give one, including the dependence on scale.
+
+\paragraph{The graph at one height.}
+Work down the exact tower for the given row $R$. At height $h$,
+write $R_{ia}$ for the current spectral projections and
+$u_i,v_i,\lambda$ for the current weights and scalar, including
+the correction for that row. We will use only heights $h\ge h_0$
+for an absolute, sufficiently large $h_0$. All weights and gaps
+differ by bounded amounts from the uncorrected ones at that height.
+Indeed the additional shifts are $O(n|\delta|)=O(1)$.
+Define a graph with one central vertex, three arm vertices and
+three leaves. Each arm joins the center to the corresponding leaf.
+At the center use the realization space, on arm $i$ use the range
+of $R_{i1}+R_{i2}$, and at its leaf the range of $R_{i1}$.
+The edge map from this arm to the center is
+$\sqrt{u_i}R_{i1}+\sqrt{v_i}R_{i2}$ restricted to its domain.
+The edge map from the leaf to its arm is the inclusion multiplied
+by $\sqrt{v_i-u_i}$. In the opposite direction take adjoints.
+Write $B_{pq}$ for the maps from $q$ to $p$. At every vertex one has
+\[
+ \sum_{q\sim p} B_{pq}B_{pq}^*=\lambda_p I,\qquad
+ (\lambda_{\rm center},\lambda_{{\rm arm}\,i},
+          \lambda_{{\rm leaf}\,i})=(\lambda,v_i,v_i-u_i).
+\]
+Call $\lambda_p$ the weight at $p$.
+
+At one step reflect all vertices of the same color. At a reflected
+vertex $p$ normalize the row $(B_{pq})_{q\sim p}$ by
+$1/\sqrt{\lambda_p}$, obtaining a coisometry $V_p$. Take a
+complementary coisometry $J_p$ as in Section~\ref{reflection} and
+use the new row $\sqrt{\lambda_p}J_p$, retaining the weight at $p$.
+The new weight at an opposite vertex $q$ is
+$\sum_{p\sim q}\lambda_p-\lambda_q$ by the diagonal blocks of the
+complementary Gram matrix.
+
+Reflecting first the center and leaves and then the three arms
+realizes the inverse of \eqref{steps}. Here are the details.
+After the first reflection the two positive weights on arm $i$
+in the central sum are $\lambda-v_i,\lambda-u_i$, since the
+arm Gram block is the old one subtracted from $\lambda I$.
+The new leaf is the former upper space. The new arm weight is
+$\lambda-u_i$. Complementing the arm row therefore subtracts the
+new central summand from $(\lambda-u_i)I$.
+Its two positive weights become $v_i-u_i,\lambda-u_i$.
+The new leaf weight after this second reflection is
+$(\lambda-u_i)-(v_i-u_i)=\lambda-v_i$, the difference of these
+two positive weights. The graph is therefore of the same form
+again. Indeed the leaf edge is a scalar times an isometry, and
+its image on the arm is exactly the lower eigenspace of the
+central edge Gram block. The central edge is injective, so by
+a unitary on the arm we recover the displayed edge model.
+The center weight becomes $2\lambda-\sum_i u_i$, as required.
+In particular all vertex dimensions at these heights are $O(h)$.
+This also follows by the rank recurrence, since two steps add
+the fixed charge and the towers start from scalar words.
+
+\paragraph{Successive half steps.}
+Use even indices $j=2h$ for the center and leaves at height $h$,
+and odd indices $j=2h-1$ for the arms immediately after those
+vertices have been reflected. We descend with decreasing $j$.
+Write $m_j$ for the vector of weights of the vertices about to
+be reflected. At the same instant the opposite vertices have
+weights $m_{j+1}$. On one color let $\delta$ be the vector
+$(3,1,1,1)$, on the other $(2,2,2)$. The adjacency map $N$
+between the two colors, in either direction, sends $\delta$ to
+$2\delta$. On the respective orthogonal complements all its
+singular values are at most one, since the Gram matrix on the
+three arms is the identity plus the all-ones matrix.
+The weight recurrence is $m_{j-1}+m_{j+1}=N m_j$.
+Consequently
+\begin{equation}\label{balmarks2}
+ m_j=c(j+\beta)\delta+O(1),\qquad
+ \langle m_j,\delta\rangle=c(j+\beta)\|\delta\|^2
+\end{equation}
+with $c$ bounded above and below by absolute positive constants
+and $\beta$ bounded. To verify uniformity, first use the six-step
+weight formula and the bounded corrections, which give
+$m_j=(11/12)j\delta+O(1)$. The two $\delta$ vectors have the
+same norm and the projection on them has zero second difference.
+Thus the affine slope differs from $11/12$ by $O(1/n)$.
+We work with $n$ sufficiently large. The finitely many smaller
+dimensions can be covered in \eqref{balcount2} by enlarging
+the absolute constant.
+
+Use self-adjoint matrices $X_p$ at the vertices and the energy
+\[
+ \mathcal E=\sum_{\{p,q\}}\|X_p B_{pq}-B_{pq} X_q\|_2^2 .
+\]
+Each edge is counted once, independently of its orientation.
+At a reflected vertex write $\mathcal X_p=\bigoplus_{q\sim p} X_q$
+and replace $X_p$ by $X'_p=J_p\mathcal X_p J_p^*$.
+Put $\widetilde X_p=V_p\mathcal X_p V_p^*$,
+$D_p=X_p-\widetilde X_p$ and
+$b_j=\sum_p\lambda_p\|D_p\|_2^2$ on the reflected color.
+The old energy at $p$ is
+$\lambda_p(\|D_p\|_2^2+\|V_p\mathcal X_p J_p^*\|_2^2)$
+and the new one is just its second term. These assertions follow
+by decomposing into the two orthogonal row spaces.
+In particular, for initial energy $\mathcal E_0$,
+\begin{equation}\label{balenergy2}
+ \sum_j b_j\le\mathcal E_0,\qquad
+ \sum_{p\ \mathrm{reflected}}\lambda_p
+            \|V_p\mathcal X_p J_p^*\|_2^2\le\mathcal E_0
+        \quad\text{at each step}.
+\end{equation}
+
+\paragraph{Controlling the top by terminal values.}
+Start at $j_*=2k$ and stop before the update at $j=H$, where
+$H$ is an integer between $2h_0+2$ and $j_*$.
+Denote by $d_j$ the vector of $\|X_p\|_2^2$ on the color indexed
+by $j$, using also the unaltered opposite color $j-1$.
+Put $D_*=\|d_H\|+\|d_{H-1}\|$. We claim
+\begin{equation}\label{balterminal2}
+ M_*=\max_{H-1\le j\le j_*}\frac{\langle\delta,d_j\rangle}{j}
+       \ \lesssim\ \frac{\mathcal E_0+D_*}{H}.
+\end{equation}
+Define $a_j=\langle \delta,d_j\rangle$ and let $d_j^\perp$
+be the component orthogonal to $\delta$. By decomposing
+$\mathcal X_p$ into its four blocks on the two row spaces,
+\[
+ d_j+d_{j-2}=N d_{j-1}+\xi_j,\qquad
+ \|\xi_j\|\lesssim \mathcal E_0/j+\sqrt{M_* b_j}.
+\]
+Indeed the error at $p$ consists of
+$-2\|V_p\mathcal X_pJ_p^*\|_2^2$ and the difference
+$\|X_p\|_2^2-\|\widetilde X_p\|_2^2$.
+For the latter use $\|X_p\|_2+\|\widetilde X_p\|_2
+\lesssim\sqrt{j M_*}$ and $\|D_p\|_2\lesssim\sqrt{b_j/j}$.
+The homogeneous recurrence on the orthogonal complements has
+bounded powers. In singular vector coordinates its scalar
+equations are $u_j+u_{j-2}=s u_{j-1}$ with $0\le s\le1$,
+including an unmatched zero singular direction, and the two
+characteristic roots are distinct of modulus one.
+Iteration from the terminal values and \eqref{balenergy2}
+give
+\[
+ \|d_j^\perp\|\lesssim
+ D_*+\mathcal E_0(1+\log(j/H))+\sqrt{j M_* \mathcal E_0}.
+\]
+
+Next, by the incident weights of the opposite color,
+\[
+ \sum_p\lambda_p\|V_p\mathcal X_p\|_2^2
+       =\langle m_{j+1},d_{j-1}\rangle.
+\]
+Using $\|V_p\mathcal X_p\|_2^2
+=\|\widetilde X_p\|_2^2+\|V_p\mathcal X_p J_p^*\|_2^2$ we obtain
+\[
+ |\langle m_j,d_j\rangle-\langle m_{j+1},d_{j-1}\rangle|
+ \lesssim\mathcal E_0+j\sqrt{M_* b_j}.
+\]
+By \eqref{balmarks2} it follows that
+\[
+ \left|\frac{a_j}{j+1+\beta}-\frac{a_{j-1}}{j+\beta}\right|
+ \lesssim \frac{\mathcal E_0+\|d_j^\perp\|+\|d_{j-1}^\perp\|}{j^2}
+             +\frac{\sqrt{M_* b_j}}{j}.
+\]
+Summing from the terminal end and applying Cauchy--Schwarz,
+$M_*\lesssim (\mathcal E_0+D_*)/H+\sqrt{M_*\mathcal E_0/H}$.
+This proves \eqref{balterminal2}.
+
+\paragraph{A trace estimate at each height.}
+At any sufficiently large index $j$ consider the graph energy as a quadratic form
+on the direct sum of all the vertex matrix spaces, with the
+Hilbert--Schmidt inner products. We claim that for $y\ge0$
+\begin{equation}\label{balcountgraph}
+ \#\{\text{eigenvalues of the graph form at most }y\}
+       \lesssim 1+yj(1+\log j)^2 .
+\end{equation}
+The argument uses only finite-dimensional linear maps.
+We use complex matrix variables now. Orient all edges toward
+the active color and let $K_j$ send the vertex variables to
+the edge residuals $X_p B_{pq}-B_{pq}X_q$. Then
+$\mathcal E=\|K_j X\|_2^2$. The total squared norm is unchanged
+by simultaneously reversing the orientations. This follows by
+expansion, using the scalar row sums at all vertices.
+
+Fix a sufficiently large absolute even index $j_0=2h_0$ and
+proceed \emph{upwards} from $j_0$. With each index we associate
+a linear map $T_j$ from a parameter space to the vertex matrices.
+It will satisfy
+\begin{equation}\label{balcoiso}
+ F_j=K_j T_j,\qquad
+ 0\preceq I-F_jF_j^*\preceq I,\qquad
+ \operatorname{rank}(I-F_jF_j^*)\lesssim1 .
+\end{equation}
+At $j_0$ use the zero map from the zero space. The assertion holds
+since the graph there has bounded dimensions. To pass from $j-1$
+to $j$, let $Y_q$ denote the unchanged vertex variables and let
+$X'_p$ denote the old variables being replaced, all given by
+$T_{j-1}$. In the notation of the downward step let
+$\mathcal Y_p=\bigoplus_{q\sim p}Y_q$. Adjoin fresh matrix
+parameters $A_p$ on the vertices of the active color at $j$, by
+orthogonal direct sum with the previous parameter space.
+Keep $Y_q$ and set
+\[
+ X_p=V_p\mathcal Y_p V_p^*+\lambda_p^{-1/2}A_p .
+\]
+This defines $T_j$.
+
+In the edge space of $F_{j-1}$, group the residuals from each $p$
+as a column and apply the unitary with rows $J_p,V_p$. This gives
+the two blocks, up to signs,
+\[
+ \sqrt{\lambda_p}D'_p,\quad \sqrt{\lambda_p}O_p,\qquad
+ D'_p=X'_p-J_p\mathcal Y_p J_p^*,\qquad
+ O_p=V_p\mathcal Y_p J_p^* .
+\]
+Indeed the former residual column is
+$\sqrt{\lambda_p}(\mathcal Y_pJ_p^*-J_p^*X'_p)$.
+At $j$ group the new residuals into a row, and multiply by the
+unitary with columns $V_p^*,J_p^*$. Its two blocks are
+$A_p,-\sqrt{\lambda_p}O_p$. Hence the new $F_j$ is a row compression
+of the old one together with an identity on fresh coordinates,
+up to unitaries. This proves \eqref{balcoiso} by induction, with
+no accumulation in the rank bound.
+
+In particular $\dim\ker K_j\lesssim1$ for every $j$.
+Indeed the codimension of the range is bounded by
+\eqref{balcoiso}. The difference of the domain and codomain
+dimensions of $K_j$ is
+$\sum r_p^2-\sum_{\{p,q\}}r_pr_q$, with $r_p$ the vertex
+dimensions. It is constant since a reflection replaces $r_p$
+by $r'_p=\sum_{q\sim p} r_q-r_p$ on the active color.
+We use $|r_p-r'_p|\lesssim1$ as well. This follows from
+\eqref{ranks}, since a vertex compared with its replacement
+is the same vertex one full height apart. The ranks are affine
+with bounded periodic deviations by the fixed charge and cyclic
+permutation of the entries.
+
+We show
+\begin{equation}\label{baltrace2}
+ \|T_j\|_{\mathrm{HS}}^2\lesssim j(1+\log j)^2 ,
+\end{equation}
+where $\mathrm{HS}$ applied to a linear map between matrix
+spaces means the sum of squared output norms on an orthonormal
+basis, followed by a square root. In this calculation each block
+$Y_q,X_p,O_p$ and so on is itself such a linear map of the
+parameters. Let $d_j$ be the vector of $\|X_p\|_{\mathrm{HS}}^2$
+on the newly constructed color and $d_{j-1}$ that of the
+unchanged variables $Y_q$. The vectors at $j_0,j_0-1$ start
+at zero. For the blocks of $F_{j-1}$ we have
+\[
+ \lambda_p\|D'_p\|_{\mathrm{HS}}^2=(r'_p)^2+O(1),
+ \qquad
+ \lambda_p\|O_p\|_{\mathrm{HS}}^2=r_p r'_p+O(1),
+\]
+by \eqref{balcoiso}, since each diagonal block of the covariance
+is identity minus a positive contraction of bounded rank.
+The other off-diagonal block $J_p\mathcal Y_pV_p^*$ has the same
+squared norm as $O_p$, because the construction respects the
+adjoint operation and the parameter basis can be taken closed
+under adjoints.
+
+We need a bound on the only mixed term,
+\begin{equation}\label{balmixed2}
+ \big|\langle D'_p,J_p\mathcal Y_pJ_p^*\rangle_{\mathrm{HS}}\big|
+       \lesssim \sqrt{1+\log j}.
+\end{equation}
+For $O$ the stack of all the $O_p$, the map $D'_p O^*$ has
+bounded rank by the off-diagonal blocks of \eqref{balcoiso}.
+Consequently $D'_p$ restricted to $(\ker O)^\perp$ has bounded
+rank. On $\ker O$ the map $J_p\mathcal Y_pJ_p^*$ has bounded
+rank, because the whole family $(Y_q,J_p\mathcal Y_pJ_p^*)$
+there belongs to $\ker K_{j-1}$ by the residual column formula.
+Thus the product of $D'_p$ with the adjoint of the second map in
+\eqref{balmixed2} has bounded rank. The norm of $D'_p$ from
+parameters to matrices in Hilbert--Schmidt norm is $O(j^{-1/2})$
+by \eqref{balcoiso}. For the second map it is
+$O(\sqrt{j(1+\log j)})$. Indeed in \emph{matrix operator norm}
+each upward update is a compression of a direct sum plus an
+increment of norm at most
+$C j^{-1/2}(\sum_p\|A_p\|_2^2)^{1/2}$. Summing by
+Cauchy--Schwarz on the fresh coordinates costs
+$O(\sqrt{1+\log j})$ for unit parameters, and passing to
+Hilbert--Schmidt norm costs $O(\sqrt j)$. Taking the trace of
+the product proves \eqref{balmixed2}.
+
+Now decompose $\mathcal Y_p$ into its four blocks. We obtain
+\[
+ d_j+d_{j-2}=N d_{j-1}+\xi_j,\qquad
+ \|\xi_j\|\lesssim\sqrt{1+\log j}.
+\]
+Indeed in each entry the fresh term, the squared $D'_p$ term
+and the two subtracted off-diagonal terms combine to
+$(r_p-r'_p)^2/\lambda_p+O(1/j)$, leaving just the mixed term
+already bounded. The bounded powers on the orthogonal complements
+of $\delta$ therefore give $\|d_j^\perp\|\lesssim j\sqrt{1+\log j}$.
+By the incident weights, as before,
+\[
+ \langle m_j,d_j\rangle-\langle m_{j+1},d_{j-1}\rangle
+  =\sum_p\big(r_p^2-\lambda_p\|O_p\|_{\mathrm{HS}}^2\big)
+  =O(j).
+\]
+Using \eqref{balmarks2} and $a_j=\langle\delta,d_j\rangle$,
+we find
+\[
+ \left|\frac{a_j}{j+1+\beta}-\frac{a_{j-1}}{j+\beta}\right|
+        \lesssim \frac{\sqrt{1+\log j}}{j}.
+\]
+Summation proves \eqref{baltrace2}.
+
+Finally, on the subspace where $F_jF_j^*$ acts as identity,
+$T_j F_j^*$ is a right inverse to $K_j$. Thus
+$I-T_j F_j^*K_j$ has bounded rank by \eqref{balcoiso}
+and the bound on $\dim\ker K_j$. Intersect the spectral space
+of the graph form up to $y$ with the kernel of this difference.
+If $P_0$ projects onto that intersection, then
+\[
+ \operatorname{rank}P_0=\|P_0\|_{\mathrm{HS}}^2
+  =\|T_j F_j^* K_j P_0\|_{\mathrm{HS}}^2
+  \le y\|T_j\|_{\mathrm{HS}}^2.
+\]
+Only bounded dimension was discarded. This proves
+\eqref{balcountgraph}.
+
+\paragraph{Counting.}
+At the top start from a self-adjoint $X$ on the realization space.
+Extend it by compressions on the arms and leaves. The energy of
+this extension satisfies
+\[
+ \mathcal E_0\lesssim n\sum_{ia}\|[X,R_{ia}]\|_2^2.
+\]
+Indeed after inserting the three outcome projections, only
+off-diagonal blocks of $X$ remain in the edge errors, each with a
+coefficient $O(\sqrt n)$. The right side is bounded by an absolute
+constant times $n$ times the quadratic form of $L_R(R)$ on the
+vectorized $X$, by \eqref{polyY} with $R$ replacing $Q$.
+The low spectral space is closed under adjoints by reality and the
+commutator formula for this operator. Its complex dimension equals
+the real dimension of its self-adjoint part.
+
+Take $H=\lceil C(1+n^2x)\rceil$ for $C$ sufficiently large.
+If $H\le j_*$, run the descent on this low spectral space.
+Impose orthogonality of the terminal matrices to the spectral
+space of the graph form at $H$ up to energy one.
+This imposes at most $O(H(1+\log H)^2)$ real linear conditions
+by \eqref{balcountgraph}. We then have $D_*\le\mathcal E_0$,
+since the energy is nonincreasing under descent. Consequently
+\eqref{balterminal2} gives
+$\|X\|_2^2\lesssim n\mathcal E_0/H
+\lesssim n^2 x\|X\|_2^2/H$, excluding nonzero $X$.
+If $H>j_*$, apply \eqref{balcountgraph} directly at the top
+with $y=C' n x$ for sufficiently large absolute $C'$, since the
+extension has energy $\mathcal E_0\lesssim n x\|X\|_2^2$ and norm
+at least $\|X\|_2$. Here $n\lesssim1+n^2x$.
+This proves \eqref{balcount2} in both cases.
+
+\subsection{Heat and inverse estimates}
+
+Write $\tr_m$ for the unnormalized partial trace over the
+$m$-dimensional comparison factor. For arbitrary $P$ we have
+\begin{equation}\label{balheat2}
+ \|\tr_m \I_{[0,x]}(L_R(P))\|\lesssim (1+n^2 x)^{3/4} .
+\end{equation}
+Indeed, for the two cumulative projections
+$P_{i,\ge l}=\sum_{a\ge l}P_{ia}$, $l=1,2$, and their analogues for
+$R$, the operator $L_R(P)$ is the sum of the squares
+\[
+ (P_{i,\ge l}\otimes I-I\otimes R_{i,\ge l})^2
+\]
+with weights $t_{il}-t_{i,l-1}$. Each square is
+$(I-U\otimes V)/2$ for the corresponding involutions $I-2P_{i,\ge l}$
+and $I-2R_{i,\ge l}$. Expanding the exponential therefore writes
+$\exp(-sL_R(P))$ as a convex combination of $U_w\otimes V_w$,
+the products of the involutions in the same word $w$.
+The weights depend only on $s$ and the numerical weights of the
+squares. Cauchy--Schwarz bounds the norm of the partial trace by
+the square root of the corresponding average of $|\tr V_w|^2$.
+By reality this average is $\tr\exp(-s L_R(R))$. Integrating
+\eqref{balcount2}, using $(1+\log z)^2\lesssim\sqrt z$
+for $z\ge1$, gives an upper bound $O((1+n^2/s)^{3/2})$ for that
+ordinary trace. Taking $s=1/x$ for $x>0$ proves \eqref{balheat2},
+and taking a limit covers $x=0$.
+
+For $\tau=c_0/n^2$ with $c_0$ fixed and positive, and
+$\mathcal R=L_R(P)+\tau I$, this gives
+\begin{equation}\label{balinv2}
+ \|\tr_m \mathcal R^{-1}\|\lesssim n^2,\qquad
+ \|\tr_m\mathcal R^{-2}\|\lesssim n^4 .
+\end{equation}
+Sum on the spectral interval below $\tau$ and successive dyadic
+intervals above it, using the bounded norm of $L_R(P)$.
+Constants in these two bounds may depend on $c_0$.
+
+
+\paragraph{The ideal gap.}
+For $R=Q$, the terminal estimate also proves directly
+\begin{equation}\label{polygap}
+ \sum_{ia}\|[Q_{ia},X]\|_2^2
+       \gtrsim n^{-2}\|X-(\tr X/n)I\|_2^2 .
+\end{equation}
+Use a fixed sufficiently large even $H$. At this fixed height the
+energy controls the sum of squared distances of all vertex matrices
+to a common scalar with an absolute constant. To verify this,
+the tuple is irreducible, also at the limiting weights $t=0$.
+Indeed a nontrivial reducing decomposition descends into two
+nonzero summands by the complement operation, contradicting
+dimension one at level zero. The same applies to every limiting
+realization because the ranks at the fixed height are fixed, and
+all the downward gaps at positive levels are strict. A zero-energy
+self-adjoint family at the vertices commutes at the center with the
+three weighted operators, by the edge equations and their adjoints.
+It is therefore scalar there, hence scalar everywhere by injectivity
+of the arm and leaf maps. Compactness in these fixed dimensions gives
+the stated uniform bound, by taking a convergent subsequence in any
+hypothetical failure with normalized matrices orthogonal to the common
+scalar family.
+
+Subtract this terminal scalar from every matrix throughout the
+descent. This does not change any energy or discrepancy $D_p$.
+We now have $d_H,d_{H-1}=O(\mathcal E_0)$ instead of zero.
+By \eqref{balterminal2} with this fixed $H$, the squared distance at the center to the scalar is
+$O(n\mathcal E_0)$, proving \eqref{polygap} for self-adjoint $X$.
+Any dimensions with top index below $H$ follow by irreducibility
+and compactness for each fixed $n$. Splitting into Hermitian parts
+extends the inequality to all $X$. Applying it to entries on an
+extra factor gives the corresponding estimate with normalized
+partial trace on the first factor. By vectorization, the kernel of
+$L_Q(Q)$ is the line of $\Phi_n$, and the gap is at least an
+absolute constant times $n^{-2}$.
+
+
+\subsection{An operator identity from the rank count}
+
+Choose $\tau=c_0 n^{-2}$ with an absolute $c_0>0$ small enough that $\tau$ is less than half the ideal gap of $L$ and less than half every auxiliary $|\delta|/b$. We always take $c_0\le1$. A further restriction, still absolute, will be made below. On $[0,3]$ let
+\[
+ f(t)=(1-t/\tau)_+^2,\qquad g(t)=(1-f(t))/t,\qquad g(0)=2/\tau .
+\]
+Write any operator in \eqref{polyD} as $D=\sum_j h_j X_j$ in its
+displayed projection terms, using $j=(i,a,c)$ and
+$X_j=P_{ia}\otimes R_{ic}$. Here $h_j=|t_{ia}-t_{ic}|$.
+Denote by $\tr_m$ the unnormalized partial trace over $\mathbb C^m$.
+Expansion gives
+\begin{align}
+ \tr_m f(D)&=\chi_{\pm}(P,r)+A_D+\sum_{ia}[P_{ia},B_{ia,D}(P)],
+ \label{polyindex}\\
+ A_D&=\sum_j\tr_m X_j(I-h_jg(D))X_j\succeq0,\nonumber\\
+ B_{ia,D}(P)&=\sum_{j=(i,a,c)}\tr_m (I\otimes R_{ic}) h_j X_j g(D)(X_j-I).
+ \nonumber
+\end{align}
+Here $\chi_+(P,r)=\chi(P,r)$ and $\chi_-(P,r)=\chi(r,P)$.
+Indeed $f(D)=I-Dg(D)$ and the cross term
+$h_j X_jg(D)(X_j-I)$ equals its commutator with $X_j$ on the left.
+Taking the partial trace gives \eqref{polyindex}. Positivity follows
+from $h_jg(D)^{1/2}X_jg(D)^{1/2}\preceq Dg(D)\preceq I$.
+
+For either orientation of $D_\pm$ add the seven versions of
+\eqref{polyindex} from the table, with coefficients from the appropriate
+identity of \eqref{polychi}. Use $D_R$ for the comparison operator with
+the specified orientation and $\mu_R$ for its coefficient. The result is
+\begin{equation}\label{polycomb}
+ \tr_n f(D_\pm)+\sum_R\mu_R\tr_m f(D_R)
+   =I/n+A+\sum_{ia}[P_{ia},B_{ia}(P)],\qquad A\succeq0 .
+\end{equation}
+The coefficients $B$ and term $A$ can differ between orientations.
+At $P=Q$, the ideal gap gives $f(D_\pm)=|\Phi_n\rangle\langle\Phi_n|$,
+since the two orientations coincide there.
+Each $D_R\succeq |\delta| I/b$ at $P=Q$ by the choice of sign, so
+$f(D_R)=0$. Taking ordinary traces in \eqref{polycomb} forces $A=0$
+there. In particular
+\begin{equation}\label{polyvanish}
+ \sum_{ia}[Q_{ia},B_{ia}(Q)]=0 .
+\end{equation}
+
+\paragraph{A cancellation in the ideal coefficients.}
+The following cancellation at each setting will allow us to
+use only one orientation of an adjoint estimate. First, the coefficients before combining satisfy
+\[
+ B_{ia,D}=P_{ia} B_{ia,D}(I-P_{ia}),\qquad
+ [P_{ia},B_{ia,D}]=B_{ia,D}
+\]
+by their formula, moving the auxiliary projection $R_{ic}$ from
+left to right under its partial trace.
+
+At $P=Q$, the sum $M_{i,D}=\sum_a B_{ia,D}$ is strictly lower
+block triangular in the blocks $Q_{ia}$ for orientation $+$,
+and strictly upper for $-$. To prove it, let $J$ have block rows
+$\sqrt{h_j}X_j$ with target the direct sum of the ranges of the
+$X_j$. Since $J^*J=D$, at the ideal tuple $J$ maps onto this
+direct sum. Indeed the dimension deficit of the target relative to
+the domain is exactly $\chi_\pm(q,r)$ by counting, and equals the
+dimension of the kernel of $D$, one for the target comparison and
+zero for each auxiliary comparison. Also $f(D)$ is the projection
+onto this kernel. Thus $Jg(D)J^*=I$ on the direct sum and
+$X_jg(D)X_l=0$ for distinct rows.
+For the plus orientation a row $(i,a,c)$ has $a>c$.
+In the block $B_{ia,D}Q_{ib}$ with $b>a$, the auxiliary projection
+can also be inserted on the right, and the term vanishes by the
+distinct row $(i,b,c)$. This proves triangularity, and the other
+orientation follows with the inequalities reversed.
+
+Group the terms of \eqref{polycomb} by their individual orientations
+and write $M_i^+$ and $M_i^-$ for the two weighted sums of
+$M_{i,D}$ at one setting, including the target comparison.
+For either orientation $\sum_i M_i^\pm$ is self-adjoint by
+\eqref{polyindex}. Thus at $Q$, by \eqref{polyvanish},
+\[
+ \sum_i (M_i^+ + (M_i^-)^*)=0 .
+\]
+This is a sum of strictly lower blocks. The map adding all the
+blocks $Q_{ia} X_{iab} Q_{ib}$ for $a>b$ is injective on their
+external direct sum. Indeed after vectorization it is the adjoint
+of the surjective $J$ above for $D_+(Q,Q)$, up to invertible row
+scalings, by reality of $Q$. Consequently $M_i^++(M_i^-)^*=0$
+at each setting of the ideal tuple.
+
+\subsection{Weighted estimates and a local map}
+
+We give details of the estimates because a linear loss in $e$ in the
+trace calculation would give a weaker robustness exponent.
+We use the elementary Hilbert--Schmidt estimate for self-adjoint $S,T$
+and Hilbert--Schmidt $X$,
+\begin{equation}\label{polylip}
+ \|h(S)X-Xh(T)\|_2\le\operatorname{Lip}(h)\|SX-XT\|_2.
+\end{equation}
+For finite spectra this follows from orthogonal blocks, and uniform
+spectral approximations prove the general case. For a rectangular
+operator $J$ we will apply \eqref{polylip} also to the self-adjoint
+matrix with off-diagonal entries $J,J^*$ and zero diagonal.
+
+Let $G=G(L)$, $H=H(L)$, where $G(t)=\cos\theta(t)$,
+$H(t)=\sin\theta(t)$ and $\theta$ is zero through $3\tau$, then
+linear to $\pi/2$ at $4\tau$ and constant thereafter.
+Use $W_m=Z\otimes I_m$ and write $W=W_n$.
+For the comparisons with $Q$ or any of the seven auxiliary tuples,
+\begin{align}
+ \|[f(D)^{1/2},W_m]\|_2+\|[f(D),W_m]\|_2
+    &\lesssim \sqrt{n/\tau}\, e,\nonumber\\
+ \|[G,W]\|_2+\|[H,W]\|_2&\lesssim\sqrt{n/\tau}\,e .
+ \label{polycomm}
+\end{align}
+Indeed $D=J^*J$ for the column $J$ with entries $\sqrt{h_j}X_j$,
+and similarly for $L$ using all terms. In the weighted estimates take
+the column into full copies of the input space, without restricting
+the block rows to their ranges.
+The corresponding off-diagonal self-adjoint matrix commutes with
+the repeated copies of $W_m$ up to Hilbert--Schmidt error
+$O(\sqrt n\,e)$, since $m\le2n$ and the number of terms is bounded.
+The functions $f(s^2)^{1/2}, f(s^2),G(s^2),H(s^2)$ have Lipschitz
+constants $O(1/\sqrt\tau)$, proving \eqref{polycomm}.
+
+\paragraph{Resolvent comparisons.}
+For a comparison $R$ equal to $Q$ or one of the auxiliary tuples
+take $D$ in the orientation specified by the table, or either
+orientation for $Q$. Put $L_*=L_R(P)$ and
+$\delta_0=|\delta|/b$, zero for $Q$. Then
+\[
+ 2D=L_*+\delta_0 I\pm C\otimes I_m,\qquad
+ 0\preceq D\preceq L_*.
+\]
+We use the shorthand $\mathcal C=C\otimes I_m$.
+First, for every contraction $B$ on $\HH$,
+\begin{equation}\label{balres2}
+ \|(D+\tau I)^{-1/2}(ZB\otimes I_m)\|_2
+ \lesssim n\|ZB\|_2+n^{7/2}e .
+\end{equation}
+Set $S=D+\tau I$, $R_0=(L_*+\delta_0 I)/2+\tau I$.
+In this proof constants in terms involving $e$ and the
+weighted resolvent bounds may depend on the fixed $c_0$.
+We have
+\[
+ S^{-1/2} W_m = S^{1/2}R_0^{-1}W_m
+              \mp\tfrac12 S^{-1/2}\mathcal C R_0^{-1} W_m .
+\]
+The first term after right multiplication by $B\otimes I_m$
+is bounded by the first term of \eqref{balres2} by
+$S\preceq2R_0$ and \eqref{balinv2}.
+For the other term commute $W_m$ through $R_0^{-1}$.
+We have $\|\mathcal C W_m\|_2\le\sqrt m\, e$ and
+$\|\mathcal C R_0^{-1/2}\|\lesssim1$, the latter because
+$D$ and its opposite orientation are both bounded by $L_*$,
+and $\delta_0$ is bounded.
+Moreover
+\[
+ \|R_0^{1/2}[R_0^{-1},W_m]\|_2
+ =\|R_0^{-1/2}[R_0,W_m]R_0^{-1}\|_2
+ \lesssim\sqrt n\,e/\tau .
+\]
+Indeed expand the commutator of each square in the expression for
+$L_*$ in the proof of \eqref{balheat2}. Either the left or the
+right inverse factor loses half a power of $\tau^{-1}$ upon
+multiplication by the corresponding square root.
+This proves \eqref{balres2}.
+
+The following estimate treats both the auxiliary terms and the
+high spectral part for the target. For $R\ne Q$ let $H_*=I$, and
+for the target let $H_*=H(L)$ as above. Then
+\begin{equation}\label{balaux2}
+ \|H_* W_m f(D)^{1/2}\|_2\lesssim n^2 e .
+\end{equation}
+Decrease $c_0$ so that $\delta_0\ge4\tau$ for the auxiliaries.
+Let $B_0$ be the inverse of $L_*+\delta_0 I$ restricted to the
+support of $H_*$, extended by zero on the kernel of $H_*$.
+Then $\|B_0\|\le1/(3\tau)$ and
+$\|\tr_m B_0^2\|\lesssim n^4$ by \eqref{balinv2}.
+With $f_*=f(D)^{1/2}$ use
+\[
+ H_*W_m f_* =
+ 2 B_0 H_* W_m f_* D
+ +2 B_0 H_* [D,W_m]f_*
+ \mp B_0 H_* \mathcal C W_m f_* .
+\]
+The first term has Hilbert--Schmidt norm at most two thirds
+of the left norm by spectral support. The last norm is at most
+$O(n^2 e)$, since $\mathcal C W_m=CZ\otimes I_m$ and the
+partial trace of $B_0^2$ is bounded as just shown.
+To treat the middle term, expand $[D,W_m]$ using the projection
+terms $X_j=X_j^2$. The factors $B_0 H_* X_j$ and $X_j f_*$
+have norms $O(\tau^{-1/2})$ and $O(\sqrt\tau)$, respectively,
+since $h_j X_j\preceq D\preceq L_*$ and $h_j\ge\gamma$.
+Thus the middle term costs $O(\sqrt{n/\tau}\,e)$, proving
+\eqref{balaux2}. In particular
+\begin{equation}\label{polyaux}
+ \tr W_m^2 f(D_R)\lesssim n^4 e^2
+\end{equation}
+for every auxiliary tuple.
+
+\paragraph{The local map.}
+Define
+\begin{align*}
+ \ell&=\tr W^2 L G^2,\qquad
+ V=\sqrt n\sum_{j=1}^n\ket j\otimes G(I\otimes\ket j),\\
+ T&=V^*V=n\tr_n G^2,\qquad
+ s=\|(T-I)(I+T)^{-1/2}Z\|_2 .
+\end{align*}
+Here $V:\HH\to\mathbb C^n\otimes(\HH\otimes\mathbb C^n)$ obeys
+$\|V\|\lesssim\sqrt n$ by \eqref{balheat2}, uniformly in $c_0\le1$.
+Let $Z'=I_n\otimes W$,
+$A_{ia}=VP_{ia}-(Q_{ia}\otimes I)V$ and
+\[
+ a_*=\sqrt{n\ell}+n e,\qquad r=\|VZ-Z'V\|_2.
+\]
+We have
+\begin{equation}\label{polyinter}
+ r\lesssim n\tau^{-1/2}e,\qquad
+ \|A_{ia}Z\|_2+\|Z'A_{ia}\|_2\lesssim a_* .
+\end{equation}
+Indeed $r=\sqrt n\|[G,W]\|_2$, controlled by \eqref{polycomm}.
+By reality and symmetry of $Q$, the two norms in the second
+estimate are $\sqrt n\|GY_{ia}W\|_2$ and $\sqrt n\|WGY_{ia}\|_2$.
+To bound them use the decomposition $L=\sum_j c_j Y_j^2$
+by cumulative projections in \eqref{balheat2}. The individual
+$Y_{ia}$ are differences or signed copies of these $Y_j$.
+Let $\ell'=\sum c_j\|W Y_j G\|_2^2$. We have
+\[
+ \ell'-\ell=\sum_j c_j\tr [Y_j,W^2]Y_jG^2,\qquad
+ |\ell'-\ell|\lesssim\sqrt n\,e(\sqrt{\ell'}+\sqrt{\ell}).
+\]
+Indeed expand the commutator and use $\|[Y_j,W]\|_2\lesssim\sqrt n\,e$,
+$\sum c_j\|Y_jG^2W\|_2^2\le\ell$. This proves the second estimate,
+with an absolute constant independent of $c_0$.
+
+Use the contraction and complementary factor
+\begin{equation}\label{balV}
+ U=2V(I+T)^{-1},\qquad D_0=(T-I)(T+I)^{-1},
+ \qquad U^*U+D_0^2=I .
+\end{equation}
+We have
+$\|(U-V)Z\|_2=\|V D_0 Z\|_2\le s$ and
+$\|D_0 Z\|_2\le s$ by functional calculus.
+Also $\|UZ-Z'U\|_2\lesssim r$ by \eqref{polylip} applied to the
+odd function $2x/(1+x^2)$ and the two matrices
+\[
+ \mathcal D=\begin{pmatrix}0&V^*\\ V&0\end{pmatrix},
+ \qquad \mathcal Z=Z\oplus Z' .
+\]
+Likewise $\|[h(\mathcal D),\mathcal Z]\|_2\lesssim r$
+for every function $h$ with absolute Lipschitz bound.
+
+
+\paragraph{A quadratic estimate for the commutators.}
+Use the original combined coefficients $M_i(P)$, that is the
+weighted sum of the $M_{i,D}$ at one setting, including the target
+comparison. They have zero diagonal blocks and $M_i(Q)$ is
+skew-adjoint by the triangular cancellation.
+We first show
+\begin{align}
+ \|M_i(P)\|&\lesssim n^2,\qquad
+ \|[M_i(P),Z]\|_2\lesssim n^3 e,\nonumber\\
+ \|M_i(Q)\|&\lesssim n^{3/2},
+   \qquad \|M_i(P)Z D_0\|_2\lesssim n^{3/2}s+n^4e ,
+ \label{balcoef2}\\
+ \|(V M_i(P)^*-M_i(Q)^* V)Z\|_2
+ &\lesssim (n^{5/2} a_*+n^4 e).
+ \label{balad2}
+\end{align}
+Here the constants may depend on $c_0$.
+
+For clarity, the individual terms of $M_i(P)$ are partial traces
+of $h_j X_j g(D) X_j-h_j X_j g(D)$, by \eqref{polyindex}.
+The first operator in this difference is a contraction. The second
+has norm $O(\tau^{-1/2})$ and is a block, up to a bounded factor,
+of $Jg(J^*J)$ for the full column used in \eqref{polycomm}.
+These are blocks of functions of the corresponding self-adjoint
+off-diagonal matrix $S_P$. For the first type of term take a
+diagonal block on the row side of
+$Jg(J^*J)J^*=I-f(JJ^*)$. For the second use the odd function
+\[
+ h(s)=s g(s^2)=
+ \begin{cases}
+  2s/\tau-s^3/\tau^2,& |s|\le\sqrt\tau,\\
+  1/s,& |s|>\sqrt\tau .
+ \end{cases}
+\]
+The two functions on the off-diagonal matrix are Lipschitz with
+constants $O(\tau^{-1/2})$ and $O(\tau^{-1})$ respectively.
+A partial trace costs at most $m$ in norm and $\sqrt m$ in
+Hilbert--Schmidt norm. Hence \eqref{polylip} gives the first line.
+
+The factor $Jg(J^*J)(D+\tau I)^{1/2}$ is uniformly bounded by
+functional calculus. Thus for the right-weighted terms of
+\eqref{balcoef2} use \eqref{balres2} with $B=D_0$, and multiply
+by the partial trace cost $\sqrt m$. For $\|M_i(Q)\|$ use
+$D(Q,R)\succeq L_R(Q)/2$ for the selected orientation, so that
+\[
+ \left\|\tr_m (D(Q,R)+\tau I)^{-1}\right\|\lesssim n^2
+\]
+by \eqref{balinv2}. Cauchy--Schwarz on the auxiliary index gives
+the stated norm bound, with another factor $\sqrt m$.
+The contraction terms cost only $O(n)$ in norm.
+
+For \eqref{balad2} let $\mathcal V$ consist of repeated copies of
+$V\otimes I_m$, and $\mathcal W$ of the corresponding copies of
+$W_m$. For the two full matrices of the column construction,
+\[
+ \|(S_Q\mathcal V-\mathcal V S_P)\mathcal W\|_2
+       \lesssim\sqrt n\, a_*,
+ \qquad
+ \|[S_P,\mathcal W]\|_2\lesssim\sqrt n\, e .
+\]
+This is \eqref{polyinter}, valid on both off-diagonal blocks since
+the individual projection terms are self-adjoint. Hence
+$\|S_Q\mathcal V\mathcal W-\mathcal V\mathcal W S_P\|_2
+\lesssim\sqrt n\,a_*$, using $\|V\|\lesssim\sqrt n$.
+The ordinary Lipschitz estimate suffices for the contraction terms.
+For $h$ use the strengthened divided difference estimate
+\[
+ \sqrt{s^2+\tau}\,|h(s)-h(t)|\lesssim |s-t|/\sqrt\tau .
+\]
+For $|s|\le2\sqrt\tau$ use the global Lipschitz bound.
+For larger $|s|$, use boundedness when $|s-t|\ge |s|/2$ and the
+reciprocal formula otherwise. Thus by the spectral block proof of
+\eqref{polylip},
+\[
+ \|(S_Q^2+\tau I)^{1/2}
+ (h(S_Q)\mathcal V\mathcal W-\mathcal V\mathcal W h(S_P))\|_2
+ \lesssim\sqrt{n/\tau}\,a_* .
+\]
+We need precisely the blocks with output on the \emph{domain}
+side of the column, because \eqref{balad2} uses adjoints.
+On this side $S_Q^2=D(Q,R)$. Removing the square root while taking
+the partial trace therefore costs only $O(n)$. Indeed for any
+positive $B$ and a rectangular Hilbert--Schmidt $Y$ with a common
+auxiliary factor,
+$\|\tr_m B^{1/2}Y\|_2\le\|\tr_m B\|^{1/2}\|Y\|_2$,
+by Hilbert--Schmidt duality, including ampliations.
+Finally move $\mathcal W$ to the right of $h(S_P)$. The additional
+cost before partial trace is $O(n e/\tau)$ by \eqref{polylip}
+and $\|V\|\lesssim\sqrt n$. The ordinary partial trace bound $\sqrt m$
+suffices for this error. This proves \eqref{balad2}.
+
+Now replace $M_i(P)$ by
+\[
+ N_i=M_i(P)-U^* M_i(Q) U .
+\]
+This subtracts a skew-adjoint operator, so it leaves the real
+part of the weighted trace unchanged. We have
+\begin{equation}\label{balNz}
+ \|N_i^* Z\|_2+\|N_i Z\|_2
+ \lesssim (n^{3/2}s+n^{5/2}a_*+n^4e) .
+\end{equation}
+Indeed $I-U^*V=-D_0$. Write
+\[
+ N_i^* Z=-D_0 M_i(P)^* Z+
+ U^*(V M_i(P)^*-M_i(Q)^* V)Z+
+ U^* M_i(Q)^*(V-U)Z .
+\]
+Use \eqref{balcoef2} on the adjoint of the first term after
+commuting $Z$ through $M_i(P)$, and use \eqref{balad2} on the
+second. The remaining term is bounded by $\|M_i(Q)\|s$.
+Finally $\|[N_i,Z]\|_2\lesssim n^3 e+n^{3/2}r$ by the
+weight comparison for $U$, giving the other norm of \eqref{balNz}.
+
+Take the off-diagonal part $N_i'=\sum_a P_{ia}N_i(I-P_{ia})$.
+This also leaves the real part of the weighted trace unchanged
+because the original diagonal blocks vanished, and \eqref{balNz}
+still holds with $N_i'$ or $P_{ia}N_i'$ in place of $N_i$ by
+commuting $Z$ past the projections at cost $O(n^2 e)$.
+Since $N_i'=\sum_a [P_{ia},P_{ia}N_i']$, expand $[Z^2,P_{ia}]$
+under the trace and apply Cauchy--Schwarz. This bounds
+$|\operatorname{Re}\tr Z^2 M_i(P)|$ by the right side of
+\eqref{balNz} times $O(e)$. Therefore \eqref{polycomb} and
+\eqref{polyaux} give
+\begin{equation}\label{polylower}
+ \tr W^2 f(D_\pm)\ \ge\ \frac{\tr Z^2}{n}
+ -O\left(n^4e^2+n^{3/2}es+n^{5/2}e a_*\right).
+\end{equation}
+
+
+\paragraph{Localizing both orientations.}
+For $D=D_\pm$ we claim
+\begin{equation}\label{polyupper}
+ \tr W^2 f(D)\le \tr W^2G^2-\frac1{8\tau}\tr W^2 G D G
+      +O(n^4 e^2).
+\end{equation}
+The error constant may depend on $c_0$.
+First, for every Lipschitz $u$ on $[0,3]$,
+\begin{equation}\label{polycompare}
+ \|(u(D)-u(L/2))W\|_2\lesssim\operatorname{Lip}(u)\sqrt n\,e .
+\end{equation}
+Indeed, use \eqref{polylip} with $X=W$, since
+$DW-WL/2=\pm(C\otimes I_n)W/2+[L/2,W]$,
+then apply it again to commute $W$ through $u(L/2)$.
+Thus $\|[f(D),J]W\|_2\lesssim\sqrt n\, e/\tau$ for $J=G,H$,
+by \eqref{polycompare} and \eqref{polycomm}, subtracting $f(L/2)$.
+
+For the left side in \eqref{polyupper} use the identity
+\[
+ W^2-GW^2G-HW^2H=\tfrac12\sum_{J=G,H}[J,[J,W^2]] .
+\]
+Each summand traced against $f(D)$ costs at most
+$2\|[f(D),J]W\|_2\|[J,W]\|_2$, by expanding the inner commutator.
+This is $O(n\tau^{-3/2}e^2)=O(n^4e^2)$ in all.
+The term with $H$ is of the same order by \eqref{balaux2}, taking
+adjoints and using \eqref{polycomm} to move $W$.
+
+On the remaining term use
+\[
+ f(t)\le 1-\frac{t}{8\tau}+u(t)^2,\qquad
+ u(t)=\sqrt{\frac{t}{8\tau}}\,\min\{1,(t/(4\tau)-1)_+\}.
+\]
+This follows separately for $t\le\tau$, $\tau<t<8\tau$ and
+$t\ge8\tau$. We have $\operatorname{Lip}(u)\lesssim\tau^{-1}$
+and $u(L/2)G=0$. Importantly, by \eqref{balheat2},
+\[
+ \|(DW-W L/2)G\|_2\lesssim e .
+\]
+Indeed $\|(C\otimes I_n)W G\|_2
+\le\|CZ\|_2\|\tr_n G^2\|^{1/2}$.
+For $[L,W]G$ expand the commutator on the cumulative squares.
+Factors $[Y_j,W]G$ likewise cost $O(e)$, while
+$\|[Y_j,W]Y_jG\|_2\lesssim\sqrt{n\tau}\,e$.
+Apply \eqref{polylip} to $WG$ to get
+$\|u(D)WG\|_2\lesssim e/\tau$.
+For the reversed order use
+\[
+ \|u(D)[G,W]\|_2
+ \lesssim\tau^{-1/2}\|L^{1/2}[G,W]\|_2
+ \lesssim\sqrt{n/\tau}\,e .
+\]
+The first bound uses $D\preceq L$.
+For the second, $\sqrt x|G(x)-G(y)|\lesssim|\sqrt x-\sqrt y|$
+by the transition interval of $G$. Thus the spectral block
+argument reduces the bound to $\|[L^{1/2},W]\|_2\lesssim\sqrt n\,e$,
+as in \eqref{polycomm} with the absolute value function.
+This proves \eqref{polyupper}.
+
+\paragraph{A weighted bound for the size of the local map.}
+We show
+\begin{equation}\label{polysize}
+ \tr Z^2(T-I)\le -s^2+C_1 n^3\ell+O(n^5e^2+r s),
+\end{equation}
+where $C_1$ is absolute and independent of $c_0$ and the other
+constants may depend on $c_0$.
+Set $\Phi=(VV^*)^{1/2}$, and write $\mathbb E$ for the normalized
+partial trace on the first factor followed by tensoring back with
+$I_n$. Put $A=\mathbb E\Phi$ and $D_1=\Phi-A$. The formula for $V$
+gives
+\[
+ 0\preceq A^2\preceq \mathbb E\Phi^2=I_n\otimes G^2\preceq I ,
+\]
+where the first inequality with $\mathbb E$ follows by expanding
+$\mathbb E D_1^2$. Using the absolute value function on $\mathcal D$
+gives $\|[\Phi,Z']\|_2\lesssim r$ and thus also
+$\|[A,Z']\|_2\lesssim r$. We claim
+\begin{equation}\label{balsep2}
+ \|D_1 Z'\|_2\lesssim n a_*+r .
+\end{equation}
+
+To prove the claim put $\Phi_Z=((VZ)(VZ)^*)^{1/2}$.
+The commutator of $\Phi_Z$ with every $Q_{ia}\otimes I$ costs
+$O(a_*)$ in Hilbert--Schmidt norm. Indeed use the off-diagonal
+matrix with entry $VZ$ and commute with
+$P_{ia}\oplus (Q_{ia}\otimes I)$ before taking absolute values,
+using \eqref{polyinter} and $\|V\|\lesssim\sqrt n$.
+The Lipschitz estimate with a bounded multiplier is valid here
+because this off-diagonal matrix is Hilbert--Schmidt. Equivalently
+one can use finite-rank spectral truncations and take a limit.
+Thus $\|\Phi_Z-\mathbb E\Phi_Z\|_2\lesssim n a_*$ by \eqref{polygap}.
+Moreover $\|\Phi_Z-\Phi Z'\|_2\lesssim r$.
+For this last estimate first replace $VZ$ by $Z'V$ in the
+absolute-value calculation at cost $O(r)$, giving
+$(Z'\Phi^2 Z')^{1/2}=|\Phi Z'|$. For positive $B,D$ with
+$D$ Hilbert--Schmidt,
+\[
+ \||BD|-BD\|_2\lesssim \|[B,D]\|_2 .
+\]
+Indeed replace $BD$ by $D^{1/2} B D^{1/2}$, at cost at most the
+right norm in a spectral basis of $D$, since
+$|y-\sqrt{xy}|\le |y-x|$. Use the same estimate inside the
+absolute value via \eqref{polylip} on off-diagonal matrices,
+or their Hilbert--Schmidt spectral truncations. This proves
+\eqref{balsep2} by applying $I-\mathbb E$ to $\Phi Z'$.
+
+
+For $f_1(x)=x^2(x^2-1)/(1+x^2)$ we claim that
+\begin{equation}\label{balsingular}
+ \tr Z'^2 f_1(\Phi)\ \lesssim\ n^2 a_*^2+n r^2 .
+\end{equation}
+To verify this, use $f_1(x)=x^2-2+2/(1+x^2)$.
+The difference of the quadratic terms at $\Phi$ and $A$ in this
+weighted trace is $\|D_1 Z'\|_2^2$. For the reciprocal term use
+$2/(1+x^2)=(1+ix)^{-1}+(1-ix)^{-1}$. Write
+$R_B=(I\pm iB)^{-1}$ and $E_1=\pm i D_1$ with matching signs.
+Then
+\[
+ R_\Phi=R_A-R_A E_1 R_A+R_A E_1 R_\Phi E_1 R_A.
+\]
+The term linear in $E_1$ has weighted trace zero by
+$\mathbb E D_1=0$. The absolute weighted trace of the last term
+is at most $\|D_1 R_A Z'\|_2\|D_1 R_A^* Z'\|_2$. Each factor is
+$O(n a_*+\sqrt n r)$, by commuting $Z'$ through the resolvent and using
+$\|D_1\|\lesssim\sqrt n$, $\|[A,Z']\|_2\lesssim r$.
+This proves \eqref{balsingular} since $f_1(A)\preceq0$.
+
+Writing $V_j$ for the $n^2$ entries of $V$ acting on $\HH$,
+cyclicity gives
+\begin{equation}\label{polyswap}
+ \tr Z^2 T D_0-\tr Z'^2 f_1(\Phi)
+     =\sum_j\tr[Z^2,V_j^*] V_j D_0 ,
+\end{equation}
+because $f_1(\Phi)=V D_0 V^*$. Expanding the commutators and
+applying Cauchy--Schwarz bounds the right side in magnitude by
+\[
+ r\big(\|V D_0 Z\|_2+\|Z' V D_0\|_2\big)
+        \lesssim r(s+r).
+\]
+Indeed $\|V D_0 Z\|_2\le s$ by functional calculus and
+$\|Z' V D_0-V D_0 Z\|_2\lesssim r$ by the off-diagonal estimate after \eqref{balV} with
+$h(x)=x(x^2-1)/(1+x^2)$. Combine \eqref{balsingular} and
+\eqref{polyswap} with
+$\tr Z^2(T-I)+s^2=2\tr Z^2 T D_0$ to obtain \eqref{polysize}.
+
+\subsection{Closing the estimates}
+
+Add the two inequalities \eqref{polylower} and compare with
+\eqref{polyupper}. Use $D_++D_-=L$, $T=n\tr_n G^2$ and multiply by
+$n/2$. By \eqref{polysize},
+\[
+ s^2+\frac{n}{16\tau}\ell
+ \ \le\ C_1 n^3\ell+
+ O\left(n^5e^2+
+ n^{5/2}e s+n^{7/2}e\,a_*+r s\right).
+\]
+Choose the absolute $c_0>0$ in $\tau=c_0 n^{-2}$ small enough to
+absorb the $C_1 n^3\ell$ term. Substituting
+$a_*=\sqrt{n\ell}+n e$, $r\lesssim n^2e$ and applying Young's
+inequality to the products gives
+\[
+ s^2+n^3\ell\lesssim n^5 e^2,\qquad
+ a_*\lesssim n^{3/2} e .
+\]
+Thus with $J\xi= U\xi\oplus(\ket1\otimes D_0\xi)$ an isometry,
+using a separate residual flag for the second summand, we have
+$\|(J-V)Z\|_2\le2s$ by \eqref{balV}. This proves \eqref{polygoal}.
+
+\paragraph{Extraction by a single filtered vector.}
+For a strategy of deficit $\epsilon$ use the common projection
+dilations and any purification $\psi$ as before. On Alice take
+$Z$ to be the square root of the reduced density operator.
+Equation~\eqref{polar} controls $\|CZ\|_2$ with the normalizing
+factor $1/b$ up to an absolute constant. Its entrywise argument
+applied across Alice versus the rest gives
+$\sum\|[Z,P_{ia}]\|_2^2\le2M$. This also holds for arbitrary Schmidt
+series by summing the nonnegative contributions. Hence
+$e\lesssim\sqrt\epsilon/n$.
+
+For the proof use $\psi'=(V\otimes I)\psi$, reserving the
+isometry $J$ for the final conclusion. The two vectors obtained
+with $J$ and with $V$ differ in norm by $O(n^{3/2}\sqrt\epsilon)$.
+Writing $P_{ia,B}$ for Bob's projections, \eqref{polygoal} gives
+\[
+ \|(Q_{ia}\otimes I-P_{ia,B})\psi'\|
+     \lesssim a_*+\|V\|\sqrt M
+     \lesssim n^{1/2}\sqrt\epsilon ,
+\]
+where identities on irrelevant factors are understood.
+Let $S$ be the square root of the reduced positive operator of
+$\psi'$ on all factors other than Bob's device, including the
+purifying space. The same Schmidt-coordinate inequality gives
+$\|[Q_{ia}\otimes I,S]\|_2\lesssim n^{1/2}\sqrt\epsilon$,
+without needing a normalization. By \eqref{polygap},
+\[
+ \|S-I_n\otimes S_0\|_2\lesssim n^{3/2}\sqrt\epsilon
+\]
+for the normalized partial trace $S_0$. Bob alone has a local
+isometry bringing $\psi'$ to the vectorization of $S$. Indeed map
+the Schmidt vectors on his device to conjugate copies of the
+corresponding vectors on the other side, extending the codomain
+for the unused directions. No operation on the purifying space is
+needed. The vectorization of $I_n\otimes S_0$ is in the subspace
+of $\Phi_n$ tensored with a residual vector. Replace $V$ by $J$
+and normalize the projection on this subspace, at most doubling
+the error, using any residual unit vector if the projection is zero.
+
+On Bob's projected vectors the same estimate follows by transferring
+the projection to $Q_{ia}$ on $\psi'$ before the replacement by
+$J$. Bob's tested ideal projection is the transpose, equal to
+$Q_{ia}$ by reality. For Alice's projected vectors use consistency
+with Bob's projections on the original state. For products use
+$(V P_{ia}-Q_{ia}V)$ on Alice, commuting Bob's contraction through
+it. The error in replacing $V$ by $J$ on these projected vectors
+is still $O(n^{3/2}\sqrt\epsilon)$, since $P_{ia}$ can be
+commuted through $Z$ in the Hilbert--Schmidt estimate for $J-V$
+at additional cost $O(\sqrt n\,e)$. Finally, for an initial local
+embedding of range projection $\Pi$, the component
+$(I-\Pi)P_{ia}\psi$ has norm at most $\sqrt M$ by comparison
+with the opposite-party projection. Thus compressing back to the
+original effects costs at most $2\sqrt M$ also on the tested
+products. This proves Theorem~\ref{polybound}.
+
+
+
+\section{Sharp bounds on pure inputs}\label{puresharp}
+\subsection{The ternary minimum on each maximally entangled vector}\label{synccomparison}
+
+The state lower bound by a maximally entangled vector of rank $n+1$
+in the binary case does not carry over to this ternary construction.
+We determine the minimum for \emph{every} fixed maximally entangled
+input, allowing arbitrary measurements. This leaves open the best dimension
+dependence for arbitrary strategies.
+
+\begin{prop}\label{syncspectrum}
+For the stated ternary weights at $t=1/\max(2,n-1)$, let $P_{ia}$
+be any triple of projection valued measurements on a space of
+dimension $m$, with ranks $p_{ia}$. Use the unscaled residual
+$C=\sum w_{ia}P_{ia}-\lambda_k I$. Let $q_{ia}$ be the ideal
+ranks in dimension $n$ and set $\rho=(1-t)/(n+1)$. There is a nonnegative integer $s$ with
+\[
+  p_{ia}\ge s q_{ia}\quad\text{for all }i,a,\qquad
+  0\le m-sn\le \rho^{-2}\tr C^2 .
+\]
+In particular the loss on $\Phi_m$ with transpose projections
+satisfies
+\[
+ F\ge\rho^2\frac{m-n\lfloor m/n\rfloor}{m}.
+\]
+\end{prop}
+
+\begin{proof}
+Minimize $\tr C^2$ over all triples with the given ranks, a compact
+set. Conjugate the projections at just one setting by an arbitrary
+one-parameter unitary group. Differentiating gives
+$[C,\sum_a w_{ia}P_{ia}]=0$ at the minimum. Since the weights
+within each setting are distinct, $C$ commutes with every
+projection. Its eigenspace for an eigenvalue $\delta$ is thus
+a realization with scalar $\lambda_k+\delta$.
+
+If $|\delta|<\rho$ the inverse recurrence down $j$ levels
+changes the displaced parameters $u_i,v_i,\lambda$ by
+\[
+ \delta(\lfloor j/2\rfloor,j,1+j+\lfloor j/2\rfloor).
+\]
+Throughout the descent the strict order needed in the backward
+steps persists. Indeed the original displaced gaps $u_i,v_i-u_i$
+are at least one, each is changed by at most $n|\delta|<1$,
+and the gap $\lambda-v_i$ at each positive level is the preceding
+$v_i-u_i$. The resulting triple at level zero has first setting
+identically zero, since the first positive weight exceeds the
+scalar by $2-t-2n\delta>0$. The second and third operators must
+commute. The residuals of the common words at level zero,
+as an array indexed by the second and third answers, are
+\[
+ \begin{pmatrix}
+ -4-(3n-1)\delta&-3-2n\delta&-2-n\delta\\
+ -2+t-2n\delta&-1+t-(n+1)\delta&t-\delta\\
+ -n\delta&1-\delta&2+(n-1)\delta
+ \end{pmatrix}.
+\]
+Only word $020$ can have residual zero when $|\delta|<\rho$.
+Consequently $\delta=0$, and the ranks on this part are exactly
+$s q$ by \eqref{ranks}, where $s$ is the level-zero dimension.
+All remaining dimensions contribute at least $\rho^2$
+each to the minimum. This proves both inequalities.
+\end{proof}
+
+The value $\rho$ is attained as a nonzero scalar defect, with sign
+minus, by the auxiliary tuple from word $011$ in the table of
+comparisons. Thus it is the exact smallest magnitude of a nonzero
+scalar defect in this test.
+
+\begin{thm}\label{syncprofile}
+Write $m=sn+r$, $0\le r<n$, and set $c=\min(s,r)$ for $n=2,3,4$,
+$c=0$ for $n\ge5$. For a fixed maximally entangled vector $\Phi_m$
+and arbitrary local measurements, the exact minimum is
+\[
+  \min F=\frac{(r-c)t^2+c(1-t)^2/(n+1)}{m}.
+\]
+\end{thm}
+\begin{proof}
+First we show that the minimum equals the minimum of $\tr C^2/m$
+over projective triples in dimension $m$. The latter value is
+attainable by matching transposed projections. Conversely,
+apply the dilation and rounding from Section~\ref{mean}, with $T$
+the Schmidt support of dimension $m$ and $Z=T/\sqrt m$.
+Write $C_0$ for the compression of the dilated residual to that
+support and $C'$ for the residual of the rounded projections.
+Then on either side
+\[
+  \|C'-C_0\|_1\le 3b\ell/2,\qquad
+  \|C_0\|,\|C'\|\le2b,\qquad 2\ell=m W_P .
+\]
+The norm bounds follow from $b\le\lambda_k\le2b$ by the explicit
+weights, with each summand in $[0,bI]$. Thus
+\[
+  \tr (C')^2/m
+    \le \tr C_0^2/m+6b^2\ell/m\le E_P+3b^2 W_P .
+\]
+Averaging and applying \eqref{polar} proves the assertion, with a
+strict gap if $M>0$.
+
+At a minimum split each scalar eigenspace from the previous proof
+into irreducible summands for the triple. For such a summand of
+size $d$, put $a=d\bmod n$. We claim that its contribution
+$d\delta^2$ to the trace is at least $a t^2$, with one possible
+exception. For $n=2,3,4$ a summand of dimension $n+1$ can contribute
+$(1-t)^2/(n+1)$.
+
+For $d\le n$ use Theorem~\ref{balcrittheorem} or nonnegativity.
+A zero scalar defect requires a multiple of $n$ by the level-zero
+argument above. Hence for $d>n$ and a failure of the claimed bound,
+writing $T=1/t$,
+\[
+ d < (n-1)(n+1)^2/(T-1)^2,\qquad
+ d\rho^2\le d\delta^2<a t^2 .
+\]
+For $n\ge9$ this is impossible, since $d\ge n+a$ and
+$(n+a)(n-2)^2\ge a(n+1)^2$ for $0\le a\le n-1$.
+Indeed it suffices to check $a=n-1$, giving
+$n^3-10n^2+13n-3\ge0$.
+
+Here are details of the small integer check. For the ranks $p$
+of an irreducible summand one has $\sum_{ia}p_{ia}^2\le d^2+2$.
+To see this, vary the three weighted operators on their respective
+unitary orbits, with total real tangent dimension
+$3d^2-\sum p_{ia}^2$. The differential of their sum has image
+all traceless Hermitian matrices, since a Hermitian matrix orthogonal
+to the image must commute with each weighted operator. Its kernel
+contains the simultaneous conjugations, also of dimension $d^2-1$
+by irreducibility. This proves the rank bound.
+
+Write $d=3j+b$ with $b=0,1,2$. When $b>0$, each row must be a
+permutation of the most balanced row, having $b$ entries $j+1$
+and the others $j$. For $b=0$ all entries are $j$, except possibly
+one row permuted from $(j+1,j,j-1)$. These statements follow by
+minimizing the integer sum of squares in each row. For each
+$n<d\le\lfloor(n-1)(n+1)^2/(T-1)^2\rfloor$ and each such rank
+array, form $D=T(\sum w_{ia}p_{ia}-d\lambda_k)$. Retain $(d,D)$
+if and only if $d(T-1)\le(n+1)|D|$ and $D^2<d(d\bmod n)$.
+The complete counts, reproducible by the preceding loops, are
+\[
+ \begin{array}{c|rrrrrrr}
+ n&2&3&4&5&6&7&8\\ \hline
+ d_{\max}&9&32&18&16&15&15&15\\
+ \text{arrays}&165&711&338&265&219&192&165\\
+ (d,D)&(3,-1)&(4,-1)&(5,-2)&-&-&-&-
+ \end{array}
+\]
+This proves the claim on individual contributions.
+
+The usual cost $a t^2$ is attainable in size $d$ by taking complete
+$n$-blocks and $a$ scalar reference blocks. The exceptional cost
+is attainable by row $C$ of the comparison table. Thus one may
+minimize over these three types of blocks. For $n\ge5$ the formula
+follows immediately. For $n\le4$ a block of size $n+1$ is cheaper
+than an $n$-block and a scalar together. Use as many as possible,
+up to $r$. More than $r$ cannot be optimal, since $r$ such blocks
+would already allow the rest to be filled with zero-cost $n$-blocks.
+The optimal number is therefore $\min(s,r)$. This proves the formula.
+\end{proof}
+
+Consequently a maximally entangled input $\Phi_m$ admits
+\emph{state} extraction with vector error $O(n\sqrt F)$, for
+arbitrary measurements. Indeed $F\ge\rho^2 r/m$ and
+$\rho\gtrsim 1/n$. Put the first $sn$ Schmidt pairs into $s$
+aligned complete blocks and project onto these blocks. The squared
+lost norm is $r/m$, and normalizing costs at most twice the error.
+If $s=0$, use the trivial distance bound. This estimate concerns
+the state only. The order $n$ on this class is attained by taking
+$m=1$ and the reference strategy.
+
+\subsection{The binary minimum on each maximally entangled vector}\label{binprofile}
+
+\begin{thm}\label{binmaxent}
+Fix the binary parameters $t=\min(1/2,t_B)$ and write
+$m=sn+r$ with $0\le r<n$. Set $c_*=\min(s,r)$. On $\Phi_m$,
+allowing arbitrary local measurements, the minimum is
+\[
+  \min F=\frac{t^2}{m}\left(r-c_*+\frac{c_*}{n+1}\right).
+\]
+\end{thm}
+\begin{proof}
+Binary effects are convex combinations of projections, so for a
+minimum we can take projections on the Schmidt supports. By
+\eqref{polar} it suffices to minimize $\tr C^2/m$ for a single
+tuple with $C=X-Z$ in the notation of Section~\ref{fourproof}.
+The same tuple and its transpose on the other side realize that
+value. At a minimum, varying each projection by an independent
+unitary conjugation gives $[C,P_i]=0$ by differentiation, as
+every weight is nonzero. Decompose into irreducible summands,
+on each of which $C=\delta I$.
+
+Three attainable blocks have sizes and costs $d\delta^2$
+\[
+ (1,t^2),\qquad (n,0),\qquad (n+1,t^2/(n+1))
+\]
+by the reference, the ideal strategy and the binary construction
+showing sharpness in dimension $n+1$. We show that every irreducible
+summand can be replaced by such blocks with at most its cost.
+Fix a summand of size $d$. For $d\le n$ the claim follows from
+Theorem~\ref{bincap} or nonnegativity. Assume $d>n$. We can also
+assume $|\delta|<t$, since otherwise scalar blocks suffice.
+
+Let $r_i$ be the four ranks. Irreducibility gives
+\[
+                \sum_i(2r_i-d)^2\le4 .
+\]
+Indeed the total dimension of the four unitary orbits of the
+projections is $\sum_i 2r_i(d-r_i)$. As in the proof of
+Theorem~\ref{syncprofile}, the differential of the weighted sum
+has rank $d^2-1$ and the kernel contains simultaneous unitary
+conjugations of dimension $d^2-1$. Thus the total dimension is
+at least $2(d^2-1)$, proving the bound.
+
+Write $r_1+r_2=d+p$, $r_3+r_4=d+q$. If $p<0$ there is a common
+kernel vector of the first pair and $\delta\le-t$. If $q>0$ the
+common range of the second pair gives $\delta\le-2L+t<-t$.
+For even $d$ all ranks equal $d/2$ with at most one exception
+of difference one. For odd $d$ all ranks differ from $d/2$ by
+$1/2$. Consequently $p=0,1$, $q=0,-1$ and
+\[
+            d\delta=n(p-q)-dL-q(L-t)+\xi,\qquad |\xi|\le h .
+\]
+Here $\xi$ is the signed rank difference of the skewed pair times
+$h$. In particular $p=q=0$ is impossible.
+
+If $p-q=1$ write $d=n+j$, $j\ge1$. Then
+$|d\delta|\ge j-1+t$, using $L=1+h/n$. For $j=1$ this gives
+at least the cost of the available $(n+1)$-block. For $j\ge2$,
+\[
+                 (j-1+t)^2\ge j(n+j)t^2.
+\]
+Indeed both $(j-1+t)/j$ and $(j-1+t)/(n+j)$ increase in $j$,
+so check $j=2$. For $n\ge4$ use $1+1/t\ge n$ and
+$n^2\ge 2(n+2)$. For $n=2,3$ use $t=1/2,6/13$ respectively.
+Thus one $n$-block and $j$ scalar blocks suffice.
+
+If $p-q=2$ then $d$ is odd, $\xi=0$ and
+$d\delta=2n-(d-1)L-t$. At $d=2n+1$ this is $-3t/2$,
+and $9/(4(2n+1))\ge1/(n+1)$, so an $n$-block and an
+$(n+1)$-block suffice. For $d=2n+j$, $j\ge3$, we have
+$(d\delta)^2\ge(j-1)^2\ge (2n+j)(n-1)t^2$.
+The latter inequality need only be checked at $j=3$, where
+$(2n+3)(n-1)t^2\le4$ by $t\le1/(n-1)$ for $n\ge4$ and
+direct substitution for $n=2,3$. Thus complete $n$-blocks and
+at most $n-1$ scalars suffice.
+
+Finally let $n<d\le2n-1$ in this last case. We have
+$d\delta\ge2-(2n-2)h/n-t$. For $n\ge5$ this is at least
+$2-3/8$, whose square exceeds
+$(2n-1)(n-1)t^2\le 2+1/(n-1)$. Again at most $n-1$ scalars
+are needed. For $n=2,3,4$ the same comparison with the available
+blocks follows directly from
+\[
+ \big(2-(2n-2)h/n-t\big)^2
+    \ge (2n-1)t^2\big(n-2+1/(n+1)\big) ,
+\]
+using one $(n+1)$-block and $d-n-1$ scalars.
+
+It remains to minimize over the three listed block types.
+The number of $(n+1)$-blocks can be restricted to at most $r$,
+since any larger number would cost more than $r$ such blocks with
+the rest filled by zero-cost $n$-blocks. Up to $r$, each replaces
+one scalar and one $n$-block at strictly lower cost. The optimal
+number is therefore $\min(s,r)$, giving the formula.
+\end{proof}
+
+\subsection{Optimal state extraction constants on pure inputs}\label{pureprofile}
+
+We now determine two exact constants. Restrict here to a pure
+bipartite input, allowing arbitrary local measurements and any
+Schmidt rank. We optimize only the state, so the local isometries
+need not extract the measurements. Define
+\[
+ D_n(\psi)=\inf_{J,\omega}\|J\psi-\Phi_n\otimes\omega\|,
+ \qquad
+ B_n=\sup_{\psi,\ \mathrm{measurements},\ F>0}
+                   \frac{D_n(\psi)}{\sqrt F},
+\]
+where $J$ is the product of local isometries and $\omega$ is a
+unit residual vector. The value of $B_n$ refers to the chosen
+binary or ternary test with the stated displacement.
+
+\begin{thm}\label{pureasymptotic}
+Put $a=1-1/n$, $V_0=a/(n+1)$ and
+\[
+ u=\begin{cases}
+ t^2/(n+1),&\text{binary},\\
+ \min\{t^2,(1-t)^2/(n+1)\},&\text{ternary}.
+ \end{cases}
+\]
+For the unscaled losses in this paper,
+\[
+ \boxed{\quad B_n^2=
+ \max\left\{
+   \frac{2-2/\sqrt n}{t^2},
+   \frac{(n+1)(2-2\sqrt{1-V_0})}{u}
+ \right\} .\quad}
+\]
+The two terms are attained on $\Phi_1$ and $\Phi_{n+1}$,
+respectively. In particular
+$B_n=(1+o(1))n^{3/2}$ in the binary case and
+$B_n=(\sqrt2+o(1))n$ in the ternary case.
+\end{thm}
+
+\begin{proof}
+For each integer $j\ge1$ put $s_j=\lfloor j/n\rfloor$,
+$r_j=j-ns_j$. Let $g(j)$ equal $j$ times the exact minimum of $F$
+on $\Phi_j$ from Theorems~\ref{syncprofile} and \ref{binmaxent}.
+Writing $v=t^2-u\ge0$, both formulas read
+\[
+      g(j)=u r_j+v(r_j-s_j)_+ .
+\]
+The following truncated version of that minimum is useful. Put
+\[
+ H_t(x)=
+ \begin{cases}
+  x^2,&|x|\le t,\\
+  2t|x|-t^2,&|x|>t.
+ \end{cases}
+\]
+For every projective tuple of size $j$ we have
+$\tr H_t(C)\ge g(j)$. To prove it minimize
+$\tr(H_t(C)+\eta C^2)$ for $\eta>0$. Independent conjugations of
+the weighted operators show that each commutes with
+$H'_t(C)+2\eta C$. Here the derivative of the trace follows, for
+example, by polynomial approximation of the continuous derivative
+followed by integration. Strict increase implies commutation with
+$C$, and the distinct weights at each setting imply the same for
+the projections. On the eigenspaces of $C$ with $|\delta|\le t$,
+keep the tuple. On the remaining eigenspaces substitute the scalar
+reference, with squared defect $t^2$. Thus the truncated trace
+at this minimum is at least $g(j)$ by the projective formula.
+Letting $\eta$ decrease to zero proves the claim.
+
+Use the dilation, transpose convention and notation of
+Section~\ref{mean}, ordering the Schmidt amplitudes
+$z_1\ge z_2\ge\cdots\ge0$. Use zero padding and larger device
+spaces as necessary. Sharp cuts of positive height have finite
+rank, so all arguments below also apply to infinite series.
+For one side write $T_j$ for the prefix projection of rank $j$ and
+$A_j=\tr T_j C^2$, with $\ell_j$ its total leakage as in that
+section. The truncated bound, applied to the rounded tuple on the
+prefix, gives
+\begin{equation}\label{profilecut}
+  g(j)\le A_j+3bt\,\ell_j .
+\end{equation}
+Indeed compression costs no increase in the trace of the square,
+$H_t(x)\le x^2$, and the truncated trace changes at most $2t$
+times the trace norm of the perturbation, by integrating its
+derivative. The rounding estimate is $3b\ell_j/2$.
+
+Let $\Delta_j=z_j-z_{j+1}$. On one side we have
+\begin{equation}\label{profileenergy}
+ \sum_{j,k}\Delta_j\Delta_k A_{\min(j,k)}=E_P,\qquad
+ \sum_j\Delta_j^2\ell_j\le W_P/2.
+\end{equation}
+The first identity is entrywise telescoping, using
+$z_i=\sum_{j\ge i}\Delta_j$. For the second, each unordered
+off-diagonal pair of entries in positions $i<l$ is weighted by
+$\sum_{j=i}^{l-1}\Delta_j^2\le(z_i-z_l)^2$.
+All the sums are nonnegative. Unused directions in the kernel
+of the reduced state contribute by the same calculation with
+amplitude zero.
+
+Group the ordered Schmidt pairs into consecutive blocks of
+size $n$. Sending each pair of indices to its position and block
+number by local isometries, the squared distance to the subspace
+$\Phi_n$ tensored with arbitrary residual vectors is
+\[
+ V=\sum_i(z_i-\bar z_i)^2
+    =\sum_{j,k}\Delta_j\Delta_k G_{jk},
+\]
+where $\bar z_i$ is the average in its block. Here $G_{jk}=0$
+if $s_j\ne s_k$ and otherwise
+\[
+ G_{jk}=\min(r_j,r_k)-r_jr_k/n .
+\]
+This follows by projecting each prefix indicator off the
+block-constant vectors. In particular $0\le G_{jk}\le r_{\min(j,k)}$.
+Normalizing the projected residual gives
+\begin{equation}\label{profilenorm}
+ D_n(\psi)^2\le2-2\sqrt{1-V}\le2V .
+\end{equation}
+
+We prove a comparison using the full matrix $G$. Suppose
+$\theta>0$ and $\lambda_0\ge0$ satisfy
+\begin{equation}\label{puresupport}
+             \theta r_j\le g(j)+\lambda_0 j\qquad(j\ge1).
+\end{equation}
+We claim that
+\begin{equation}\label{profilesplit}
+                   \theta V\le a(F+\lambda_0).
+\end{equation}
+For a fixed side let $A'_j=A_j+\lambda_0 j$ and
+$f_j=(\theta r_j-A'_j)_+$. Then $f_j\le 3bt\,\ell_j$ by
+\eqref{profilecut}, and $f_j\le\theta r_j$.
+By \eqref{profileenergy} and
+$\sum_{j,k}\min(j,k)\Delta_j\Delta_k=1$ the corresponding
+quadratic sum with $A'_{\min(j,k)}$ is $E_P+\lambda_0$.
+
+Fix one block, using local indices $j=1,\ldots,n-1$ for its
+internal cuts, so $r_j=j$ in this local notation, and omit
+end cuts where $G$ is zero. For $j\le k$ within this block
+\[
+             G_{jk}=a j-j(k-1)/n .
+\]
+Thus the contribution to $\theta V$, after subtracting the
+corresponding part of $a(E_P+\lambda_0)$, is at most
+\[
+ a\sum_j f_j\Delta_j^2
+ +2a\sum_{k\ge2}\Delta_k\sum_{j<k}f_j\Delta_j
+ -\frac{\theta}{n}\sum_{k\ge2} k(k-1)\Delta_k^2 .
+\]
+Here we kept the negative part of $G_{kk}-ak$ and dropped the
+nonpositive off-diagonal corrections. The last two terms together
+are at most
+\[
+ \frac{a^2 n}{\theta}
+     \sum_{k=2}^{n-1}\frac{(\sum_{j<k} f_j\Delta_j)^2}{k(k-1)}
+ \ \le\ \frac{a^2 n(n-2)}{2}\sum_j f_j\Delta_j^2 ,
+\]
+by completing squares and then using
+$\sum_{j<k} f_j\le\theta k(k-1)/2$ in Cauchy--Schwarz.
+Summing blocks and using nonnegativity of the omitted terms in
+$E_P+\lambda_0$ gives
+\[
+ \theta V\le a\left(E_P+\lambda_0+
+   \frac{3bt}{2}\left(1+\frac{(n-1)(n-2)}2\right)W_P\right)
+\]
+by \eqref{profileenergy}. The coefficient of $W_P$ inside the parentheses is at most
+$3nb/4$, since $t\le1/(n-1)$. As $b\ge n$, averaging the two
+sides and applying \eqref{polar} proves \eqref{profilesplit}.
+
+Apply this estimate first with $(\theta,\lambda_0)=(u,0)$ and
+then with $(\theta,\lambda_0)=(t^2+v/n,v/n)$.
+For the latter choice, \eqref{puresupport} follows from
+$(t^2+v/n)r_j-(v/n)j=u r_j+v(r_j-s_j)$.
+Consequently
+\[
+ F\ge\max\left\{
+       uV/a,\ (t^2+v/n)V/a-v/n
+       \right\}.
+\]
+Also $0\le V\le a$, because the square of the sum of nonnegative
+amplitudes within any block is at least their sum of squares.
+The right side is affine on each interval between consecutive
+points $0,V_0,a$, with values $0,u/(n+1),t^2$ respectively.
+The function $2-2\sqrt{1-V}$ in \eqref{profilenorm} is convex.
+Bounding it by its chord on each interval proves the upper bound
+in the theorem.
+
+For attainment take the optimal measurements on $\Phi_1$ and
+$\Phi_{n+1}$ from the preceding formulas. On a product input the
+largest overlap with $\Phi_n\otimes\omega$ is $1/\sqrt n$. On
+$\Phi_{n+1}$ the Schmidt coefficient bound in the binary example
+gives the largest overlap $\sqrt{(n^2+1)/(n(n+1))}=\sqrt{1-V_0}$. This bound
+depends only on the vector, and equality holds by the consecutive
+blocks above. This proves the matching lower bounds.
+\end{proof}
+
+\section{Combining several tests in one binary inequality}\label{lcm}
+
+A single extra input on each side converts simultaneous divisibility
+conditions into a test with a tight local bound. The components can
+act on the same degrees of freedom. No independence or commutation
+of different measurements on a single device is assumed.
+
+\begin{thm}\label{simult}
+Let $\mathcal N$ be a nonempty finite set of integers $n\ge2$,
+$R=\operatorname{lcm}_{n\in\mathcal N}n$, and $N=\max\mathcal N$.
+There is an explicit rational binary Bell score $S$ with
+$4|\mathcal N|+1$ inputs per party, local bound zero and quantum
+maximum one, with the following properties.
+\begin{enumerate}
+\item Every strict violation certifies Schmidt number at least $R$.
+\item At the maximum a pair of local isometries extracts $\Phi_R$
+exactly, also for mixed strategies with a purifying system.
+\item For pure bipartite inputs, the distance under local isometries
+to a normalized $\Phi_R\otimes\omega$ is at most
+$\sqrt{2(1-S)}$.
+\end{enumerate}
+The sum of absolute coefficients in the probability expression is
+$O(R^2 N^6)$. Thus one can obtain an unbounded sequence of exact
+thresholds with $O(\log R)$ inputs, binary outcomes, and a gap at
+least of order $1/(R^2\log^6 R)$ after normalization by this sum.
+\end{thm}
+
+For example, the set $\{5,7,8,9,11,13\}$ gives $R=360360$ with
+25 binary measurements per site. The sum-normalized gap for this example is approximately $7.06\cdot10^{-21}$ by exact coefficient evaluation in \texttt{combine.py}.
+This is a tradeoff between
+coefficient size and input count. The four-input construction
+already gives the threshold $R$ by taking $n=R$.
+The new score is not asserted to define a facet. The small
+normalized gap remains a serious statistical limitation.
+
+\paragraph{Score.}
+Use the four binary inputs of Section~\ref{fourproof} for each
+$n\in\mathcal N$, writing $w_i=w_{i1}$ and $b,t$ for its parameters.
+Use one additional common input, denoted by $*$. On a projective
+dilation let $A_i,B_i$ be the projections for answer one in the
+current group. Denote the two marker projections by $Q_A,Q_B$.
+Set
+\[
+ s=\langle Q_A Q_B\rangle,\qquad v=\langle(Q_A-Q_B)^2\rangle,\qquad
+ D_A=\sum_i w_i A_i-t Q_A,\quad D_B=\sum_i w_i B_i-t Q_B .
+\]
+For the current group let
+\begin{align*}
+ M&=2\sum_i\langle(A_i-B_i)^2\rangle,\qquad
+ h=\sum_i\langle A_i(I-Q_B)+(I-Q_A)B_i\rangle,\\
+ L_n&=\langle D_A D_B\rangle + b^2(12M+24h+130v),\\
+ S&=s-R(R-1)\sum_{n\in\mathcal N}\frac{n+1}{t_n^2}\, L_n .
+\end{align*}
+Here $t_n$ indexes the displacement $t$. All expressions are
+observable. For instance $v$ is the probability of unequal marker
+answers. Use of a common dilation makes the formulas valid for
+arbitrary local effects.
+
+\begin{proof}
+First suppose the input $\psi$ is pure. Put $\chi=Q_AQ_B\psi$,
+$\eta=\psi-\chi$ and $E_D=(\|D_A\psi\|^2+\|D_B\psi\|^2)/2$.
+Polarization and Cauchy--Schwarz give
+\[
+ L_n\ge E_D+b^2(9M+24h+127v),
+\]
+since $\|(D_A-D_B)\psi\|^2\le 5b^2(M/2+v)$.
+Write $M_\chi$ for $M$ computed on the unnormalized $\chi$
+and $E_\chi$ for the average squared norm of
+$(\sum_i w_i A_i-tI)\chi$ and its Bob analogue. Then
+\[
+ E_\chi+3b^2 M_\chi\le 2 L_n .
+\]
+Indeed $\sum_i(\|A_i\eta\|^2+\|B_i\eta\|^2)\le h+4v$.
+For Alice split $\eta$ as $(I-Q_B)\psi+(I-Q_A)Q_B\psi$,
+orthogonal even after applying $A_i$. Reverse the roles for Bob.
+Consequently $M_\chi\le3M+6(h+4v)$. Also
+$\|Q_A\eta\|^2+\|Q_B\eta\|^2=v$, so applying the five-term
+Cauchy--Schwarz estimate to $D_A\eta,D_B\eta$ gives
+$E_\chi\le 2E_D+5b^2(h+5v)$. This proves the asserted bound.
+
+Let $z_i$ be the decreasing Schmidt amplitudes of $\chi$, and
+$\Delta_j=z_j-z_{j+1}$. Pad with zeros if necessary.
+For $n\nmid j$, Theorem~\ref{binmaxent} gives
+$g(j)\ge t_n^2/(n+1)$. Applying \eqref{profilecut} and
+\eqref{profileenergy} to $\chi$ and averaging the two parties
+bounds $\sum_j\Delta_j^2 g(j)$ by $E_\chi+3b^2 M_\chi$.
+Only the diagonal terms of the first sum in \eqref{profileenergy}
+are needed here. Every $j$ not divisible by $R$ fails at least one
+divisibility test. Hence
+\begin{equation}\label{lcmenergy}
+ \sum_{j:R\nmid j}\Delta_j^2\le
+  2\sum_{n\in\mathcal N}(n+1)L_n/t_n^2
+  =\frac{2(s-S)}{R(R-1)} .
+\end{equation}
+For rank less than $R$, the filtered rank is also less than $R$.
+Then $s=\sum z_i^2\le R(R-1)\sum_{j<R}\Delta_j^2/2$ by
+Cauchy--Schwarz in each tail sum. Thus $S\le0$. Convexity and
+continuity extend the conclusion to Schmidt number below $R$.
+The all-zero strategy attains this bound.
+
+For arbitrary pure inputs, in each consecutive block of $R$
+amplitudes subtract the last entry of the block. The same
+Cauchy--Schwarz bound shows that the sum of residual squares is
+at most $s-S$. Centering at the block average only improves this.
+Transport the Schmidt basis as in \eqref{profilenorm}, putting
+$\chi$ in the two marker ranges. Add extra dimensions within these
+ranges to complete blocks when needed, and keep the orthogonal
+complements in separate local flags. The best block-constant
+approximation to $\chi$ is in the target subspace and is
+orthogonal to $\eta$. Thus the squared distance to this subspace
+for $\psi$ is at most $(s-S)+(1-s)=1-S$. Normalizing gives the
+stated vector estimate.
+
+Always $S\le s\le1$. On $\Phi_R$ set both markers equal to the
+identity and, separately for each $n$, identify $\Phi_R$ with
+$\Phi_n\otimes\Phi_{R/n}$ using the same basis reordering on both
+sides. Use the ideal test on the first factor. This gives $S=1$.
+
+For completeness consider any purification at $S=1$. Both markers
+are identities on the respective supports and all corresponding
+projections agree on the vector. They therefore commute with their
+local reduced density operators, by partial tracing the consistency
+identities and their adjoints. On each support the relations
+$\sum_i w_i A_i=tI$ and their Bob versions hold for every group,
+by $E_D=0$. Each support decomposes into finite-dimensional reducing
+subspaces given by the positive eigenvalues of its trace-class
+density operator. Split each further into irreducible summands for
+all the indicated projections. Every such dimension $d$ is
+divisible by every $n$ by Theorem~\ref{binmaxent}, since the
+restricted tuple with its transpose would have zero loss on $\Phi_d$.
+
+Choose bases so that equivalent irreducible tuples on Alice
+are identical, and group Bob's tuples according to their entrywise
+conjugates. For every coordinate of the purifying space and every
+pair of summands, the coefficient matrix of the vector intertwines
+the conjugated Bob tuple and the Alice tuple, by consistency.
+By Schur's lemma it is zero between different types and a scalar
+identity between matched copies. Each matched part thus factors as
+$\Phi_d$ times a vector on the multiplicities and the purifying
+space. Splitting $d=R(d/R)$ within each local summand extracts the
+same $\Phi_R$ coherently. The summand labels go into the residual
+spaces. No operation on the purification is needed.
+
+Finally each $L_n$ has coefficient sum in absolute value
+$O(b^2)$ and $(n+1)/t_n^2=O(n^3)$. This gives the claimed cost.
+For $\mathcal N=\{2,\ldots,N\}$ we have
+$R\ge2^{N-1}/N$: every binomial coefficient in row $N-1$
+divides $R$, since in Legendre's factorial formula each power of a
+prime up to $N-1$ contributes at most one to its valuation.
+Use the largest coefficient in that row. Thus $N=O(\log R)$,
+as required.
+\end{proof}
+
+\subsection{Optimal order within the simultaneous construction}
+
+For $\mathcal N=\{2,\ldots,N\}$ we can keep all three conclusions
+with an absolute coefficient sum of $O(R^2)$. In fact it suffices to
+retain indices $n$ at which $\operatorname{lcm}(1,\ldots,n)$ increases.
+Write $R_q=\operatorname{lcm}(1,\ldots,q)$, $R_1=1$.
+For the retained indices let
+\[
+ \alpha_n=n^{-4},\quad
+ \beta_j=\sum_{n\nmid j}\frac{\alpha_nt_n^2}{n+1},
+ \qquad
+ H=\sum_n \left(\frac{R}{R_{n-1}}-\frac{R}{R_n}\right)
+                 \frac{n+1}{\alpha_n t_n^2}.
+\]
+All sums with index $n$ in this subsection use the retained set.
+For $1\le j<R$ the smallest $n\ge2$ which fails to divide $j$
+is retained. Counting by that first failure gives
+\[
+ \sum_{j=1}^{R-1}1/\beta_j\le H\lesssim R.
+\]
+Indeed $R_{n-1}\ge 2^{n-2}/(n-1)$ as proved above, and the remaining
+factor in each term is $O(n^7)$. Use the modified score
+\[
+             S'=s-2 R H\sum_n \alpha_n L_n .
+\]
+Then $\sum_{j:R\nmid j}\beta_j\Delta_j^2\le2\sum_n\alpha_n L_n$
+by the proof of \eqref{lcmenergy}. In each block of length $R$ any
+internal tail sum of the $\Delta_j$ has square at most $H$ times
+the weighted sum of squares in that block, since $\beta$ is
+$R$-periodic. Summing over the $R$ positions bounds the squared
+error after subtracting the last entry in every block by $s-S'$.
+This proves all the same conclusions by the previous argument,
+with last entries zero for rank below $R$. The coefficient sum
+is $O(R^2)$ because $\sum_n\alpha_n (n+2)^2$ is bounded.
+This asymptotic statement need not give a smaller expression
+at a particular finite threshold. Both constructions can be
+evaluated exactly with the accompanying program.
+
+The order cannot improve within the class
+$s-\sum_n c_n L_n$, $c_n\ge0$, with $n\mid R$,
+using our marginal and joint probability coordinates.
+Indeed take both markers to be identities and use Schmidt
+amplitudes $z_i=(R-i)/\sqrt{\sum_{k=1}^{R-1}k^2}$ for
+$1\le i\le R$. Each group uses a direct sum of ideal tuples on
+consecutive blocks of $n$ indices, in the path order of
+Section~\ref{fourproof}, and their transposes. Now $D_A=D_B=0$
+and $h=v=0$. Each of the four projections is tridiagonal in this
+order and every entry has modulus at most one. Hence
+\[
+ M=2\sum_i\|[\operatorname{diag}(z),A_i]\|_2^2
+ \le 16(R-1)\Big/\sum_{k=1}^{R-1} k^2\le 64/R^2 .
+\]
+This state has rank $R-1$, so $\sum_n c_n (n+2)^2\ge R^2/768$
+is necessary. The coefficient on the joint marker probability
+alone is $1+\sum_n c_n(260(n+2)^2-t_n^2)$. This proves the
+matching order for this class, without an assertion of optimality
+over other Bell inequalities.
+
+The retained indices are precisely the prime powers up to $N$.
+If there are $k$ distinct primes then
+$(k/2)^{\lfloor k/2\rfloor}\le k!\le R$.
+Thus $k=O(\log R/\log\log R)$. Higher powers contribute at most
+$\sqrt N\log_2 N$ more indices. Hence the number of binary inputs
+per site is $O(\log R/\log\log R)$ along this sequence.
+
+\paragraph{Even fewer inputs on a sparse sequence.}
+The same $O(R^2)$ coefficient estimate is possible with
+$O(\log\log R)$ inputs for an unbounded sequence of $R$.
+For any ordered list of distinct indices, replace $R_{n-1},R_n$
+in $H$ by the prefix least common multiples just before and just
+after the insertion of $n$, starting at one. The first-failure
+count works in that order. Take the 21 primes from 101 through
+199, with product $P$, so $P>100^{21}>200^{14}$. In rounds
+$j=0,\ldots,k$ insert all $p^{2^j}$ for these primes $p$.
+Then $R=P^{2^k}$ and there are $84(k+1)+1$ inputs.
+Before round $j\ge1$ the prefix least common multiple is
+$P^{2^{j-1}}$. Consequently
+\[
+  H/R\ \lesssim\ 1+\sum_{j\ge1}
+       \big(200^{14}/P\big)^{2^{j-1}}<\infty .
+\]
+The remaining proof, including the coefficient lower bound, is
+unchanged. This is an asymptotic construction with very large
+constants.
+
+\begin{thebibliography}{9}
+\bibitem{ost} V. Ostrovskyi, \emph{On $*$-representations of a certain class of algebras related to a graph}, \href{https://arxiv.org/abs/math/0506505}{arXiv:math/0506505} (2005).
+\bibitem{pop} S. Popovych, \emph{The Spectral Problem and Algebras Associated with Extended Dynkin Graphs}, \href{https://arxiv.org/abs/0904.0968}{arXiv:0904.0968} (2009).
+\bibitem{vpb} T. V\'ertesi, S. Pironio and N. Brunner, \emph{Closing the Detection Loophole in Bell Experiments Using Qudits}, Phys. Rev. Lett. \textbf{104}, 060401 (2010), \href{https://arxiv.org/abs/0909.3171}{arXiv:0909.3171}.
+\bibitem{mps} L. Man\v{c}inska, J. Prakash and C. Schafhauser, \emph{Constant-sized robust self-tests for states and measurements of unbounded dimension}, \href{https://arxiv.org/abs/2103.01729}{arXiv:2103.01729} (2021).
+\bibitem{vol} J. Vol\v{c}i\v{c}, \emph{Constant-sized self-tests for maximally entangled states and single projective measurements}, Quantum \textbf{8}, 1292 (2024), \href{https://arxiv.org/abs/2306.13498}{arXiv:2306.13498}.
+\end{thebibliography}
+\medskip
+\medskip
+{\small\color{soft}\textbf{Provenance.} Kirill Romashov initiated and directed this research. OpenAI ChatGPT was used extensively to develop proofs, run calculations, check arguments and draft the text. Independent mathematical review is requested. Priority has not been established.}
+\end{document}

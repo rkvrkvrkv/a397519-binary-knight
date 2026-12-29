@@ -1,0 +1,65 @@
+\newcommand{\shortname}{A guide to the Bell proofs}
+\newcommand{\longname}{Bell inequalities at the first violation\\[4pt]\large An invitation to check two distinct results}
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}\shortname}
+\fancyhead[R]{\small\color{soft}Working paper \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Kirill Romashov, working draft prepared with ChatGPT},pdftitle={\shortname}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy}\longname\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Research draft for independent verification}
+\end{center}
+\noindent\textbf{Question 1.} Does every nontrivial facet of the full bipartite local polytope admit a strict quantum violation? This is the bipartite question in \href{https://oqp.iqoqi.oeaw.ac.at/bell-inequalities-holding-for-all-quantum-states}{IQOQI Problem 26.B}. The general case remains open in this work. Our proposed results allow arbitrary marginal terms. In each row of the table every such facet admits a strict violation on a maximally entangled pair of qubits with real projective measurements. Some projections may be zero. No claim is made about the maximum violation.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+One party & Opposite party & Manuscript\\\midrule
+Outputs $(2,2,b)$, finite $b\ge2$ & Arbitrary finite & Bell-Two-Bits\\
+Outputs $(2,3,3)$ & Arbitrary finite & Bell-Three-Inputs\\
+Up to five binary inputs & Any finite binary inputs & Bell-Five-Inputs\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the shortest analytic argument start with the first row. Inspect the two-word perturbation and the comparison of exceptional links. For the second, two integer searches exclude a compatible quadruple of domains on eighteen words. For the third, replay the 71,516 weighted sums and check the analytic treatment of special cuts. The occurrence of a cut in a calculation is not a count of facets.
+
+\medskip
+\noindent\textbf{Question 2.} Can one single score certify dimension at its first positive value and recover a prescribed maximally entangled state at its maximum? Here we choose the inequality, without requiring it to define a facet. Write $\Phi_n=n^{-1/2}\sum_{i=1}^n\ket{i,i}$.
+
+\emph{Bell-Sharp} gives two constructions for every $n\ge2$. Each party has four binary or three ternary settings. A score $t^2-F>0$ certifies Schmidt number at least $n$. At $F=0$ local isometries recover $\Phi_n$ and the measurements on the state. Vector errors are $O(n^{3/2}\sqrt F)$ in the stated units. Section 7 gives the optimum pure-input state-only constant for each $n$. Section 8 combines tests via a common marker. Please scrutinize the rounding lemma, the ternary weighted estimates, and the normalization.
+
+\emph{Bell-Qutrit} is an independent eight-page test with integer coefficients, local and Schmidt-number-two bounds zero and quantum maximum 100. It includes a finite-sample protocol, with synthetic examples only. Replacing the whole ideal response with independent fair bits with probability $p$ preserves the positive score exactly for $p<400/61761$. This is a stringent experimental requirement.
+
+\medskip
+\noindent\textbf{Priority and feedback.} Please flag a missing hypothesis, a failed replay or a prior result with overlapping scope. In particular \href{https://arxiv.org/abs/2612.25647}{Yang and Qian} already give a violation theorem for the two-input profile $(2,b)$ and a general sharp input-count bound. The count 13 opposite $(2,3,3)$ is an instance of that bound. The new question here is whether all facets at the three-input profiles admit quantum violations.
+
+\medskip
+{\small\color{soft}\textbf{Provenance.} Kirill Romashov initiated and directed this research. OpenAI ChatGPT was used extensively to develop proofs, run calculations, check arguments and draft the text. Independent mathematical review is requested. Priority has not been established.}
+\end{document}

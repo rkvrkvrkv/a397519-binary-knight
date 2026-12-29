@@ -1,0 +1,217 @@
+\newcommand{\shortname}{Six representatives and sharp comparisons}
+\newcommand{\longname}{A singleton in every column\\[3pt]for four-by-three Bell facets with six representatives}
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}\shortname}
+\fancyhead[R]{\small\color{soft}Working paper \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Kirill Romashov, working draft prepared with ChatGPT},pdftitle={\shortname}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy}\longname\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Research draft for independent verification}
+\end{center}
+\begin{abstract}
+A counterexample to quantum violation with six representative
+answers in one row must have a one-point extreme set at that row
+in \emph{each} column. This gives another sufficient condition for
+violation, at arbitrary coefficient scale. The proof uses a
+directed cut count on four vertices and a transfer of complementary
+triangles between the three columns. No finite search is needed.
+\end{abstract}
+
+\section{Statement}
+Use the full local polytope with four measurements on Alice's side
+(rows) and three on Bob's side (columns), all with finite outcome
+sets. Consider a facet other than event positivity. Use the loss
+tables and terminology of \emph{Quantum violations of four-by-three
+Bell facets with five representatives at one setting}
+(Bell-Five-Row, companion paper). The minimum deterministic loss
+is zero. Divide by the maximum absolute rectangular difference.
+An event on a positive unit diagonal is high, one on a negative
+unit diagonal low. A word of zero loss is tight. Fix a row $Z$
+and a set $S$ of six answers such that every high event off this
+row has a tight extension using $S$ at $Z$. In particular $S$
+can be the entire alphabet at $Z$.
+
+\begin{thm}\label{th}
+Assume that the facet has no violation on either a real maximally
+entangled pair of qubits or a real maximally entangled pair of
+qutrits with projective measurements allowing zero effects.
+For \emph{each} column $X$ there are ordered labels $c,d$ such
+that
+\[
+        p\longmapsto C_{ZX}(p,c)-C_{ZX}(p,d)
+\]
+has range one on $S$ and attains its maximum there at a unique
+point.
+\end{thm}
+
+For example, the conclusion is impossible if at one of the three
+cells of this row all contrasts that attain full width have both
+their extreme levels repeated on $S$. No assumption is imposed
+on the widths below one. This theorem leaves open whether the
+required singletons can occur consistently.
+
+\section{The four groups}
+We recall the inputs and explain our choice of extensions.
+By the quantum tests in the companion paper, no event has both
+signs. Two tight words giving rectangular difference $+1$ at
+one cell give $-1$ at all others. Every joint event extends to
+a tight word. Thus a pair of labels attaining width one in any
+row does so in all rows, and every column contains such a
+\emph{sharp} pair.
+
+For a sharp pair $c,d$ at $X$ write $A_i,B_i$ for the sets of
+maximizers and minimizers of its contrast at row $i$. Use the
+whole alphabet except where we explicitly restrict it. Choose
+one fixed tight extension for each high event, taking its answer
+in $S$ at row $Z$ for events off $Z$. Activate row $i$ by
+taking the fixed extensions of $(a,c)$ and $(b,d)$ at that
+row, with $a\in A_i,\ b\in B_i$ independently. In each other
+row $j$ the two answers then lie in $B_j,A_j$, respectively.
+Consequently $A=A_Z\cap S$ and $B=B_Z\cap S$ are both nonempty.
+We restrict activations at $Z$ itself to $a\in A,\ b\in B$.
+
+Fix another column $Y$. Let $U_i$ be the group of all first
+labels at $Y$ from activating $i$. For $i\ne j$ there is a
+label $u_{ij}\in U_i$ sharp with every member of $U_j$.
+Indeed, fix the second extension of an activation at $j$, with
+answer $a\in A_i$ at $i$. Each first extension at $j$ has some
+answer $b\in B_i$ there. For $i=Z$ both are in $S$. At $iY$
+the contrast $a-b$ is maximal on that first label since the
+difference is negative. The first extension activating $i$
+with $a$ gives its minimum by comparison with the extension
+activating $i$ with $b$ as second answer. This argument works
+also for $j=Z$, since at $i\ne Z$ we use the entire alphabet.
+It proves the claimed property with a single $u_{ij}$ for
+all choices of the first extension at $j$.
+
+At column $Y$ let $H(y)\subseteq S$ be the set of high answers
+at $Z$ on label $y$. For a sharp pair $y,y'$ its maximizing
+set on $S$ lies in $H(y)\setminus H(y')$, with the minimizing
+set in the reverse difference. The maximizing answers are low
+at $y'$ and the minimizing answers are low at $y$. These facts
+follow by taking the crossed diagonal of a rectangle of width
+one.
+
+\section{Counting appearances of six answers}
+Suppose Theorem~\ref{th} fails at $Y$. Every sharp pair there
+has both extreme sets on $S$ of size at least two, by reversal.
+For a triangle of mutually sharp labels the three pairwise
+Hamming distances of the high sets are therefore at least four.
+Their sum is at most twelve since each of six coordinates
+contributes at most two. Thus each coordinate is nonconstant
+on the triangle, all three distances equal four, and each
+directed difference has size two and is precisely the
+corresponding extreme set on $S$.
+
+The same lower bound of two on extreme sizes must hold at both
+other columns. Otherwise take a sharp pair $c,d$ there with
+$A=\{p\}$ and project to $Y$. When $i\ne Z$, the second
+extension activating $i$ has answer $p$ at $Z$. Thus $p$ is
+high on every first label of each of the three groups outside
+$Z$, by the negative comparison at $ZY$. The three labels
+$u_{ij},u_{jk},u_{ki}$ for those groups form a sharp triangle.
+Its common high coordinate is impossible. Hence our triangle
+conclusions now hold in all columns.
+
+Each column has a sharp triangle by projection from another.
+Select a pair $c,d$ from such a triangle at $X$. Now
+$|A|=|B|=2$. Project to any other column and choose the twelve
+$u_{ij}$ as above. Write $H_{ij}=H(u_{ij})$ for this projection.
+All have the same size $k$. Indeed, directed triangles have
+constant set size. Their incidences connect the twelve arcs.
+Indexing rows by $0,1,2,3$, the four cycles
+$012,013,023,123$ together with their reversals suffice.
+
+We have $2\le k\le4$. If $k=2$ take $D_{ij}=H_{ij}$, and
+if $k=4$ take $D_{ij}=S\setminus H_{ij}$. Either way
+$D_{ij}\cap D_{jh}=\varnothing$, including $h=i$, since
+$u_{ij}$ is sharp with every member of $U_j$. A particular
+point of $S$ can therefore appear only on arcs from a set
+of sources to a disjoint set of targets. On four vertices
+there are at most four such arcs. Equality holds for every
+point, since $12\cdot2=6\cdot4$. Thus each point occurs on
+all arcs from two sources to their two complementary targets.
+Each vertex is a source for exactly three points by counting
+its six outgoing incidences. At source $i$ the two points in
+$D_{ij}$ are those for which $j$ is not the other source.
+For different $j$ a different one of the three points is
+omitted. All three outgoing sets are distinct. At $i=Z$
+this is impossible because $|U_Z|\le |A|=2$. This proves $k=3$.
+
+Furthermore the extensions at $Z$ of \emph{both} $a\in A$ on
+$c$ give first labels of high-set size three. Indeed for
+each $j\ne Z$ choose $u_{Zj}$ by the construction above from
+the answer $a_j\in A$ on a second extension activating $j$.
+That answer is high on all of $U_j$. The three $a_j$ cannot
+coincide because the three groups outside $Z$ contain a
+sharp triangle. Thus both points of $A$ occur.
+
+\section{Complementary triangles}
+We have constructed a sharp triangle of three-element high
+sets. Each two sets meet in a single point, and the three
+have empty common intersection. Thus one may name the six points
+by the edges of a complete graph on four vertices, so that
+the three sets are
+\[
+  H_1=\{12,13,14\},\quad
+  H_2=\{12,23,24\},\quad H_3=\{13,23,34\}.
+\]
+Write $c_i$ for the three labels.
+
+Take the fixed extension of answer $i4$ on $c_i$ in row $Z$.
+For each $j\ne i$ among $1,2,3$ the answer $i4$ maximizes the
+contrast of $c_i,c_j$. Every answer of $H_j\setminus H_i$
+minimizes it. Pairing with the second extension for each of
+these answers shows that all of $H_j\setminus H_i$ are high
+at the projected first label in each other column. Their
+union over $j\ne i$ is $S\setminus H_i$. The preceding
+paragraph gives size three there, so the projected high set
+is \emph{exactly} $S\setminus H_i$. These three projected
+labels form a sharp triangle since any two of the chosen
+extensions give $+1$ at the original cell and hence $-1$
+at both projected cells.
+
+It follows that each other column contains the complementary
+triangle. Applying the same argument to the complement in
+one of them, the third column has both triangles. There compare
+the label of $H_1$ with that of $S\setminus H_2$.
+The contrast of answers $12$ and $34$ attains opposite extremes
+there. Indeed the comparison $H_1,H_3$ gives its maximum on
+$H_1$, and the comparison of the complements of $H_2,H_3$
+gives its minimum on $S\setminus H_2$. Thus the pair of labels
+is sharp. Yet its first directed difference is
+$H_1\cap H_2=\{12\}$. This contradicts the assumed lower bound
+of two, proving Theorem~\ref{th}.\hfill$\square$
+
+\medskip
+{\small\color{soft}\textbf{Provenance.} Kirill Romashov initiated and directed this research. OpenAI ChatGPT was used extensively to develop proofs, run calculations, check arguments and draft the text. Independent mathematical review is requested. Priority has not been established.}
+\end{document}

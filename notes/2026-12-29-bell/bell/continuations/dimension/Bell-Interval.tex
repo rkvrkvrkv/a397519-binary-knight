@@ -1,0 +1,555 @@
+\newcommand{\shortname}{Binary Bell scores in every dimension}
+\newcommand{\longname}{Order-optimal binary Bell scores for every integer Schmidt threshold}
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}\shortname}
+\fancyhead[R]{\small\color{soft}Working paper \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Kirill Romashov, working draft prepared with ChatGPT},pdftitle={\shortname}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy}\longname\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Research draft for independent verification}
+\end{center}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\loss}{\mathcal L}
+\begin{abstract}
+For each integer $R\ge2$ we give a binary-output Bell score of local
+bound zero and quantum maximum one. Every positive score requires
+Schmidt number at least $R$. On the interval $[0,1]$ the exact worst
+case for squared fidelity of local extraction of a maximally entangled
+pair of rank $R$ is $S+(1-S)/R$. The absolute sum of the probability
+coefficients is $O(R)$, optimal in order, and the number of inputs
+is polynomial in $R$. To treat arbitrary dimensions we certify the
+permutations $i\mapsto s-i\bmod R$ on extracted labels. We use
+parity measurements and interpolation on curves over a fixed finite
+field to check the arithmetic. A simpler version uses
+$2^{O((\log R)^2)}$ inputs and needs no algebraic curves.
+\end{abstract}
+
+\section{Statement}
+
+A binary Bell score is a linear combination of the probabilities
+of answer one at a single party and the probabilities of joint
+answer $(1,1)$. Collect like terms when measuring the sum of the
+absolute coefficients. We consider tensor-product strategies, including
+mixed states and binary effects. Schmidt number at most $r$ means the
+trace-norm closed convex hull of pure states of Schmidt rank at most $r$.
+Write $\Phi_R=R^{-1/2}\sum_{i=0}^{R-1}\ket{i,i}$.
+
+\begin{thm}\label{main}
+For every integer $R\ge2$ there is a rational binary Bell score $S$
+with the following properties.
+\begin{enumerate}
+\item The local bound is zero, the quantum maximum is one and every
+strict violation requires Schmidt number at least $R$. The maximum
+is attained on $\Phi_R$ with real projective measurements.
+
+\item For any realization of $0\le S\le1$ and any purification
+$\psi$ there are local isometries with joint action $J$ such that
+\[
+     \|(\langle\Phi_R|\otimes I)J\psi\|^2
+                      \ge S+(1-S)/R .
+\]
+This bound is sharp at every score in the interval.
+\item The sum of absolute coefficients is $O(R)$ and both parties
+have $R^{O(1)}$ inputs.
+\end{enumerate}
+\end{thm}
+
+For any score with the same threshold and normalization, attained on
+$\Phi_R$, the coefficient sum is at least $R$. Uniformly mix the
+$R$ maximally entangled states obtained by omitting one basis pair.
+This mixture has $\Phi_R$ as eigenvector with eigenvalue $(R-1)/R$.
+With fixed measurements each probability changes by at most $1/R$,
+while the score must decrease by at least one.
+Thus the coefficient estimate is optimal in order. The constants
+and the polynomial degree in our construction are large.
+The result concerns certification and does not settle the facet
+question 26.B.
+
+Our starting point is the binary product and marker tests
+in~\cite{linear}. For powers of two that construction uses fewer
+inputs. The new ingredient is label extraction for an interval of
+arbitrary integer length. We use a related idea to linearity testing
+and the Pauli tests in~\cite{nv}. All estimates needed from the
+binary tests are specified below.
+
+\section{An elementary certificate for a modular permutation}
+
+Put $k=\lceil\log_2 R\rceil$. For each $s\in\{0,\ldots,R-1\}$
+we need to check two $k$-bit labels $i,j$ against the relation
+\begin{equation}\label{relation}
+           i,j<R,\qquad j=s-i\bmod R.
+\end{equation}
+All parity probes below are linear over $\F_2$, without a constant.
+A fixed Boolean predicate may use constants.
+
+
+\begin{lem}\label{arith}
+There is a binary word $w$ containing $i,j$ and auxiliary bits,
+and a rational distribution on tests of the following two kinds.
+\begin{enumerate}
+\item Prescribe the value of one parity of $w$.
+\item Read eighteen parities as three six-bit symbols $a,b,c$
+in $\F_{64}$ and check $ab=c$.
+\end{enumerate}
+Every valid pair has an extension passing every test. For a word
+whose pair is invalid, rejection probability is at least $1/8$.
+One can take $|w|=O(k)$, with support size $2^{O(k)}$. Alternatively
+$|w|=O(k^2)$ and support size $2^{O(k^2)}$ suffice by elementary
+linear algebra.
+\end{lem}
+
+\begin{proof}
+A circuit of $O(k)$ binary gates tests the two comparisons and
+the disjunction $i+j=s$ or $i+j=s+R$. Use ordinary addition with
+a carry bit, equality to constants and comparison from the highest bit
+down, allowing an extra high bit. Write OR as XOR plus AND over
+$\F_2$. With the wire bits $u$ the system consists of affine
+equations and $m=O(k)$ products $a_\ell b_\ell=c_\ell$ of
+individual bits. Include the requirement that the output is one.
+
+In the elementary version add a matrix $B$ of auxiliary bits with
+intended entries $B_{ij}=u_i u_j$. Replace the products by linear
+constraints using these entries. With probability $1/2$ check a
+uniform binary combination of all affine equations. Otherwise
+check
+\[
+  (\alpha^\top u)(\beta^\top u)=\alpha^\top B\beta
+\]
+for independent uniform binary vectors, which is an instance of the
+second test using only the prime subfield. A false affine system is
+detected with conditional probability $1/2$. If $B\ne uu^\top$,
+the bilinear test detects it with conditional probability at least
+$1/4$, by first choosing a vector outside the kernel and then
+testing a nonzero linear form.
+
+
+For the linear-length version assume $m\ge1$ by padding. Take
+$L=8^n$ the least such power with $n\ge1$ and $L\ge4m$.
+By the Garcia--Stichtenoth tower~\cite{gs} there is a function
+field over $\F_{64}$ of genus $g\le L$ with at least $7L$
+rational places. In the indexing starting with the rational field
+at $n=1$, the tower adjoins
+\[
+        x_{n+1}^8+x_{n+1}=\frac{x_n^8}{x_n^7+1}.
+\]
+The bound on places already follows from the $56$ values of $x_1$
+with nonzero relative trace, which split completely. Indeed the
+right side is the ratio of norm and trace, a nonzero element of
+$\F_8$, giving eight simple roots with nonzero trace at every step.
+
+Choose a rational place $P_\infty$, $m$ distinct data places and
+$6L$ distinct check places, all disjoint. Put
+$D=(2g+m-1)P_\infty$. Use as auxiliary bits the coordinates of
+$A,B\in\mathcal L(D)$ and $C\in\mathcal L(2D)$ over a fixed
+binary basis. These require $O(k)$ bits since $L=O(k)$.
+Require by binary affine equations that their values at the data
+places are the wire triples $a_\ell,b_\ell,c_\ell$ respectively.
+A valid assignment extends by interpolating $A,B$ and taking
+$C=AB$. Indeed evaluation of $\mathcal L(D)$ at the data places
+is onto by Riemann--Roch, since subtracting their sum leaves
+degree $2g-1$.
+
+
+With probability $1/2$ check a uniform binary combination of all
+affine equations. Otherwise check $A B=C$ at one uniform check
+place. Evaluation is binary linear. If the equations hold but a
+product at a data place is wrong, $AB-C$ is nonzero and can vanish
+at no more than $2\deg D\le(9/2)L$ check places. Thus rejection
+has probability at least $1/8$. The support bound follows by
+choosing independent affine constraints or by using the stated
+circuit of linear size.
+\end{proof}
+
+\section{Binary implementations}
+
+We spell out the scoring conventions to specify the constants.
+Use the binary penalty definitions $h,H,G$ and product relation
+$A$ from Section 2 of~\cite{linear} (the subsection on
+elementary relations). Thus $P$ denotes an outcome-one projection
+on a common local dilation, with copies $P_A,P_B$ and reflection
+$U_P=I-2P$. Markers $M_A,M_B$ define the vector
+$\chi=M_AM_B\psi$, its mass $s_0=\|\chi\|^2$, and the mismatch
+$v=\|(M_A-M_B)\psi\|^2$. No physical conditioning is required.
+Write $\|D\|_\chi=\|D\chi\|$.
+For clarity we repeat the definitions. With $\bar U=I-U$,
+\begin{align*}
+ h(P)&=\|(P_A-P_B)\psi\|^2+
+ \langle P_A\bar M_B+\bar M_A P_B\rangle+v,\quad h(M)=v,\\
+ H(D)&=\langle D_A D_B\rangle+\left(\sum|c_j|\right)
+                  \sum|c_j|h(P_j),\qquad D=\sum c_jP_j .
+\end{align*}
+The expectations are on $\psi$. For a product of two commuting
+projections $P,Q$ use a fresh projection $T$ for $PQ$ and put
+
+\begin{align*}
+ K&=\sum_{U=P,Q,T}\|(U_A-U_B)\psi\|^2+
+       \sum_{U=P,Q}\langle T_A\bar U_B+\bar U_A T_B\rangle,\\
+ G(P,Q;T)&=\langle P_AQ_B+Q_A P_B-2T_A\rangle+30K .
+\end{align*}
+Each penalty is linear in observed probabilities. We use the bounds
+proved in~\cite{linear} on either party,
+\[
+ \|P_A-P_B\|_\chi^2\le3h(P),\qquad
+ \|D\|_\chi^2\le4H(D),\qquad
+ \|T-PQ\|_\psi\le3\sqrt{G(P,Q;T)} .
+\]
+They hold also in the reverse product order. All penalties are
+nonnegative and $h(P)$ bounds $\|P(\psi-\chi)\|^2$ for either
+copy. We include $h$ for every input in each small test below,
+once per occurrence on its input list, including any auxiliary
+inputs. Repeated inputs are allowed. A product test of loss $l$
+therefore satisfies
+\[
+           \|T-PQ\|_\chi,\ \|T-QP\|_\chi\le5\sqrt l .
+\]
+An AND gate uses $G$ for its output $T$. An XOR gate with output $L$
+uses a fresh $T$ for $PQ$ and adds $H(P+Q-L-2T)$ to $G$. Then
+\[
+             \|U_P U_Q-U_L\|_\chi\le24\sqrt l ,
+\]
+by expanding the product. A demand that an output $P$ have value
+$b\in\{0,1\}$ uses $H(P-bM)$. On $\chi$ the marker is identity.
+All these tests vanish on the indicated ideal commuting projections
+with identical transposed copies at the maximally entangled vector
+and identity marker.
+
+
+\subsection{Testing a permutation of two projections}
+
+Let $P,Q$ be intended commuting projections and $X=I-2F$ a
+reflection intended to interchange them. Use the XOR test for
+$E=P+Q-2T$, with $T$ testing $PQ$. Test also $FT$ and $FE$
+by two new product inputs, the latter denoted $D$. With $B=P-Q$
+add a fresh projection $Y$ and the penalty
+\[
+             H(-10F-2E+4D+4B+10Y).
+\]
+Call the sum, including the $h$ terms, the interchange loss $l$.
+If the intended relations hold, choose
+$U_Y=(X(5I-2E)+4B)/5$. This is a reflection, since $X$ commutes
+with $E$ and anticommutes with $B$, $B^2=E$ and $EB=B$.
+It is real symmetric for the ideal real projections below.
+
+\begin{lem}\label{swap}
+On either party $\|XU_P-U_Q X\|_\chi\le10^6\sqrt l$.
+\end{lem}
+\begin{proof}
+Put $\delta=\sqrt l$. We will move short products through error
+terms. For any local operator $N$ and word $V$ of at most $a$
+input projections or reflections,
+\[
+ \|NV\|_\chi\le\|N\|_\chi+4a\|N\|\delta .
+\]
+Indeed transfer the rightmost factor to its matching input on the
+other side, commute it past the remaining local factors and continue.
+Each transfer costs at most $4\delta$ before multiplication by $N$.
+This also works for a word of length zero.
+
+
+Consequently $[X,E]$ and $[X,T]$ each cost at most $20\delta$
+in the state norm. The XOR equation and the transfer estimate give
+$\|[X,P+Q]\|_\chi\le100\delta$. Also
+$\|B^2-E\|_\chi\le12\delta$ by the two product orders.
+Since $B^3=B-PQP+QPQ$ and
+$PQP-QPQ=[P,Q]P-Q[P,Q]$, the transfer estimate gives
+$\|B^3-B\|_\chi\le30\delta$. Here we used
+$\|[P,Q]\|_\chi\le10\delta$. Therefore
+\[
+        \|(I-E)B\|_\chi,\ \|B(I-E)\|_\chi\le80\delta
+\]
+by expanding around $B^2$ and using $B=P-Q$ on the right.
+
+Put $A=5I-2E$ and $V=XA+4B$. The last linear test, the
+approximation to $FE$ and consistency of $Y$ show that
+$\|V_A-5U_{Y,B}\|_\chi\le42\delta$ on Alice's side, and
+likewise with the parties exchanged. Multiplication by the sum of
+these commuting operators gives $\|V^2-25I\|_\chi\le600\delta$.
+Now
+\[
+ V^2-25I=X[A,X]A+16(B^2-E)+4(XAB+BXA).
+\]
+The first term costs at most $400\delta$ by the transfer estimate
+and $A=5I-2E$. In the last term replace $A$ by $3I$, using
+$A-3I=2(I-E)$ and commuting $X$ past $I-E$ in the second product.
+The resulting error including the factor four is at most
+$8(80+80+20)\delta$. Thus
+$\|XB+BX\|_\chi\le1000\delta$. Combine this with the bound on
+$[X,P+Q]$ to obtain the assertion.
+\end{proof}
+
+
+\section{The complete list of tests}
+
+For a label $i$ we use its $k$ binary digits. There is a core family
+of inputs indexed by $x\in\F_2^k$, with reflections $Z_x$.
+For each residue $s$ introduce a separate family, called its chart,
+whose reflections $Z^s_b$ are indexed by all binary parity vectors
+$b$ of length $|w|$ in Lemma~\ref{arith}. Identify $Z^s_{i(x)}=Z_x$,
+where $i(x)$ is the probe applying $x$ only to the first label $i$.
+Use $j(x)$ for the analogous probe on the other label.
+Use a reflection $X_s$ for each residue. Each reflection name
+denotes an input via $U_P=I-2P$. Add the common marker.
+
+The following averages define a nonnegative loss. Each chart has
+loss $L_s$ equal to the sum of the following six averages.
+Whenever a test uses a gate, its output is a fresh input unless
+prescribed otherwise. Each test includes the $h$ terms described above.
+\begin{enumerate}
+\item Average the interchange test of Lemma~\ref{swap} over uniform
+$x$, for $X_s$ interchanging $Z_x$ and $Z^s_{j(x)}$.
+\item Average the XOR test for $Z^s_b Z^s_{i(x)}=Z^s_{b+i(x)}$
+over independent uniform $b,x$.
+\item Use the preceding average with $j(x)$ in place of $i(x)$.
+\item Draw a test from Lemma~\ref{arith}. For each parity probe $p$
+it reads, include the XOR test for $Z^s_b Z^s_p=Z^s_{b+p}$,
+averaged over uniform $b$. Sum over the probes and average over
+the arithmetic test.
+
+\item Draw the same distribution of arithmetic tests and implement
+the predicate. For a prescribed bit use the prescribed-value test.
+For $ab=c$, compute each of the six output bits of multiplication
+in a fixed field basis as an XOR of at most 36 pairwise ANDs,
+then XOR with the corresponding bit of $c$ and demand zero.
+Use the AND and XOR tests, summing their losses and the six demands.
+\item Average the XOR test for $Z_x Z_y=Z_{x+y}$ over independent
+uniform $x,y$. The same core tests may be reused in every chart.
+\end{enumerate}
+Define $\loss=v+\E_s L_s$, where the average is uniform over the
+$R$ residues. Our score is
+\begin{equation}\label{score}
+                  S=s_0-10^{40}R\loss.
+\end{equation}
+All coefficients are rational. Each average uses a bounded number
+of terms of bounded coefficient sum per sampled test. The number
+of inputs is bounded by the number of sampled cases times a fixed
+constant, plus the original inputs. This gives the stated costs by
+Lemma~\ref{arith}, since $R\cdot 2^{O(k)}=R^{O(1)}$.
+These counts concern the finite mathematical description.
+No assertion of practical efficiency is intended.
+
+The strategy always answering zero achieves zero. On $\Phi_R$,
+take the identity marker and diagonal reflection $Z_x$ with entries
+$(-1)^{x\cdot i}$ for $0\le i<R$. For each $s,i$ choose one
+valid extension $w$ of the pair $i,s-i\bmod R$ and use its parity
+signs at that diagonal position of the chart. Set
+$X_s\ket i=\ket{s-i\bmod R}$. All auxiliary projections are
+the ideal ones described above. The two parties use identical
+real symmetric operators. Every test vanishes, proving that one
+is attained. Nonnegativity gives $S\le1$.
+
+
+\section{Extracting a classical label coherently}
+
+Fix a chart $s$, let $n=|w|$ and work on one side at a time.
+Use the isometry with components
+\[
+      C_w=2^{-n}\sum_b (-1)^{b\cdot w} Z^s_b,
+      \qquad C=\sum_w\ket w\otimes C_w .
+\]
+This is a normalized column of unitaries followed by the binary
+Fourier transform. Write $\widehat Z_p$ for the diagonal sign
+$(-1)^{p\cdot w}$ in the added register. For a fixed $p$ let
+$\ell_p$ be the average XOR loss testing multiplication by $Z^s_p$
+as $b$ varies. Parseval and the XOR estimate give
+\begin{equation}\label{four}
+     \|(C Z^s_p-\widehat Z_p C)\chi\|^2
+       =\E_b\|(Z^s_b Z^s_p-Z^s_{b+p})\chi\|^2
+       \le576\ell_p .
+\end{equation}
+
+\begin{lem}
+With the two label fields of $w$ interpreted as integers,
+\[
+           \sum_{w\text{ violating }\eqref{relation}}
+                   \|C_w\chi\|^2\le10^{11} L_s .
+\]
+\end{lem}
+\begin{proof}
+Fix an arithmetic test. Let $l$ be its circuit loss plus the
+sum of the $\ell_p$ of its probes, so $\E l\le L_s$.
+For any gate bit $P$ let $\widehat P$ calculate its classical
+value on the word register. Put $e(P)=\|(CP-\widehat PC)\chi\|$.
+A leaf has error at most $12\sqrt l$ by~\eqref{four}.
+At an AND or XOR gate of inputs $P,Q$ and output $T$,
+\[
+         e(T)\le e(P)+e(Q)+40\sqrt l .
+\]
+
+
+For AND, replace $T$ by $PQ$, at cost $5\sqrt l$. Intertwine
+$P$ on $Q\chi$ by transferring $Q$ to the opposite party at
+cost at most $4\sqrt l$ in the error, then intertwine $Q$.
+For XOR do the same with the three reflections, at costs
+$24\sqrt l$ and $8\sqrt l$ in addition to the two reflection
+errors, and divide by two to return to projections.
+
+At each demanded value $b$ the norm of the component failing that
+demand on $C\chi$ is at most $e(P)+2\sqrt l$. One field check
+needs at most 438 leaf occurrences and 432 gates when all formulas
+are expanded separately. Thus the sum of the failure norms is at
+most $10^5\sqrt l$. Since the demands are diagonal on the added
+register, the mass on rejected words is at most $10^{10} l$.
+Average and use the rejection probability of Lemma~\ref{arith}.
+\end{proof}
+
+Define the analogous smaller columns for the two label fields,
+\[
+   V_i=2^{-k}\sum_x(-1)^{x\cdot i}Z_x,\qquad
+   B^s_j=2^{-k}\sum_x(-1)^{x\cdot j}Z^s_{j(x)}
+         \qquad(0\le i,j<2^k).
+\]
+Here $j(x)$ denotes the position of a probe, independently of
+the integer summation label. Each column as a whole is an
+isometry and each component is a self-adjoint contraction.
+Write $\pi_s(i)=s-i\bmod R$ for $i<R$. Parseval in
+\eqref{four} gives
+\[
+  \sum_i\|(C V_i-\Pi^{(1)}_i C)\chi\|^2\le576 L_s ,
+\]
+where $\Pi^{(1)}_i$ projects onto words with first label $i$.
+The analogous estimate holds for $B^s_j$ and the second label.
+
+By the preceding lemma and the triangle inequality,
+\begin{align}
+  \sum_{i\ge R}\|V_i\chi\|^2 &\le10^{12}L_s,\label{extra}\\
+  \sum_{i<R}\|(B^s_i-V_{\pi_s(i)})\chi\|^2&\le10^{12}L_s .
+\end{align}
+For the latter bound the two diagonal columns agree on all valid
+words, and each is contractive.
+
+Parseval applied to the interchange test gives
+$\sum_i\|(X_s V_i-B^s_i X_s)\chi\|^2\le10^{12}L_s$.
+Transfer $X_s$ to the opposite party in the second comparison
+above, at cost at most $8\sqrt{L_s}$ in column norm, since the
+difference of the columns has norm at most two. We get
+\begin{equation}\label{transport}
+   \sum_{i<R}\|(X_s V_i-V_{\pi_s(i)} X_s)\chi\|^2
+                      \le10^{14}L_s .
+\end{equation}
+All these estimates hold for both parties.
+
+\section{Coherent alignment at a common label}
+
+Apply the two core columns to $\chi$, and write
+$\xi_i=V_{i,A}V_{i,B}\chi$ for their equal-label components.
+By the uniform core XOR test and the same calculation as
+\eqref{four}, multiplication by $Z_x$ before applying the core
+column is intertwined with the sign $(-1)^{x\cdot i}$ on the
+output, at mean squared error at most $576\loss$. Moreover,
+$\E_x\|(Z_{x,A}-Z_{x,B})\chi\|^2\le12\loss$.
+Consequently the squared difference of the two output sign
+actions on the joint vector, averaged over $x$, is at most
+$3(2\cdot576+12)\loss$. Two different labels give mean
+squared sign difference two. Together with~\eqref{extra} this
+bounds the mass outside equal valid labels by $10^{13}\loss$.
+
+
+By applying~\eqref{transport} separately on the two sides,
+\[
+   \E_s\sum_{i<R}
+       \|X_{s,A}X_{s,B}\xi_i-\xi_{\pi_s(i)}\|^2
+       \le10^{15}\loss .
+\]
+Indeed telescope the two replacements with the other party's
+contraction acting on the left. For the last term the column of
+$V_{\pi_s(i),A}V_{\pi_s(i),B}$ is contractive, and
+$\|(X_{s,A}X_{s,B}-I)\chi\|^2\le12L_s$ by consistency.
+
+For each fixed $i<R$, varying $s$ uniformly varies the destination
+$j=\pi_s(i)$ uniformly. Thus there exists a \emph{single} destination
+$j$ for which
+\[
+    \sum_{i<R}\|X_{i+j,A}X_{i+j,B}\xi_i-\xi_j\|^2
+        \le10^{15}\loss ,
+\]
+where the subscript $i+j$ is reduced modulo $R$.
+On each party perform the core isometry, then at valid label $i$
+apply $X_{i+j}$ to the residual system. Retain the output label.
+Invalid labels go to a fixed output with distinct extra residual
+flags, orthogonal to the common flag used for valid labels. This
+is a local isometry. Write $W$ for the joint action and $\Pi$
+for projection onto $\Phi_R$ tensored with the entire residual
+space. The vector with component $\xi_j$ at every equal valid
+label and no other components lies in this subspace.
+Comparison with that vector and the mass bound give
+\begin{equation}\label{end}
+                 \|(I-\Pi)W\chi\|^2\le10^{16}\loss .
+\end{equation}
+The chart registers were used only to prove the estimates.
+They are not needed in the final extraction.
+
+
+\section{Threshold and sharpness}
+
+For pure inputs of Schmidt rank at most $R-1$, $\chi$ still has
+rank at most $R-1$ after local isometries. Every unit vector in
+the range of $\Pi$ has largest squared Schmidt coefficient at most
+$1/R$. Projecting its first side onto the support of $W\chi$ shows
+that $\|\Pi W\chi\|^2\le(1-1/R)s_0$. Thus $s_0/R\le10^{16}\loss$
+by~\eqref{end}, so $S\le0$. Convexity and continuity extend the
+threshold to mixed states of Schmidt number below $R$.
+In particular the local bound is zero.
+
+For every purification use the isometries giving $W$ on the
+marker-one subspaces, keeping additional local flags one. On the
+marker-zero subspaces use fixed output $\ket0$, preserving the
+entire local input with flag zero. Denote the resulting joint action
+by $J$. The sector with both flags zero has squared norm $1-s_0-v$.
+After projection the sectors remain orthogonal. Dropping mismatches
+therefore gives
+\[
+  \|\Pi J\psi\|^2\ge s_0-10^{16}\loss+(1-s_0-v)/R
+                            \ge S+(1-S)/R.
+\]
+We used $v\le\loss$ and $10^{40}(R-1)\ge10^{16}+1/R$.
+Composition with the original dilation embeddings gives local
+isometries for the original effects.
+
+At any prescribed score $u\in[0,1]$ use orthogonal local flags to
+mix the ideal strategy of weight $u$ with a product vector always
+answering zero. Orthogonal purifying flags ensure that the two
+contributions add after projection under any local isometries.
+The product branch contributes at most $(1-u)/R$, while the
+ideal branch contributes at most $u$. This proves sharpness
+and completes the proof of Theorem~\ref{main}. \hfill$\square$
+
+
+\begin{thebibliography}{9}\small
+\bibitem{linear} K. Romashov, \emph{Binary Bell tests with a sharp fidelity curve and order-optimal coefficient sum}, companion research draft.
+\bibitem{nv} A. Natarajan and T. Vidick, \emph{Robust self-testing of many-qubit states}, \href{https://arxiv.org/abs/1610.03574}{arXiv:1610.03574}.
+\bibitem{gs} A. Garcia and H. Stichtenoth, \emph{On the asymptotic behaviour of some towers of function fields over finite fields}, J. Number Theory 61 (1996), 248--273, \href{https://doi.org/10.1006/jnth.1996.0147}{doi:10.1006/jnth.1996.0147}.
+\end{thebibliography}
+\medskip
+{\small\color{soft}\textbf{Provenance.} Kirill Romashov initiated and directed this research. OpenAI ChatGPT was used extensively to develop proofs, run calculations, check arguments and draft the text. Independent mathematical review is requested. Priority has not been established.}
+\end{document}

@@ -1,0 +1,221 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A two-qubit violation theorem for the (2,3,3) Bell scenario},pdfauthor={Kirill Romashov, working draft prepared with ChatGPT}}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}A two-qubit violation theorem for the $(2,3,3)$ Bell scenario}
+\fancyhead[R]{\small\color{soft}Research draft \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ket}[1]{|#1\rangle}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} A two-qubit violation theorem for bipartite Bell facets\\[4pt]
+with one binary and two ternary measurements\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Working draft for independent verification}
+\end{center}
+\begin{abstract}
+Let one party have three measurements with outcome counts $(2,3,3)$ and let the opposite party have arbitrary finite measurements and outcomes. Every nontrivial facet of the full local polytope admits a strict violation using real projective measurements on a maximally entangled pair of qubits. The proof uses a two-word variation and a count of the dimensions of functions that are affine separately on the domains of optimal answers. The only computer-assisted lemma excludes four mutually compatible large domains in a product of simplices with eighteen vertices. Two independent C++ checks use only integers.
+\end{abstract}
+
+\section{Statement}
+
+This paper concerns the bipartite part of Problem 26.B on the Vienna list \cite{oqp}. It treats a finite profile of one party without any bound on the opposite party's complexity. All marginal terms are allowed. The local polytope is taken in its affine hull.
+
+\begin{thm}\label{main}
+Let Bob have three measurements, one binary and two ternary. Alice's numbers of settings and outcomes are arbitrary and finite. Every facet other than positivity of an individual joint event admits a strict violation on
+\[
+           \ket{\Phi_2}=(\ket{00}+\ket{11})/\sqrt2
+\]
+using real projective measurements, with zero projectors allowed.
+\end{thm}
+
+The methods overlap with those of the companion drafts \cite{rank,bits}. We include the arguments needed here so the finite lemma can be checked in context.
+
+\section{Tight pairs and a variation on two qubits}
+
+A deterministic word $s$ for Alice gives one answer $s_i$ for each setting $i$. Use $t$ for Bob's word. A Bell form, evaluated at deterministic words, is a constant plus terms depending on single answers or pairs of answers from opposite parties. These include all affine functionals of the behavior. Normalize a facet inequality as a loss
+\[
+         L(s,t)=\sum_{ij}C_{ij}(s_i,t_j)\ge0,
+         \qquad \min_{s,t}L(s,t)=0 ,
+\]
+absorbing constants and marginal terms into the tables. A pair with loss zero is \emph{tight}. Any Bell form vanishing on all tight pairs is proportional to $L$, as a function on deterministic words. Indeed the tight vertices affinely span a facet. Every joint event occurs on some tight pair. Otherwise the facet would be contained in a proper positivity face, contrary to nontriviality.
+
+We remove duplicate answers, meaning answers whose interchange never changes the loss. This preserves the facet property, since any equation on the reduced tight pairs lifts by copying. Settings left with just one answer may be omitted. A violation lifts back by assigning zero effects to deleted answers. The reduced inequality still has tight extension of every joint event.
+
+The indicator coordinates of a party are its individual answer indicators with one omitted per setting. They affinely span the product of its response simplices.
+\begin{lem}\label{span}
+At a fixed Alice setting and answer $a$, the Bob words in tight pairs with that answer affinely span Bob's entire indicator space. The analogous assertion holds with the parties exchanged. The difference in cost of any two distinct answers of one setting takes both strict signs.
+\end{lem}
+\begin{proof}
+A failure of spanning gives a nonzero affine functional $g(t)$ for which $\1_{\{s_i=a\}} g(t)$ vanishes on all tight pairs. Proportionality to the loss would imply, up to sign, that $g$ is nonnegative everywhere. Every such affine functional is a nonnegative combination of single-answer indicators, as seen by subtracting the minimum of each single-setting term. This contradicts tight extension of every event at $a$. A weakly dominated answer can be used optimally only at a tie with the dominating answer. The difference would vanish on a spanning set and the answers would be duplicates.
+\end{proof}
+The same proof excludes a nontrivial facet with only one remaining setting on one side, since each conditional cost would vanish on a spanning set. A loss depending on just one party is likewise excluded.
+
+Write $T$ for the set of Bob words in tight pairs. For $t\in T$ put
+\[
+ f_{ia}(t)=\sum_j C_{ij}(a,t_j),\qquad
+ A_i(t)=\arg\min_a f_{ia}(t).
+\]
+Any choices $s_i\in A_i(t)$ give a tight pair, by independent minimization. A tie between $a,b$ means that both are in $A_i(t)$ at the indicated profile.
+
+\subsection{The two-word criterion}
+
+Take two tight pairs $(s,t),(s',t')$ and set
+\[
+ d_{ij}= C_{ij}(s_i,t_j)+C_{ij}(s'_i,t'_j)
+        -C_{ij}(s_i,t'_j)-C_{ij}(s'_i,t_j).
+\]
+At each setting rotate the standard real qubit basis through angle $\varepsilon p_i$ for Alice or $\varepsilon q_j$ for Bob. Output the corresponding first or second word's answer and merge equal answers. On $\ket{\Phi_2}$ each ordered mismatch has probability $\tfrac12\sin^2(\varepsilon(p_i-q_j))$. Subtracting the uniform mixture of the two tight pairs gives
+\[
+          \E L=-\tfrac12\sum_{ij}d_{ij}\sin^2(\varepsilon(p_i-q_j)).
+\]
+Suppose the theorem fails. The second-order coefficient implies
+\begin{equation}\label{test}
+            \sum_{ij}d_{ij}(p_i-q_j)^2\le0
+            \qquad\text{for all real potentials.}
+\end{equation}
+Only this necessary condition will be used. A failure at any pair gives a strict violation for sufficiently small nonzero $\varepsilon$.
+
+\begin{lem}\label{ties}
+For any two distinct answers of one setting, their cost difference has nonconstant contributions from at least three opposite settings. On the profiles where the two answers tie, each of these contributions is individually constant.
+\end{lem}
+\begin{proof}
+Write the cost difference at row $i$ as $\sum_j w_j(t_j)-h$ with $\min w_j=0$. Choose two tie profiles and choose the first answer at one and the second at the other. The sum of the $d_{ij}$ at this row is zero. In a semidefinite quadratic form a zero diagonal entry forces the corresponding row to vanish. Thus \eqref{test} implies all $d_{ij}=0$ at the row, proving the constancy.
+
+Put $r_j=\max w_j$. Extending the first answer at a maximum of a largest component and the second answer at a minimum gives
+\[
+        \max_j r_j\le h\le\sum_j r_j-\max_j r_j.
+\]
+At least one component is nonconstant by Lemma~\ref{span}. With just two nonconstant components both maxima would equal $h$. Extending the first answer at each maximum in turn gives two tied profiles disagreeing on both components, which we have just excluded.
+\end{proof}
+
+This already settles any reduction to two or fewer settings. For a reduction of either ternary measurement to two outcomes while all three settings remain, one may apply \cite{bits}. We give the direct smaller counts in Section~\ref{smaller}. We first treat the unreduced profile.
+
+\section{The number of rows}
+
+Write $k$ for the number of Alice settings. Call them rows, and Bob's three settings columns. For a cell $ij$ let $w_{ij}>0$ be the maximum absolute rectangular difference in its table. Positivity follows by Lemma~\ref{ties}. Consider the orthogonal projection onto the image of
+\[
+            (p,q)\longmapsto
+            \big(\sqrt{w_{ij}}(p_i-q_j)\big)_{ij}.
+\]
+It has trace $k+2$, since the kernel consists just of constant potentials. Each diagonal entry is the maximum fraction of the total squared norm that one edge can contribute, by projecting its coordinate vector. This fraction is at most $1/2$. Indeed extend both ends of a positive extremal diagonal at that cell to tight pairs. A greater fraction would contradict \eqref{test}, since all other signed differences are bounded below by the negatives of their weights. Thus $3k\ge2(k+2)$.
+
+We exclude $k=4$ as well. Normalize the largest absolute rectangular difference to one. If two tight pairs give $+1$ at any cell, they give $-1$ everywhere else. To see this give the distinguished row and column potentials $6,0$, all other rows potential $2$ and all other columns potential $3$. The squared drop $36$ on the selected cell is the sum $2\cdot9+3\cdot4+6$ on all the other cells, each with nonzero drop. The assertion follows by \eqref{test}. Extending a positive diagonal attaining the global bound shows that every cell attains absolute difference one.
+
+In either column other than the designated binary one, choose two labels $r,t$ in this order giving a contrast of width one at some row. Their contrast has width one at every row. Indeed extend the positive extremal diagonal using those labels. The forced negative differences give width one across that label pair in all other rows. For each row $i$ independently take a maximizing and a minimizing answer there, and extend them with the respective labels $r,t$ to tight pairs $U_i,V_i$. In that column every other row $h$ of $U_i$ uses a minimizing answer by the forced negative difference.
+
+Write $w_i$ for the bit of $U_i$ in the designated binary column. Fix $i\ne h$ and denote the answer of $U_i$ at row $h$ by $a$. The negative difference in the designated binary column at row $h$ implies that $a$ minimizes the contrast of $w_i$ against $1-w_i$ in this cell, with width one. Now use $a$ as the minimizing answer in the choice of $V_h$, keeping $U_h$ unchanged. The negative difference in the same cell for $U_h,V_h$ implies that $a$ maximizes the contrast of $w_h$ against $1-w_h$. Thus $w_i\ne w_h$ for every pair of rows, impossible. We have proved
+\begin{equation}\label{atleast}
+                              k\ge5 .
+\end{equation}
+
+\section{Counting functions on optimal answer domains}
+
+Fix a row $i$ and call the sets
+\[
+                T_a=\{t\in T:a\in A_i(t)\}
+\]
+its domains. Each is affinely spanning in dimension five by Lemma~\ref{span}. Thus it has at least six vertices. Any two intersect in a set of affine dimension at most two and size at most four. Indeed the three contrast contributions between the answers are nonconstant by Lemma~\ref{ties}. On the common set the binary bit is fixed, and each ternary label lies in a fixed level of a nonconstant contribution, of cardinality at most two. We call a domain large if it has at least seven vertices.
+
+\begin{lem}\label{check}
+There are at most three large domains at any one row.
+\end{lem}
+The integer verification in Section~\ref{finite} proves Lemma~\ref{check}.
+
+Let $g_i$ be the dimension of the space of functions on $T$ which are affine separately on each domain of row $i$, modulo the globally affine functions. Then
+\begin{equation}\label{budget}
+                  5+\sum_i g_i\le|T|\le18 .
+\end{equation}
+Indeed, every such function has unique affine pieces on its spanning domains, and so determines a Bell form by selecting the piece corresponding to the actual answer of row $i$. Use a linear complement of the globally affine functions at each row, and allow also one independent affine function of Bob's word. This gives $6+\sum_i g_i$ independent Bell forms, as varying each Alice answer separately shows. On tight pairs the forms depend only on $t$. The kernel of evaluation there has dimension at most one by the facet property, proving \eqref{budget}.
+
+In fact $g_i\ge3$ at every row. A domain of six vertices is affinely independent and imposes no conditions on the function. If there are $p=2$ or $3$ large domains, use six coefficients per large domain. Each pairwise gluing imposes at most three conditions by the bound on affine dimension. Values outside the large domains may be filled in freely. Hence
+\[
+                    g_i\ge6(p-1)-3\binom p2=3.
+\]
+If there is just one large domain, any other domain contributes at least three vertices outside it, since it is affinely independent and at most three of its vertices lie in the intersection. With no large domain the same argument gives at least nine vertices in the union of any two domains, so $g_i=|T|-6\ge3$.
+
+Now $5+3k\le18$ contradicts \eqref{atleast}.
+
+\subsection{Smaller profiles}\label{smaller}
+For a remaining profile $(2,2,3)$ each domain spans dimension four and intersections have size at most two. Large now means at least six vertices. There are at most four large domains per row. Indeed five would have at least thirty incidences among twelve profiles, hence at least twenty-four pairwise intersections counted with multiplicity by convexity. But there are only ten pairs with at most two intersections apiece. For $p=2,3,4$ large domains the same count gives $g_i\ge5(p-1)-2\binom p2\ge3$. With at most one large domain use the same free-value argument. Hence $4+3k\le12$, impossible. For three binary measurements two domains intersect in at most one point. Three spanning domains would cover at least $12-3=9$ profiles out of eight. Thus each row has two domains and $g_i\ge4-1=3$, giving the contradiction $3+3k\le8$.
+
+\section{Verification of the finite lemma}\label{finite}
+
+Encode Bob words by $x+2y+6z$ with $x\in\{0,1\}$ and $y,z\in\{0,1,2\}$. A set of words is an eighteen-bit mask. In a family of at least two large domains, each has size at most $18-7+4=15$. We check all spanning masks of sizes seven through fifteen. Spanning is tested by rank modulo seven of the rows
+\[
+              (1,x,\1_{y=1},\1_{y=2},\1_{z=1},\1_{z=2}).
+\]
+Indeed each six-row determinant has absolute value at most $6^3/2^5<7$ by changing the five bit columns to signs and applying Hadamard's inequality.
+
+\paragraph{Necessary pair conditions.}
+For two domains $A,B$ take the affine cost difference in the order $A$ minus $B$. It is strictly negative on $A\setminus B$, strictly positive on $B\setminus A$ and zero on $A\cap B$. The common set is contained in the product of its three projections, of respective sizes at most $1,2,2$. On this whole product the difference vanishes by Lemma~\ref{ties}. One can perturb the affine function to keep these zeros, preserve the strict signs, and avoid every zero outside the product. Indeed every vertex outside it is outside its affine hull, as witnessed by an answer indicator. For an empty intersection simply avoid all zeros.
+
+Thus a comparison consists of a strict lower set $U$ and a zero set $Z$ of an affine function, with $Z$ empty or having projection sizes at most $1,2,2$. We require
+\[
+           A\subseteq U\cup Z,\qquad
+           B\subseteq U^{\mathrm c},\qquad A\cap Z=B\cap Z .
+\]
+In particular $|U|\le11$ and $|U\cup Z|\ge7$. These conditions need only be necessary for a pair of domains.
+
+\paragraph{Generating all comparisons.}
+For any realizable comparison, scale the affine function so all strict signs have margin at least one, keeping its values on $Z$ zero. The resulting polyhedron of six coefficients has no line because the eighteen word vectors span. At a vertex choose six independent active constraints. Their right hand sides are in $\{0,1,-1\}$. Multiply the solution by the positive absolute determinant. Each nonconstant coefficient is then an integer of magnitude at most $18$ by Cramer's rule. Indeed a numerator is a sum of six signed five-row minors, each with a leading ones column and four bit columns, with absolute value at most $\lfloor5^{5/2}/16\rfloor=3$.
+
+The same bound holds for every pairwise difference of the weights at a setting. To see this, change which outcome is the zero reference at the vertex solution just selected. This is a unimodular change of the coefficient variables. The absolute determinant is unchanged, and the same minor bound applies in the new coordinates. We may therefore sort the weights in each setting and subtract each minimum, adjusting the constant. Scan weights
+\[
+              (0,p),\quad (0,q,r),\quad (0,h,l)
+\]
+with $0\le p\le18$, $0\le q\le r\le18$ and $0\le h\le l\le18$. Take thresholds strictly between levels and at levels, applying the size and projection conditions above. Restore all label permutations. The two ternary columns may also be exchanged.
+
+\paragraph{Graph search.}
+For each spanning mask $A$ and comparison with $A\subseteq U\cup Z$, generate the masks
+\[
+                       B=(A\cap Z)\cup R,\qquad
+                       R\subseteq(U\cup Z)^{\mathrm c}.
+\]
+An empty $R$ cannot give a large mask. Retain all the spanning candidates of the required sizes. The code performs this step for one representative per symmetry orbit and copies the full neighbor list by the same permutation as the representative. Store only oriented edges from the smaller to the larger mask. At each edge intersect the two lists of larger neighbors. For every member of that intersection test whether it has a still larger neighbor in the intersection. This tests all quadruples in increasing order.
+
+\newpage
+The program \texttt{three\_233.cpp} gives the following counts.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Permutations & 144\\
+Spanning masks of sizes seven through fifteen & 218,931\\
+Ordered comparisons & 34,244\\
+Mask orbits & 1,866\\
+Compatible pairs & 10,589,022\\
+Compatible triples & 4,462,980\\
+Compatible quadruples & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Independent calculation.}
+A second program, \texttt{three\_233\_bases.cpp}, enumerates all independent six-word bases directly, by determinant expansion over the integers. There are $9,624$. A mask spans exactly when it contains such a basis. For every basis assign each of its six vertices a value in $\{-1,0,1\}$, interpolate the affine function, and record its sign on all eighteen words. This includes every needed comparison by the vertex argument, without coefficient bounds. To avoid any divisions, evaluate the interpolant at a new word by summing the six prescribed values times the determinants formed by replacing the corresponding basis row with the new word. This introduces a common factor equal to the basis determinant. Both orientations are generated. After applying the same size and projection conditions, index the comparisons directly by the masks that can lie on their lower side. No symmetry reduction is used. Order the masks by decreasing size and break ties by decreasing mask number. The second program reproduces the spanning mask, comparison, pair, triple and quadruple counts.
+
+Every family of four large domains would give a compatible quadruple. This proves Lemma~\ref{check} and completes the proof of Theorem~\ref{main}. \hfill$\square$
+
+\paragraph{Scope and provenance.}
+This result leaves open the unrestricted question for three and four measurements with arbitrary outcomes. Kirill Romashov initiated and directed this research. OpenAI ChatGPT was used extensively to develop proofs, run calculations, check arguments and draft the text. Independent mathematical review is requested. No priority claim is made.
+
+\begin{thebibliography}{9}\small
+\bibitem{oqp} IQOQI Vienna, \href{https://oqp.iqoqi.oeaw.ac.at/bell-inequalities-holding-for-all-quantum-states}{\emph{Bell inequalities holding for all quantum states}}, Open Quantum Problems, Problem 26.B.
+\bibitem{rank} K. Romashov, \emph{Rank and response domains of bipartite Bell facets}, companion research draft.
+\bibitem{bits} K. Romashov, \emph{Quantum violation of bipartite Bell facets with two binary measurements and a third measurement with arbitrary outcomes}, companion research draft.
+\end{thebibliography}
+\end{document}

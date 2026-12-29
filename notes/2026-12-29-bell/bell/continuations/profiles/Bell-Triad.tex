@@ -1,0 +1,265 @@
+\newcommand{\shortname}{Three answer domains on the ternary cube}
+\newcommand{\longname}{Three answer domains on the ternary cube\\[3pt] in bipartite Bell inequalities}
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}\shortname}
+\fancyhead[R]{\small\color{soft}Working paper \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parskip}{1pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Kirill Romashov, working draft prepared with ChatGPT},pdftitle={\shortname}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy}\longname\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Research draft for independent verification}
+\end{center}
+
+\begin{abstract}
+We consider a single setting of one party in a putative counterexample
+to the bipartite question 26.B. The other party has three ternary
+measurements. On the union of any three different optimal-answer
+domains, the space of functions that are affine separately on each
+domain has dimension at least five modulo globally affine functions.
+In the equality case we find seven candidate projection patterns. If
+the union misses at most one word we certify a lower bound for a
+weighted sum of two-word tests. The finite steps use exact arithmetic.
+\end{abstract}
+
+\section{Setting}
+
+Use the full local polytope, including marginals. Suppose a nontrivial
+facet (other than event positivity) with Bob's settings of sizes
+$(3,3,3)$ has no strict violation on a real maximally entangled pair of
+qubits. Assign deterministic answers at all settings. Write the facet
+as a loss of classical minimum zero, and let $T$ be the set of Bob words
+in minimizing, or tight, assignments. Alice may have arbitrary finite
+alphabets and settings. Delete duplicate answers. At each Alice setting,
+called a row, the cost of each answer is affine on Bob's indicator
+space. Each tight Bob word allows independent minimization at every row.
+An answer's \emph{domain} consists of the words in $T$ where it
+minimizes the row cost.
+
+We use the spanning and two-word lemmas of~\cite{prism}.
+Every answer domain has homogeneous rank seven. Each of its three
+coordinate projections is surjective. A contrast between two different
+answers has nonconstant contributions from all three Bob columns. On
+the intersection of the two domains, the three contributions are
+individually constant. These facts apply also when additional answers
+are present at the row.
+
+
+Take any three such domains $A_0,A_1,A_2$ in a single row and set
+$U=A_0\cup A_1\cup A_2$. Let $g(U)$ be the dimension of real
+functions on $U$ affine separately on those three domains, modulo
+one global affine function. For $t,u\in U$, choose answers $a,b$
+available in the respective domains. If $a=b$, give this choice
+score zero. Otherwise set
+\[
+  x_j=(C_j(a,u_j)-C_j(b,u_j))-(C_j(a,t_j)-C_j(b,t_j)),
+  \qquad h=\sum_j x_j .
+\]
+Here $C_j$ is the row table at column $j$. Optimality implies
+$h\ge0$. If $h=0$ both answers tie at both words, so every $x_j=0$.
+In this case again use score zero. For $h>0$ the score in coordinate
+$j$ is $x_j^2/h-x_j$. Denote by $S(t,u)$ the sum over $j$ of the
+largest available score for that coordinate, allowing a different
+choice at each coordinate. This is the row contribution obtained
+by optimizing Alice's potential in the two-word test of~\cite{ternary}.
+
+\begin{thm}\label{main}
+We have $g(U)\ge5$. Suppose equality holds. Let $W$ be the sum over
+the three columns of the largest range of a pairwise cost contrast
+in that column among the selected three answers.
+\begin{enumerate}
+\item If $|U|=27$, then $\sum_{\{t,u\}\subset U} S(t,u)>6W$.
+\item If $|U|=26$ with missing word $v$, put $a_t=2$ if $t$
+differs from $v$ everywhere and $a_t=1$ otherwise. Then
+$\sum_{\{t,u\}\subset U} a_ta_uS(t,u)>0$.
+\end{enumerate}
+\end{thm}
+
+
+\begin{cor}
+Suppose the full row has at least three answers, of which at most
+three have domains containing more than seven words. Then its full
+row dimension $g_i$ in~\cite{prism} is at least five. At equality
+one can retain just three answers covering $T$.
+\end{cor}
+\begin{proof}
+Choose the three domains to include all those of size more than
+seven. Every other domain is an affine basis and imposes no
+restriction on an arbitrary function defined on its seven points.
+Thus $g_i=g(U)+|T\setminus U|$. If $U=T$, extra answers can
+be deleted by the affine interpolation argument of~\cite{prism}.
+\end{proof}
+
+\section{Projection patterns}
+
+Index answers and columns starting at zero. Write $e$ for the
+oriented edge $(e,e+1)$ modulo three, and $f_e$ for the corresponding
+difference of costs, with $\sum_e f_e=0$. In homogeneous indicator
+coordinates each difference is given by seven coefficients. After
+removing a common cost, all variations of the three costs are
+parametrized by the fourteen coefficients of $f_0,f_1$.
+To give a single function on $U$ their differences must vanish
+on the corresponding pairwise intersections. The dimension of this
+kernel is exactly $g(U)$ since each domain spans.
+
+If a pairwise intersection is nonempty, its projection in each column
+is a nonempty proper subset of the three labels. In particular its
+homogeneous rank is at most four. If one intersection is empty we
+have $g(U)\ge14-2\cdot4=6$. Otherwise denote the projected subsets
+by $M_{je}$ and let $Q_e=\prod_j M_{je}$. The actual cost difference
+vanishes on all of $Q_e$ by constancy of each contribution at ties.
+For the dimension lower bound impose these stronger vanishing
+conditions on the variations as well. Write $d$ for the remaining
+dimension. Since $Q_e$ has rank $\sum_j|M_{je}|-2$,
+\[
+           g(U)\ \ge\ d\ \ge\ 20-\sum_{j,e}|M_{je}|.
+\]
+
+
+It suffices to classify feasible patterns with $d\le5$. Enumerate
+the six nonempty proper projections, encoded as masks with bit $\ell$
+for label $\ell$. Permutations of labels within a column act on
+the three masks simultaneously. Keep the least representative,
+sort columns and quotient by permutations of the three edges,
+which are induced by permutations of the three answers. Reversing
+the cycle reverses all oriented costs, an allowed change of variables.
+Require the sum of the nine projection sizes to be at least 15.
+For each remaining pattern compute a rational basis of the kernel
+by elimination. Discard it if $d>5$ or if some contrast component
+is forced constant.
+
+For a word $t$ to be in $A_e$, require the strict tests
+\begin{align*}
+          f_e(t)&<0 &&\text{if }t\notin Q_e,\\
+          f_{e-1}(t)&>0 &&\text{if }t\notin Q_{e-1}.
+\end{align*}
+On the respective boxes equality is automatic. These tests are
+necessary since a tie with an optimal answer must belong to the
+actual intersection and thus to its box. For every answer, column
+and label, some word at that label must satisfy the tests for that
+answer. Also for every label in $M_{je}$ some word in $Q_e$ with
+that label at $j$ must satisfy the tests for both endpoints. These
+are finite conjunctions of disjunctions of strict linear systems.
+
+
+\paragraph{Exact feasibility.}
+The program \texttt{triple.py} works in the $d$ kernel coordinates
+and starts from each open orthant. Test a homogeneous strict
+inequality against the current generating rays. If the maximum
+is nonpositive, the test fails. If the minimum is nonnegative
+and the maximum positive, the test succeeds in the interior.
+Otherwise split on its hyperplane using the exact ray procedure
+of~\cite{ternary}. Drop satisfied clauses and impossible alternatives,
+and continue until a clause fails or all clauses are satisfied.
+A nonempty set satisfying the strict conditions is open in the
+kernel, so choosing full-dimensional parts is exhaustive.
+
+No pattern survives with $d<5$. For $d=5$ the table gives the seven
+surviving patterns. Each three-digit group lists one column's masks
+in edge order.
+\[
+\begin{array}{ccc|r}
+ M_{0\cdot}&M_{1\cdot}&M_{2\cdot}&\text{cones}\\\hline
+ 124 & 356 & 356 & 6\\
+ 125 & 136 & 356 & 8\\
+ 125 & 354 & 356 & 1\\
+ 135 & 136 & 163 & 8\\
+ 136 & 136 & 163 & 8\\
+ 136 & 163 & 316 & 4\\
+ 136 & 163 & 334 & 6
+\end{array}
+\]
+
+\section{Verification of the sums}
+
+For the equality case subdivide the feasible cones by all contrast
+hyperplanes $f_e(t)=0$ that do not vanish identically. Compute the
+available answers at each word by the strict tests above. Retain
+cones with at most one word lacking an available answer. This gives
+the counts in the last column. All 41 cones pass this relaxed availability test at every word.
+This need not make every word realizable. For instance, membership
+in exactly two boxes forces a three-way tie inconsistent with the
+third projection, so that word must be missing from $U$. The extra
+checks below only enlarge the collection of cases.
+
+
+At a realizable point all optimal answers among the three at words
+of $U$ satisfy the strict tests. Perturbing inside the kernel retains
+these answers because equality on each box is built in. There can
+be no new optimal answer at a word of $U$ under a sufficiently small
+perturbation, since any other answer is separated by a strict gap
+there. Thus each actual configuration lies in the closure of a cone
+with the correct answers on $U$. This argument allows the omitted
+word to behave arbitrarily.
+
+For each choice of available answers with $h>0$, any rational $z$
+provides a linear lower bound
+\[
+               x_j^2/h-x_j\ \ge\ (2z-1)x_j-z^2 h.
+\]
+Use the zero form for equal answers or a zero gap. For different
+answers with a zero gap in the cone interior all component differences
+are identically zero, as is also checked in the calculation. Each
+available lower bound for a coordinate is valid against its maximum.
+
+A reference vector specifies a single supporting plane for the entire
+sum as follows. In every comparison with positive gap, take $z$ to
+be the reference ratio $x_j/h$ rounded to the nearest multiple
+of $10^{-6}$. For each pair and coordinate select the resulting
+linear bound with the highest reference value, and add the selected
+forms with the prescribed weights. Use the same rule with each
+reference vector. A nonnegative weighted average of these planes
+with positive weight total is again a valid lower bound.
+
+
+At every generating ray the checker verifies that the averaged
+form strictly exceeds $6W$ in the full case and zero with a missing
+word. Since $W$ is a sum of maxima of linear functions, it is
+subadditive and positively homogeneous. Hence the checks at the
+rays imply the strict bounds for every nonzero point of the closed
+cone with the stated available answers and gap conditions.
+This proves Theorem~\ref{main}. \hfill$\square$
+
+\paragraph{Reproduction.}
+Run \texttt{python3 triple\_score.py} without disabling assertions,
+in the directory containing \texttt{cones.py}, \texttt{check.py},
+\texttt{triple.py} and \texttt{planes3.json}. Python 3.10 or later
+with the standard library suffices. The output reports seven patterns,
+41 cones and 1,148 checks. The optional generator
+\texttt{triple\_make.py} uses numerical linear programming to choose
+the vectors and weights. Only the exact checker is needed for the proof.
+
+\begin{thebibliography}{9}\small
+\bibitem{prism} K. Romashov, \emph{A two-qubit violation theorem for bipartite Bell facets with three measurements of sizes two, three and four}, companion research draft.
+\bibitem{ternary} K. Romashov, \emph{Tight-word sums and quantum violations for three ternary measurements}, companion research draft.
+\end{thebibliography}
+\medskip
+{\small\color{soft}\textbf{Provenance.} Kirill Romashov initiated and directed this research. OpenAI ChatGPT was used extensively to develop proofs, run calculations, check arguments and draft the text. Independent mathematical review is requested. Priority has not been established.}
+\end{document}

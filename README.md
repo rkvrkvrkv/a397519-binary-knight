@@ -4,6 +4,12 @@ Kirill Romashov · Updated 29 December 2026 · Research notes for independent re
 
 Scott R. Shannon’s binary knight takes the smallest unused nonnegative integer whose right-aligned binary expansion places no two zero cells a chess knight’s move apart. Whether every nonnegative integer appears remains open. [OEIS A397519](https://oeis.org/A397519)
 
+## CHSH extraction and Bell inequalities · 29 December 2026
+
+[Research collection](notes/2026-12-29-bell/) · [По-русски](notes/2026-12-29-bell/README-RU.md) · [Verification](notes/2026-12-29-bell/VERIFICATION.md) · [Machine-readable index](notes/2026-12-29-bell/index.json)
+
+These AI-assisted working papers give bounds on singlet extraction without communication, a separate one-bit protocol and partial results on Bell facets. The exact no-communication threshold and general problem 26.B remain open.
+
 ## One-round ball exchanges and cyclic intervals · 29 December 2026
 
 [Six research notes and verification files](notes/2026-12-29-petrov/) · [Interactive example](https://romashov-math.ruezhik.chatgpt.site/petrov/atlas/en/) · [По-русски](https://romashov-math.ruezhik.chatgpt.site/petrov/atlas/)

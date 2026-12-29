@@ -1,0 +1,332 @@
+\newcommand{\shortname}{Two-word sums for ternary measurements}
+\newcommand{\longname}{Tight-word sums and quantum violations for three ternary measurements}
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}\shortname}
+\fancyhead[R]{\small\color{soft}Working paper \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Kirill Romashov, working draft prepared with ChatGPT},pdftitle={\shortname}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy}\longname\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Research draft for independent verification}
+\end{center}
+
+\begin{abstract}
+We consider full bipartite Bell inequalities with an arbitrary finite
+number of binary settings on Alice's side and three ternary settings
+on Bob's side. We give a certificate for strict violation of every
+nontrivial facet on a maximally entangled pair of real qubits. Our
+new step handles dense sets of tight Bob assignments by weighting pairs
+of assignments. The weights change when a single assignment is missing.
+The verification uses integer arithmetic on 541 rational cones.
+\end{abstract}
+
+\section{Statement and inputs}
+
+\begin{thm}\label{main}
+Suppose Alice has binary answers, and Bob has three measurements with
+three outcomes each. Every facet of the full local polytope other than
+nonnegativity of an individual joint probability has a strict violation
+on $\ket{\Phi_2}=(\ket{00}+\ket{11})/\sqrt2$ with real projective
+measurements, permitting zero projectors.
+\end{thm}
+
+This is a restricted case of the bipartite question 26.B~\cite{oqp}.
+We give the dense case in detail. We rely on our companion note~\cite{prism}
+for the sparse case and recall the precise input below. All constants
+in the finite step are lower bounds, without any optimality claim.
+
+Evaluate the facet loss $L=\sum_{ij}C_{ij}(a_i,t_j)\ge0$ at
+deterministic assignments $(a,t)$, absorbing marginal and constant
+terms. A pair is tight if $L=0$. Let $T$ be the set of Bob words in
+tight pairs and $q=|T|$. Use $k$ for the number of Alice settings
+after omitting settings whose answers are interchangeable. As in
+\cite{prism}, this preserves the facet property, and removed settings
+can be assigned a fixed answer. Each joint event extends to a tight
+pair, since otherwise the facet is an event-positivity facet.
+For a row $i$ (an Alice setting) write
+\[
+ f_i(t)=\sum_{j=1}^3 c_{ij}(t_j)-h_i
+\]
+for the cost of the first answer minus that of the second, allowing
+arbitrary additive shifts. On $T$ all rows may minimize independently.
+
+
+Assume for contradiction that there is no such violation.
+For two tight pairs use the signed difference
+$d_{ij}=C_{ij}(a_i,t_j)+C_{ij}(a'_i,u_j)
+-C_{ij}(a_i,u_j)-C_{ij}(a'_i,t_j)$.
+Rotation of the two real bases at settings $i,j$ through angles
+$\eps p_i,\eps b_j$ gives loss
+$-\tfrac12\sum d_{ij}\sin^2(\eps(p_i-b_j))$. Thus
+\begin{equation}\label{test}
+           \sum_{ij}d_{ij}(p_i-b_j)^2\le0
+\end{equation}
+for every choice of potentials. Let $w_{ij}$ be the range of $c_{ij}$
+and write $Z_j=\sum_i w_{ij}$, $y_{ij}=w_{ij}/Z_j$,
+$W_i=\sum_j w_{ij}$ and $W=\sum_i W_i$.
+
+We use the following results of~\cite{prism}, in its notation $m=6$.
+\begin{itemize}
+\item All three components of a row have positive range. If there are
+ties $f_i(t)=0$ on $T$, each component is constant on these ties.
+Indeed, one may switch at two ties, so a zero diagonal in~\eqref{test}
+forces all the coefficients in that row to vanish.
+\item With $r_i$ the rank of the tie words in homogeneous indicator
+coordinates (including an initial 1), $g_i=7-r_i$ satisfies
+$\sum_i g_i\le q-6$. This counts independent affine row contrasts
+vanishing on the tie words, together with a global affine function.
+The corresponding Bell forms restrict to functions of $t$ alone on
+tight pairs. Their kernel has dimension at most one by the facet property.
+\item The binary result of~\cite{prism} covers $q\le25$.
+We henceforth assume $q=26$ or $27$.
+\end{itemize}
+
+
+\begin{lem}\label{width}
+Every $W_i\le W/4$, and $k\ge5$.
+\end{lem}
+\begin{proof}
+For fixed $i$ suppress that index.
+Use two tight pairs giving $+w_j$ at column $j$ in this row.
+They exist by event extension. Use potential 1 at this row, zero in
+all other rows, and optimize each Bob potential. The contribution at
+$j$ is bounded below by
+$w_j(1-b_j)^2-(Z_j-w_j)b_j^2$.
+It follows that $y_j<1/2$. In every other column $h$ the contribution
+is at least $-w_h(1-b_h)^2-(Z_h-w_h)b_h^2$. Maximizing these bounds
+in~\eqref{test} gives
+\[
+  \frac{w_j(1-y_j)}{1-2y_j}\le \sum_{h\ne j} w_h(1-y_h).
+\]
+Summing yields $\sum_j w_j\phi(y_j)\le0$, where
+$\phi(y)=2y-3/2+1/(2-4y)$ is increasing and convex, with
+$\phi(1/4)=0$. Jensen's inequality gives $\sum_j w_j^2/Z_j\le W_i/4$.
+Cauchy--Schwarz gives $W_i^2/W\le W_i/4$, proving the width bound.
+
+If $k=4$, normalize the largest mixed difference to 1. Whenever that
+value occurs in two tight pairs, all the other differences are $-1$.
+Indeed give the distinguished row and column potentials $6,0$, all
+other rows potential $2$ and all other columns potential $3$. Then
+$36=2\cdot9+3\cdot4+6$ forces equality everywhere in~\eqref{test}.
+Fix an attaining label pair $c,d$ at a column. By extension its
+contrast has width one in every row. At each row $i$ separately,
+extend its maximizing answer at $c$ and minimizing answer at $d$ to
+two tight words. In the first word every other row takes its minimizing
+answer for $c,d$. The second word has the opposite answer in every row.
+
+At any other column the four first words must have four distinct labels.
+Indeed comparing the constructions for rows $i$ and $i'\ne i$, row
+$i$ has opposite answer orders. To give $-1$ both times, the first
+labels must lie at opposite extrema of its fixed nonconstant binary
+contrast. This is impossible in a ternary column.
+\end{proof}
+
+\section{Optimized sums}
+
+Fix one row and a pair of different words from $T$. When their
+contrasts have opposite weak signs with at least one nonzero, order
+the words so $f(t)\le0\le f(u)$. Set
+\[
+ x_j=c_j(u_j)-c_j(t_j),\qquad h=\sum_j x_j=f(u)-f(t)>0.
+\]
+Let $S(t,u)$ be the sum for $j=1,2,3$ of
+\[
+  x_j^2/h-x_j
+\]
+when the signs are strict, and the sum of the three positive parts of
+these expressions when one word ties. In all other cases put $S(t,u)=0$.
+This prescription is independent of the names of the two answers.
+
+For each pair and each coordinate $j$ in turn, set Bob's potential
+to the $j$th unit vector. Switching answers on this row yields
+$-hp_i^2+2x_jp_i-x_j$, with maximum $x_j^2/h-x_j$. At a tie we
+may instead choose identical answers. This option is available
+separately for every coordinate and every row. If neither answer
+needs to change, identical answers give zero. By~\eqref{test},
+for any nonnegative weights $a_t$,
+\begin{equation}\label{weighted}
+ \sum_i S_i\le0,\qquad
+ S_i=\sum_{\{t,u\}\subset T} a_t a_u S_i(t,u).
+\end{equation}
+
+Take $a_t=1$ throughout for $q=27$. If a word $v$ is missing, put
+$a_t=2$ when $t$ differs from $v$ in every coordinate, and 1
+otherwise. The factor 2 compensates for the loss of pairs meeting
+the missing word.
+
+
+At a row with ties shift each component to zero at the tied level,
+so the threshold is zero. Write $s_j$ for the number of labels at
+that level in column $j$ and put $d_i=9-\sum_j s_j$. The tie words
+lie in the product of the tied levels. Their rank is at most
+$1+\sum_j(s_j-1)$. Thus $3\le d_i\le g_i$, also true if we put
+$d_i=7$ at an untied row.
+
+\begin{lem}\label{num}
+For the indicated weights the following are strict lower bounds on
+$S_i/W_i$.
+\[
+\begin{array}{c|rrrrr}
+ d_i&3&4&5&6&7\\ \hline
+ q=27&50&20&6&0&-10\\
+ q=26&49&12/5&-67/10&-23&-23
+\end{array}
+\]
+\end{lem}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Lemma~\ref{num}]
+Since $W_i/W\le1/4$ and the fractions sum to one, the weighted
+average of the tabulated bounds is at least the mean of the four
+smallest ones. The corresponding four indices have sum at most
+$q-6-3(k-4)\le q-9$. For $q=27$, an index 7 leaves a budget of 11
+for the other three, so at least one of those is 3. Without 7 all
+bounds are nonnegative. For $q=26$, the maximal sorted quadruples
+with sum at most 17 are
+\[
+  (3,3,4,7),\quad (3,3,5,6),\quad (3,4,4,6),\quad
+  (3,4,5,5),\quad (4,4,4,5).
+\]
+The smallest sum of the corresponding bounds is $1/2$, attained by
+the last quadruple. In both cases $\sum_i S_i>0$, contradicting
+\eqref{weighted}.
+\end{proof}
+
+
+\section{The finite certificate}
+
+We give the verification of Lemma~\ref{num}, including the reduction
+of all real row data to the finite calculation.
+
+\paragraph{Parameters.}
+Sort the three values of each component in increasing order.
+For a row with ties, the following five types exhaust the possibilities,
+where $x,y$ denote fresh nonnegative variables each time.
+\[
+\begin{array}{c|c}
+ -2 & (-x-y,-x,0)\\
+ -1 & (-x,0,0)\\
+ 0 &(-x,0,y)\\
+ 1 &(0,0,x)\\
+ 2 &(0,x,x+y)
+\end{array}
+\]
+The three types may be sorted, and simultaneously negated by
+interchanging answers and reversing label orders. The number of
+variables is $d_i$. For an untied row use type 2 in every column with
+an additional nonnegative threshold. The threshold lies between the
+extreme costs because both answers occur.
+
+All word costs below refer to the contrast, including its threshold.
+For each column the cost with that column at maximum and both others
+at minimum is nonpositive. Otherwise the first answer could not occur
+with that maximum. Similarly the cost at the opposite word is
+nonnegative. With ties we may skip the first check if that maximum is
+zero and the second check if that minimum is zero. Every retained
+constraint is strict on realizable data. Indeed, equality would force
+a tight tie at the specified extreme, impossible for an untied row or
+for an extreme different from its tied level.
+
+
+\paragraph{Chambers.}
+Start with the orthant, intersect with the retained constraints, and
+cut by every nontrivial word-cost hyperplane. Keep full-dimensional
+cones. This loses no realizable data. Every tie on $T$ in the tied
+case is identically zero in the displayed parameters, since all its
+components are at their tied levels. All other words in $T$ have
+strict signs. Equal nonzero levels may be separated arbitrarily
+slightly, and one may perturb off a hyperplane of the missing word.
+Thus the actual point lies in the closure of a retained chamber with
+the correct signs on $T$, including its structural zeros.
+
+Here are details justifying the implementation in \texttt{cones.py}.
+For each extreme ray of a cone keep the set of inequalities on which
+it is tight. Two different extreme rays are adjacent precisely when
+no third ray is tight on all their common tight constraints. In fact
+these constraints define their minimal face, and a pointed face with
+just two extreme rays has dimension two. Upon cutting by a hyperplane
+we keep old rays on the retained side and add intersections with the
+two-dimensional faces whose extreme rays straddle it. This is exhaustive
+because a new ray in the relative interior of an old face must reduce
+its dimension to one by a single cut. For rays $r,s$ with values
+$\alpha>0>\beta$, the new ray is $\alpha s-\beta r$, divided by the
+gcd of its coordinates. It inherits the common tight constraints and
+the cutting equality. Constraints producing no split need not be
+added to ray records.
+
+
+\paragraph{Rational lower bounds.}
+In each chamber the ordered switches and the presence of a tie for
+each switch are determined by evaluating the costs at the sum of the
+extreme rays. On a given switch, for arbitrary rational $z$,
+\[
+       x_j^2/h-x_j\ \ge\ (2z-1)x_j-z^2h,
+       \qquad h>0 .
+\]
+This follows by completing a square. At a tie zero is an additional
+lower bound on the positive part. The file \texttt{planes.json}
+specifies an integer reference vector per chamber with optional
+replacements indexed by the missing word. Evaluate $x_j,h$ at that
+reference vector. Use $z$ equal to $x_j/h$ rounded to the nearest
+multiple of $10^{-6}$ and use the zero bound for an optional switch
+if its reference $x_j$ lies in $[0,h]$. These choices just select
+valid linear lower bounds. No optimality or feasibility of the
+reference vector is required beyond a positive reference denominator.
+
+Sum the chosen linear bounds with the indicated weights. Check the
+strict inequality against the tabulated multiple of $W_i$ at
+\emph{every} generating ray. Only linear expressions are evaluated
+there, so zero denominators at rays cause no difficulty. By linearity
+the lower bound follows for every nonzero point in the closed cone
+with the selected signs and positive switch gaps. In particular it
+holds for the original row. Missing words have weight zero.
+
+
+\paragraph{Reproduction.}
+Run \texttt{python3 check.py} with \texttt{cones.py} and
+\texttt{planes.json} in the same directory. The code uses only the
+standard library and integer arithmetic. The counts by $d_i$ from
+3 to 7 are $1,8,33,253,246$. Each of the 541 chambers is checked
+once without a missing word and 27 more times with each possible
+missing word, for a total of 15,148 checks. This proves
+Lemma~\ref{num}. \hfill$\square$
+
+The search code in \texttt{make.py} uses numerical optimization
+to find the reference vectors. It is unnecessary for verification.
+The bounds are on sums of optimized second-order tests, and are not
+estimates for the maximal quantum violation in the original units.
+
+\begin{thebibliography}{9}\small
+\bibitem{oqp} IQOQI Vienna, \href{https://oqp.iqoqi.oeaw.ac.at/bell-inequalities-holding-for-all-quantum-states}{\emph{Bell inequalities holding for all quantum states}}, Open Quantum Problems, Problem 26.B.
+\bibitem{prism} K. Romashov, \emph{A two-qubit violation theorem for bipartite Bell facets with three measurements of sizes two, three and four}, companion research draft, Theorem 2 and the preliminary lemmas.
+\end{thebibliography}
+\medskip
+{\small\color{soft}\textbf{Provenance.} Kirill Romashov initiated and directed this research. OpenAI ChatGPT was used extensively to develop proofs, run calculations, check arguments and draft the text. Independent mathematical review is requested. Priority has not been established.}
+\end{document}

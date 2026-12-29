@@ -1,0 +1,989 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Outcome bounds for a four-by-three Bell facet of range two},pdfauthor={Kirill Romashov, working draft prepared with ChatGPT}}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}Bipartite Bell facets \quad Technical appendix}
+\fancyhead[R]{\small\color{soft}Research draft \quad 27 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\sub}{\subsetneq}
+\newcommand{\A}{\mathcal A}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} Outcome bounds for a four-by-three Bell facet\\[3pt] of range two\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Technical appendix for independent verification}
+\end{center}
+
+We consider four settings on Alice's side (rows) and three on Bob's side
+(columns). All outcome sets are finite. A deterministic word chooses one
+answer $a_i$ per row and one label $x_X$ per column. Write the Bell
+functional as a loss
+\[
+ L=\sum_{i,X}C_{iX}(a_i,x_X)
+\]
+of classical minimum zero, distributing marginal and constant terms
+among the tables. A word is \emph{tight} if its loss is zero. We use
+the primitive scale in which all word losses are integers with greatest
+common divisor one. This scale exists since the facet is spanned by
+vertices with integer coordinates in the affine hull of the local
+polytope. In a table the mixed difference is
+\[
+ C(a,x)+C(b,y)-C(a,y)-C(b,x).
+\]
+Let $D$ be its maximum absolute value over all entries and tables.
+Two outcomes of one setting are duplicates if interchanging them never
+changes the loss of a word. We count outcomes after identifying duplicates.
+
+\begin{thm}\label{main}
+Suppose $L\ge0$ defines a facet of the local polytope other than a
+single event nonnegativity inequality. If $D=2$ and there is no quantum
+violation, then every row has at least seven answers and every column
+has at least nine labels. If one row has $m$ answers, each of the
+other six settings has at most $\binom{m}{\lfloor m/2\rfloor}$ outcomes.
+\end{thm}
+
+The proof allows arbitrary two-qubit pure states as well as a maximally
+entangled pair of qutrits. Binary entries will refer to loss tables.
+Sections~\ref{sec:quantum}--\ref{sec:nine} give the preliminary reduction
+and column bound in full. Sections~\ref{sec:core}--\ref{sec:row}
+establish the upper bounds and the seven-answer row bound. Theorem~\ref{thm:allnine} then forces at least ten labels in one column. Theorem~\ref{thm:allseven} forces at least eight answers in one row. Only the latter result uses an exhaustive computation.
+
+\section{Two tests on tight words}\label{sec:quantum}
+
+Every event $(a,x)$ at a row and a column extends to a tight word.
+Otherwise the entire facet would lie in the proper face on which this
+event has zero probability, and hence would coincide with that face.
+This extension property is preserved by identifying duplicates.
+In this section and the next paragraph on centering we divide the loss by $D$.
+
+\paragraph{The two-word test.}
+For two tight words $U,V$, let $d_{iX}$ be their mixed difference in
+each table, with the two word events on the positive diagonal.
+Let $a_z$ be the cost of switching setting $z$ alone from its value in
+$U$ to its value in $V$, and $b_z$ the cost in reverse. On this binary
+restriction the loss is
+$\sum_z a_z s_z+\sum_{i,X}d_{iX}s_i s_X$ for $s_z\in\{0,1\}$.
+In particular $a_z+b_z=-\sum_{e\ni z} d_e$.
+Use the state proportional to $|00\rangle+\lambda |11\rangle$ and
+the projectors onto the normalized vectors $(-\epsilon q_z,1)$ for
+outcome $1$. Coincident answers may be merged. After multiplication by
+$1+\lambda^2$, the coefficient of $\epsilon^2$ in the expected loss is
+\begin{equation}\label{quad}
+ \sum_z(a_z+\lambda^2 b_z)q_z^2+
+       2\lambda\sum_{i,X}d_{iX}q_iq_X\ \ge 0.
+\end{equation}
+Indeed, the marginal numerator is $\lambda^2+\epsilon^2q_z^2$ and the
+joint numerator is $(\lambda+\epsilon^2q_iq_X)^2$, with one normalization
+factor $1+\epsilon^2 q_z^2$ per projector. The constant term is zero.
+
+At $\lambda=1$ the form is $-\sum d_{iX}(q_i-q_X)^2$.
+If one difference is $+1$, set the distinguished row and column
+potentials to $6,0$, all other rows to $2$ and all other columns to $3$.
+Since $36=2\cdot9+3\cdot4+6$, \emph{all eleven other differences
+must be $-1$}. We call this the pairing rule. A pair of outcomes of
+one setting whose contrast has range one in a table has range one in
+every opposite table, by extending the positive diagonal. We call such
+a pair sharp.
+
+\paragraph{Signs.}
+A table entry has sign $P$ or $N$ if it belongs to a diagonal with
+mixed difference $+1$ or $-1$, respectively. These signs cannot coincide.
+To see this, suppose $(a,p)$ has both signs and take row differences
+$f=C_a-C_b$ and $g=C_a-C_c$, individually shifted to range $[0,1]$,
+with $f(p)=1$, $g(p)=0$. The oscillation of $f-g$ is at most one, so
+$f\ge g$. Choose $q,r$ with $f(q)=0$, $g(r)=1$. On rows $a,b,c$ and
+positions $r,q,p$, removal of additive row and column terms gives
+\[
+ \begin{pmatrix}0&0&0\\-1&0&-1\\-1&0&0\end{pmatrix}.
+\]
+Extend the three diagonal events to tight words. Each pair has
+difference $+1$ here and $-1$ everywhere else. Put
+$\kappa=C_{12}+C_{23}+C_{31}-C_{21}-C_{32}-C_{13}$ in the three-word
+restriction of each table. Here $\kappa=-1$. In every other table,
+after setting the first row and column to zero, entries $22,33$ are $-1$
+and $23,32$ lie in $[-1,0]$, so $|\kappa|\le1$.
+
+On a maximally entangled qutrit pair take real orthonormal measurement
+bases given by the columns of $\exp(\epsilon q_z K)$ with the same
+potentials and
+\[
+ K=\begin{pmatrix}0&1&-1\\-1&0&1\\1&-1&0\end{pmatrix}.
+\]
+In each table the probabilities are squares of entries of $\exp(tK)$
+divided by three, $t=\epsilon(q_X-q_i)$. Up to terms of order four
+the squares are $1-2t^2$ on the diagonal and $t^2+K_{rs}t^3$ elsewhere.
+The quadratic term vanishes by the three two-word tests. The cubic term
+has coefficient $\sum\kappa_{iX}(q_X-q_i)^3/3$, which is nonzero since
+$216>2\cdot27+3\cdot8+6$. Choosing the sign of $\epsilon$ gives a
+violation, proving the sign assertion. A tight word containing $P$
+has $N$ in every other table by pairing. Every table has a sharp
+rectangle, since a positive diagonal attaining the global bound can
+be extended to a pair of tight words.
+
+\section{Binary loss and strict switches}\label{sec:binary}
+
+\paragraph{Centering.}
+For a pair of words giving $+1$ in a table, \eqref{quad} vanishes at
+$\lambda=1$ for the displayed potentials plus an arbitrary common shift.
+Its derivative in $\lambda$ also vanishes there. Thus
+$\sum_z(a_z-b_z)(q_z+t)^2=0$ for every $t$. Write $U_0,V_0,W_0,Z_0$
+for the sums of $a_z-b_z$ in the groups of potentials $6,0,2,3$.
+Comparing coefficients gives
+\[
+ V_0=-2U_0,\qquad W_0=9U_0,\qquad Z_0=-8U_0 .
+\]
+Fix a sharp column pair $c,d$. In any row choose a maximizer $r$ and
+minimizer $s$ of $C(\cdot,c)-C(\cdot,d)$, and extend $(r,c),(s,d)$.
+Write $\alpha,\beta$ for the forward costs in the distinguished row
+and column. The maximum possible cost of $c\to d$ over opposite
+assignments is $1+\beta$, since the actual contribution is minimal
+in the distinguished table and maximal in the other three. Thus $\beta$
+depends only on $c,d$. Since $U_0=2\alpha-1$ and $V_0=2\beta-2$,
+$\alpha$ is also fixed. The range of costs $r\to s$ is
+$[\alpha-2,1+\alpha]$. Applying the same argument for $c,d$ with any other
+row as distinguished shows that its maximizer-to-minimizer cost has
+the same upper endpoint $1+\alpha$. In each of the other three rows
+of the original words the switch is from a minimizer to a maximizer and realizes the reverse maximum
+$2-\alpha$. Hence $W_0=3(1-2\alpha)=-3U_0$, forcing $\alpha=1/2$
+and $\beta=1$. Every sharp contrast is therefore centered at zero
+after summation over its opposite settings.
+
+\paragraph{The integer scale.}
+Return to $D=2$. A difference of losses for two distinct outcomes of
+one setting, first minus second, can be written $\sum_j g_j-T$ with integer-valued
+$g_j$ of minimum zero and maxima $w_j\le2$. This follows by varying
+one opposite coordinate at a time. Put $R=\sum w_j$ and $r=\max w_j$.
+Extending the first outcome at a local maximum and the second at a
+local minimum gives $r\le T\le R-r$. Here $r>0$ after removing duplicates.
+If $r=1,T=1$, extend the first outcome at a positive contribution in
+one opposite table. All other contributions are zero and switching is
+free. Do the same at a different positive table, and switch the outcome
+in the second word. The two tight words now give a nonzero mixed
+difference incident to this setting but the sum of its incident
+differences is zero. This contradicts positive semidefiniteness in
+\eqref{quad} at $\lambda=1$, since a zero diagonal entry must have zero
+off-diagonal entries. The case $T=R-1$ follows by reversing the outcomes.
+Every row pair is therefore sharp, since there are only three columns.
+For a nonsharp column pair all four widths must be one and $T=2$.
+
+\paragraph{Reduction.}
+In a table subtract the midpoint $m_{ab}$ from each difference of
+row answers $a,b$ to obtain $f_{ab}\in\{-1,0,1\}$. The function
+$f_{ab}+f_{bc}-f_{ac}$ is constant and lies in $\{-1,0,1\}$ by
+considering the extremes of $f_{ac}$ for distinct $a,b,c$. A value
+$+1$ would force $f_{ab}=f_{bc}=1$ at the upper extreme, giving both
+signs to $b$. Reversing $a,c$ excludes $-1$. Thus $m_{ab}=m_a-m_b$
+using a reference answer. The shifts $m_a$ sum to zero along a row
+by centering. Subtract them, and move the minimum of each column-label
+slice into a one-site term. This gives
+\[
+ L=\gamma+\sum_X \beta_X(x_X)+\sum_{i,X}P_{iX}(a_i,x_X),
+ \qquad P_{iX}\in\{0,1\}.
+\]
+Every one has sign $P$ and every zero of a nonconstant slice has sign
+$N$. A label with any constant slice has only zero slices, since
+extending a one in another row would force range two on the constant slice.
+
+For the other labels in a fixed column, take the incomparability graph
+of their sets of ones in one row. It is connected. Otherwise its
+components are ordered by inclusion, since a set comparable to two
+incomparable sets must lie above both or below both. Equal singleton
+components can be ordered arbitrarily. An answer inside a set of the
+bottom component and one outside a set of the top component could never
+have the second answer scored one and the first zero. This contradicts
+sharpness of every row pair. Along every edge, label contrasts have
+both signs in every row, so centering makes $\beta_X$ constant on
+these labels. Absorb that constant into $\gamma$. A zero label, compared
+with any other kind, would have $\beta_X=2$ by the four-width result.
+In a tight word containing a one all other entries have sign $N$,
+so there is no zero label in that word and $\gamma=-1$. A zero label
+could now never occur in any tight word. We have obtained
+\begin{equation}\label{binary}
+ L=\sum_{i,X} P_{iX}-1 .
+\end{equation}
+In particular every tight word contains exactly one \emph{defect}, a one.
+
+Let $\A_i$ be the answers in row $i$ and
+$G_i(x)=\{a:P_{iX}(a,x)=0\}$. An answer in this slice is allowed at $x$.
+The profiles $F_i^X(a)=\{x:a\in G_i(x)\}$ form an antichain, by
+sharpness of row pairs. Within a column two labels either have
+incomparable slices in every row or have strict inclusion in one
+direction in two rows and in the opposite direction in two rows.
+Indeed, a sharp pair gives the former case, and the four-width result
+gives the latter.
+
+\begin{lem}\label{strict}
+Switching comparable labels in a tight word has strictly positive cost.
+At a defect $(a,x)$ in row $i$, if another label $d$ of the same column
+allows $a$ and also the current answer in row $h\ne i$, then $d$ is
+strictly larger than $x$ in both $i$ and $h$.
+\end{lem}
+\begin{proof}
+Suppose $c\to d$ enlarges the slices in rows $I$ and shrinks them in
+$J$. Mark an answer in the difference of the two slices. The cost is
+the number marked in $J$ minus the number marked in $I$.
+If $a_X=0$ in \eqref{quad}, take $q_X=1$ and the other column variables
+zero, set $q_i=\lambda v_i$, divide by $\lambda^2$ and let $\lambda$
+tend to zero. Minimizing over the $v_i$ gives
+\[
+ d_{iX}=0\ \text{if } a_i=0,\qquad
+ \sum_{i:a_i>0}d_{iX}^2/a_i\le b_X .
+\]
+A mark in $I$, say in row $i$, is a defect. If the switch were free,
+take a second tight word with $d$ and an answer from $G_i(c)$.
+Then $d_{iX}=1$, $b_X\le1$, $a_i\le1$. One term already requires one,
+and at least one other difference is nonzero since their sum is $-b_X$.
+Thus a mark in $I$ forces marks in both rows of $J$.
+A free switch must now have no marks. Pair this word with a tight word
+at $d$ having a mark in $j\in J$. By reversal, that word has both
+$I$ rows marked. Then $b_X=1$, the differences are $+1$ at $j$ and
+$-1$ on $I$, and the sum is at least $1/2+2/3$, since $a_j\le2$ and
+$a_i\le3$ on $I$. This is impossible.
+Finally, incomparable $d,x$ in the second assertion would allow pairing
+with an opposite defect $(b,d)$ using $b\in G_i(x)\setminus G_i(d)$.
+This would forbid the other answer at $d$. In the comparable case
+strictness forces growth in $h$, since otherwise the defect disappears
+and at most one new defect arises.
+\end{proof}
+
+\section{The column bound}\label{sec:nine}
+
+Write $x\to_i y$ for labels in different columns $X,Y$ if they occur
+together in a tight word with defect $iX$. Let $H_i(x,Y)$ be the set
+of such $y$. Then
+\begin{equation}\label{cover}
+  G_i(x)\cap G_i(y)=\varnothing\quad(x\to_i y),\qquad
+  \bigcup_{y\in H_i(x,Y)}G_i(y)=\A_i\setminus G_i(x).
+\end{equation}
+Indeed, for the actual defective answer $a$ and each $b\in G_i(x)$,
+choose $d$ allowing $a$ and forbidding $b$ by the profile antichain.
+Pairing with a tight extension of $(b,d)$ forbids $b$ at $y$. The
+cover follows by extending all defects. In each other row the two
+slices intersect. The four groups $H_i(x,Y)$ are therefore disjoint
+and nonempty. Call $x,y$ free if they occur with a defect in the
+remaining column $Z$. Such a pair has a common allowed and a common
+forbidden answer in every row, the latter by pairing the defect with
+an opposite one.
+
+\begin{lem}\label{nocomp}
+In a tight word with defect $iX$ and labels $x,y,z$,
+\[
+ G_i(y)\cap G_i(z)\sub \A_i\setminus G_i(x).
+\]
+Thus $G_i(x)$ omits at least two answers. The groups $H_i(x,Y)$
+and $H_i(x,Z)$ cannot both be singletons.
+\end{lem}
+\begin{proof}
+Equality would permit any answer outside $G_i(x)$ in the word.
+For every $h\ne i$, its actual answer $t_h$ must be forbidden at any
+$d$ incomparable with $x$, by choosing a defective answer allowed at
+$d$ and using Lemma~\ref{strict}. The same holds for $d$ smaller in
+$h$ and larger in $i$. If $d$ is smaller in both $h,i$, allowing $t_h$
+at $d$ would leave the defect unchanged and enlarge all other slices,
+again impossible. The profile of $t_h$ thus consists of $x$ and all
+labels larger in $h$. Any other member of $G_h(x)$ would have a
+containing profile. Hence $G_h(x)=\{t_h\}$ in all three other rows.
+No label is comparable with $x$, since two slices would have to
+shrink. Thus each $t_h$ is allowed only at $x$.
+
+Take any $h\ne i$ and extend a defect $(t_h,u)$ in $hY$. Its $X$
+label must be $x$. Both remaining rows outside $i,h$ must have their
+old answers. These and $t_h$ are all allowed at $y$. By
+Lemma~\ref{strict}, $y$ would be larger than $u$ in at least three
+rows, a contradiction. The last assertions follow from \eqref{cover}
+and the actual answer at the defect.
+\end{proof}
+
+Suppose now that $|Y|\le8$. For $x\in X$ denote the number of free
+partners in $Y$ by $k(x)$ and the number of singleton groups by $s(x)$.
+The groups and free partners occupy at least $8-s(x)+k(x)$ places,
+so $s(x)\ge k(x)$. For a free pair put
+$I(x,y)=\{i:G_i(x)\subseteq G_i(y)\}$.
+
+\paragraph{A singleton test.}
+Suppose $H_h(x,Y)=\{v\}$ and $y$ is free with $x$. The slices $G_h(x)$
+and $G_h(v)$ are complements. For any $b\in G_h(x)\cap G_h(y)$,
+extend the defect $(b,v)$ in $hY$ and let $d$ be the resulting $X$
+label. Then $G_h(d)\subseteq G_h(x)$ by \eqref{cover}. Pairing with
+the opposite defect $(c,y)$, where $c$ is forbidden at $x,y$ and
+thus allowed at $v$, shows that every other row answer is forbidden
+at $y$ and allowed at $d$. If $I(x,y)$ contains a row besides $h$,
+then $d\ne x$ and $d$ is smaller in $h$ and larger in all rows of
+$I(x,y)\setminus\{h\}$. In particular $|I(x,y)|\le2$. Otherwise
+there are exactly three such inclusion rows including $h$, and $d$
+is smaller in $h$ and the remaining row $l$. Choose $b$ from the
+$h$ row of a word with defect $lX$ at $x$. Switching to $d$ in that
+word would preserve the defect, violating Lemma~\ref{strict}.
+
+\paragraph{Counting.}
+Write $t_X=\sum_x s(x)$ and $p_X=\sum_x k(x)$, and similarly for $Z$.
+Each singleton $H_i(z,Y)=\{y\}$ gives at least two triples $(x,y,i)$
+with $x,y$ free and $i\in I(x,y)$. Indeed take every $x\in H_i(z,X)$,
+using Lemma~\ref{nocomp} and \eqref{cover}. The triples for different
+singletons are distinct, since $y,i$ recover $z$ by complementation.
+Thus
+\[
+ 2t_Z\le\sum_{x,y\ {\rm free}}|I(x,y)|\le 2p_X\le 2t_X.
+\]
+Exchanging $X,Z$ forces equality throughout. Thus $s=k$ everywhere,
+$|I|=2$ on all free pairs, and all eight positions are occupied by
+free labels or groups of sizes one and two. Each $y$ has at most
+four free $X$ partners, since their number equals the number of
+singletons from $Z$ ending at $y$, by equality in the triple count.
+
+\paragraph{Comparable labels.}
+If $G_i(x)\sub G_i(d)$ then $H_i(d,Y)\sub H_i(x,Y)$. Indeed, all
+slots at $x$ are occupied, so disjointness in row $i$ forces membership
+in its $i$ group. Strictness follows from \eqref{cover}.
+A strict increase in a slice therefore changes a doubleton to a
+singleton. Every $x$ with a free partner has a comparable neighbor
+by the singleton test. It has exactly two singleton groups, in the
+rows $h,l$ where its slice is larger, and two doubletons, in rows
+$i,j$. Every neighbor has the opposite pattern. The inclusion rows
+of any free pair at $x$ are precisely $i,j$, since the singleton test
+at either $h$ or $l$ would force an impossible increase if the other
+one were an inclusion row.
+
+Apply the singleton test in $h,l$ to the actual answers of a word
+witnessing a free pair. The resulting neighbors differ, since otherwise
+switching to that neighbor would be free. There are at most two neighbors
+by their distinct singleton groups inside the fixed doubleton in $i$.
+The comparability graph on these labels is consequently a union of
+even cycles, nonempty by extending a defect in $Z$.
+
+For a neighbor $d$ of $x$ write $H_l(x,Y)=\{v\}$,
+$H_l(d,Y)=\{v,w\}$. Take the answer $b$ in row $l$ of a word with
+defect $hX$ at $x$. It is forbidden at all neighbors by strict
+switching. It is also forbidden at every free partner of $x$, since
+otherwise the singleton test would give a neighbor allowing it.
+But it is forbidden at $d,v$, hence allowed at $w$ by \eqref{cover}.
+Thus $w$ is not free at $x$. Repeating in $h$ shows that the six
+positions used by groups at $d$ are all used by groups at $x$.
+Free partners are constant along each cycle, forcing length four by
+the bound of four free $X$ partners per $y$. In cyclic order
+$x,d,x',e$ both $H_l(d,Y)$ and $H_l(e,Y)$ contain the two distinct
+singletons from $x,x'$, so they coincide. This contradicts
+\eqref{cover} and distinctness of the slices. Thus every column has
+at least nine labels.
+
+\section{Antichains obtained from one row}\label{sec:core}
+
+Fix $i,X$ and write $m=|\A_i|$. The slices $G_i(x)$ need not themselves
+form an antichain. Retain the following parts:
+\[
+ C(x)=G_i(x)\setminus\bigcup_{d:\ G_i(d)\sub G_i(x)}G_i(d).
+\]
+\begin{lem}\label{core}
+All $C(x)$ are nonempty, and $C(x)\subseteq G_i(e)$ if and only if
+$G_i(x)\subseteq G_i(e)$. In particular the $C(x)$ form an antichain,
+and those from comparable labels are disjoint.
+\end{lem}
+\begin{proof}
+Suppose there are smaller slices at $x$. Among them take all maximal
+ones. For each of their labels $d$ there is exactly one other row $h$
+in which $d$ is smaller than $x$. It is the same $h$ for all selected
+labels, since otherwise two of them would satisfy
+$G_h(d)\sub G_h(x)\sub G_h(d')$ despite being incomparable in row $i$.
+
+In any tight word with defect $hX$ at $x$, the answer $t$ in row $i$
+lies in $C(x)$. Otherwise switching to one of the selected $d$ would
+leave just the original defect. Such a word exists by extending any
+defect in this slice. For each $e$ incomparable with $x$, choose the
+defective answer from $G_h(e)\setminus G_h(x)$. Then $t$ is forbidden
+at $e$ by Lemma~\ref{strict}. These facts and disjointness with all
+smaller slices prove the claim. If no smaller slices exist, the claim
+is immediate.
+\end{proof}
+
+A one-element $C(x)=\{a\}$ forces $G_i(x)=\{a\}$, since the profile
+of $a$ would otherwise be contained in that of every other answer in
+$G_i(x)$. Thus each strict increase of a slice adds at least two elements.
+By Sperner's theorem,
+\[
+ |X|\le\binom{m}{\lfloor m/2\rfloor}.
+\]
+For completeness, in a random ordering of $m$ elements a set of size $k$
+is an initial segment with probability $1/\binom{m}{k}$. At most one
+member of an antichain can be an initial segment.
+
+For a second row $j\ne i$, write $d\prec x$ if its slices are strictly
+smaller in both $i$ and $j$. Put
+\[
+ K_{ij}(x)=G_i(x)\setminus\bigcup_{d\prec x}G_i(d),\qquad
+ S_{ij}(c)=\bigcup_{d:\ c\in G_j(d)}K_{ij}(d)\quad(c\in\A_j).
+\]
+\begin{lem}\label{mutual}
+We have $c\in G_j(x)$ if and only if
+$K_{ij}(x)\subseteq S_{ij}(c)$. In particular the sets $S_{ij}(c)$ form
+an antichain and $|\A_j|\le\binom{m}{\lfloor m/2\rfloor}$.
+\end{lem}
+\begin{proof}
+One direction follows from the definition. Otherwise extend the defect
+$(c,x)$ in $jX$. The answer $t$ in $i$ belongs to $K_{ij}(x)$,
+since allowing it at a smaller $d\prec x$ would permit a free switch.
+If a label $e$ allows both $c$ and $t$, then $x\prec e$ by
+Lemma~\ref{strict}. In that case $K_{ij}(e)$ excludes all of $G_i(x)$.
+Thus $t\notin S_{ij}(c)$. The antichain assertion follows from the
+antichain of profiles $F_j^X(c)$, and the bound follows as above.
+\end{proof}
+
+\section{Excluding small rows}\label{sec:row}
+
+Assume $m\le6$. Since each column has at least nine labels, the bound
+of Section~\ref{sec:core} gives $m\ge5$. There is at most one singleton
+slice in row $i$ in any column, since two singleton sets $C(x)$ would
+leave an antichain on at most four elements, giving at most $2+6=8$
+labels. No pair slice can contain a singleton slice by Lemma~\ref{core}.
+
+In fact every slice in row $i$ has size at most three. By
+Lemma~\ref{nocomp} it omits at least two answers. If it omits exactly
+$a,b$, then a defect at $a$ requires a singleton $\{a\}$ in at least
+one of the other two columns. Both their slices lie inside $\{a,b\}$
+and the intersection is a proper subset. Likewise a singleton $\{b\}$
+is needed. These singletons are in different columns, so the column
+with $\{b\}$ must also have $\{a\}$ or $\{a,b\}$ to support the
+first defect. Neither is possible.
+
+\paragraph{Ruling out comparisons.}
+The only possible strict comparison is therefore
+$G_i(x)=\{a\}\sub G_i(d)=\{a,p,q\}$. Every label comparable with
+$x$ has a three-element slice in $i$, and these labels are mutually
+incomparable. The second row $h$ of growth from $x$ is the same for
+all of them, since otherwise two of them would be comparable in $h$.
+
+Call an answer $c$ in $h$ compatible with $a$ in $Y$ if
+$F_h^Y(c)\cap F_i^Y(a)\ne\varnothing$. Define compatibility in $Z$
+similarly. Every $c\notin G_h(x)$ is compatible with $a$ in both columns,
+by extending $(c,x)$ in $hX$. The $i$ answer must then be $a$.
+
+There is a maximal slice in $Y$ excluding $a$. Choose an answer
+$b\ne a$ outside the possible singleton slice and any
+$y\in F_i^Y(b)\setminus F_i^Y(a)$. Its slice is not a singleton, so
+it is maximal. Extend the defect $(a,y)$ in $iY$, and call the answer
+in $h$ by the name $c_Y$. It is incompatible with $a$ in $Y$ by
+Lemma~\ref{strict} and maximality, and compatible with $a$ in $Z$.
+Consequently $c_Y\in G_h(x)$. Reversing $Y,Z$ gives a different
+$c_Z\in G_h(x)$.
+
+At least two further members of $G_h(x)$ are compatible with $a$ in
+both columns. Indeed, take any row $j$ outside $i,h$. Every defect
+$jX$ at $x$ needs such a member. If only $c_*$ qualified, it would be
+forbidden at each $e$ incomparable with $x$, by extending a defect
+$(t,x)$ with $t\in G_j(e)\setminus G_j(x)$ and using
+Lemma~\ref{strict}. Thus its profile would consist only of $x$ and
+labels comparable with $x$, all of which allow $c_Y$. This contradicts
+the profile antichain. We have proved $|G_h(x)|\ge4$.
+
+On the other hand, each $S_{ih}(c)$ for $c\in G_h(x)$ contains the
+fixed triple $G_i(d)$, since $c$ is allowed at $x,d$ and
+$K_{ih}(x)\cup K_{ih}(d)=G_i(d)$. By Lemma~\ref{mutual} we obtain
+an antichain on at most three remaining elements. This gives
+$|G_h(x)|\le3$, a contradiction. Consequently the labels in every
+column are pairwise incomparable.
+
+\paragraph{Counting after exchanging the two parties.}
+Fix the same row $i$. For $h\ne i$ and $c\in\A_h$ let $H_X(c,i)$
+contain all answers $a$ in row $i$ seen in extensions of defects $hX$
+with answer $c$. The pair $c,a$ is now called free if it occurs with
+a defect in a row outside $h,i$. By incomparability of column labels,
+pairing gives
+\[
+ F_h^X(c)\cap F_i^X(a)=\varnothing\quad(a\in H_X(c,i)),\qquad
+ \bigcup_{a\in H_X(c,i)}F_i^X(a)=X\setminus F_h^X(c).
+\]
+Indeed, if $d$ allows $c$ while $x$ is the defective label, one may
+choose an opposite defect at $d$ using an answer in
+$G_h(x)\setminus G_h(d)$. The profiles in the other two columns
+intersect. Thus the three groups are disjoint and nonempty, and are
+disjoint from the free answers.
+
+Say $X$ is accepted by the directed free pair $c,a$ if
+$F_h^X(c)\subseteq F_i^X(a)$. If $H_X(c,i)=\{v\}$, only $X$ can
+be accepted. To see this, take
+$x\in F_i^X(a)\cap F_h^X(c)$ and extend the defect $(v,x)$ in $iX$.
+The $h$ answer has profile disjoint from $F_i^X(v)$, hence contained
+in its complement $F_h^X(c)$. It must be $c$. Pair with the opposite
+defect $(a,d)$ for $d\in F_i^X(v)\setminus F_i^X(a)$. In the first
+word both remaining column labels forbid $a$ but allow $c$.
+
+Each singleton $H_X(c,i)=\{v\}$ produces at least three triples
+$(b,v,X)$, where $b$ belongs to one of the two remaining rows $j$
+and $X$ is accepted. Take all $b$ occurring there with defect $hX$
+at $c$. These give free pairs, and their profiles in $X$ are contained
+in $F_i^X(v)$. If there were only two triples, a fixed answer $t_l$
+would occur in every row $l\ne h$ in all these extensions, and
+$F_l^X(t_l)=X\setminus F_h^X(c)$ for all three rows.
+
+In that case take one such word with labels $x,y,z$. The label $x$
+can be replaced by any $d$ outside $F_h^X(c)$. For every $c'\ne c$,
+choose $d$ allowing $c'$ but forbidding $c$, and $e$ with the reverse
+property. Pair the modified word at $(c,d)$ with a tight extension
+of $(c',e)$. Thus $c'$ is forbidden at $y,z$, and
+$G_h(y)=G_h(z)=\{c\}$. Incomparability forces $c$ to be allowed
+in $Y,Z$ only at $y,z$, respectively. Choose $a\notin G_i(y)$ and extend the defect $(a,y)$ in
+$iY$. This forces $c$ in row $h$ and hence $z$ in $Z$. But $v$
+was allowed at $y,z$, whereas pairing with the opposite defect
+$(v,u)$ for $u\in F_i^Y(a)\setminus F_i^Y(v)$ forbids $v$ at $z$.
+This proves the three-triple assertion.
+
+Write $s(c)$ for the number of singleton groups and $k(c)$ for the
+number of free partners in $i$. Then $6-s(c)+k(c)\le m\le6$.
+Every answer with a free partner therefore has a singleton group,
+so each free pair admits at most one accepted column. A triple
+$(b,v,X)$ can come from at most two singletons, since the source row
+$h$ has two options and $v,X,h$ determine $c$ by complementation.
+Summing over the other three rows and their answers gives
+\[
+ 3\sum_c s(c)\le 2\sum_c k(c)\le2\sum_c s(c).
+\]
+A free pair exists by extending a defect in a third row. This is a
+contradiction, completing the proof of Theorem~\ref{main}.
+\section{At least one column has ten labels}\label{sec:allnine}
+
+\begin{thm}\label{thm:allnine}
+Under the hypotheses of Theorem~\ref{main}, at least one column has
+ten or more labels. The row sizes are unrestricted.
+\end{thm}
+\begin{proof}
+Suppose every column has exactly nine labels. Use the groups
+$H_i(x,Y)$, free pairs and sets $I(x,y)$ of Section~\ref{sec:nine}.
+A position consists of a label $x$ in $X$ and a target column $Y\ne X$.
+Write $Z$ for the remaining column, and $s,k$ for the numbers of
+singleton groups and free partners at this position. We have
+$8-s+k\le9$. For a free partner $y$ put $r(x,y)=|I(x,y)|$, and
+let $R$ be the maximum of these numbers at the position, zero if
+$k=0$.
+
+If $H_h(x,Y)$ is a singleton and $I(x,y)$ contains a row besides $h$,
+the singleton test in Section~\ref{sec:nine} gives, for every
+$b\in G_h(x)\cap G_h(y)$, a strictly smaller slice in row $h$ at a
+label of $X$ allowing $b$. Thus the intersection avoids the nonempty
+core of $G_h(x)$ by Lemma~\ref{core}, so $h\notin I(x,y)$. In particular
+if $r(x,y)\ge2$, all rows in $I(x,y)$ correspond to nonsingleton
+groups. If $r(x,y)\ge3$ there can be no singleton group, since the
+test would require a comparison increasing in three rows.
+
+For each position put
+\[
+ \sigma=\sum_y (r(x,y)-1)_+,\qquad
+ \eta=\sum_y (r(x,y)-2)_+,\qquad
+ f(R)=\begin{cases}
+ 0 & R\le1,\\
+ 2 & R=2,\\
+ 2R & R\ge3 ,
+ \end{cases}
+\]
+where the sums are over free partners and $t_+=\max(t,0)$.
+
+\paragraph{Counting arrows without a reverse.}
+If $r(x,y)\ge2$ and $i\in I(x,y)$, consider $v\in H_i(x,Y)$.
+A word giving the reverse arrow $v\to_i x$ has defect in $iY$, and
+all its answers in rows $I(x,y)$ are allowed at $y$, since they are
+allowed at $x$. Lemma~\ref{strict} would require $y$ to be larger than
+$v$ in all these rows. For $r(x,y)\ge3$ this is impossible, and each
+of these groups has at least two members. For $r(x,y)=2$, each of
+the two groups has at least one arrow without a reverse. Indeed the
+free pair has a common forbidden answer in row $i$. Some $v$ in this
+group allows that answer by \eqref{cover}, so $G_i(v)$ is not contained
+in $G_i(y)$. The position thus gives at least $f(R)$ arrows without
+a reverse.
+
+For a second bound, if $k=0$ then all arrows from $x$ to $Z$ lack a
+reverse, since a reverse word would have a free partner of $x$ in $Y$.
+There are at least four such arrows. If $k=1$, let $y$ be the only
+partner. For every $i\notin I(y,x)$ choose
+$b\in G_i(y)\setminus G_i(x)$. Extending this defect at $x$ gives
+$x\to_i z$ with $b\in G_i(z)$. A reverse word would have to use $y$,
+yet $G_i(y)$ and $G_i(z)$ would then be disjoint by \eqref{cover}.
+This gives at least $4-r(y,x)\ge2-(r(y,x)-2)_+$ arrows without a
+reverse. There is no double counting since the target $Y$ of the
+position is determined by the two columns of the arrow.
+
+\paragraph{Equality conditions.}
+Sum over all positions and let $n_r$ count those with $k=r$.
+Write $T=\sum s$ and $\alpha=\sum(1+s-k)$. An arrow without a reverse
+occupies a place outside the groups and free partners in the reverse
+position. Its row is uniquely determined by the two labels, so the
+number of such arrows is at most $\alpha$. The preceding bounds give
+\[
+ \alpha\ge\sum f(R),\qquad \alpha\ge4n_0+2n_1-\sum\eta .
+\]
+Each singleton gives at least two distinct triples recording inclusions,
+without repetitions between singletons, by Section~\ref{sec:nine}.
+Hence $2T\le\sum(k+\sigma)$ and $2\alpha\le\sum(2-k+\sigma)$.
+Combining these bounds gives
+\[
+ 0\ge \sum\left(4\,1_{k=0}+2\,1_{k=1}+k-2+f(R)-\sigma-\eta\right).
+\]
+Each summand is nonnegative, and positive when $k\le1$. For $R\le1$
+this is immediate. For $R=2$ we have $\eta=0$ and $\sigma\le k$.
+For $R\ge3$ we have $s=0$, $k=1$ and $\sigma+\eta=2R-3$.
+
+All bounds are equalities and $n_0=n_1=0$. Hence $R\le2$ and
+$\eta=0$ everywhere. The second lower bound on $\alpha$ now vanishes,
+so $\alpha=0$ and $R\le1$. All arrows are reciprocal, $k=2$ and $s=1$
+at every position, and each directed free pair has exactly one inclusion
+row. There is a strict inclusion among them. Indeed one singleton
+produces triples from at least two distinct labels of the remaining
+column with distinct slices contained in the same target slice.
+
+\paragraph{Final contradiction.}
+No column has a comparison. Indeed the two rows of increase from $x$
+to $d$ would each require a strict decrease from $H_i(x,Y)$ to
+$H_i(d,Y)$ by full occupancy and \eqref{cover}, as in
+Section~\ref{sec:nine}. All groups have size one or two, so $d$ would
+have two singleton groups. The singleton test now implies that the
+unique inclusion row at each free pair is the singleton row at its
+source position.
+
+Choose a free pair $x,y$ with $G_i(x)\sub G_i(y)$ and let
+$H_i(x,Y)=\{v\}$. The reverse pair has another inclusion row $j$,
+so $G_j(y)\subseteq G_j(x)$. Take $b\in G_j(y)\setminus G_j(v)$
+by incomparability of labels. Extend $(b,v)$ in $jY$, obtaining a
+label $z$ of $X$ and an arrow $v\to_j z$. The reverse arrow
+$z\to_j v$ uses a defect $(c,z)$ with $c\ne b$, since $z$ allows $b$.
+Choose $d\in F_j^X(c)\setminus F_j^X(b)$ by the profile antichain,
+and extend $(b,d)$ in $jX$. Pairing with the reverse word at $(c,z)$
+shows that $v$ forbids the row-$i$ answer of this last extension.
+Thus $x$ allows that answer by the complementary slices of $x,v$.
+But $x$ also allows $b$, so pairing $(b,d)$ with an opposite defect
+at $x$ forbids that row-$i$ answer at $x$. This is a contradiction.
+\end{proof}
+
+
+\section{Seven answers in all four rows}\label{sec:allseven}
+
+\begin{thm}\label{thm:allseven}
+Under the hypotheses of Theorem~\ref{main}, at least one row has
+eight or more answers.
+\end{thm}
+
+Suppose that all four rows have exactly seven answers. We first
+exclude singletons in the slices, then rule out comparable labels
+by a finite calculation in a single column. A counting argument
+treats the remaining case.
+
+\subsection{Existence of maximal slices avoiding a given answer}
+
+In each column a row has at most three singleton slices. Indeed four
+singleton cores would leave an antichain on three points, with at
+most three further members, below the nine-label minimum. Every
+strict inclusion adds at least two elements by Lemma~\ref{core}, and
+all slices have size at most five by Lemma~\ref{nocomp}. A slice
+omitting just $t,w$ requires \emph{both} singletons $\{t\},\{w\}$ in
+some one of the other two columns. To see this, extend a defect for
+$t$ and then for $w$. For each we need its singleton in at least one
+of the other two columns, by Lemma~\ref{nocomp}. If they occur
+separately, the column containing $\{w\}$ must also contain $\{t\}$
+or $\{t,w\}$ for the first defect, and the latter is impossible by
+the size of an inclusion step.
+
+\begin{lem}\label{lem:maximal}
+In every row and column, for each answer $a$ there is an
+inclusion-maximal slice omitting $a$.
+\end{lem}
+\begin{proof}
+Suppose all maximal slices contain $a$. The slices omitting $a$, called
+lower slices here, cover the six other points by the profile antichain.
+There are at least two maximal slices. For a maximal slice $U$ write
+\[
+ P(U)=(U\setminus\{a\})\setminus
+       \bigcup_{L\subseteq U,\ a\notin L}L ,
+\]
+where $L$ ranges over slices. For any other maximal slice $U'$ we have
+$P(U)\not\subseteq U'$, since the core of $U$ is contained in
+$P(U)\cup\{a\}$ and Lemma~\ref{core} applies. A singleton $P(U)$ is
+also impossible, since a lower slice covering its point would have to
+lie in another maximal slice. Thus $|P(U)|\ge2$.
+
+The lower slices inside any maximal slice together contain at most two
+points. Some lower slice is a pair $L_1=\{p,q\}$, since three singletons
+cannot cover six points. A maximal $U_1$ above it has size five, with
+$P(U_1)=\{r,s\}$ and complementary pair $\{t,w\}$, say. A lower
+slice through $r$ must leave $U_1$, so is a pair $L_2=\{r,t\}$ after
+renaming. Similarly there is a lower pair $L_3$ through $s$ with
+other point $t$ or $w$. Take maximal $U_2,U_3$ above them.
+
+The set $U_2$ has size five and cannot contain $s$, since it cannot
+contain $P(U_1)$. It cannot contain all of $L_1$ either. Thus its
+complement is $\{s,p\}$ after renaming, and $P(U_2)=\{q,w\}$.
+Similarly the complement of $U_3$ contains $r$ and one of $p,q$.
+The latter must be $q$, or $U_3$ would contain $P(U_2)$. We now
+have three disjoint complementary pairs, each requiring both its
+singletons in one of the other two columns. Each of those columns
+can accommodate only one such pair, a contradiction.
+\end{proof}
+
+\subsection{All slices have size two, three or four}
+
+Suppose $G_i(x)=\{a\}$. In any other row $h$, the argument of
+Section~\ref{sec:row} applies using Lemma~\ref{lem:maximal} to select
+maximal slices avoiding $a$ in the two other columns. It gives two
+distinct answers $c_Y,c_Z$ in $G_h(x)$, each compatible with $a$
+in just one of $Y,Z$. A defect at $x$ in a third row requires another
+answer there, compatible in both. Therefore $|G_h(x)|\ge3$.
+If every comparable neighbor of $x$ is larger in $h$, the same argument
+as in Section~\ref{sec:row} gives $|G_h(x)|\ge4$. Indeed a unique
+answer compatible in both columns would be forbidden at every
+incomparable neighbor, giving a profile contained in that of $c_Y$.
+
+If $x$ has no comparable neighbor, all three other slices at $x$
+have size at least four. Take two of their rows $h,j$. For every
+$c\in G_j(x)$ the antichain member $S_{hj}(c)$ from
+Lemma~\ref{mutual} contains $K_{hj}(x)=G_h(x)$. At most three points
+remain, contradicting $|G_j(x)|\ge4$. If all comparisons from $x$
+increase in the same pair $i,h$, an increase from $|G_h(x)|\ge4$
+would require a slice of size at least six.
+
+In the remaining case let comparisons $x$ to $d$ and $x$ to $e$
+increase in $i,h$ and $i,k$ respectively, with $h\ne k$. Then
+$G_h(e)\sub G_h(x)\sub G_h(d)$, so $d,e$ are comparable. After
+interchanging their roles if necessary, let $G_i(d)\sub G_i(e)$.
+The change $d$ to $e$ increases in $i,k$ and decreases in $h$ and
+the fourth row $j$. Thus $G_j(e)\sub G_j(d)\sub G_j(x)$. Two steps of
+size at least two ending at size at most five imply
+$|G_j(e)|=|G_h(e)|=1$, contrary to the earlier three-answer minimum in
+every other row of a label with a singleton.
+
+This rules out singletons, hence also slices of size five. Every
+comparable pair has a two-element and a four-element slice in each row.
+Comparisons form a matching. Otherwise two distinct smaller pairs in
+a four-element slice, in a row of decrease, would leave a core of size
+at most one, contrary to Lemma~\ref{core}. The directions of decrease
+are fixed by the sizes at the common label.
+
+\section{Excluding a comparison in one column}\label{sec:sevenfinite}
+
+Suppose two labels $x,d$ in $X$ are comparable. Number rows so that
+the change $x$ to $d$ increases the slices in rows 1 and 2, and
+decreases them in rows 3 and 4. In the first two rows separately write
+$A$ for the slice at $x$, $B$ for the two answers gained at $d$, and
+$C$ for the remaining three. Use this same notation in the last two
+rows with $x,d$ interchanged.
+
+\paragraph{The necessary condition.}
+For different rows $h,i$ and any $c\notin G_h(y)$, extend the defect
+$(c,y)$ in $hX$. The answer $a$ of row $i$ satisfies
+\begin{equation}\label{eq:common}
+ a\in G_i(y),\qquad
+ e\in F_h^X(c)\cap F_i^X(a)
+ \quad\Longrightarrow\quad
+ G_h(y)\sub G_h(e),\quad G_i(y)\sub G_i(e).
+\end{equation}
+This is Lemma~\ref{strict}. Hence either the profiles are disjoint
+or their only common label is the mate of $y$ with simultaneous growth.
+We use just this necessary condition in the calculation.
+
+\paragraph{Rectangles for two rows.}
+Consider rows 1 and 2 and form the binary relation
+\[
+ M=\bigcup_{y\in X}G_1(y)\times G_2(y).
+\]
+Its $4$-by-$4$ block $(A\cup B)\times(A\cup B)$ is full. Every
+additional slice meets $C$ and omits at least one answer of $A$,
+by incomparability with $x,d$. In the $A\times C$ block the two row
+supports are nonempty and disjoint. They are nonempty since both
+answers of $A$ occur at $x,d$ and each needs an additional label to
+separate their profiles. A $C$ answer in row 2 is forbidden at $x,d$,
+so its defect at $x$ requires a disjoint witness among the two answers
+of $A$ in row 1 by \eqref{eq:common}. This gives disjointness.
+The transposed statement holds in $C\times A$.
+
+Each of the seven rows and columns of $M$ meets $C$ and has between
+three and six entries. Every answer occurs at two or more labels, since
+a profile supported on just one label would be contained in that of
+a second answer in its slice. The two opposite slices at these labels
+are distinct and have size at least two, giving at least three entries.
+Each answer occurs outside $x,d$, so meets $C$ on the other side.
+
+For the upper bound fix any answer $c$ of one row. If at some label
+forbidding it the answer $a$ from \eqref{eq:common} has disjoint
+profile, there is nothing to prove. Otherwise choose a label $y$
+forbidding $c$, which exists by the profile antichain. Its witness
+$a$ has a unique common label $e$ with $c$, the larger mate of $y$.
+The profile of $a$ includes a further label $z$ outside $y,e$ since
+both answers in the small slice at $y$ are allowed at $y,e$.
+Then $c$ is forbidden at $z$. If a witness there also has a common
+label with $c$, this is a larger mate of $z$ allowing all answers of
+its small slice, including $a$. It cannot be $e$ since comparisons
+form a matching. This contradiction proves the upper bound.
+
+For each additional label $y$ the rectangle $G_1(y)\times G_2(y)$
+is maximal in $M$ unless it is the small member of another simultaneous
+growth pair. Indeed, any forbidden answer at $y$ needs a witness by
+\eqref{eq:common}. In the absence of simultaneous growth the profiles
+must be disjoint, so that answer cannot be adjoined to the rectangle.
+For simultaneous growth, the larger rectangle is maximal by the
+matching property. For each answer gained on passage to the larger
+label, some answer on the opposite small slice must have that larger
+label as their only common label, again by \eqref{eq:common}.
+
+\paragraph{Enumeration and checks.}
+Use Python 3.10 or later and a C++17 compiler (\texttt{g++}). Run
+\texttt{python3 -B seven\_check.py} in the supplied directory.
+It compiles two files in a temporary directory and verifies the
+counts below. The following steps also specify the search independently.
+
+
+\begin{enumerate}
+\item Normalize the two $A$-to-$C$ blocks independently. On three
+points two disjoint nonempty supports are, up to permutations,
+$\{1\},\{2\}$ or $\{1\},\{2,3\}$. This gives four choices in all and
+leaves $49-16-12=21$ free bits. Enumerate all $4\cdot2^{21}$ matrices
+and apply the row and column restrictions.
+
+\item Enumerate maximal rectangles in each matrix by taking any
+nonempty set of rows, intersecting their supports, and checking that
+the common rows of the resulting columns recover exactly the chosen
+set. Keep only slice sizes from two through four, meeting $C$ and
+omitting some element of $A$ on both sides. For the two $B$ answers
+in each row guess witnesses in the opposite $A$ at the designated
+pair of labels. These four binary choices exclude their joint
+occurrence in additional rectangles.
+
+\item Starting with the two designated labels, branch over all subsets
+of the retained maximal rectangles. Each selected four-by-four
+rectangle may optionally carry one additional two-by-two subrectangle
+with the same slice restrictions. Require that projections in each
+row are distinct, that comparability agrees between rows, and that
+comparisons form a matching with steps two to four in either direction.
+Reject a partial branch when even all remaining rectangles plus all
+possible extra labels give fewer than nine labels in total. The upper
+bound is 35 by Theorem~\ref{main}. Require that the resulting union
+is $M$, that the seven profiles in either row form an antichain, and
+that every simultaneous-growth pair has the required witnesses.
+
+\item Recheck condition~\eqref{eq:common} within the two rows. Remove
+duplicates under independent permutations inside $A,B,C$ in each row
+and simultaneous reordering of the additional labels. There are 640
+records of size nine and 32 of size ten before this reduction, and 56
+and 3 classes respectively afterwards. No other sizes occur.
+
+\item Take any two classes of equal size in order, allowing equality,
+for the two pairs of rows. Reverse the first two labels of the second
+class and permute the remaining labels in every possible way. Check
+that comparisons agree in all four rows with exactly two increases
+and two decreases. Finally impose \eqref{eq:common} between rows of
+different classes in both directions. No alignment passes.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{r r r r}
+Labels & Alignments & Comparisons agree & All witnesses exist\\ \hline
+9  & $15\,805\,440$ & $810\,108$ & 0\\
+10 & $362\,880$ & $41\,952$ & 0
+\end{tabular}
+\end{center}
+
+Thus no column admits a comparable pair. We finish without further
+computation.
+
+\section{Seven answers and incomparable labels}\label{sec:sevenanti}
+
+Use the notation of the transposed counting argument in
+Section~\ref{sec:row}. Write $c\to_X a$ if $a\in H_X(c,i)$, where
+$c$ is in a row $h\ne i$. An arrow has disjoint profiles in column
+$X$ and intersecting profiles in the other two columns. Thus arrows
+between the same two answers can use only one column, even in reverse.
+A free pair has intersecting profiles in all three columns.
+
+\paragraph{Improved count of accepted columns.}
+The singleton $H_X(c,i)=\{a\}$ is equivalent to complementary profiles
+of $c,a$ in $X$, by the covering formula and the profile antichain.
+It is therefore reciprocal. For fixed $a,X$ the number $t$ of incoming
+singletons is at most two, since singletons in all three other rows
+were excluded in Section~\ref{sec:row}. Each incoming singleton gives
+accepted triples $(b,a,X)$ from the two rows other than its source and
+target, with at least two different $b$ in one of them. Thus for $t=1$
+there are at least three triples. For $t=2$ all three rows outside $i$
+are represented, with two answers in at least one, so there are at
+least four triples. In either case some accepted inclusion is strict
+by the profile antichain. In particular with $T$ the total count of
+directed singletons, at least $2T$ directed free pairs with a specified
+accepted column are counted, allowing multiple columns per pair.
+
+\paragraph{Unreciprocated arrows.}
+A position $(h,i,c)$ consists of a source answer $c$ in $h$ and a
+target row $i\ne h$. Let $s,k$ count its singleton groups and free
+partners, and let $n_r$ count positions with $k=r$. We have
+$6-s+k\le7$. Write $V$ for the number of positions with some directed
+free pair accepting at least two columns. There $s=0$ by the singleton
+test of Section~\ref{sec:row}, hence $k=1$. Summing over positions,
+\[
+ 2T\le \sum k+2V,\qquad
+ \alpha:=\sum(1+s-k)\le n_0+\tfrac12 n_1+V .
+\]
+Indeed $T=\sum s$, and $1-k/2\le0$ when $k\ge2$.
+Each unreciprocated arrow occupies a place outside the groups and
+free partners at the reverse position, so their number is at most
+$\alpha$. We derive two lower bounds.
+
+If $k=0$ at $(h,i,c)$, all arrows from $c$ to each of the other two
+rows $j$ are unreciprocated. A reverse word would contain a free
+partner of $c$ in $i$. There are at least three arrows to each $j$.
+If $k=1$, let $a$ be the only free partner. Unless the reverse pair
+$a,c$ accepts two or more columns, in at least two columns $X$ there
+is a label $x\in F_i^X(a)\setminus F_h^X(c)$. For each of those columns
+and each $j$ there is an arrow $c\to_X b$ to an answer allowing $x$,
+by extending the defect $(c,x)$. A reverse word would have to contain
+$a$, forcing disjoint profiles of $b,a$ in $X$, impossible at $x$.
+There are at most $V$ exceptions, since in each exceptional reverse
+position there is only one free partner. An arrow has been counted
+at most twice, once per possible auxiliary row $i$. Thus
+\[
+ \alpha\ge 3n_0+2(n_1-V).
+\]
+
+At a position counted by $V$, suppose $c,a$ accepts $X$ and $Y$.
+For $b\in H_X(c,i)$ the reverse arrow $b\to_X c$ would use a defect
+$(b,x)$ in $iX$ where $x$ allows $c$ and therefore $a$. The label
+of $Y$ in this word must forbid $a$ by pairing with an opposite
+defect on $a$ in $iX$. Such an opposite defect exists by the profile
+antichain. Yet the label allows $c$, hence $a$ by acceptance of $Y$.
+So the arrows from both groups for $X,Y$ are unreciprocated. Both
+groups have size at least two, giving $\alpha\ge4V$.
+
+Addition gives
+\[
+ 3n_0+2n_1+2V\le 2\alpha\le2n_0+n_1+2V .
+\]
+Thus $n_0=n_1=V=\alpha=0$. All arrows are reciprocal. Equality in the
+upper bound on $\alpha$ forces $k=2$ everywhere, hence $s=1$, and
+$2T=\sum k$. Every directed free pair accepts exactly one column.
+
+\paragraph{The contradiction.}
+Take a directed free pair $c,a$ with strict acceptance
+$F_h^X(c)\sub F_i^X(a)$ as above. The reverse pair accepts some
+$Y\ne X$, so $F_i^Y(a)\subseteq F_h^Y(c)$. The singleton from $c$ to
+row $i$ has column $X$, say $H_X(c,i)=\{u\}$. We have $u\ne a$.
+Choose $y\in F_i^Y(a)\setminus F_i^Y(u)$ and extend the defect $(u,y)$
+in $iY$, with answer $b$ in $h$. Then $u\to_Y b$ and hence
+$b\to_Y u$. The reverse word has defect $(b,v)$ in $hY$ with $v\ne y$.
+Choose $d\in G_h(v)\setminus G_h(y)$ by incomparability of labels
+and extend $(d,y)$ in $hY$. Pairing with the reverse word forbids
+$u$ at the new word's label in $X$, so this label allows $c$ by
+complementarity. But $y$ also allows $c$. The defect at $(d,y)$
+forces every answer allowed there, in particular $c$, to be forbidden
+at this word's other two labels by \eqref{cover}. This contradiction
+proves Theorem~\ref{thm:allseven}.
+
+
+\medskip
+{\small\color{soft}\textbf{Research note.} This working draft was developed with ChatGPT for independent mathematical verification. No assertion of priority is made.}
+\end{document}
+
+
+

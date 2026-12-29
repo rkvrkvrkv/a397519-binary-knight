@@ -1,0 +1,388 @@
+\newcommand{\shortname}{Bell facets on the ternary cube}
+\newcommand{\longname}{Every nontrivial Bell facet with three ternary measurements on one side has a real two-qubit violation}
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}\shortname}
+\fancyhead[R]{\small\color{soft}Working paper \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Kirill Romashov, working draft prepared with ChatGPT},pdftitle={\shortname}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy}\longname\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Research draft for independent verification}
+\end{center}
+
+\begin{abstract}
+Let one observer have three measurements with three outcomes each.
+The other may have any finite number of measurements with arbitrary
+finite outcome sets. We obtain a strict quantum violation of every
+nontrivial facet of the full bipartite local polytope, including
+marginals. The state is a maximally entangled pair of qubits. The
+argument combines a dimension bound on optimal-answer domains, a
+separate equality analysis at four settings, and weighted sums of
+two-word variations. The proof uses the companion papers and their
+finite computations listed below. This is a research draft for
+external verification.
+\end{abstract}
+
+\section{Statement}
+
+\begin{thm}\label{main}
+Let Bob have three ternary measurements. Alice's settings and outcome
+sets are finite and otherwise unrestricted. Every facet other than
+nonnegativity of a single joint event in the full behavior space
+admits a strict violation on
+$\ket{\Phi_2}=(\ket{00}+\ket{11})/\sqrt2$ by real projective
+measurements, allowing zero projectors.
+\end{thm}
+
+This addresses a subfamily of the bipartite question 26.B of
+the Vienna list~\cite{oqp}. It gives no bound on the state dimension
+needed to attain the optimum over quantum behaviors. A recent two-setting result of Yang and Qian~\cite{yq}
+allows two and $v$ outcomes on one side. Bob's three-setting
+profile here is fixed throughout. Alice's number of settings is not
+bounded in advance.
+
+\section{Preliminaries and proof dependencies}
+
+Write the inequality as a deterministic loss
+$L(a,t)=\sum_{ij}C_{ij}(a_i,t_j)\ge0$ of minimum zero, distributing
+marginal and constant terms. A pair with loss zero is tight.
+Remove duplicate answers and trivial settings on Alice's side as
+in~\cite{prism}. Use $k$ for the remaining number of Alice settings
+(rows), $T$ for the set of Bob words in tight pairs and $q=|T|\le27$.
+
+
+Assume that the asserted violation is impossible. For each pair
+of tight pairs $(a,t),(a',t')$ write
+\[
+ d_{ij}= C_{ij}(a_i,t_j)+C_{ij}(a'_i,t'_j)
+       -C_{ij}(a_i,t'_j)-C_{ij}(a'_i,t_j).
+\]
+Using bases rotated through angles $\eps u_i,\eps v_j$ and assigning
+the two selected answers at each setting, we obtain expected loss
+$-\tfrac12\sum d_{ij}\sin^2(\eps(u_i-v_j))$. Hence
+\begin{equation}\label{test}
+           \sum_{ij}d_{ij}(u_i-v_j)^2\le0
+\end{equation}
+for every choice of real potentials.
+
+The domain of a row answer is the set of words $t\in T$ at which
+it minimizes its row cost. All choices of minimizers are independent.
+Write $g_i$ for the dimension of real functions on $T$ that on
+each domain of row $i$ are affine in Bob's indicator coordinates,
+modulo a global affine function. A homogeneous indicator vector
+contains the constant one and two answer indicators per column.
+We collect the precise inputs to our proof.
+
+\begin{enumerate}
+\item From the spanning, tie, share and dimension lemmas
+of~\cite{prism}, every joint event extends to a tight pair. Every
+domain has homogeneous rank seven. For any two different row
+answers their cost difference is nonconstant in each column. Each
+of its three components has a single value on the tie set, by a
+zero diagonal in~\eqref{test}. Hence every pairwise intersection
+has rank at most four, since it is contained in a product of three
+proper subsets of ternary alphabets. Most importantly,
+\begin{equation}\label{budget}
+                     \sum_i g_i\le q-6\le21 .
+\end{equation}
+
+
+Write $w_{ij}$ for the largest absolute rectangular difference in
+a cell, $y_{ij}=w_{ij}/\sum_h w_{hj}$. All these widths are
+positive. Since $\sum_j y_{ij}\le3/4$, $k\ge4$.
+
+\item A domain of size seven imposes no restriction on the values
+of a function on its points. We call all other domains large.
+Delete a size-seven domain when it is covered by the other domains
+of its row. The interpolation argument of~\cite{prism} preserves
+$T$ and the facet property. Indeed the restriction of any Bell
+equation to the remaining tight pairs gives consistent values at
+those seven points for the missing affine piece, which can be
+interpolated uniquely. The reduced facet remains nontrivial since
+every surviving answer contrast involves all three columns.
+No binary row loses an answer by this rule since the overlap has
+rank at most four. Zero effects lift a violation. Apply the rule
+until no further deletion is possible.
+
+\item If a row has at most three large domains and at least three
+answers, the corollary of~\cite{triad} gives $g_i\ge5$. At equality
+one can retain just three answers covering $T$. To apply this to
+the reduced row, select the three answers including all large ones.
+The row dimension equals the dimension on their union plus the
+number of points outside that union. At equality the union must
+be $T$, and all extra answers would already have been deleted.
+
+\item The large-domain lemma for the ternary cube~\cite{large}
+gives $g_i\ge6$ whenever there are at least four large domains.
+This is the largest computation used in the proof.
+\end{enumerate}
+
+For a binary row $g_i=7-r_i\ge3$, where $r_i$ is the homogeneous
+rank of its tie set. Thus every row of dimension three or four is
+binary. We have specified the finite inputs separately to facilitate
+independent checking.
+
+
+\section{Four rows cannot remain}
+
+Suppose $k=4$. Divide through by the largest rectangular difference.
+If $d_{ij}=+1$ at any cell, all eleven other signed differences
+are $-1$. Indeed give the selected row and column potentials
+$6,0$, all other rows potential 2 and all other columns potential
+3. Then $36=2\cdot9+3\cdot4+6$ forces all eleven inequalities to
+be equalities in~\eqref{test}. By extending a maximizing positive
+diagonal, every cell has width one. A pair of row answers attaining
+width one in any column, called a sharp pair, attains it in every
+column by the same reasoning.
+
+\begin{lem}
+In four rows, a sharp pair ties on at most one word of $T$.
+\end{lem}
+\begin{proof}
+Suppose its cost difference is at its maximum in some component at
+a tie word. Select the first answer there, and at a minimizing label
+of this component extend the second answer to a tight pair. This
+gives $+1$ in the selected column, so the tie word is at the minimum
+in each other component. Now start from the same tie with the second
+answer in one of these other columns and extend the first answer at
+its maximum. The tie word must be at the maximum in the third
+component as well, a contradiction. Interchanging answers treats
+a minimum. Thus at every tie all components are strictly interior.
+A nonconstant function on three labels has at most one such label.
+\end{proof}
+Consequently a binary row has $g_i\ge6$.
+
+
+If any remaining row has $g_i\le5$, it has exactly three answers
+$a,b,c$. Choose a sharp pair $a,b$. The three pairwise tie ranks
+are at most $1,4,4$, respectively. Since there are fourteen
+parameters after removing a common affine cost, all three upper
+bounds must be attained, and all nine tie equations must be
+independent.
+
+Consider one column. The $a,b$ contrast takes three distinct values,
+since its unique tie word occurs at an interior level. Each of the
+other two contrasts takes just two levels. Indeed a rank-four
+intersection in a product of proper subsets requires two projected
+labels in every column. Those two labels are at the same level.
+Hence the $a,c$ and $b,c$ contrasts each have a single exceptional
+label. These labels differ, since otherwise the $a,b$ contrast
+could take only two values. At the third label both contrasts
+are at their respective tied levels.
+
+If this third label were an endpoint of the $a,b$ contrast, moving
+from it to the opposite endpoint would change only one of the
+other two contrasts, by one in absolute value. That pair would be
+sharp with tie rank four, which is impossible. Thus the third label
+is precisely the one at the $a,b$ tie. This holds in every column.
+It follows that $c$ also ties there. The three equality equations
+at this common word are dependent, contradicting independence.
+Indeed one may include the word in a basis of each nonempty
+intersection.
+
+Every row now has dimension at least six. This contradicts
+\eqref{budget}, proving $k\ge5$.
+
+
+\section{Excluding high dimension and missing words}
+
+If all rows are binary, the argument of~\cite{ternary}
+already gives a contradiction. Suppose now that
+some row has at least three answers. We prove that
+\begin{equation}\label{last}
+                 q=27\qquad\text{and}\qquad g_i\le5
+                          \quad\text{for every }i .
+\end{equation}
+
+Give charge 5 to each row of dimension at least five.
+Every other row is binary and has ties of rank three or four.
+Each tied component of its contrast is constant on the corresponding
+projection. Rank three requires at least two projections of size two,
+and rank four requires all three, so at least two components are at
+extrema at a tie. Give charge 3 if all three are at extrema and charge
+4 otherwise. The charge is at most the dimension.
+
+Put $W_i=\sum_j w_{ij}$, $W=\sum_i W_i$, $Z_j=\sum_i w_{ij}$ and
+$Z=\max_j Z_j$. We prove the following bounds directly from
+\eqref{test}.
+\[
+\begin{array}{c|r}
+ \text{charge}&\text{upper bound on }2000W_i\\\hline
+ 3&190W+260Z\\
+ 4&423W-50Z\\
+ 5&539W-110Z
+\end{array}
+\]
+First, for each cell extend the two joint events of a maximizing
+positive diagonal to tight pairs. The selected cell contributes
+$+w_{ij}$ and all other differences are bounded below by minus their
+cell widths. Call this the full-width test. Give the selected row
+potential one and every other row zero, the selected column potential
+$-1/(k-2)$ and the other columns $1/k$. Summing over the $k$ tests
+in column $j$ gives
+\[
+       \frac{k-1}{k-2} Z_j
+             \le\frac{k-1}{k}\sum_{h\ne j}Z_h,\qquad
+       Z\le\frac{k-2}{2(k-1)}W .
+\]
+
+\paragraph{Three tests at a single row.}
+Write $(x,y,z)$ for its three widths, with columns relabeled locally.
+At charge 5 take the first column to have total $Z$.
+At a binary row of charge 3 or 4 subtract from each component of the
+contrast of answers $A,B$ its value at a tie. These three subtractions
+sum to zero. At charge 3 orient the contrast and order the columns
+so the three ranges are $[0,x],[-y,0],[-z,0]$. This is possible
+because both strict signs occur. At charge 4 put the interior component
+last. The two extreme components have opposite directions. Otherwise
+orient both to be nonnegative and extend $A$ at a positive label
+of the interior component, comparing with $B$ at a tie. All three
+differences would be nonnegative with one positive, contradicting
+\eqref{test} with only this row at nonzero potential.
+Thus the ranges at charge 4 may be written
+$[0,x],[-y,0],[-m,p]$, where $m+p=z$. If a column of total $Z$ is
+extreme, make it the first by interchanging the answers if needed.
+
+Use the following three lists of lower bounds for the selected row,
+always using minus the cell width on other rows.
+\[
+\begin{array}{c|ccc}
+ \text{charge}&r=1&r=2&r=3\\\hline
+ 3&(x,-y,-z)&(-x,y,0)&(-x,0,z)\\
+ 4&(x,-y,-m)&(-x,y,-p)&(-x,-y,z)\\
+ 5&(x,-y,-z)&(-x,y,-z)&(-x,-y,z)
+\end{array}
+\]
+For charges 3 and 4 the first test extends $A$ at the maximum
+of the first component and uses $B$ at a tie. The second extends
+$B$ at the minimum of the second component and uses $A$ at a tie.
+At charge 3 the third test is analogous to the second. All remaining
+tests are full-width tests.
+
+Take the selected row potential $s=1000$ and all other row potentials
+zero. In the next table each entry gives a multiplier and three
+column potentials $(\mu_r,Q_{r1},Q_{r2},Q_{r3})$. The index $h$ refers
+to the first column at charge 3, and to a column with total $Z$ in
+the other cases.
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{array}{cc|ccc}
+ \text{charge}&h&r=1&r=2&r=3\\\hline
+ 3&1&(2208,-242,132,132)&(1864,160,-174,0)&(1864,160,0,-174)\\
+ 4&1&(1354,-291,193,140)&(1291,181,-316,120)&(866,184,192,-438)\\
+ 4&3&(1300,-310,200,120)&(1300,200,-310,120)&(930,190,190,-400)\\
+ 5&1&(730,-450,270,270)&(630,230,-520,270)&(630,230,270,-520)
+\end{array}
+\]
+
+
+Here is a short way to check the arithmetic. For each line let
+$(a,b)$ be the coefficients of $(W,Z)$ in its claimed bound and set
+$T_j=(a+b\,\I_{\{j=h\}})s^3/2000$. In column $j$ let $c_r$ be the
+coefficient of its width in the preceding list of lower bounds,
+checking $m,p$ separately at charge 4. Direct multiplication gives
+\[
+ \sum_r\mu_r c_r(s-Q_{rj})^2\ \ge\ s^3-T_j,\qquad
+ \sum_r\mu_r Q_{rj}^2\ \le\ T_j .
+\]
+The least slack over these comparisons on each successive line is
+$93\,344$, $154\,726$, $257\,000$, $4\,000$, respectively.
+Hence summing the three tests with the given multipliers yields
+\[
+     0\ge s^3 W_i-\sum_j T_j Z_j,\qquad
+                2000W_i\le aW+bZ_h .
+\]
+At charge 3 replace $Z_h$ by the larger $Z$ since $b>0$.
+This proves all the bounds.
+
+\paragraph{Summing over rows.}
+If $q\le26$ or any $g_i\ge6$, \eqref{budget} gives total charge
+at most twenty. There is at least one charge 5 because some row has
+at least three answers. Thus $k=5$ or $6$ and $Z\le2W/5$.
+The bounds increase with the charge, so we may increase charges up to a
+total of twenty for this final comparison. The possibilities, and the
+resulting upper bounds on $2000\sum_i W_i$, are
+\[
+\begin{array}{c|l}
+ 3,4,4,4,5&1998W\\
+ 3,3,4,5,5&1881W+250Z\le1981W\\
+ 3,3,3,3,3,5&1489W+1190Z\le1965W .
+\end{array}
+\]
+All are strictly below $2000W$, a contradiction. This proves
+\eqref{last}.
+
+
+
+\section{The complete cube}
+
+For every unordered pair of distinct words $t,u\in T$ and every
+unit coordinate potential on Bob's side, maximize the contribution
+in~\eqref{test} independently in each row. In a row switch from
+answer $a$ optimal at $t$ to $b$ optimal at $u$. Put
+$x_j=-d_{ij}$ for the resulting differences and $h=\sum_j x_j$.
+For coordinate $j$ the best row potential yields $x_j^2/h-x_j$
+when $h>0$, by completing a square. If $h=0$ the row is identically
+zero by~\eqref{test}. The option to keep a common answer contributes
+zero. Take the largest available value separately at each coordinate,
+and sum over coordinates and unordered pairs. Denote the result at
+row $i$ by $S_i$. Necessarily $\sum_i S_i\le0$.
+
+By~\eqref{last} each binary row has
+dimension at most five, so the complete-cube bounds
+of~\cite{ternary} give $S_i>6W_i$. In fact the parameter in those
+bounds is at most the row dimension. Every other row has exactly
+three answers and dimension five. Their domains cover the entire
+cube. The complete-cube bound of~\cite{triad} gives $S_i>6W_i$
+there as well. This contradiction proves Theorem~\ref{main}.
+\hfill$\square$
+
+\paragraph{Scope.}
+The argument allows any finite number of settings and answers on
+Alice's side. It requires the stated three ternary measurements on
+Bob's side. In particular it leaves open the setting-count problem
+with three and four measurements and arbitrary alphabets on both
+sides. All finite checks in the proof must be considered together
+with their mathematical reductions. A successful run by itself is
+not an independent review.
+
+
+\begin{thebibliography}{9}\small
+\bibitem{oqp} IQOQI Vienna, \href{https://oqp.iqoqi.oeaw.ac.at/bell-inequalities-holding-for-all-quantum-states}{\emph{Bell inequalities holding for all quantum states}}, Open Quantum Problems, Problem 26.B.
+\bibitem{yq} Y.-G. Yang and C. Qian, \emph{Generation of Bell facets and exact quantum bounds}, \href{https://arxiv.org/abs/2612.25647}{arXiv:2612.25647}, 2026.
+\bibitem{prism} K. Romashov, \emph{A two-qubit violation theorem for bipartite Bell facets with three measurements of sizes two, three and four}, Bell-Prism.
+\bibitem{ternary} K. Romashov, \emph{Tight-word sums and quantum violations for three ternary measurements}, Bell-Pairs.
+\bibitem{triad} K. Romashov, \emph{Three answer domains on the ternary cube in bipartite Bell inequalities}, Bell-Triad.
+\bibitem{large} K. Romashov, companion large-domain proof for the ternary cube, Bell-Support.
+\end{thebibliography}
+\medskip
+{\small\color{soft}\textbf{Provenance.} Kirill Romashov initiated and directed this research. OpenAI ChatGPT was used extensively to develop proofs, run calculations, check arguments and draft the text. Independent mathematical review is requested. Priority has not been established.}
+\end{document}

@@ -1,0 +1,363 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Tests for Bell facets with one binary party},pdfauthor={Kirill Romashov, working draft prepared with ChatGPT}}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}Tests for Bell facets with one binary party}
+\fancyhead[R]{\small\color{soft}Research draft \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ket}[1]{|#1\rangle}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} Three settings opposite a party with binary outcomes\\[4pt]
+Width tests for bipartite Bell facets\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Working draft for independent verification}
+\end{center}
+\begin{abstract}
+We prove a strict quantum violation of every nontrivial bipartite local facet with binary outcomes for Alice and three measurements of sizes $(2,3,5)$ or $(3,3,3)$ for Bob. Alice can have any finite number of settings. More generally we give an obstruction in terms of the number of deterministic assignments of Bob that occur at the classical bound. The quantum strategy uses a maximally entangled pair of qubits with real projective measurements. The proof combines variations of the affine pieces of a Bell functional with two-word tests chosen at individual pairs of labels. Its finite steps are certified by positive integral combinations of tests.
+\end{abstract}
+
+\section{Results}
+This paper addresses special cases of the bipartite part of Problem 26.B in the Vienna list~\cite{oqp}. Work in the affine hull of the full local polytope, including marginal terms. Throughout, Alice has binary outcomes at every setting and Bob has three settings. A facet is called nontrivial if it is distinct from positivity of a single joint event. A pair of deterministic assignments attaining its local bound is \emph{tight}.
+
+\begin{thm}\label{main}
+If Bob's outcome counts are $(2,3,5)$ or $(3,3,3)$, every nontrivial facet admits a strict violation using real projective measurements on
+\[
+                   \ket{\Phi_2}=(\ket{00}+\ket{11})/\sqrt2 .
+\]
+Zero projectors are allowed. Alice's number of settings is arbitrary and finite.
+\end{thm}
+
+\begin{thm}\label{general}
+Let Bob's three outcome counts be $b_1,b_2,b_3$, and let $q$ count his distinct words in tight pairs. Put $m=\sum_j(b_j-1)$. If $q\le m+20$ the conclusion of Theorem~\ref{main} holds.
+\end{thm}
+
+The proofs extend the dimension and column-share method in the companion paper~\cite{prism}. We reproduce the analytic estimates used here. The finite part needs only the integral tests distributed with this draft.
+
+\section{Tight pairs and a variation on two qubits}
+
+A deterministic word $s$ for Alice gives one answer $s_i$ for each setting $i$. Use $t$ for Bob's word. A Bell form, evaluated at deterministic words, is a constant plus terms depending on single answers or pairs of answers from opposite parties. These include all affine functionals of the behavior. Normalize a facet inequality as a loss
+\[
+         L(s,t)=\sum_{ij}C_{ij}(s_i,t_j)\ge0,
+         \qquad \min_{s,t}L(s,t)=0 ,
+\]
+absorbing constants and marginal terms into the tables. A pair with loss zero is \emph{tight}. Any Bell form vanishing on all tight pairs is proportional to $L$, as a function on deterministic words. Indeed the tight vertices affinely span a facet. Every joint event occurs on some tight pair. Otherwise the facet would be contained in a proper positivity face, contrary to nontriviality.
+
+We remove duplicate answers on both sides, meaning answers whose interchange never changes the loss. This preserves the facet property, since any equation on the reduced tight pairs lifts by copying. Settings left with just one answer may be omitted. A violation lifts back by assigning zero effects to deleted answers. The reduced inequality still has a tight extension of every joint event. Each deletion on Bob's side decreases $m$ by one and decreases $q$ by at least one since every deleted label occurs. Thus $q-m$ cannot increase.
+
+The indicator coordinates of a party are its individual answer indicators with one omitted per setting. They affinely span the product of its response simplices.
+\begin{lem}\label{span}
+At a fixed Alice setting and answer $a$, the Bob words in tight pairs with that answer affinely span Bob's entire indicator space. The analogous assertion holds with the parties exchanged. The difference in cost of any two distinct answers of one setting takes both strict signs.
+\end{lem}
+\begin{proof}
+A failure of spanning gives a nonzero affine functional $g(t)$ for which $\1_{\{s_i=a\}} g(t)$ vanishes on all tight pairs. Proportionality to the loss would imply, up to sign, that $g$ is nonnegative everywhere. Every such affine functional is a nonnegative combination of single-answer indicators, as seen by subtracting the minimum of each single-setting term. This contradicts tight extension of every event at $a$. A weakly dominated answer can be used optimally only at a tie with the dominating answer. The difference would vanish on a spanning set and the answers would be duplicates.
+\end{proof}
+The same proof excludes a nontrivial facet with only one remaining setting on one side, since each conditional cost would vanish on a spanning set. A loss depending on just one party is likewise excluded.
+
+Write $T$ for the set of Bob words in tight pairs. For $t\in T$ put
+\[
+ f_{ia}(t)=\sum_j C_{ij}(a,t_j),\qquad
+ A_i(t)=\arg\min_a f_{ia}(t).
+\]
+Any choices $s_i\in A_i(t)$ give a tight pair, by independent minimization. A tie between $a,b$ means that both are in $A_i(t)$ at the indicated profile.
+
+\subsection{The two-word criterion}
+
+Take two tight pairs $(s,t),(s',t')$ and set
+\[
+ d_{ij}= C_{ij}(s_i,t_j)+C_{ij}(s'_i,t'_j)
+        -C_{ij}(s_i,t'_j)-C_{ij}(s'_i,t_j).
+\]
+At each setting rotate the standard real qubit basis through angle $\varepsilon p_i$ for Alice or $\varepsilon q_j$ for Bob. Output the corresponding first or second word's answer and merge equal answers. On $\ket{\Phi_2}$ each ordered mismatch has probability $\tfrac12\sin^2(\varepsilon(p_i-q_j))$. Subtracting the uniform mixture of the two tight pairs gives
+\[
+          \E L=-\tfrac12\sum_{ij}d_{ij}\sin^2(\varepsilon(p_i-q_j)).
+\]
+Suppose no such two-qubit violation exists. The second-order coefficient implies
+\begin{equation}\label{test}
+            \sum_{ij}d_{ij}(p_i-q_j)^2\le0
+            \qquad\text{for all real potentials.}
+\end{equation}
+Only this necessary condition will be used. A failure at any pair gives a strict violation for sufficiently small nonzero $\varepsilon$.
+
+\begin{lem}\label{ties}
+For any two distinct answers of one setting, their cost difference has nonconstant contributions from at least three opposite settings. On the profiles where the two answers tie, each of these contributions is individually constant.
+\end{lem}
+\begin{proof}
+Write the cost difference at row $i$ as $\sum_j w_j(t_j)-h$ with $\min w_j=0$. Choose two tie profiles and choose the first answer at one and the second at the other. The sum of the $d_{ij}$ at this row is zero. In a semidefinite quadratic form a zero diagonal entry forces the corresponding row to vanish. Thus \eqref{test} implies all $d_{ij}=0$ at the row, proving the constancy.
+
+Put $r_j=\max w_j$. Extending the first answer at a maximum of a largest component and the second answer at a minimum gives
+\[
+        \max_j r_j\le h\le\sum_j r_j-\max_j r_j.
+\]
+At least one component is nonconstant by Lemma~\ref{span}. With just two nonconstant components both maxima would equal $h$. Extending the first answer at each maximum in turn gives two tied profiles disagreeing on both components, which we have just excluded.
+\end{proof}
+
+We now work under \eqref{test} and assume Bob has exactly three settings. Fewer settings were excluded by Lemma~\ref{ties}. Write $i$ for Alice's settings, called rows, and $j$ for Bob's settings, called columns. Each cell has a nonzero mixed term since every contrast on Alice's side is nonconstant in every column.
+
+\section{The cost of a row}
+
+In cell $ij$ let $w_{ij}$ be the largest absolute rectangular difference. This is the maximum of
+\[
+ |C_{ij}(a,b)+C_{ij}(a',b')-C_{ij}(a,b')-C_{ij}(a',b)|
+\]
+over all four answers. Put $Z_j=\sum_i w_{ij}$. Call $y_{ij}=w_{ij}/Z_j$ the share of this row in the column.
+
+\begin{lem}\label{share}
+The sum of the three shares of a row is at most $3/4$. At a binary row suppose the two answers tie at some tight Bob word. If at least two of the three column contributions to their contrast are at extrema there, the sum is less than $2/3$. If all three are at extrema the sum is less than $1/2$.
+\end{lem}
+
+\begin{proof}
+Fix the row and omit its index. Put
+\[
+       y_j=w_j/Z_j,\quad r_j=1-2y_j,\quad
+       \sigma_j=w_j(1-y_j),\quad W_j=Z_j-w_j.
+\]
+The numbers $w_j,W_j$ are positive. Extend the two events giving a positive maximizing diagonal in column $j$ to a pair of tight words. In~\eqref{test} give the selected row potential $1$ and all other rows potential $0$. In the selected column the energy is bounded below by
+\[
+              w_j(1-q_j)^2-W_jq_j^2 .
+\]
+This is unbounded above unless $W_j>w_j$. Thus $r_j>0$ and the maximum of this lower bound is $\sigma_j/r_j$. In any other column $h$ the analogous lower bound is $-w_h(1-q_h)^2-W_hq_h^2$, with maximum $-\sigma_h$. We deduce
+\begin{equation}\label{basic}
+                 \sigma_j/r_j\le\sum_{h\ne j}\sigma_h.
+\end{equation}
+Consequently $\sum r_j\ge3/2$, since $r_j\ge\sigma_j/(\sum_{h\ne j}\sigma_h)$. Indeed apply convexity of $x/(1-x)$ to $x=\sigma_j/\sum_h \sigma_h$. This gives $\sum y_j\le3/4$.
+
+\paragraph{Three extrema.}
+At a binary row fix a tie as in the lemma. Partition the columns into sets $S,U$ according to whether the first answer's cost minus the second's takes its maximum or minimum there. Both sets are nonempty since the total contrast takes both strict signs. For a chosen $j\in S$ take the first answer at the tie and extend the second answer at a minimizing label of column $j$ to another tight pair. Then the selected difference in column $j$ is $w_j$ and in every other column of $S$ the selected-row difference is nonnegative. Give those other columns potential zero. This replaces the right side of~\eqref{basic} by $\sum_{h\in U}\sigma_h$. Use the second answer at the tie for the reverse assertion. Write $\Sigma(S),R(S)$ for the sums of $\sigma_j,r_j$ on $S$. Summing gives
+\[
+ \Sigma(S)\le R(S)\Sigma(U),\qquad \Sigma(U)\le R(U)\Sigma(S).
+\]
+Hence $R(S)R(U)\ge1$. One set has size one and its $R$ is strictly less than one, so $R(S)+R(U)>2$. This gives $\sum y_j<1/2$.
+
+\paragraph{Two extrema.}
+Number the extreme columns $1,2$ and suppose the third contrast is strictly between its extrema. Columns 1 and 2 must be at opposite extremes. Otherwise take at the tie the answer that gives nonnegative signed differences in both columns. Extending the other answer with an appropriate third label gives a strictly positive difference there and none negative in this row, contrary to~\eqref{test}.
+
+Put $W=W_3$ and $\lambda=w_3/W\in(0,1)$. The distances of the third contrast from its two extremes are $\mu W,\nu W$ with $\mu+\nu=\lambda$. Name them so that in the tie comparison giving $+w_1$ at column 1, the third difference is at least $-\mu W$. With $+w_2$ in column 2 the corresponding bound is $-\nu W$. Repeating the potential calculation with the new bounds, and using~\eqref{basic} at column 3, gives
+\[
+ r_1\ge\frac{X}{Y+M},\qquad r_2\ge\frac{Y}{X+N},\qquad
+ D=X+Y\ge\frac{\lambda}{1-\lambda},
+\]
+where $X=\sigma_1/W$, $Y=\sigma_2/W$, $M=\mu/(1+\mu)$ and $N=\nu/(1+\nu)$. For example, replacing $w_3$ by $\mu W$ in a negative contribution gives extremal lower bound $-WM$. By Cauchy's inequality
+\[
+ r_1+r_2+2\ge\frac{(\sqrt{D+M}+\sqrt{D+N})^2}{D+M+N}
+ \ge 1+a+2\sqrt a,\qquad
+ a=\frac{D}{D+M+N}\ge\frac{2+\lambda}{4-\lambda}.
+\]
+The last inequality uses concavity of $x/(1+x)$. For $1/2\le a\le1$ we have $\sqrt a\ge(3a+2)/5$ by concavity and the endpoints. Thus
+\[
+ r_1+r_2\ge\frac{11a-1}{5}>\frac23+\frac{2\lambda}{1+\lambda}.
+\]
+At $a=(2+\lambda)/(4-\lambda)$ the strict inequality reduces to $14-60\lambda+76\lambda^2>0$. Since $y_3=\lambda/(1+\lambda)$, this proves $\sum y_j<2/3$.
+\end{proof}
+
+\paragraph{Stronger estimates when the number of rows is small.}
+We record two refinements to handle one extra unit in the dimension bound.
+
+If there are exactly two extrema in Lemma~\ref{share}, its proof gives
+\[
+ \sum_j y_j\le F(\lambda)=
+ \frac32-\frac{a_0}{2}-\sqrt{a_0}+\frac{\lambda}{1+\lambda},
+ \qquad a_0=\frac{2+\lambda}{4-\lambda}.
+\]
+Here $F(\lambda)<0.636$ on $[0,1]$. In fact $a_0$ and its square root are convex as functions of $\lambda$. For the latter this follows from
+$2a_0a_0''-(a_0')^2=(12+24\lambda)/(4-\lambda)^4>0$.
+Thus $F''\le-1/4$. At $u=2/5$ we have $F(u)<0.6359$ and $|F'(u)|<0.005$, by substitution and $0.81649<\sqrt{2/3}<0.81650$. Taylor's inequality gives
+$F(\lambda)\le F(u)+2F'(u)^2<0.636$.
+
+Write $k$ for the number of rows. In any column $j$, sum~\eqref{basic} over the rows and use convexity of $y(1-y)/(1-2y)$ and concavity of $y(1-y)$. The average share in each column is $1/k$. Hence
+\[
+          Z_j\frac{k-1}{k-2}\le \frac{k-1}{k}\sum_{h\ne j} Z_h.
+\]
+Normalize $\sum Z_j=1$. Then
+\[
+               \frac1{k-1}\le Z_j\le \frac{k-2}{2(k-1)}.
+\]
+The lower bound follows by subtracting the two upper bounds. For any ordering of the three columns,
+\[
+  1+\frac{Z_1}{Z_2}+\frac{Z_1}{Z_3}\le \frac{k+2}{2}.
+\]
+Indeed increase $Z_1$ to its upper bound by decreasing the other two, and use convexity to put one of those at its lower bound and the other at its upper bound.
+
+Suppose now a binary row has three extrema at a tie. In the proof of Lemma~\ref{share}, let column 1 be the singleton side of the partition. The row widths satisfy $w_1\ge w_2,w_3$. Indeed, orient the contrast so that column 1 is at its minimum at the tie, and extend the first answer at the maximum of column 1. This gives $w_1\le w_2+w_3$. Extending the second answer at the minimum of column 2 or 3 gives $w_1\ge w_2,w_3$, as claimed. Consequently, writing $s$ for this row's share sum and $u$ for $y_1$,
+\[
+      u\ge\frac{2s}{k+2},\qquad
+      s\le1+u-\frac{1}{2(1-2u)}
+       =\frac12-\frac{2u^2}{1-2u}.
+\]
+The second inequality follows from $(1-2u)(r_2+r_3)\ge1$. Inserting the first inequality into the decreasing right side proves $s<0.455$ for $k=5$ and $s<0.465$ for $k=6$.
+
+\section{The rank of the domains of one row}
+
+Write $m=\sum_j(b_j-1)$ for the dimension of Bob's indicator vectors and $q=|T|$. The \emph{affine rank} of a set of words means the ordinary rank of their indicator vectors with a leading constant one, with value zero for the empty set. By Lemma~\ref{span}, the domains
+\[
+             T_a=\{t\in T:a\in A_i(t)\}
+\]
+at a fixed row each have affine rank $m+1$. Call $g_i$ the dimension of the space of functions on $T$ affine separately on each domain at that row, modulo globally affine functions.
+
+\begin{lem}\label{budget}
+One has $m+\sum_i g_i\le q$.
+\end{lem}
+\begin{proof}
+At each row choose a complement to the global affine functions. Its functions have unique affine pieces on the domains since they span. Use the piece corresponding to the actual Alice answer to produce a Bell form. Allow also one independent global affine function of the Bob word. This gives a space of dimension $m+1+\sum g_i$. Indeed in any relation, varying one Alice answer at a time would show that all pieces in a row coincide, impossible for a nonzero function in its complement. On tight pairs these forms depend only on Bob's word, so their restrictions have rank at most $q$. The kernel has dimension at most one by the facet property.
+\end{proof}
+
+\section{Three preliminary restrictions}
+
+Use $k$ for the number of binary settings remaining after deletion. Since the three column sums of shares add to three, $k\ge4$. In fact $k\ge5$. Suppose $k=4$ and normalize the largest table width to one. A pair of tight assignments with $d_{ij}=1$ in any one cell must then give $-1$ in all other cells. Indeed choose the selected row and column potentials $6,0$, other row potentials $2$, and other column potentials $3$. The squared drop $36$ on the selected cell is the sum of those on all remaining cells, each positive. The claim follows from~\eqref{test}. Extending both events of a maximizing diagonal at a cell of width one forces width one in all cells.
+
+Fix a row $i$ and name its two answers $a,b$. In each column $j$ choose a maximizing and minimizing label of their contrast and extend them with $a,b$ respectively to tight pairs $U_j,V_j$. Their difference at $ij$ is $+1$. At any other column $h$, the label $c$ of $U_j$ is therefore a minimizing label for this contrast, and may be used in choosing $V_h$ without changing $U_h$. Fix any row $r\ne i$ and denote by $w_j$ the bit at that row in $U_j$. In the $U_j,V_j$ comparison, the value $-1$ at $rh$ implies that $c$ minimizes the contrast of $w_j$ against $1-w_j$ over the labels of $h$, with range one. In the $U_h,V_h$ comparison, $V_h$ now uses $c$. Thus $c$ maximizes the contrast of $w_h$ against $1-w_h$ at $rh$. It follows that $w_j\ne w_h$ for every distinct pair $j,h$, impossible for three bits.
+
+\paragraph{The cost assigned to a row.}
+At a binary row with a tie, write the two answers as $A,B$ and let $H=A-B$ denote their cost difference. Subtract the value of each contribution at a tie. The total difference does not change because the three subtracted values sum to zero. The tie rule makes each contribution zero on the projection of all ties in its column. Call the labels in this projection \emph{ordinary}, the rest \emph{exceptional}. Write $\ell_j$ for the positive number of exceptional labels at column $j$. With $d$ the affine rank of the ties,
+\[
+       g_i=m+1-d\ge\sum_j\ell_j .
+\]
+Indeed two arbitrary affine pieces need only agree on the ties, giving $d$ independent equations, and the ties lie in the product of the three ordinary label sets. A column is \emph{interior} for this row if the contribution takes both strict signs. Such a column needs at least two exceptional labels. All other columns are called extreme.
+
+Assign an integer $t_i$ to each row with ties, namely three plus its number of interior columns. Assign $t_i=7$ to an untied row when $m\ge6$. In the latter case $g_i=m+1$, so always
+\begin{equation}\label{rows}
+            3k\le\sum_i t_i\le\sum_i g_i\le q-m.
+\end{equation}
+For $m\le5$ we have $q\le b_1 b_2 b_3\le18$, so we may use $m\ge6$ in the finite cases.
+
+\paragraph{Small total cost.}
+If $m\ge6$ and $\sum t_i\le19$, the shares rule out a counterexample. With six rows at least five have three extrema at a tie, and the last has at least two, giving total share below $5(0.465)+0.636<3$. With five rows at least one has three extrema. If only one does, then all the others have two extrema, giving total below $0.455+4(0.636)=2.999$. If exactly two do, at least two more have two extrema, giving total below $2(0.455)+2(0.636)+3/4<3$. If at least three do, the total is below $3(1/2)+2(3/4)=3$. This also settles $m\le5$ directly from $k\ge5$ and $g_i\ge3$ since $q\le18$ and $q-m<15$.
+
+\section{Information supplied by the exceptional labels}
+
+A pair of distinct Bob labels in the same column has nonzero contrast in at least three Alice rows. Here its contrast in a row is the difference between the two column labels in the table, regarded as a function of the binary answer. The assertion follows by interchanging the parties in Lemma~\ref{ties}, after deletion of all duplicate labels. In particular each pair meets the exceptional sets of at least three rows at that column. For this count alone, at an untied row choose any one ordinary label, calling all others exceptional. For $b$ labels in a given column, let $n_a$ count the rows in which label $a$ is exceptional. Then $n_a+n_{a'}\ge3$ for distinct labels and
+\begin{equation}\label{inc}
+                         \sum_a n_a\ge 2b-1.
+\end{equation}
+For $b\ge3$, equality forces multiplicities $1,2,\ldots,2$. The row receiving the label of multiplicity one receives no other exceptional label, and the two-element sets of rows for the other labels are distinct. Otherwise some pair meets fewer than three rows.
+
+\paragraph{A comparison with one interior column.}
+Suppose $t_i=4$. The two extreme contributions have opposite directions by the proof of Lemma~\ref{share}. Choose labels attaining their nonzero extreme values, called the two selected labels. Write the values as $a,-b$, where $a,b>0$. If some word in $T$ uses both selected labels and an ordinary label in the interior column, then $a-b\ne0$. Otherwise a tie would occur at an exceptional label. Suppose $a<b$. Taking $A$ at that word and $B$ at a tie gives $+a$ at the first column, $-b$ at the second, and zero in the interior column. For $a>b$ the reverse choice gives $+b,-a,0$ in the corresponding order. We record the positive column as the \emph{strengthened column}. If no such word exists call the diagonal \emph{absent}. Then every ordinary label of the interior column supplies one word missing from $T$.
+
+\paragraph{Pairs of columns.}
+We shall count certain rows contributing to the same pair of columns $j,k$. We show that their number is bounded by $(b_j-1)(b_k-1)$. In the argument below we assume $\sum\ell_j=t_i$ at each contributing row. Write $\chi=1$ for Alice's answer $A$ and $\chi=0$ for answer $B$. A row contributes to a pair if a Bell form $\chi F(t_j,t_k)$, with $F$ additive and nonconstant, equals a fixed function of just these two labels on all tight pairs.
+
+For a fixed pair of columns, the functions from distinct contributing rows are linearly independent modulo additive functions, even on the projection of $T$. Indeed a dependence gives a Bell equation on the tight pairs involving just the two columns and Alice's answers. It cannot be a nonzero multiple of the loss, since each row has a nonzero interaction with the third column. Varying one Alice answer at a time in an identity on all words shows all coefficients vanish. This proves the bound by the dimension of functions on a product of two alphabets modulo additive functions.
+
+Here are the contributions used in the finite argument. In both cases the indicator symbols below take value one at a single exceptional label.
+
+\begin{itemize}
+\item If $t_i=3$, orient the contrast as $dD-eE-fF$ with all three coefficients positive. The indicator $D$ represents the singleton side of the split into positive and negative columns. Tight extension of the first answer at $D=1$ and of the second at $E=1$ or $F=1$ gives $\max(e,f)<d<e+f$. Equality in any of these comparisons would force a tie at an exceptional label. On tight pairs,
+\[
+                    \chi(E-D)=E(1-D),\qquad
+                    \chi(F-D)=F(1-D).
+\]
+Thus the row contributes to both pairs incident with the singleton column.
+
+\item If $t_i=4$, write the contrast
+\[
+                        aX-bY-\mu M+\nu P
+\]
+with $a,b,\mu,\nu>0$ and $M,P$ indicating the two exceptional labels of the interior column. Extending the second answer at $M=1$ and the first at $P=1$ gives $a>\mu$ and $b>\nu$. Extension of the first at $X=1$ and of the second at $Y=1$ gives $-\nu<a-b<\mu$. Hence $\chi(Y-X)=Y(1-X)$ on tight pairs. If $a>b$ or the diagonal is absent, then $\chi(M-X)=M(1-X)$ there. Indeed at $X=1$ the first answer requires $Y=M=1$, and at $X=0$ it is forced whenever $M=1$. If $a<b$ or the diagonal is absent, then $\chi(P-Y)=PY-Y$ by the same sign check. Thus an absent diagonal supplies all three pairs. Otherwise the row supplies both pairs incident with the extreme column other than the strengthened one.
+\end{itemize}
+
+\section{Integral certificates of the width tests}\label{cert}
+
+For a tied row let $p_{ij}\ge0$ be the maximum contribution in column $j$ to its contrast $H$ and $-n_{ij}\le0$ the minimum. Thus $w_{ij}=p_{ij}+n_{ij}$. The nonzero entries of these two lists are the variables. For an untied row use the single variable $w_{ij}$ in each column. All variables used are strictly positive.
+
+When there are no interior columns choose the orientation so the singleton side is positive. With one interior column choose the smaller-indexed extreme column to be positive. With two interior columns take the sole extreme column positive. These conventions involve only relabeling the two answers. A row type records $t_i$ and, when applicable, the singleton column for $t_i=3$, interior column and strengthened column or absence for $t_i=4$, or sole extreme column for $t_i=5$.
+
+\paragraph{Three kinds of test.}
+Choose row $i$ and column $j$. First one may extend the two events attaining the positive width there. This gives lower bounds $w_{ij}$ in the selected cell and $-w_{ih}$ at the other columns $h$ in that row. The remaining rows have bounds $-w_{rh}$ everywhere. Two more tests are available at a row with a tie.
+\begin{enumerate}
+\item If $p_{ij}>0$, extend answer $A$ at a maximizing label and use $B$ at a tie. This gives $+p_{ij}$ in the selected cell, with lower bounds $-n_{ih}$ elsewhere in its row.
+\item If $n_{ij}>0$, extend $B$ at a minimizing label and use $A$ at a tie. This gives $+n_{ij}$ in the selected cell, with lower bounds $-p_{ih}$ elsewhere in its row.
+\end{enumerate}
+At the strengthened column of a row of type $4$ replace the interior lower bound in its tie test by zero, as proved above.
+
+\paragraph{Restriction to two labels.}
+In some cases we know, for each label of one column, exactly the rows on which that label is exceptional. For a row with just one exceptional label the width in this column occurs between this label and any ordinary one. In the tie test any such ordinary label can be chosen since all occur at ties. We also need the case of an interior column with exactly two exceptional labels. They carry the two opposite extrema and the first test, using the full width, necessarily compares those two labels.
+
+In either case the lower bound $-w_{rj}$ for a different row $r$ can be replaced by zero if both selected labels are ordinary in row $r$. Indeed the two contributions in that row are equal. We use the term \emph{support} for the union of the two exceptional row sets. In the check only rows within this support need the negative bound. This restriction is used in the selected column only.
+
+\paragraph{Checking a certificate.}
+Each test $t$ specifies signed lower bounds $D_{rh}^{(t)}$, linear forms in the positive width variables. Put $S=10^8$. Set the selected row potential equal to $S$ and the rest to zero. For arbitrary integral column potentials $Q_1,Q_2,Q_3$ a necessary inequality is
+\[
+      \sum_{rh} D_{rh}^{(t)}
+            \big(S\1_{\{r=i\}}-Q_h\big)^2\le0 .
+\]
+A certificate consists of tests with their three potentials and positive integer multipliers. The verifier adds the weighted inequalities and checks that every variable has a strictly positive total coefficient. This is a contradiction. The potentials can be different in each test since the same widths must satisfy all of them. There is no requirement that one deterministic pair supply all the tests.
+
+For reproducibility the optional search script normalizes the total of the variables to one and successively adds violated inequalities to a linear program. At a proposed vector the three potentials can be optimized separately since the row potentials are fixed. Multipliers for a weighted sum come from linear programming duality. The program rounds and checks every candidate with integers. No property of the numerical solver is used in verification.
+
+\section{Exhaustion of the finite cases}
+
+\paragraph{The general criterion.}
+Under the hypothesis of Theorem~\ref{general}, only $\sum t_i=20$ remains and all $g_i=t_i$. The number $k$ of rows is five or six. Enumerate all multisets of row types of this size and total cost $20$, identifying simultaneous permutations of the columns. This yields $732$ cases. The certificates exclude every case except five, each consisting of five rows of type $4$ with absent diagonal. Every such row has $\sum\ell_j=4$, so contributes to all three pairs. Thus
+\[
+                 (b_j-1)(b_h-1)\ge5 \qquad(j\ne h).
+\]
+If $t$ rows are interior at a given column of size $b$, the total exceptional count there is $5+t$. By~\eqref{inc}, $2b-1\le5+t$, with the three values of $t$ summing to five. These restrictions force sizes $3,4,4$. Indeed a binary column would require two columns of size at least six, impossible. At least two columns have size at least four and each needs $t\ge2$. A column of size five needs $t\ge4$, which leaves too few for the other. All three columns cannot have size four.
+
+At one four-label column we have $t=2$. The seven exceptional occurrences force multiplicities $1,2,2,2$. The three distinct supports of size two, considered as edges on rows, avoid the singleton row. Their degrees on the other four rows are $1,1,2,2$ so they form a path. Label the rows so the two interior rows are the internal vertices, the other two path vertices are next, and the remaining row carries the singleton. Each of the three noninterior rows at this column has two choices for its interior column. The eight resulting cases have certificates with support restrictions as in Section~\ref{cert}. This proves Theorem~\ref{general}.
+
+\paragraph{Three ternary columns.}
+Now $m=6$. It suffices to take $q=27$ by Theorem~\ref{general}. Every diagonal is present, so every row of type $4$ has a strengthened column. For total cost $20$ the same list of $732$ cases applies, and all five exceptions require absent diagonals. We are left with cost $21$. Then $g_i=t_i$ for every row. With seven rows all have cost three and contribute to two pairs each. The three pairs have capacity four apiece, less than the required fourteen. For five or six rows there are $367$ multisets of cost $21$ up to permutation, allowing no absent diagonal. All have certificates. This argument uses the same method for all three columns.
+
+\paragraph{Sizes two, three and five.}
+Name the columns $X,Y,Z$ in increasing order of size. Here $m=7$ and $5\le k\le7$. Column $X$ cannot be interior. For each row type count the exceptional labels $y,z$ at $Y,Z$. The minima are
+\[
+\begin{array}{c|ccccc}
+     t_i &3&4\ (Y\text{ interior})&4\ (Z\text{ interior})&5&7\\ \hline
+    (y,z)&(1,1)&(2,1)&(1,2)&(2,2)&(2,4).
+\end{array}
+\]
+Always $y\le2$, $z\le4$ and at $X$ there is one exception. Type $7$ means untied, so $g_i=8$, and there is no type $6$. Retain exactly the following necessary conditions on these data.
+\begin{enumerate}
+\item The sum $B$ over the rows of $1+y+z+\1_{\{t_i=7\}}$ is at most $23$, since $B\le\sum g_i\le q-7$. The number of missing words is at most $23-B$.
+\item The sum of $z$ is at least nine by~\eqref{inc}. For any absent diagonal require $3-y\le23-B$ or $5-z\le23-B$, according as the interior column is $Y$ or $Z$.
+\item Among types $3,4$ with both counts minimal, count the contributions proved for pairs $XY$ and $XZ$. Require at most two and four, respectively.
+\end{enumerate}
+
+Order the row types and then the counts within each type to eliminate row permutations. First use the width tests without support restrictions. The same certificate applies independently of the counts at fixed row types. For all cases left at this stage the sum of $z$ is nine, checked directly. Thus the five labels in $Z$ occur with multiplicities $1,2,2,2,2$ as exceptions. Choose a row of count one for the singleton label and choose four distinct edges among the other rows, with degrees given by their counts. Since the four labels can be permuted arbitrarily, the edges need no ordering. This covers all support possibilities. Apply the tests restricted in $Z$ to each of them.
+
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Rows & Type and count lists & Left after first tests & Support cases & Survivors\\
+\midrule
+5 & 305,915 & 4 & 12 & 0\\
+6 & 18,299 & 30 & 576 & 0\\
+7 & 26 & 4 & 330 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+This finishes the unreduced cases. If duplicate labels were removed from either profile, all strictly smaller profiles satisfy $q-m\le20$ and follow from Theorem~\ref{general}. A reduction to fewer than three nonconstant columns is impossible by Lemma~\ref{ties}. This proves Theorem~\ref{main}. \hfill$\square$
+
+\paragraph{Reproduction.}
+Place \texttt{catalog.py}, \texttt{check\_widths.py} and \texttt{widths.json.gz} in the same directory and run
+\begin{verbatim}
+python3 -B check_widths.py
+\end{verbatim}
+The verifier uses Python 3.10 or later with the standard library only. It regenerates the finite lists and checks every weighted sum by integer arithmetic. The expected totals are $4,034$ distinct certificates and $78,560$ weighted tests. Certificates used by more than one case are verified once. The optional \texttt{find\_widths.py} uses NumPy and SciPy to generate certificates again.
+
+\paragraph{Scope and provenance.}
+The theorems concern the existence of a strict violation, with no assertion about the best quantum value. Kirill Romashov initiated and directed this research. OpenAI ChatGPT was used extensively to develop proofs, run calculations, check arguments and draft the text. Independent mathematical review is requested. No priority claim is made.
+
+\begin{thebibliography}{9}\small
+\bibitem{oqp} IQOQI Vienna, \href{https://oqp.iqoqi.oeaw.ac.at/bell-inequalities-holding-for-all-quantum-states}{\emph{Bell inequalities holding for all quantum states}}, Open Quantum Problems, Problem 26.B.
+\bibitem{prism} K. Romashov, \emph{A two-qubit violation theorem for bipartite Bell facets with three measurements of sizes two, three and four}, companion research draft.
+\end{thebibliography}
+\end{document}

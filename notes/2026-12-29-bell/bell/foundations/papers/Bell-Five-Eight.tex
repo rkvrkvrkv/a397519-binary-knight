@@ -1,0 +1,739 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Five active answers and eight live labels},pdfauthor={Kirill Romashov, working draft prepared with ChatGPT}}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}Bipartite Bell facets \quad Structural bound}
+\fancyhead[R]{\small\color{soft}Research draft \quad 27 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\sub}{\subsetneq}
+\newcommand{\A}{\mathcal A}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\begin{document}
+
+\begin{center}
+{\Large\bfseries\color{navy} Five active answers and eight live labels\\[3pt]
+in a four-by-three Bell scenario\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small An analytic bound through seven labels and a certified extension to eight}
+\end{center}
+
+We consider four settings on Alice's side (rows) and three on Bob's side
+(columns). All outcome sets are finite. A deterministic word chooses one
+answer $a_i$ per row and one label $x_X$ per column. Write the Bell
+functional as a loss
+\[
+ L=\sum_{i,X}C_{iX}(a_i,x_X)
+\]
+of classical minimum zero, distributing marginal and constant terms
+among the tables. A word is \emph{tight} if its loss is zero. We assume
+$L\ge0$ defines a facet of the local polytope other than a single
+event nonnegativity inequality. The mixed difference of a table is
+\[
+ C(a,x)+C(b,y)-C(a,y)-C(b,x).
+\]
+We divide by the largest absolute mixed difference $D>0$ among all
+tables. An entry has sign $P$ if it belongs to a diagonal of difference
+$+1$, and sign $N$ if it belongs to a diagonal of difference $-1$.
+A pair of outcomes at one setting is \emph{sharp} if their contrast has
+range one in some opposite table. An outcome is \emph{active} if it
+belongs to a sharp pair. It is \emph{live} if it occurs in a tight word
+having an entry of sign $P$ outside its own setting.
+
+\begin{thm}\label{main}
+Suppose some row has exactly five active answers and some column has
+at most seven live labels. There exists a strict quantum violation,
+using a maximally entangled pair of local dimension two or three.
+No further restrictions on the numbers of outcomes or on $D$ are needed.
+\end{thm}
+
+The proof uses two small-dimensional quantum tests followed by a
+combinatorial argument on five vertices. It needs no enumeration of
+facets, masks or cut families. In Theorem~\ref{eight} we extend the
+conclusion to eight live labels by a finite reduction with separately
+checkable certificates. Both conclusions hold independently of $D$.
+\section{Two tests on tight words}\label{sec:quantum}
+
+Every event $(a,x)$ at a row and a column extends to a tight word.
+Otherwise the entire facet would lie in the proper face on which this
+event has zero probability, and hence would coincide with that face.
+We suppose for contradiction that there is no violation of the stated kind.
+
+\paragraph{The two-word test.}
+For two tight words $U,V$, let $d_{iX}$ be their mixed difference in
+each table, with the two word events on the positive diagonal.
+Let $a_z$ be the cost of switching setting $z$ alone from its value in
+$U$ to its value in $V$, and $b_z$ the cost in reverse. On this binary
+restriction the loss is
+$\sum_z a_z s_z+\sum_{i,X}d_{iX}s_i s_X$ for $s_z\in\{0,1\}$.
+In particular $a_z+b_z=-\sum_{e\ni z} d_e$.
+Use the state proportional to $|00\rangle+\lambda |11\rangle$, where $\lambda=1$, and
+the projectors onto the normalized vectors $(-\epsilon q_z,1)$ for
+outcome $1$. Coincident answers may be merged. After multiplication by
+$1+\lambda^2$, the coefficient of $\epsilon^2$ in the expected loss is
+\begin{equation}\label{quad}
+ \sum_z(a_z+\lambda^2 b_z)q_z^2+
+       2\lambda\sum_{i,X}d_{iX}q_iq_X\ \ge 0.
+\end{equation}
+Indeed, the marginal numerator is $\lambda^2+\epsilon^2q_z^2$ and the
+joint numerator is $(\lambda+\epsilon^2q_iq_X)^2$, with one normalization
+factor $1+\epsilon^2 q_z^2$ per projector. The constant term is zero.
+
+At $\lambda=1$ the form is $-\sum d_{iX}(q_i-q_X)^2$.
+If one difference is $+1$, set the distinguished row and column
+potentials to $6,0$, all other rows to $2$ and all other columns to $3$.
+Since $36=2\cdot9+3\cdot4+6$, \emph{all eleven other differences
+must be $-1$}. We call this the pairing rule. A pair of outcomes of
+one setting whose contrast has range one in a table has range one in
+every opposite table, by extending the positive diagonal. We call such
+a pair sharp.
+
+\paragraph{Signs.}
+Signs $P$ and $N$ cannot coincide.
+To see this, suppose $(a,p)$ has both signs and take row differences
+$f=C_a-C_b$ and $g=C_a-C_c$, individually shifted to range $[0,1]$,
+with $f(p)=1$, $g(p)=0$. The oscillation of $f-g$ is at most one, so
+$f\ge g$. Choose $q,r$ with $f(q)=0$, $g(r)=1$. On rows $a,b,c$ and
+positions $r,q,p$, removal of additive row and column terms gives
+\[
+ \begin{pmatrix}0&0&0\\-1&0&-1\\-1&0&0\end{pmatrix}.
+\]
+Extend the three diagonal events to tight words. Each pair has
+difference $+1$ here and $-1$ everywhere else. Put
+$\kappa=C_{12}+C_{23}+C_{31}-C_{21}-C_{32}-C_{13}$ in the three-word
+restriction of each table. Here $\kappa=-1$. In every other table,
+after setting the first row and column to zero, entries $22,33$ are $-1$
+and $23,32$ lie in $[-1,0]$, so $|\kappa|\le1$.
+
+On a maximally entangled qutrit pair take real orthonormal measurement
+bases given by the columns of $\exp(\epsilon q_z K)$ with the same
+potentials and
+\[
+ K=\begin{pmatrix}0&1&-1\\-1&0&1\\1&-1&0\end{pmatrix}.
+\]
+In each table the probabilities are squares of entries of $\exp(tK)$
+divided by three, $t=\epsilon(q_X-q_i)$. Up to terms of order four
+the squares are $1-2t^2$ on the diagonal and $t^2+K_{rs}t^3$ elsewhere.
+The quadratic term vanishes by the three two-word tests. The cubic term
+has coefficient $\sum\kappa_{iX}(q_X-q_i)^3/3$, which is nonzero since
+$216>2\cdot27+3\cdot8+6$. Choosing the sign of $\epsilon$ gives a
+violation, proving the sign assertion. A tight word containing $P$
+has $N$ in every other table by pairing.
+
+
+Every table contains a sharp rectangle, since extending a positive
+diagonal in any one table gives a negative diagonal in every other
+table. Every live outcome is active, by pairing the tight word that
+witnesses liveness with an extension of an opposite event at its $P$.
+
+\section{Groups of projections}\label{sec:groups}
+
+Write $Z$ for the row of interest, $S$ for its five active answers,
+$H$ for the column of interest, and $Y,W$ for the other two columns.
+Let $T$ be the set of live labels of $H$, of size $n\le7$.
+
+Fix a sharp pair $c,d$ of labels of $Y$. In each row $i$ let $A_i,B_i$
+be the maximizers and minimizers of $C_{iY}(\cdot,c)-C_{iY}(\cdot,d)$.
+For $a\in A_i$, $b\in B_i$ choose any tight extensions of
+$(a,c),(b,d)$ in $iY$, in that order. We call this an \emph{activation}
+of $i$. It has difference $+1$ in $iY$ and $-1$ everywhere else. Let
+$U_i,V_i$ consist of \emph{all} labels of $H$ obtained on the first
+and second words of such activations, respectively. All lie in $T$.
+
+The four $U_i$ are disjoint. Indeed, on any label of $U_i$, every
+$b\in B_i$ has sign $P$ in $iH$, since we may choose the second
+extension independently. In the first word of an activation of $j\ne i$,
+the actual answer in row $i$ belongs to $B_i$ by the negative difference
+in $iY$, and has sign $N$ in $iH$. The same argument in reverse shows
+that the $V_i$ are disjoint.
+
+Suppose now that $c,d$ occur in this order on two tight words with
+difference $+1$ in a table of column $W$. Write $m_0,n_0$ for their
+ordered pair of labels in $H$. Then $m_0$ lies outside all $U_i$ and
+$n_0$ outside all $V_i$, by the same negative differences in $iY,iH$.
+These labels are also live, so $n\ge5$. Call $m_0\to n_0$ the
+\emph{initial arrow}.
+
+
+\paragraph{A four-clique.}
+Let $G$ be the graph of sharp pairs on $S$. We show that $G$ contains
+a four-clique. For this we use two adjacency properties of the groups
+just defined, valid also with the parties exchanged.
+
+Each $U_i$ contains a sharp neighbor of $m_0$. Moreover for $i\ne j$
+it contains a common sharp neighbor of all of $U_j$. To prove the
+latter claim, fix one second word of an activation of $j$. Its answer
+$a$ in row $i$ lies in $A_i$. For every possible first word of this
+activation, the answer $b$ in row $i$ lies in $B_i$, and $a-b$ has
+maximum in $iH$ at that first word's label by the negative difference
+there. A single tight extension of $(a,c)$ in $iY$ has a label in
+$U_i$ giving the minimum of all these contrasts, since the opposite
+word in the activation of $i$ can use any such $b$. This proves the
+claim. Using the initial words gives the neighbor of $m_0$.
+
+Transpose the construction with $Z$ as the setting onto which we
+project, beginning with a positive diagonal in another row and using
+a third row for activation. All outcomes in the transposed construction
+at $Z$ are live answers, hence lie in $S$. There are three nonempty
+disjoint groups besides the initial vertex. Since $|S|=5$, at most
+one group can have size above one. Choose a neighbor of the initial
+vertex from each group. Any two chosen vertices are adjacent because
+at least one of their groups is a singleton, and its sole vertex is
+a common neighbor of the other group. This proves the four-clique claim.
+
+\section{Cuts and full edges}\label{sec:cuts}
+
+For each initial pair of words with positive difference in $W$, put
+$A=A_Z$ and $B=B_Z$. We call $\{A,B\}$ a \emph{cut} of $Y$, and
+$(A,B)$ an orientation, with first label $c$. Reversing the words
+exchanges the two sides. We define cuts of $W$ by exchanging $Y,W$.
+
+For the initial arrow and for any one activation in each of the three
+rows $j\ne Z$, the answers in $Z$ are $q\in B$ in the first word and
+$p\in A$ in the second. In $ZH$ the first label has $P$ on $p$ and
+$N$ on $q$, and the second label has the reverse signs. The four first
+labels are distinct and the four second labels are distinct. If $A$
+or $B$ were a singleton, its answer would require four $P$ and four
+$N$ among at most seven labels. Hence $|A|,|B|\ge2$.
+All their elements are active by sharpness. 
+
+The union of the complete bipartite graphs $A\times B$ of the cuts of
+$Y$ is exactly $G$. One inclusion follows from sharpness. Conversely,
+given a sharp pair of answers of $Z$, extend a positive diagonal on
+these answers in $ZW$. The negative difference in $ZY$ puts them on
+opposite sides of a cut. The same holds for $W$. Thus $G$ also has
+minimum degree at least two, since every active answer lies in a
+sharp pair. 
+Consequently $G$ is complete, misses one edge, or misses two edges
+with a common endpoint. Indeed every missing edge must touch the vertex
+outside a fixed four-clique.
+
+\paragraph{Full edges.}
+Define a second graph $F$ on the same set $S$. An unordered pair $U$
+is an edge of $F$ if there exists a label $f$ in $W$ such that in $ZW$
+every contrast $x-u$ with $x\in S\setminus U$ and $u\in U$ attains at
+$f$ its maximum of a range of length one. Call $U$ a \emph{full edge}
+and $f$ a full label for it. It has $N$ on $U$ and $P$ on the
+complement in $S$. All pairs across $U$ and its complement belong to
+$G$. Full edges need not themselves be edges of $G$.
+
+\begin{lem}\label{lem:small}
+The graph $F$ has maximum degree at most two and has no triangle or
+five-cycle. Consequently it is a subgraph of a path on five vertices
+or of a four-cycle with an isolated vertex.
+\end{lem}
+\begin{proof}
+For each $m\in T$ record a bit for each answer in $S$ at label $m$
+in $ZH$, one on $P$, zero on $N$, filling any unspecified entries
+arbitrarily. Each answer gives a binary vector of length $n\le7$.
+
+Suppose $\{p,t\},\{q,t\}$ are full edges with full labels $f,g$.
+The contrast $q-p$ attains opposite extremes at $f,g$. In $ZW$ the
+only maximizer of $f-g$ is $q$ and the only minimizer is $p$. Indeed a
+maximizer belongs to $S$ and must have signs $P,N$ at $f,g$ respectively,
+which singles out $q$. The reverse signs single out $p$.
+
+Activate the sharp pair $f,g$ in each of the three rows other than $Z$.
+In $ZW$ the negative difference forces $p$ in the first word and $q$
+in the second. In $ZH$ the negative difference gives bits zero on $p$
+and one on $q$ at the first label, and the reverse at the second.
+The three first labels of $H$ are distinct and the three second
+labels are distinct by Section~\ref{sec:groups}. All six are live.
+This step only requires sharpness of $f,g$, without an initial pair
+of words. Thus two vertices with a common neighbor in $F$ have
+Hamming distance at least six.
+
+Three pairwise such distances are impossible. Their sum would be at
+least 18, while each of the $n$ coordinates contributes at most two.
+This excludes degree three or more and also a triangle. A five-cycle
+in $F$ would give distances at least six along its five chords, which
+form another five-cycle. The sum would be at least 30, but a cyclic
+sequence of five bits changes at most four times, giving an upper
+bound $4n\le28$. The asserted list follows since disjoint paths can
+be joined to form a path.
+\end{proof}
+
+\paragraph{Comparing two extensions.}
+For each oriented cut $(A,B)$ in $Y$ fix one realizing pair, with
+first label $s$ and second label $s'$ in $Y$. For each $p\in A$ choose
+one tight extension of $(p,s)$ in $ZY$. We call $(A,B,p)$ a choice
+and keep its word fixed throughout. On its label $f$ in $W$, every
+element of $B$ has sign $P$ in $ZW$. Indeed the word can be paired
+with a tight extension of $(b,s')$ for every $b\in B$.
+
+Call two choices $(A,B,p),(C,E,q)$ linked if $p\in E,\ q\in B$.
+Their first labels in $Y$ attain opposite ends of the contrast $p-q$,
+so the chosen words give a positive difference in $ZY$. Thus the
+two labels $f,g$ in $W$ realize an oriented cut $(V,U)$ in $W$,
+where $p\in U,\ q\in V$. At $f$ the answers of $U$ have $N$ and the
+answers of $V$ have $P$, and at $g$ the signs are reversed.
+
+\begin{lem}\label{lem:overlap}
+If two choices are linked and $B\cap E$ is nonempty, then
+$B\cap E=\{b\}$ and $U,V$ are disjoint full edges covering
+$S\setminus\{b\}$. In particular $f$ is full for $U$, which contains
+$p$ and avoids $B$, and $g$ is full for $V$, which contains $q$ and
+avoids $E$. Whenever two linked choices have full labels, their full
+edges are disjoint, even if $B\cap E$ is empty.
+\end{lem}
+\begin{proof}
+Every common element of $B,E$ has $P$ at both $f,g$, hence is outside
+$U\cup V$. Since $|U|,|V|\ge2$, there is room for just one such element
+$b$, and both sides of the cut have size two. At $f$ all contrasts
+$v-u$ for $v\in V$, $u\in U$ are maximal by the cut. For $b-u$, pair
+\emph{the same} first word for $p$ with a tight extension of $(b,s')$.
+Again there is a cut in $W$, with $b$ on the high side at $f$. Its low
+side has at least two answers of sign $N$ there, so is exactly $U$.
+This proves the remaining maxima at $f$. The proof at $g$ is symmetric.
+
+For the last assertion, in any linked comparison the low side at each
+of $f,g$ must coincide with its full edge, since it needs at least two
+answers of sign $N$. The sides of a cut are disjoint.
+\end{proof}
+
+\section{Structure of the cuts in one column}\label{sec:structure}
+
+\begin{lem}\label{lem:triple}
+No cut of $Y$ has a side of size three.
+\end{lem}
+\begin{proof}
+Suppose $(A,B)$ is a cut with $|A|=2$, $|B|=3$. Consider any oriented
+cut $(C,E)$ of $Y$ for which $E$ meets both $A$ and $B$. Choose
+$p\in A\cap E$ and $q\in C\cap B$. The latter intersection is
+nonempty because $C$ has at least two elements and $E$ uses at least
+one element of $A$. The choices $(A,B,p),(C,E,q)$ are linked. By
+Lemma~\ref{lem:overlap}, $B\cap E=\{b\}$ is a singleton. The first
+full edge must be $A$ since it avoids $B$, and the second must be
+$B\setminus\{b\}$. This holds for every $q\in C\cap B$.
+
+No cut separates the two elements of $A$. Otherwise its two sides
+both meet $A$ and $B$, so each contains just one element of $B$,
+say $b$ and $q$. Apply the preceding conclusion with each orientation
+of this cut, choosing $q$ and $b$ respectively. The resulting choices
+are linked to each other, yet their full edges $B\setminus\{b\}$ and
+$B\setminus\{q\}$ intersect.
+
+Thus the pair $A$ is missing in $G$. A four-clique must contain all
+of $B$, so the three edges inside $B$ are present. Any cut separating
+two elements of $B$ must have a side $E$ meeting both $A$ and $B$,
+since the two sides together have at least four elements. By the
+preceding paragraphs $E$ contains just one element $b$ of $B$, and
+the opposite side is $B\setminus\{b\}$. To cover all three edges
+inside $B$ we need two different such elements $b,b'$. For the cut
+with $b$ choose $q=b'$, and for the cut with $b'$ choose $q=b$.
+These choices are linked, but the two forced full edges again intersect.
+\end{proof}
+
+All cuts of $Y$ now consist of two disjoint pairs, with one answer
+omitted. In any cut containing $x$ call the element paired with $x$
+on its own side its \emph{partner}. Call $x$ \emph{exposed} if two
+cuts give it different partners, each partner being present also
+in the other cut.
+
+For an exposed $x$ the two sides containing it are $\{x,p\}$ and
+$\{x,q\}$. Orient the cuts with these as the low sides and choose $q$
+and $p$, respectively. By Lemma~\ref{lem:overlap}, $F$ has two disjoint
+edges covering $S\setminus\{x\}$. Any missing edge of $G$ must be one
+of these two, since all pairs across a full edge and its complement
+belong to $G$.
+
+There are at most three exposed vertices. In a path on five vertices
+a matching covering four vertices can omit only the first, third or
+fifth vertex. In a four-cycle with an isolated vertex it can omit
+only the isolated one. Apply Lemma~\ref{lem:small}. In particular
+there is at most one cut per omitted answer, since two different
+partitions of the same four vertices into pairs would expose all four.
+
+\begin{lem}\label{lem:universal}
+Some vertex $x$ is adjacent to all others in $G$ and is not exposed.
+\end{lem}
+\begin{proof}
+For complete $G$ this follows from the preceding bound. If $G$ misses
+two edges sharing an endpoint, no vertex can be exposed, since the two
+missing edges cannot lie in a matching. If $G$ misses one edge $uv$,
+an exposed vertex must admit a matching as above containing $uv$.
+If all three vertices outside $\{u,v\}$ were exposed, the remaining
+edges of these matchings would form a triangle in $F$. This contradicts
+Lemma~\ref{lem:small}.
+\end{proof}
+
+
+\section{The forced three cuts}\label{sec:last}
+
+Fix $x$ from Lemma~\ref{lem:universal}. For each cut containing $x$ let
+$r$ be the omitted answer, and let $h(r)$ be the partner of $x$.
+This defines a function on a nonempty set $R\subseteq S\setminus\{x\}$
+since each omission occurs at most once. We have $h(r)\ne r$. Since
+$x$ is not exposed, for distinct $r,s\in R$,
+\begin{equation}\label{eq:partners}
+ h(r)\ne h(s)\quad\Longrightarrow\quad h(r)=s\ \text{or}\ h(s)=r.
+\end{equation}
+
+The function is injective. Indeed if $h(r)=h(s)=a$ at two distinct
+arguments, any $t\in R$ with $h(t)\ne a$ must equal $a$ by applying
+\eqref{eq:partners} twice. No cut could then separate $x$ and $a$,
+contrary to their adjacency in $G$.
+
+For each $r\in R$ some cut separates $x$ and $h(r)$. Its omitted
+vertex $s$ differs from $r$ and from $h(r)$, so \eqref{eq:partners}
+forces $h(s)=r$. Thus $h$ permutes $R$. In particular $|R|\ne1$,
+and a transposition on two elements would make the required separating
+cut impossible. Every unordered pair of elements of $R$ is joined by at
+least one arrow of $h$ by \eqref{eq:partners}, whence
+$\binom{|R|}{2}\le |R|$. It follows that $|R|=3$ and $h$ is a three-cycle.
+
+Write $R=\{a,b,c\}$ and denote the fifth vertex by $y$. In the three
+cuts containing $x$, the sides through $x$ are therefore
+$\{x,a\},\{x,b\},\{x,c\}$, each paired with a side through $y$.
+The partners of $y$ are also $a,b,c$ in some order, since in the cut
+omitting $r$ its partner is the remaining element of
+$R\setminus\{r,h(r)\}$. For each $r\in R$ there is consequently a cut
+with low side $\{y,r\}$ and high side containing $x$, and another with
+low side $\{x,r\}$ and high side containing $y$. The choices for $x,y$
+on those cuts are linked. Lemma~\ref{lem:overlap} gives two full edges
+covering $S\setminus\{r\}$, the first through $x$ and the second
+through $y$.
+
+Since such matchings omit three different vertices, Lemma~\ref{lem:small}
+forces $F$ to be a path on five vertices. Indeed in a containing path
+the matchings omitting the first and the last vertex are unique and
+together use every edge. Its first, third and fifth vertices are
+$a,b,c$ in some order. Rename these three vertices and orient the path
+so that its order is
+\[
+ a,\ x,\ b,\ y,\ c .
+\]
+The matching omitting $a$ forces the choice for $x$ with low side
+$\{y,a\}$ to have full edge $\{x,b\}$. The matching omitting $c$ forces
+the choice for $y$ with low side $\{x,c\}$ to have full edge $\{y,b\}$.
+These two choices are linked. Their full edges intersect at $b$,
+contradicting Lemma~\ref{lem:overlap}. This proves Theorem~\ref{main}.
+\section{Necessary conditions at eight labels}\label{sec:eight}
+
+Keep the hypotheses and notation of the foregoing argument but now
+allow arbitrary $n$. As before, we assume no violation in the two
+small dimensions. In $ZH$ choose one bit for each answer in $S$ and
+label in $T$, one for $P$, zero for $N$, filling any unspecified
+entries arbitrarily. We call the set of one bits at a label its mask.
+Two sharp labels have incomparable masks, since a sharp rectangle
+in $ZH$ gives an answer in each of the two set differences.
+
+\begin{lem}
+If a cut of $Y$ or $W$ has two singleton sides, then $n\ge14$.
+\end{lem}
+\begin{proof}
+Suppose $A=\{p\}$ and $B=\{q\}$ in a cut of $Y$. Consider the initial
+label $m_0$ and the three groups $U_j$ for $j\ne Z$. On these labels
+$p$ always has bit one and $q$ bit zero. Work with the remaining three
+bits. In their incomparability graph, the singletons form one triangle,
+the two-element sets form another, and a perfect matching of complements
+joins them. The other two vertices are isolated. In each group retain
+the set of its distinct masks. By Section~\ref{sec:groups}, each such
+set contains a neighbor of the initial mask. For any two of these sets
+the first contains a common neighbor of the second, in either order.
+
+Suppose one set consists of a single mask $u$. It is adjacent to
+the initial mask $v$. Both other sets consist of neighbors of $u$ and
+must meet the neighborhood of $v$. If $u,v$ are complements this is
+impossible. Otherwise $u,v$ belong to a triangle with third vertex $w$.
+Both other sets must contain $w$. Among the neighbors of $u$ only $v$
+is adjacent to $w$, so both sets must contain $v$ as well. This leaves
+no common neighbor of either set among the neighbors of $u$.
+
+Thus each group contains at least two labels. Since they are disjoint
+and avoid $m_0$, at least seven labels have bit one at $p$ and zero
+at $q$. Reversing the orientation requires seven more labels with the
+opposite bits.
+\end{proof}
+
+\begin{lem}
+For $n=8$, some cut of $Y$ or $W$ has one singleton side.
+\end{lem}
+\begin{proof}
+Suppose otherwise. The only step in the proof for $n\le7$ requiring
+attention after the exclusion of singleton sides is
+Lemma~\ref{lem:small}. The bound $18>2n$ still excludes triangles and
+degrees above two in $F$. It remains to exclude a five-cycle.
+
+Label its vertices in cyclic order $0,1,2,3,4$. Along the complementary
+cycle of chords the sum of Hamming distances is at least $30$. Each
+mask contributes an even number of changes, at most four. Hence at most
+one label contributes fewer than four. A mask giving four changes is
+an edge of the original cycle or the complement of an edge. Indeed its
+minority bits occupy exactly two nonconsecutive vertices of the chord
+cycle.
+
+Compare full labels with low pairs $\{0,1\}$ and $\{1,2\}$ as in
+Lemma~\ref{lem:small}. Their two extreme sets in $Z$ are the singletons
+$\{2\}$ and $\{0\}$. This pair of labels is sharp, though it need not
+come from a cut. Activate the three rows other than $Z$. In each
+direction we have three disjoint nonempty groups of labels, with
+opposite prescribed bits on $0$ and $2$ in the two directions.
+Consequently each direction uses at most five labels, and has a
+singleton group. Its label is adjacent to every label of the other
+two groups, between which there is at least one adjacency. Thus
+each direction needs three pairwise incomparable masks.
+
+Among edges and edge complements, masks containing $0$ and omitting
+$2$ are covered by the two chains
+\[
+ \{0,1\}\subset\{0,1,4\},\qquad \{0,4\}\subset\{0,3,4\}.
+\]
+The reverse direction has the same bound by complementation.
+Hence each direction needs at least one exceptional label, contrary
+to the bound of one in total. This proves Lemma~\ref{lem:small} for
+$n=8$ under the present supposition. The argument from
+Lemma~\ref{lem:overlap} through Section~\ref{sec:last} now gives the
+same contradiction.
+\end{proof}
+
+\begin{cor}
+If $n=8$ there is an answer $p$ on which four live labels have $P$
+and the other four have $N$. Each class of four is a clique of sharp
+pairs. Deleting the bit $p$ leaves an antichain of size four in the
+Boolean lattice on four points on each side.
+\end{cor}
+\begin{proof}
+Take the singleton side $\{p\}$ and orient it as $A$. The four
+distinct first labels and four distinct second labels from
+Section~\ref{sec:cuts} have opposite signs at $p$. They exhaust $T$.
+Thus every $U_j,V_j$ with $j\ne Z$ is a singleton. The common-neighbor
+and initial-neighbor properties in Section~\ref{sec:groups} give the
+two cliques. Incomparability persists upon removing a constant bit.
+\end{proof}
+
+There are only $25$ antichains of that size on four points. In addition
+to the $15$ choices of four pairs, one can take all singletons, or one
+singleton together with the three pairs on the remaining points, or
+the complements of these five families. To see the list is exhaustive,
+once we include a singleton the other three sets must avoid it and form
+a three-element antichain on the remaining three points. Use
+complementation for triples. The two antichains need not coincide.
+The next section checks the remaining cases.
+\section{A certificate for the remaining eight-label cases}\label{sec:certificate}
+
+\begin{thm}\label{eight}
+In Theorem~\ref{main} the condition of at most seven live labels
+can be replaced by at most eight.
+\end{thm}
+
+The additional step is computer assisted. The verification uses the
+standard library of Python~3 and the supplied list of clause additions.
+Every restriction used to generate the Boolean instances is given
+below. No candidate facet coefficients are assumed or enumerated.
+
+\subsection{Two kinds of pairs}
+By the previous section we may take $n=8$ and assume that there is a cut
+with a singleton side in $Y$, exchanging $Y,W$ if necessary. From now on
+choose the masks $M_m\subseteq S$, $m\in T$, to consist \emph{exactly}
+of answers with sign $P$ in $ZH$ at $m$. In particular the other bit
+value includes any unspecified entries.
+
+For $s=Y,W$, let $\mathcal P_s$ be the family of all unordered pairs
+$\{A,D\}$ of nonempty extreme sets in $Z$ from sharp label pairs in $s$.
+Thus for an ordered pair of labels $c,d$, $A$ consists of the
+maximizers and $D$ of the minimizers of $c-d$. Use both orientations.
+Let $\mathcal C_s\subseteq\mathcal P_s$ be the cuts as defined in
+Section~\ref{sec:cuts}, obtained from an initial positive difference
+in the other column of $\{Y,W\}$. In particular a pair produced by
+a positive difference in $ZH$ is required to belong only to
+$\mathcal P_s$. The two families are kept separate throughout.
+
+The union of the complete bipartite graphs across the cuts of
+$\mathcal C_s$ is $G$, by Section~\ref{sec:cuts}. Every pair of
+$\mathcal P_s$ has all its cross edges in $G$. The graph has no isolated
+vertices and contains a four-clique. These facts do not require the
+absence of singleton sides.
+
+\paragraph{A restriction on equal singletons.}
+Suppose two tight words give a positive unit difference in a table
+$iX$. Take any two columns $s,t$ with negative unit differences
+in row $Z$. In each consider the extreme sets of the first label
+minus the second label in row $Z$. The two maximizing sets cannot
+both equal the same singleton. The same holds for the minimizing sets.
+
+Indeed, choose a row $j$ outside $\{i,Z\}$. Denote the two answers
+in that row by $a,b$. In each of $s,t$ the first label minimizes
+$a-b$ and the second label maximizes it. Apply the transposed
+construction of Section~\ref{sec:groups} to $a,b$, projecting onto
+$Z$. In each column activate with $a$ at the second label and $b$
+at the first label. By the negative difference in row $Z$ of that
+column the first word of the activation gives a maximizer in $Z$
+of the original first label minus second label. The two columns give
+distinct maximizers by disjointness of the projected groups.
+Reversing the words gives the statement on minimizers.
+
+\subsection{Arrows and masks}
+Take $\{A,D\}\in\mathcal P_s$, oriented by $c,d$.
+The activations outside $Z$ give three arrows $m\to n$ of live labels
+in $H$ with pairwise distinct starts and pairwise distinct ends.
+For a cut in $\mathcal C_s$ the initial arrow gives a fourth, with
+the same disjointness. For each arrow there exist
+\begin{equation}\label{eq:maskarrow}
+ p\in A\cap (M_m\setminus M_n),\qquad
+ q\in D\cap (M_n\setminus M_m)
+\end{equation}
+such that $(p,m),(q,n)$ form a positive unit diagonal in $ZH$.
+In fact the two answers in $Z$ in the words producing the arrow are
+$q,p$, in this order. The differences in row $Z$ in both $s$ and $H$
+are negative units. Thus if $A=\{p\}$, the maximizing set of $m-n$
+must contain a second answer besides $p$, by the equal-singleton
+restriction. Likewise $D=\{q\}$ requires a second minimizer.
+
+Here are two further necessary conditions using masks alone.
+
+\begin{enumerate}
+\item For every $p\in A$ some $M_m$ includes $D$ and omits $p$.
+Indeed extend $(p,c)$ in $Zs$ to a tight word. For each $q\in D$
+the same word can be paired with an extension of $(q,d)$.
+The label $m$ in $H$ is live and maximizes each $q-p$ over a range
+of length one. This proves the assertion. It also applies in reverse.
+\item Put $I(A,D)=\{m:M_m\cap A\ne\varnothing,\ D\setminus M_m\ne
+\varnothing\}$. If $|I(A,D)|\le5$, this set must contain three labels
+with pairwise incomparable masks. Indeed all three disjoint groups
+$U_j$ for $j\ne Z$ lie there. One of them is a singleton. Its label
+is adjacent to every label of the other two, and between those two
+groups there is at least one adjacency. Apply the same argument to
+$I(D,A)$.
+\end{enumerate}
+
+\paragraph{Initial enumeration.}
+Use the singleton-side corollary of Section~\ref{sec:eight}. With
+the distinguished bit fixed, there are $25^2$ ordered pairs of
+antichains to consider. For each, take the lexicographically least
+sorted list of eight masks over permutations of the five answers.
+This gives 56 lists. The encoding of masks uses the five bit values
+$1,2,4,8,16$.
+
+For each list, test prospective pairs of nonempty disjoint sets.
+For $\mathcal P_s$ require the two mask conditions above and the
+existence of three arrows satisfying \eqref{eq:maskarrow} with
+distinct starts and distinct ends. For $\mathcal C_s$ require the first
+mask condition and four such arrows. Forbid cuts with two singleton
+sides, and require the four-versus-four split into antichains
+at every singleton side of a prospective cut. These are only necessary
+tests. Retain the implication from cut to sharp pair, including the
+second mask condition, in the Boolean instance.
+There are 20 lists with a prospective cut having a singleton side.
+
+\subsection{The Boolean instances}
+Each list gives one formula. We describe its variables by the choices
+they allow. An implication requiring at least one witness gives a clause
+of the form $\neg u\lor v_1\lor\cdots\lor v_k$ with the witness
+conditions imposed whenever $v_i$ is true. Auxiliary choices may be
+left false when their antecedents are false.
+
+\paragraph{Families and graph.}
+Choose membership in $\mathcal C_s$ and $\mathcal P_s$ from the
+prospective pairs above, imposing inclusion and the singleton condition
+in $\mathcal C_Y$. Impose the graph conditions from the start of this
+section. In the program \texttt{W} represents the two cut families and
+\texttt{SH} represents the two sharp-pair families.
+
+\paragraph{Maxima in $ZH$.}
+Write $h(m,p,q)$ for the assertion that $p-q$ has range of length one
+and attains its maximum at $m$. This requires $p\in M_m$, $q\notin M_m$
+and $pq\in G$. Every $p\in M_m$ requires this assertion for at least one
+$q$, by definition of $P$. For distinct live labels define
+\[
+ b(m,n,p,q)=h(m,p,q)\wedge h(n,q,p).
+\]
+Since $q-p$ is the negative of $p-q$, this is precisely the positive
+unit diagonal condition for $(p,m),(q,n)$. For fixed $m,n$ the true
+entries form a rectangle, possibly empty. In particular if two entries
+are true then the entries obtained by switching their second answer
+indices are also true. A cut with singleton side $\{p\}$ requires a
+nonempty rectangle for every pair of labels in the same half of the split
+at $p$. This implements the two cliques.
+
+\paragraph{Arrows.}
+For each oriented pair of sets under consideration, allow arrows
+$m\to n$ only with some $b(m,n,p,q)$ true for $p\in A$, $q\in D$.
+If $A=\{p\}$ each such true entry must have a companion $b(m,n,t,q)$
+with $t\ne p$. If $D=\{q\}$ it must have a companion $b(m,n,p,t)$
+with $t\ne q$. This follows from the equal-singleton restriction
+and the rectangle property. It is enough to use one orientation per
+unordered pair, since reversing the orientation exchanges starts and
+ends. Require that the allowed arrows cannot all be covered by two
+vertices for a sharp pair, or three for a cut, in the bipartite graph
+with separate copies of $T$ for starts and ends. This is necessary
+because three or four disjoint arrows, respectively, exist. The program
+tests every cover of the indicated size among the incident vertices,
+rejecting directly if either side has fewer vertices than required.
+
+\paragraph{Extensions in $ZH$.}
+Choose one tight word extending $(p,m)$ for every $p\in M_m$.
+For each of $s=Y,W$ keep a mask $F_s(m,p)$ recording the answers
+of sign $P$ at its label in $Zs$. These masks omit $p$, and
+$h(m,p,q)$ forces them to contain $q$, by pairing the fixed word
+with an extension at a minimizing label of $p-q$ in $H$.
+
+Whenever $b(m,n,p,q)$ holds, pair the two fixed words for $(p,m)$
+and $(q,n)$. For each $s$ their labels yield an oriented member
+$(X_s,V_s)$ of $\mathcal P_s$ satisfying
+\[
+ q\in X_s\subseteq F_s(m,p)\setminus F_s(n,q),\qquad
+ p\in V_s\subseteq F_s(n,q)\setminus F_s(m,p).
+\]
+These two members cannot both have high side $\{q\}$, nor can both
+have low side $\{p\}$, by the equal-singleton restriction.
+Here the positive difference is in $ZH$.
+
+\paragraph{Linked choices.}
+In each $s$ and for every oriented $(A,U)\in\mathcal P_s$, every
+$p\in A$ requires a choice indexed by $(p,U)$. For a given index
+one may take any realizing sharp label pair $c,d$, and a single
+extension of $(p,c)$ in $Zs$. Its label $m$ in $H$ must satisfy
+$h(m,q,p)$ for all $q\in U$, by the first mask condition above.
+Its label in the other column of $\{Y,W\}$ gives a mask
+$F(p,U)$ of answers with sign $P$, containing $U$ and omitting $p$.
+The same choice and mask are used for that index in all comparisons.
+
+For choices $(p,U),(q,V)$ in $s$ with $p\in V$, $q\in U$,
+the chosen words give a positive unit difference in $Zs$.
+Consequently in the other column $t$ of $\{Y,W\}$ there is an
+oriented \emph{cut} $(X,Y')\in\mathcal C_t$ such that
+\[
+ q\in X\subseteq F(p,U)\setminus F(q,V),\qquad
+ p\in Y'\subseteq F(q,V)\setminus F(p,U).
+\]
+In particular $X\cap V=Y'\cap U=\varnothing$.
+The argument needs only the indicated maximal contrasts of the two
+chosen labels in $Zs$, so using one extension per index is valid
+even if several pairs induce that index.
+
+\subsection{Checking the contradiction}
+Every putative counterexample supplies the choices above for one of
+the 20 lists. The files \texttt{eight.py} and \texttt{eight.trace}
+give a verification of unsatisfiability of all 20 Boolean instances.
+Run \texttt{python3 eight.py} in their directory. The script constructs
+the formulas from the 625 pairs of antichains and checks 12,853 clause
+additions, using 741,436 antecedent references in total.
+
+Each proof line consists of a signed clause, a zero, a succession of
+one-based antecedent indices and a final zero. The checker assumes
+all literals of the new clause false and examines each referenced
+earlier clause in order. All but the last must each force a single
+unassigned literal, and the last must be falsified. Thus the original
+formula entails each new clause by induction. The last addition in
+each instance is empty. This procedure needs no trust in the program
+that found the clauses. It rules out all remaining cases and proves
+Theorem~\ref{eight}.
+
+\medskip
+{\small\color{soft}\textbf{Research note.} This working draft was developed with ChatGPT for independent mathematical verification. No assertion of priority is made.}
+\end{document}
+
+
+

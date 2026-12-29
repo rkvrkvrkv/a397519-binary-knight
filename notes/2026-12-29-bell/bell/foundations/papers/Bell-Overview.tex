@@ -1,0 +1,54 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Bell inequalities and dimension witnesses. Reading guide},pdfauthor={Kirill Romashov, working draft prepared with ChatGPT}}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}Bell inequalities and dimension witnesses}
+\fancyhead[R]{\small\color{soft}Research draft \quad 27 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} Three questions about a strict Bell violation\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Reading guide for independent verification}
+\end{center}
+
+\section*{1 \quad When does the sign certify the dimension?}
+Start with \texttt{Bell-Threshold.pdf}. In the notation of V\'ertesi, Pironio and Brunner, \href{https://arxiv.org/pdf/0909.3171}{PRL 104, 060401 (2010), preprint p.~3}, we obtain
+\[
+ \min\{\mathrm{SN}(\rho):I_{NN22}(\eta)>0\}=N
+ \quad\Longleftrightarrow\quad
+ \frac1N<\eta\le\frac{3}{3N-2},\qquad N\ge3 .
+\]
+The minimum ranges over states and binary measurements. When $\eta\le1/N$ there is no violation. Sections 2--3 suffice for a smaller interval proving the original near-threshold conjecture. The crucial step for the sharp endpoint is the Gram matrix inequality in Section 5. For $N=3$ a qutrit pair scores $7/702$ at $3/7$, where every pair of qubits scores at most zero. Compare \href{https://arxiv.org/pdf/1308.3410}{Navascu\'es et al., Table I}. The longer \texttt{Bell-VPB.pdf} includes the proof, critical asymptotics and state extraction.
+
+A different construction in \texttt{Bell-Dimension.pdf} uses only \emph{two} settings per party. For every $N\ge3$ any strict violation of the displayed inequality requires Schmidt number at least $N$ and all $N$ outcomes at every setting. This uses fixed exact certificates. The inequalities are nonfacets.
+
+\section*{2 \quad How much data is needed?}
+In \texttt{Bell-Trials.pdf} the null consists of all quantum behaviors with nonpositive conditional score. At fixed errors $\alpha,\beta$, with $0<\alpha<1-\beta<1$, the optimal fixed horizon for an experimenter choosing a quantum alternative is asymptotic to
+$2N^5\log((1-\beta)/\alpha)/(N-1/\eta)^2$ in the above interval. The lower bound adds a local strategy to the alternative. The upper bound uses a rare measurement on Alice's side. The finite qutrit examples include probability and power calculations. There are no experimental observations.
+
+\section*{3 \quad Must a nontrivial local facet be violated?}
+For the bipartite part of \href{https://oqp.iqoqi.oeaw.ac.at/bell-inequalities-holding-for-all-quantum-states}{Open Quantum Problems 26.B}, \texttt{Bell-Facets.pdf} covers $2\times n$ and $3\times3$ with arbitrary finite outcomes. At four Alice settings and three Bob settings, a violation follows if one Alice setting has at most four outcomes, one Bob setting at most five, or simultaneously one Alice setting at most five and one Bob setting at most eight. See \texttt{Bell-3x4.pdf} and \texttt{Bell-Five-Eight.pdf}. The eight-label extension uses a finite certificate. The unrestricted $3\times4$ case remains open here.
+
+\medskip
+{\small\color{soft}\textbf{Status.} These are research drafts. OpenAI ChatGPT was used extensively for the mathematical arguments, calculations and writing. Independent validation and priority checks remain necessary. The archive README maps the other results and verification scripts.}
+\end{document}

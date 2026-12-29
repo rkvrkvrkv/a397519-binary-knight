@@ -1,0 +1,220 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Two-qubit violations of sparse bipartite Bell facets},pdfauthor={Kirill Romashov, working draft prepared with ChatGPT}}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}Bipartite Bell facets}
+\fancyhead[R]{\small\color{soft}Research draft \quad 27 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\sg}{\sigma}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} Two-qubit violations of sparse bipartite Bell facets\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Working draft for independent verification}
+\end{center}
+\begin{abstract}
+We give a sufficient condition for violating a bipartite Bell facet with a maximally entangled pair of qubits. It depends only on the largest absolute rectangular difference in each coefficient table. Every nontrivial facet in the $2\times n$ and $3\times3$ setting scenarios admits such a violation, with arbitrary finite outcome sets and marginal terms. More generally, among supports of at most fourteen interacting pairs of settings, the only possible obstruction to a two-qubit violation is a complete $3\times4$ support with equal, even weights in primitive integer normalization. For the fourteen-edge boundary, equal spanning-tree inclusion probabilities would force an irrational ratio between two rational weights. We also give a quantitative noise bound and a three-level test at equality. The unrestricted bipartite problem remains open in this work.
+\end{abstract}
+\section{Question and precise statements}
+Does every nontrivial facet of a finite bipartite local polytope admit a quantum violation? This is the bipartite part of Problem 26.B in the Vienna list \cite{oqp}. For correlation inequalities, Escol\`a-Farr\`as, Calsamiglia and Winter proved a quantum advantage for tight XOR games \cite{xor}. Ramanathan obtained a general violation theorem for the almost-quantum relaxation \cite{almost}. Yang and Qian \cite[Theorem 8.2]{yq} showed that two qubits suffice for a violation when one party has two settings with outcome counts $2,v$. Here both outcome counts in that last scenario are unrestricted. We study existence of a strict violation. We make no claim about the dimension required for the optimal value.
+
+Alice and Bob have $m$ and $n$ settings. Every setting has its own nonempty finite answer set. A deterministic word $U$ consists of answers $a_i^U,b_j^U$ for all settings. The local polytope is the convex hull of these behaviors. We write a supporting inequality as a loss
+\[
+ L(U)=c+\sum_{ij} C_{ij}(a_i^U,b_j^U)\ge 0,
+\]
+with classical minimum zero. Single-party terms can be absorbed into the tables. A word of loss zero is \emph{tight}. A nontrivial facet is a face of codimension one in the affine hull, excluding positivity of individual joint events. Local measurements may have zero effects. For a table $C_e$, $e=ij$, put
+\[
+ w_e=\max_{a,a',b,b'}|C_e(a,b)+C_e(a',b')-C_e(a,b')-C_e(a',b)|.
+\]
+The support graph has the settings as vertices and the pairs with $w_e>0$ as edges. This definition removes additive single-party contributions. We write $D=\max_e w_e$.
+\newpage
+\begin{thm}\label{main}
+Every nontrivial facet with two settings on one side, or at most three on each side, has a strict violation on a maximally entangled qubit pair. More generally, let a connected component of the support graph, with at least one edge, have $v$ vertices and $s$ edges. The same conclusion holds if $s<2(v-1)$.
+\end{thm}
+\begin{thm}\label{sparse}
+Suppose the support graph has at most fourteen edges. If no two-qubit state violates the facet, its nonisolated part must be $K_{3,4}$ with all weights equal. Their common value is even when the loss on deterministic words is scaled to relatively prime integers. Except for the parity conclusion, a maximally entangled qubit pair suffices for this test.
+\end{thm}
+For instance, on a $4\times4$ support with two missing interactions, both arrangements of the missing edges admit a strict violation. Adjacent missing edges give an immediate local argument. Two disjoint missing edges require a further obstruction, proved in Section~\ref{arithmetic}.
+
+\paragraph{Normalization.}
+Take one reference answer per setting. The constant, the single indicators of nonreference answers and their products across the two parties are linearly independent on words. Evaluate successively at the reference word, then after one change and then after two opposite changes. These coordinates determine all probabilities on the normalized no-signalling affine space by summation and subtraction. In particular they also describe quantum behaviors. A facet equation in these coordinates is unique up to scale, and its defining rows have integer entries. It can therefore be scaled to integer values on words, then divided by their greatest common divisor. Each rectangular difference is also the mixed difference of four word losses with all other answers fixed. Thus in this normalization $w_e$ is an integer regardless of how the single-party terms were distributed.
+
+\begin{lem}\label{coverage}
+Every joint event extends to a tight word, and $D>0$.
+\end{lem}
+\begin{proof}
+Otherwise all tight behaviors would be in the proper face on which the event has probability zero. Maximality of a facet would make the two faces equal. If $D=0$, every table is a sum of a row and a column term, so minimization separates by setting. Every answer occurs in a tight word and hence minimizes its own term. This makes the loss constant.
+\end{proof}
+\section{Two tight words and a weighted graph}
+For tight words $U,V$, denote the signed rectangle by
+\[
+ d_e=C_e(U,U)+C_e(V,V)-C_e(U,V)-C_e(V,U),
+\]
+where the first argument selects the Alice answer and the second the Bob answer. For any chosen edge $e$ we may orient a maximizing rectangle positively and extend each of its two diagonal events using Lemma~\ref{coverage}. Then $d_e=w_e$ and $d_f\ge -w_f$ elsewhere. These extensions need no compatibility assumption.
+\newpage
+Assign a real potential $p_z$ to every setting, and write $\Delta_{ij}=p_i-p_j$ with Alice first. On $\ket{\Phi}=(\ket{00}+\ket{11})/\sqrt2$, measure in the real bases obtained by rotations through $\varepsilon p_z$. Output the answer of $U$ or $V$ according to the basis index. Equal answers are merged. Each mismatched pair of indices has probability $\frac12\sin^2(\varepsilon\Delta_{ij})$. Subtracting the equal classical mixture of the two words gives the exact identity
+\begin{equation}\label{rotation}
+ \E L=-\tfrac12\sum_f d_f\sin^2(\varepsilon\Delta_f).
+\end{equation}
+Define the energy and edge leverage in a nonempty component by
+\[
+ E(p)=\sum_f w_f\Delta_f^2,\qquad
+ \tau_e=\max_{E(p)>0}\frac{w_e\Delta_e^2}{E(p)}.
+\]
+Use constant potentials elsewhere. The choice just made gives
+$\sum_f d_f\Delta_f^2\ge 2w_e\Delta_e^2-E(p)$.
+Thus $\tau_e>1/2$ implies a strict violation for sufficiently small nonzero $\varepsilon$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $B$ be the oriented edge-by-vertex incidence matrix with one vertex column removed and with row $f$ multiplied by $\sqrt{w_f}$. It has rank $v-1$ by connectivity. Each $\tau_e$ is the squared norm of the projection of the $e$-th coordinate vector onto $\operatorname{im} B$, by maximizing the squared inner product with a unit vector in that space. Taking the trace gives $\sum_e\tau_e=v-1$. The strict edge count now suffices. For a component with part sizes $a,b$ we have $s\le ab$, and $ab<2(a+b-1)$ when $\min(a,b)\le 2$ or $a=b=3$. Lemma~\ref{coverage} supplies a component.
+\end{proof}
+
+\paragraph{A local obstruction.}
+A vertex of degree one gives $\tau_e=1$. At degree two put potential one at the vertex and zero elsewhere. The heavier incident edge carries at least half the energy. If there is equality, move the other neighbor from zero to a small positive potential. This decreases total energy to first order while fixing the chosen drop, so some $\tau_e>1/2$. Consequently a support escaping the test has minimum degree at least three after removing isolated vertices.
+
+\paragraph{Cuts in larger graphs.}
+For a partition of a connected component into $k\ge2$ nonempty parts, at least $2(k-1)$ edges must cross if all $\tau_e\le1/2$. Indeed, take the $(k-1)$-dimensional subspace of weighted gradients of potentials constant on each part. Its projector is supported on the crossing edges, and its diagonal entries are bounded above by those of the full projector. The same trace argument applies. Thus a small cut can be used without any upper bound on the total number of settings.
+
+\section{The fourteen-edge boundary}\label{arithmetic}
+Assume all $\tau_e\le1/2$. In a nonempty component with at most fourteen edges, $v\le8$ and each side has at least three vertices. A $3$-by-$3$ graph is too small. On seven vertices only $K_{3,4}$ qualifies. On eight vertices the $3$-by-$5$ case requires fifteen edges by minimum degree. A $4$-by-$4$ graph must have fourteen edges, with its missing edges disjoint. Both remaining graphs satisfy $s=2(v-1)$, so every $\tau_e=1/2$. There is room for only one nonempty component.
+\newpage
+\begin{lem}\label{weights}
+On either remaining graph, equal edge leverages force the weights to be constant on each orbit of graph automorphisms.
+\end{lem}
+\begin{proof}
+Put $t_e=\log w_e$ and $F=\det(B^{\mathsf T}B)$. By Cauchy--Binet this is the sum of $\prod_{e\in T}w_e$ over spanning trees $T$. A set of $v-1$ rows containing a cycle is dependent, and the unweighted minor of a tree has absolute determinant one by successively expanding at a leaf other than the deleted vertex. Differentiating gives
+\[
+ \partial_{t_e}\log F=\bigl[B(B^{\mathsf T}B)^{-1}B^{\mathsf T}\bigr]_{ee}=\tau_e .
+\]
+Equivalently this is the inclusion probability of $e$ in a random tree sampled with probability proportional to the product of its weights. For related equal-usage questions see \cite{trees}.
+
+Differentiating the finite sum again gives the covariance matrix of the edge indicators as the Hessian of $\log F$. A vector $h$ is in its kernel exactly when $\sum_{e\in T}h_e$ is constant over trees. On a cycle omit one edge, extend the remaining path to a spanning tree and exchange the omitted edge for any other cycle edge. Thus $h$ is constant along each cycle. Both candidate graphs stay connected after removing any vertex. In the second graph this follows, for example, from a Hamilton cycle. Hence any two incident edges lie on a common cycle and $h$ is constant throughout.
+
+If two log-weight vectors have the same gradient, integrate the quadratic form of the Hessian along their joining segment in the direction of their difference. Its integral is zero, so their difference is constant. An automorphism preserves the gradient when all leverages are equal and preserves the sum of log-weights. It must therefore preserve every weight.
+\end{proof}
+For $K_{3,4}$ all edges are equivalent. On the other graph let $a,b,c$ be weights of edges with endpoint degrees $(3,3),(3,4),(4,4)$, of which there are respectively $2,8,4$. The two sides can be exchanged. To reproduce the determinant, number each side so that the missing pairs are $11,22$. Form
+\[
+ W=\begin{pmatrix}0&a&b&b\\a&0&b&b\\ b&b&c&c\\b&b&c&c\end{pmatrix},
+ \qquad R=\operatorname{diag}(a+2b,a+2b,2b+2c,2b+2c).
+\]
+Deleting the last row and column of $\left(\begin{smallmatrix}R&-W\\-W&R\end{smallmatrix}\right)$ gives
+\[
+ F=32 b^2(a+b)(b+c)^2(ab+2ac+2bc).
+\]
+After scaling $b=1$, the equations $aF_a=F,\ cF_c=2F$ become
+\[
+ a^2(1+2c)=2c,\qquad a(1+c-c^2)=c^2-c.
+\]
+Eliminating $a$ gives $c(c^3+2c^2-3c-2)=0$. None of $\pm1,\pm2$ is a root of the cubic. This contradicts positive rational $c$, since weight ratios are rational by normalization. This proves the support and equal-weight assertions of Theorem~\ref{sparse}.
+
+\newpage
+\section{A parity obstruction on the remaining support}\label{parity}
+Write the graph as four Alice rows and three Bob columns. Isolated settings contribute only single-party terms that are constant by Lemma~\ref{coverage}. Divide by the common positive weight $D$ for the duration of this argument. Suppose no two-qubit violation exists. For a tight pair with $d_{ij}=+1$, take potentials $6,0,2,3$ on row $i$, column $j$, the three other rows and the two other columns. Since
+\[
+ 6^2=2\cdot3^2+3\cdot2^2+6\cdot1^2,
+\]
+equation~\eqref{rotation} forces $d_f=-1$ in all eleven remaining cells. Every potential drop here is nonzero. We call such a pair critical.
+
+For a tight pair let $a_z$ be the cost of switching only answer $z$ from the first word to the second and $b_z$ the cost of the reverse switch from the second. On the corresponding binary choices $s_z$ the loss is
+\[
+ \sum_z a_zs_z+\sum_{ij}d_{ij}s_is_j,\qquad
+ a_z+b_z=-\sum_{f\ni z}d_f .
+\]
+Measure bit one with the rank-one projector onto the direction $(-\varepsilon q_z,1)$, on the state proportional to $\ket{00}+\lambda\ket{11}$. The second-order coefficient of the expectation multiplied by $1+\lambda^2$ is
+\begin{equation}\label{lambda}
+ Q_\lambda(q)=\sum_z(a_z+\lambda^2 b_z)q_z^2+
+             2\lambda\sum_{ij}d_{ij}q_iq_j\ge0.
+\end{equation}
+Indeed, before state normalization the single probabilities have numerator $\varepsilon^2q_z^2+\lambda^2$ and denominator $1+\varepsilon^2q_z^2$. The joint probability has numerator $(\lambda+\varepsilon^2q_iq_j)^2$ over the product of the two measurement denominators. The constant term cancels by tightness.
+
+For a critical pair put $q=p+t$ for any common shift $t$ of the displayed potentials. Then $Q_1(q)=0$. The derivative in $\lambda$ at $1$ must vanish. Subtracting the derivative from the value gives $\sum_z(a_z-b_z)(p_z+t)^2=0$. Denote the sums of $a_z-b_z$ in the four potential groups by $U,V,W,Z$ in that order. Comparing the three coefficients of $t$ yields
+\[
+ V=-2U,\qquad W=9U,\qquad Z=-8U .
+\]
+
+Fix two answers $c,d$ of column $j$ whose contrast $C_{ij}(\cdot,c)-C_{ij}(\cdot,d)$ has range of length one. By extending its upper and lower events to a critical pair it has that width at every row. At any row $i$ choose any maximizing $r$ and minimizing $s$, then extend $(r,c)$ and $(s,d)$ there. Write $\alpha=a_i,\ \beta=a_j$ with the two vertex types understood. The largest possible cost of $c\to d$ over all Alice assignments is $\beta+1$. Indeed the first word realizes the minimum possible increment in the distinguished row and the maximum in each other row, with unit range in every row. Thus $\beta$ depends only on $c,d$.
+Since $U=2\alpha-1$ and $V=2\beta-2$, the relation $V=-2U$ makes $\alpha$ independent of the selected row and extremizers as well.
+
+The full interval from minimum to maximum for the switch $r\to s$ is $[\alpha-2,\alpha+1]$ by the same reasoning with three columns. In any of the other three rows of the critical pair, the first answer is a minimizer of the column contrast and the second a maximizer. The switch there realizes the maximum of the reversed interval, namely $2-\alpha$, since all three incident signs are negative. The two opposite costs there sum to three. Consequently
+\[
+ W=3(1-2\alpha)=-3U=9U .
+\]
+It follows that $\alpha=1/2$ and $\beta=1$. In the original primitive scale $D/2$ is an integer word loss. This finishes the proof of Theorem~\ref{sparse}. \hfill$\square$
+\newpage
+\section{An explicit noise bound}
+The following formula avoids an infinitesimal measurement angle in the two smallest families. Assume $m,n\ge2$ and $(m-2)(n-2)<2$. Let $p=m-1$ and $q=n-1$. Choose a rectangle of size $D$ with positive sign in cell $00$ after relabelling and take the same two tight words as before. Use the state
+\[
+ \rho_\eta=\eta\ket{\Phi}\langle\Phi|+(1-\eta)I/4,\qquad 0\le\eta\le1.
+\]
+Measure along real unit directions $u_i,v_j$ in the plane of Pauli $Z,X$, returning the two words' answers. The joint probabilities of signs $s,t=\pm1$ are $(1+st\eta\,u_i\cdot v_j)/4$. Thus
+\[
+ 4\E L=\sum_{ij} d_{ij}(\eta\,u_i\cdot v_j-1).
+\]
+All parentheses are nonpositive. Replacing the differences outside $00$ by $-D$ therefore gives an upper bound. Use $u_i=u$ for $i\ne0$, and choose
+\[
+ u\cdot u_0=t=\frac{(1+p^2)(q^2-1)}{2p(1+q^2)}.
+\]
+Here $0\le t<1$, since $2p(1+q^2)(1-t)=[2-(p-1)(q-1)][p+1+q(p-1)]$. Put $v_0$ along $pu-u_0$ and all other $v_j$ along $pu+u_0$. Substitution gives
+\[
+ \frac{4\E L}{D}\le mn-2-\eta\bigl(\|pu-u_0\|+q\|pu+u_0\|\bigr)
+ =mn-2-\eta\sqrt{2(1+p^2)(1+q^2)} .
+\]
+The squared radical exceeds $(mn-2)^2$ by $[2-(p-1)(q-1)]^2$. For $3\times3$ every visibility $\eta>7/(5\sqrt2)$ works, including $0.99$. This estimate is about white noise in the two-qubit state with the selected measurements. It gives no detector-efficiency claim.
+
+\section{Three levels at an edge of leverage one half}
+\begin{thm}\label{cubic}
+Suppose $\tau_e=1/2$ and a single joint event in cell $e$ belongs to two diagonal pairs giving respective differences $+w_e$ and $-w_e$. Then the facet admits a strict violation on a maximally entangled pair of local dimension two or three.
+\end{thm}
+\begin{proof}
+Set Alice's endpoint to one and Bob's to zero. Minimizing $E(p)$ gives $\sum_{f\ne e}w_f\Delta_f^2=w_e$. All other drops have absolute value strictly below one by the maximum principle. Each free vertex is a weighted average of its neighbors, so it cannot attain an endpoint value while touching the opposite value. The graph has no parallel edges. Outside this component set the potential constant.
+
+To build three tight words, divide the distinguished table by $w_e$. Write the shared event as $(a,p_0)$. For suitable answers $b,c$ the row contrasts $f=C_a-C_b$ and $g=C_a-C_c$, shifted separately to have minimum zero, have width one and satisfy $f(p_0)=1,\ g(p_0)=0$. Since $f-g$ has width at most one, $f\ge g$ throughout. Choose $q_0,r_0$ with $f(q_0)=0,\ g(r_0)=1$. On rows $a,b,c$ and columns $r_0,q_0,p_0$ the table, up to additive terms, is
+\[
+ \begin{pmatrix}0&0&0\\-1&0&-1\\-1&0&0\end{pmatrix}.
+\]
+Extend the three diagonal events to tight words $1,2,3$. Every two of them give $+w_e$ at $e$. If any such pair gives more than $-w_f$ at a different edge of nonzero drop, equation~\eqref{rotation} gives a violation. Otherwise at each such edge all three differences are $-w_f$.
+
+\newpage
+For each table on the three words let $\kappa_f$ be the sum of entries $12,23,31$ minus the sum of $21,32,13$. Then $|\kappa_e|=w_e$. At every other edge of nonzero drop, $|\kappa_f|\le w_f$. Indeed, zero the first row and column by additive shifts. Entries $22,33$ equal $-w_f$, while $23,32$ lie in $[-w_f,0]$ by the rectangular bound. Zero-weight cells have zero circulation.
+
+Use $\sum_{r=1}^3\ket{rr}/\sqrt3$ with local bases given by the columns of $\exp(\varepsilon p_z K)$ where
+\[
+ K=\begin{pmatrix}0&1&-1\\-1&0&1\\1&-1&0\end{pmatrix}.
+\]
+The joint probability for $r,s$ is $\frac13[\exp(-\varepsilon\Delta_f K)]_{rs}^2$, with the square on the entry. Since $K^2$ has off-diagonal entries one and diagonal entries $-2$, the second-order term is the sum of the three vanishing pair contributions up to a common factor. The cubic coefficient is $-\sum_f\kappa_f\Delta_f^3/3$. Its absolute value is at least
+\[
+ \tfrac13\bigl(w_e-\sum_{f\ne e}w_f|\Delta_f|^3\bigr)>0 .
+\]
+One sign of sufficiently small $\varepsilon$ gives a strict violation.
+\end{proof}
+
+\paragraph{Scope.}
+The conclusions allow arbitrary finite answer counts. The remaining equal-weight $3\times4$ case in Theorem~\ref{sparse} must additionally avoid the shared event in Theorem~\ref{cubic} if it admits no quantum violation. Neither this condition nor the parity test settles the unrestricted case. No optimality or priority claim is made.
+
+\paragraph{Provenance.}
+Research initiated and directed by Kirill Romashov. Proof development, calculations and drafting were carried out with OpenAI ChatGPT. This working draft is intended for independent review. The computations in the supplementary files are checks of the displayed arguments.
+
+\begin{thebibliography}{9}\small
+\bibitem{oqp} IQOQI Vienna, \href{https://oqp.iqoqi.oeaw.ac.at/bell-inequalities-holding-for-all-quantum-states}{\emph{Bell inequalities holding for all quantum states}}, Open Quantum Problems, Problem 26.B.
+\bibitem{xor} L. Escol\`a-Farr\`as, J. Calsamiglia and A. Winter, \emph{All tight correlation Bell inequalities have quantum violations}, \href{https://arxiv.org/abs/1908.06669}{arXiv:1908.06669}.
+\bibitem{almost} R. Ramanathan, \emph{All two-party facet Bell inequalities are violated by Almost Quantum correlations}, \href{https://arxiv.org/abs/2004.07673}{arXiv:2004.07673}.
+\bibitem{yq} Y.-G. Yang and C. Qian, \emph{Generation of Bell facets and exact quantum bounds}, \href{https://arxiv.org/abs/2612.25647}{arXiv:2612.25647}, 2026.
+\bibitem{trees} N. Albin, J. Clemens, D. Hoare, P. Poggi-Corradini, B. Sit and S. Tymochko, \emph{Fairest edge usage and minimum expected overlap for random spanning trees}, \href{https://arxiv.org/abs/1805.10112}{arXiv:1805.10112}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,276 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Two binary measurements and a third measurement with arbitrary outcomes},pdfauthor={Kirill Romashov, working draft prepared with ChatGPT}}
+\definecolor{navy}{HTML}{143950}
+\definecolor{soft}{HTML}{446071}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{soft}Two binary measurements and a third measurement}
+\fancyhead[R]{\small\color{soft}Research draft \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ket}[1]{|#1\rangle}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} Quantum violation of bipartite Bell facets\\[4pt]
+with two binary measurements and a third\\[4pt] measurement with arbitrary outcomes\par}
+\vspace{7pt}
+{\large Kirill Romashov\par}
+\vspace{3pt}
+{\small Working draft for independent verification}
+\end{center}
+\begin{abstract}
+Let one party have three measurements with outcome counts $(2,2,b)$ for any finite $b$. We prove that every nontrivial facet of the full bipartite local polytope admits a strict violation by real projective measurements on a maximally entangled pair of qubits. The other party may have arbitrarily many measurements and arbitrary finite answer sets. In fact a small rotation between two tight deterministic strategies suffices. The two-qubit variation constrains ties between optimal answers. We use these constraints to project answer domains onto the four corners of a square and construct independent changes of the Bell coefficients that preserve the tight equalities. A second application of the variation, comparing different labels of the third measurement, bounds the number of equations on these changes. The proof uses no enumeration of Bell facets or numerical optimization.
+\end{abstract}
+
+\section{Statement}
+
+The bipartite part of Problem 26.B on the Vienna list \cite{oqp} asks whether every nontrivial Bell facet can be violated in quantum theory. Pironio \cite{pironio} proved that the only nontrivial facets are of CHSH form whenever one party has two binary measurements. Yang and Qian \cite{yq} proved a two-qubit violation theorem when one party has two measurements of sizes $2,b$. We address a three-measurement scenario.
+
+\begin{thm}\label{main}
+Suppose Bob has three measurements, two of them binary. The third may have any finite number of outcomes. Alice's numbers of measurements and outcomes are arbitrary and finite. Every facet of the bipartite local polytope other than positivity of an individual joint event admits a strict violation on
+\[
+           \ket{\Phi_2}=(\ket{00}+\ket{11})/\sqrt2
+\]
+using real projective measurements, with zero projectors allowed. Each measurement uses at most two outcomes.
+\end{thm}
+
+We retain all marginal terms. Facets are taken relative to the affine hull of the local polytope. The opposite party is unrestricted in this theorem, but the argument uses the two binary measurements on Bob's side essentially.
+
+\section{Tight pairs and a variation on two qubits}
+
+A deterministic word $s$ for Alice gives one answer $s_i$ for each setting $i$. Use $t$ for Bob's word. A Bell form, evaluated at deterministic words, is a constant plus terms depending on single answers or pairs of answers from opposite parties. These include all affine functionals of the behavior. Normalize a facet inequality as a loss
+\[
+         L(s,t)=\sum_{ij}C_{ij}(s_i,t_j)\ge0,
+         \qquad \min_{s,t}L(s,t)=0 ,
+\]
+absorbing constants and marginal terms into the tables. A pair with loss zero is \emph{tight}. Any Bell form vanishing on all tight pairs is proportional to $L$, as a function on deterministic words. Indeed the tight vertices affinely span a facet. Every joint event occurs on some tight pair. Otherwise the facet would be contained in a proper positivity face, contrary to nontriviality.
+
+We remove duplicate answers, meaning answers whose interchange never changes the loss. This preserves the facet property, since any equation on the reduced tight pairs lifts by copying. Settings left with just one answer may be omitted. A violation lifts back by assigning zero effects to deleted answers. The reduced inequality still has tight extension of every joint event.
+
+The indicator coordinates of a party are its individual answer indicators with one omitted per setting. They affinely span the product of its response simplices.
+\begin{lem}\label{span}
+At a fixed Alice setting and answer $a$, the Bob words in tight pairs with that answer affinely span Bob's entire indicator space. The analogous assertion holds with the parties exchanged. The difference in cost of any two distinct answers of one setting takes both strict signs.
+\end{lem}
+\begin{proof}
+A failure of spanning gives a nonzero affine functional $g(t)$ for which $\1_{\{s_i=a\}} g(t)$ vanishes on all tight pairs. Proportionality to the loss would imply, up to sign, that $g$ is nonnegative everywhere. Every such affine functional is a nonnegative combination of single-answer indicators, as seen by subtracting the minimum of each single-setting term. This contradicts tight extension of every event at $a$. A weakly dominated answer can be used optimally only at a tie with the dominating answer. The difference would vanish on a spanning set and the answers would be duplicates.
+\end{proof}
+The same proof excludes a nontrivial facet with only one remaining setting on one side, since each conditional cost would vanish on a spanning set. A loss depending on just one party is likewise excluded.
+
+Write $T$ for the set of Bob words in tight pairs. For $t\in T$ put
+\[
+ f_{ia}(t)=\sum_j C_{ij}(a,t_j),\qquad
+ A_i(t)=\arg\min_a f_{ia}(t).
+\]
+Any choices $s_i\in A_i(t)$ give a tight pair, by independent minimization. A tie between $a,b$ means that both are in $A_i(t)$ at the indicated profile.
+
+\subsection{The two-word criterion}
+
+Take two tight pairs $(s,t),(s',t')$ and set
+\[
+ d_{ij}= C_{ij}(s_i,t_j)+C_{ij}(s'_i,t'_j)
+        -C_{ij}(s_i,t'_j)-C_{ij}(s'_i,t_j).
+\]
+At each setting rotate the standard real qubit basis through angle $\varepsilon p_i$ for Alice or $\varepsilon q_j$ for Bob. Output the corresponding first or second word's answer and merge equal answers. On $\ket{\Phi_2}$ each ordered mismatch has probability $\tfrac12\sin^2(\varepsilon(p_i-q_j))$. Subtracting the uniform mixture of the two tight pairs gives
+\[
+          \E L=-\tfrac12\sum_{ij}d_{ij}\sin^2(\varepsilon(p_i-q_j)).
+\]
+Suppose the theorem fails. The second-order coefficient implies
+\begin{equation}\label{test}
+            \sum_{ij}d_{ij}(p_i-q_j)^2\le0
+            \qquad\text{for all real potentials.}
+\end{equation}
+Only this necessary condition will be used. A failure at any pair gives a strict violation for sufficiently small nonzero $\varepsilon$.
+
+\begin{lem}\label{ties}
+For any two distinct answers of one setting, their cost difference has nonconstant contributions from at least three opposite settings. On the profiles where the two answers tie, each of these contributions is individually constant.
+\end{lem}
+\begin{proof}
+Write the cost difference at row $i$ as $\sum_j w_j(t_j)-h$ with $\min w_j=0$. Choose two tie profiles and choose the first answer at one and the second at the other. The sum of the $d_{ij}$ at this row is zero. In a semidefinite quadratic form a zero diagonal entry forces the corresponding row to vanish. Thus \eqref{test} implies all $d_{ij}=0$ at the row, proving the constancy.
+
+Put $r_j=\max w_j$. Extending the first answer at a maximum of a largest component and the second answer at a minimum gives
+\[
+        \max_j r_j\le h\le\sum_j r_j-\max_j r_j.
+\]
+At least one component is nonconstant by Lemma~\ref{span}. With just two nonconstant components both maxima would equal $h$. Extending the first answer at each maximum in turn gives two tied profiles disagreeing on both components, which we have just excluded.
+\end{proof}
+
+This already settles any reduction to two or fewer settings. Henceforth Bob has three settings, with word $(x,y,z)$, where $x,y$ are bits and $z$ is a label from the third setting. The $k$ Alice settings are called rows, and Bob's three settings are columns. Write
+\begin{equation}\label{slopes}
+          f_{ia}(x,y,z)=\theta_{ia,z}+u_{ia}x+v_{ia}y.
+\end{equation}
+By Lemma~\ref{ties}, at each row the $u_{ia}$ are pairwise distinct and so are the $v_{ia}$. Also, a tie of two fixed Alice answers anywhere determines the two bits uniquely.
+
+\section{The number of rows}\label{rows}
+
+For a cell $ij$ let $w_{ij}>0$ be the maximum absolute rectangular difference in its table. Positivity follows by Lemma~\ref{ties}. Consider the orthogonal projection onto the image of
+\[
+            (p,q)\longmapsto
+            \big(\sqrt{w_{ij}}(p_i-q_j)\big)_{ij}.
+\]
+It has trace $k+2$, since the kernel consists just of constant potentials. Each diagonal entry is the maximum fraction of the total squared norm that one edge can contribute, by projecting its coordinate vector. This fraction is at most $1/2$. Indeed extend both ends of a positive extremal diagonal at that cell to tight pairs. A greater fraction would contradict \eqref{test}, since all other signed differences are bounded below by the negatives of their weights. Thus $3k\ge2(k+2)$.
+
+We exclude $k=4$ as well. Normalize the largest absolute rectangular difference to one. If two tight pairs give $+1$ at any cell, they give $-1$ everywhere else. To see this give the distinguished row and column potentials $6,0$, all other rows potential $2$ and all other columns potential $3$. The squared drop $36$ on the selected cell is the sum $2\cdot9+3\cdot4+6$ on all the other cells, each with nonzero drop. The assertion follows by \eqref{test}. Extending a positive diagonal attaining the global bound shows that every cell attains absolute difference one.
+
+In the first binary column, the difference between the costs of labels $0$ and $1$ in each row has width one. For each row $i$ independently take a maximizing and a minimizing answer there, and extend them with the respective labels to tight pairs $U_i,V_i$. In that column every other row $h$ of $U_i$ uses a minimizing answer by the forced negative difference.
+
+Write $w_i$ for the bit of $U_i$ in the second binary column. Fix $i\ne h$ and denote the answer of $U_i$ at row $h$ by $a$. The negative difference in the second column at row $h$ implies that $a$ minimizes the contrast of $w_i$ against $1-w_i$ in this cell, with width one. Now use $a$ as the minimizing answer in the choice of $V_h$, keeping $U_h$ unchanged. The negative difference in the same cell for $U_h,V_h$ implies that $a$ maximizes the contrast of $w_h$ against $1-w_h$. Thus $w_i\ne w_h$ for every pair of rows, impossible. We have proved
+\begin{equation}\label{atleast}
+                              k\ge5 .
+\end{equation}
+
+\section{Projections onto the four corners}
+
+Call $(x,y)$ a corner. For each fixed label $z$ let $T_z$ be the set of corners $c$ with $(c,z)\in T$. We refer to the profiles for that label as a layer. In a fixed Alice row omit the row index and let
+\[
+           D_a=\{c:a\text{ is optimal at }(c,z)
+                           \text{ for some } (c,z)\in T\}.
+\]
+By Lemma~\ref{span}, each answer occurs in every layer and $D_a$ spans the plane. Thus $D_a$ is either the full square of four corners or a triangle of three corners. For a triangle we call the corner opposite the missing corner its \emph{tip}. The other two corners are called its middle corners. Two corners are opposite if they differ on both bits, adjacent if they differ on one.
+
+\begin{lem}\label{distinct}
+In any row the sets $D_a$ are distinct. At most one row has no answer with full projection.
+\end{lem}
+\begin{proof}
+Suppose two answers $a,b$ have the same projection. On that set maximize
+\[
+               g(c)=(u_a-u_b)x+(v_a-v_b)y .
+\]
+Choose a layer where $a$ is optimal at this maximum. Since $b$ is optimal somewhere in the same layer, the cost difference at the maximum must be zero. Interchanging the roles at a minimum gives another tie. The two corners differ since $g$ is nonconstant on a spanning set. This contradicts Lemma~\ref{ties}.
+
+If a row has only triangles, on each triangle $D_a$ interpolate $xy$ by its unique affine function $\ell_a(x,y)$. Then $\ell_{s_i}(x,y)$ is a Bell form equal to $xy$ on all tight pairs. Two such rows would give an equation by subtraction. This equation is nonzero, because different triangles give different interpolants, as $xy$ is not affine on the square. It is independent of the third column's label, whereas the loss has nonzero interactions there by Lemma~\ref{ties}. This contradicts the facet property.
+\end{proof}
+Call the possible row without a full projection \emph{exceptional}. Every other row has exactly one answer with full projection.
+
+\subsection{The incidence graphs}
+
+At a fixed row in a fixed layer make a bipartite graph between the corners of $T_z$ and the answers at that row, joining each corner to its minimizing answers. All vertices occur. Call an answer a \emph{link} if it belongs to at least two corners in this graph. The connected components partition $T_z$ into blocks. They also partition the answers by component membership.
+
+\begin{lem}\label{links}
+In each component containing at least two corners either a single link contains all of them or there are exactly two links. In the latter case the links are triangle answers with opposite missing corners. They meet at just one middle corner. If the component contains all four corners and has two links, its row is exceptional.
+\end{lem}
+\begin{proof}
+Suppose links $a,b$ meet at a corner $c$. The above function $g$ has a unique largest corner $c_{ab}$ on the full square and a unique smallest corner $c_{ba}$, opposite to it, by the strict differences of both slopes. If $c=c_{ab}$, answer $b$ cannot occur at a different corner of this layer, since the cost difference there would be strictly negative. Similarly $c\ne c_{ba}$.
+
+In fact $c_{ab}\notin D_a$. Otherwise choose a layer where $a$ is optimal there. Answer $b$ occurs somewhere in that layer, forcing a tie at $c_{ab}$ as in Lemma~\ref{distinct}. But all ties are at $c$. Likewise $c_{ba}\notin D_b$. Thus the two projections are triangles with opposite missing corners. Every link can meet at most one other link since the projections are distinct. Two links cannot meet twice by Lemma~\ref{ties}. This proves the alternatives by connectedness.
+ 
+A full answer cannot share a corner with any link. Indeed take $a$ to be full and $b$ to be the link. Since $c_{ab}\in D_a$, every tie is at $c_{ab}$ and precludes another occurrence of $b$ in that layer. In a component of four corners with two links, every corner is incident with a link, so there is no place for a full answer.
+\end{proof}
+
+Two useful consequences are as follows.
+\begin{itemize}
+\item In a component with at most three corners, any two adjacent corners share an answer. For two links the meeting corner is adjacent to the other two, which are opposite tips.
+\item In a component with four corners and two links, one link covers its entire triangle. The other covers its tip and the meeting corner. Exactly one adjacent pair does not share an answer, namely the tip of the second link and the middle corner other than the meeting corner.
+\end{itemize}
+We will use both observations in comparing layers.
+
+\section{Equations within a layer}
+
+We construct changes of the coefficients \eqref{slopes} whose total vanishes at every tight pair. These changes are ordinary Bell forms. There is no need to assume that a perturbed loss is itself an inequality.
+
+Give each row $i$ a parameter $\lambda_i$. For every triangle answer of this row change its cost by the affine function of $(x,y)$ taking value $\lambda_i$ at its tip and zero at its two middle corners. For a full answer use zero. For the moment these changes are independent of $z$.
+
+In any given layer the assigned functions agree wherever two links meet, by Lemma~\ref{links}. For an answer appearing only at a single corner we can add a constant specific to this answer and layer, so that all answers agree there. If there are no links there, use zero as the common value. These additions are changes to $\theta_{ia,z}$ and are legitimate simultaneously over all layers. Write $G_i(c,z)$ for the resulting value on all optimal answers of row $i$ at the corner. We have
+\begin{equation}\label{opposite}
+      G_i(c,z)=G_i(c',z)
+      \quad\text{for opposite corners in one block of row }i.
+\end{equation}
+For a single triangle link such a pair consists of its middle corners. For two links the two possible opposite pairs are the tips and the middle corners. The full answer gives zero throughout.
+
+We are still free to shift the values of an entire component by a constant specific to the row and layer, through the prices $\theta_{ia,z}$ of its answers. In $\R^{T_z}$ let $H_z$ be the span of all block indicators over all rows. It is therefore sufficient to impose
+\begin{equation}\label{target}
+                 \sum_i G_i(\cdot,z)\in H_z
+                 \qquad\text{for every }z .
+\end{equation}
+We will show these requirements on the $k$ parameters amount to at most four scalar equations in total.
+
+\begin{lem}\label{blocks}
+The space $H_z$ consists of all functions on $T_z$ which agree on any two corners in a common block at \emph{every} row.
+\end{lem}
+\begin{proof}
+Write $q=|T_z|$ and let $c_i$ count the blocks of row $i$ in this layer. Then
+\begin{equation}\label{count}
+                      \dim H_z=1+\sum_i(c_i-1)\le q.
+\end{equation}
+Indeed, a dependence among the indicators says the sum of functions of the individual Alice answers, constant on answer classes in each component, is zero on all tight Alice words at this Bob label $z$. By Lemma~\ref{span} the sum then vanishes identically, so all these functions are constant and their constants sum to zero. This proves \eqref{count}.
+
+The stated containment in the space of functions with the indicated equalities is immediate. Equality holds if $\dim H_z=q$, or if just one or no partition is nontrivial. The remaining case requires $q=4$ and exactly two nontrivial partitions, each into two blocks, giving dimension three. If any two corners share all blocks, equality follows by dimension. Otherwise the two partitions must each be of type $2+2$, and must be distinct.
+
+A partition into diagonal pairs is impossible. Each pair of corners in a size-two component shares an answer. A common minimizing answer for a diagonal implies the sum of minimum costs there is at least that on the other diagonal, by evaluating the same affine function at the other two corners. Common answers for both diagonals force equality and thus one common answer throughout, contradicting the partition. Hence the two partitions are the horizontal and vertical splits.
+
+For each split row choose one common answer for each part. In any other row, connected on the four corners, take a common answer whenever one exists. Otherwise Lemma~\ref{links} gives a three-corner link and a two-corner link. Use the latter on both of its corners and the former on the remaining two. This too gives an axis split. The resulting four full words are tight, by independent minimization.
+
+Apply \eqref{test} to each diagonal of these four words. Only the bits of Bob change. Fix their potentials at $0,1$. For a row that switches let $A,B$ be the negatives of its mixed differences on the two bits. They are nonzero. We have $A+B>0$ by \eqref{test}, since a zero diagonal entry would force the entire corresponding row of the quadratic form to vanish. Maximizing over the row potentials independently gives
+\[
+                   \sum_{\text{switching rows}}\frac{AB}{A+B}\ge0
+\]
+on each diagonal, by minimizing $A p^2+B(p-1)^2$. A switching row uses an axis split, so it switches on both diagonals. In the two comparisons the sign of just one of $A,B$ reverses. For their positive magnitudes $a,b$ the sum of the two contributions is
+\[
+                    \frac{ab}{a+b}-\frac{ab}{|a-b|}<0 .
+\]
+The case $a=b$ is excluded by strict positivity of both denominators. Adding the two diagonal inequalities now gives a contradiction since at least two rows switch.
+\end{proof}
+
+\section{Comparing different layers}
+
+By Lemma~\ref{blocks}, condition \eqref{target} is equivalent to equality of the total assigned values at every pair of corners in a common block at every row. Opposite pairs already agree by \eqref{opposite}. For the adjacent pairs there are two cases.
+
+\paragraph{A common answer at every row.}
+Choose a common Alice word $s$ for these two corners. Bob then has a tie between the two answers of the changing bit at $s$. For each of the two bits, all such occurrences in all layers use the same Alice word. In fact Lemma~\ref{ties} fixes each row's contribution to the bit contrast, which determines its answer since the slopes are distinct. The required equality of the assigned totals is simply that the change in this bit contrast at $s$ vanish. The layer-dependent constants cancel because the answers are the same. Hence these pairs impose at most two equations in total.
+
+\paragraph{An exceptional row.}
+If some row has no common answer at the adjacent pair of corners, it must be the unique exceptional row $i_0$ with a four-corner component involving two links. Name the links $a,b$, with $a$ on three corners. Denote the meeting corner by $c$, the other middle corner by $d$, and the tip of $b$ by $f$. The pair in question is $d,f$, with answers $a,b$ respectively. In all other rows one can choose a common answer.
+
+The unordered pair of links determines this configuration throughout the layers where it occurs. First the meeting corner $c$ is fixed by Lemma~\ref{ties}. The tie there fixes $\theta_{i_0 a,z}-\theta_{i_0 b,z}$, so the cost difference of these two answers as a function of the bits is identical across those layers. The strict comparison at $d$ determines which answer is the three-corner link. The corners $d,f$ and the bit on which they differ are therefore fixed as well.
+
+Suppose two layers $z,z'$ give this same configuration. Write $X$ for the bit changing between $d,f$, and $Z$ for Bob's third setting. In layer $z$ choose common answers $s_i$ for all $i\ne i_0$, and in layer $z'$ choose $s'_i$. Let $w_{ih}$ denote the slope of answer $h$ in bit $X$ at row $i$. Taking the difference of the two tight losses within layer $z$ gives
+\[
+  (d_X-f_X)\sum_{i\ne i_0} w_{i s_i}
+     =f_{i_0 b}(f,z)-f_{i_0 a}(d,z).
+\]
+Here $d_X,f_X$ denote the corresponding bit values of the corners. The right hand side is the same at $z'$, by the fixed price difference. Thus
+\begin{equation}\label{match}
+            \sum_{i\ne i_0}(w_{i s_i}-w_{i s'_i})=0 .
+\end{equation}
+
+Now compare the tight pair at $(d,z)$ with the one at $(f,z')$. The signed differences of \eqref{test} satisfy
+\[
+              d_{i_0 Z}=0,\qquad
+              \sum_{i\ne i_0}d_{iX}=0.
+\]
+The first assertion follows from the tie at the same corner, and the second from \eqref{match}. The unchanged bit contributes nothing. In \eqref{test} set $p_{i_0}=q_X$ and $q_Z=0$. We obtain
+\[
+      \sum_{i\ne i_0}
+       \big[d_{iX}(p_i-q_X)^2+d_{iZ}p_i^2\big]\le0 .
+\]
+The coefficient of $q_X^2$ is zero, so every $d_{iX}$ for $i\ne i_0$ must vanish. Distinctness of the slopes gives $s_i=s'_i$ at all other rows.
+
+Consequently this unordered pair of links gives at most one equation on the parameters. Indeed at the exceptional row the values at $d,f$ are $0,\lambda_{i_0}$, and in every other row we are comparing the same answer across the same two corners. Its layer-specific constant cancels. There are at most two unordered pairs of links to consider, since there are just four distinct triangles and the two links have opposite missing corners. This finishes the bound of four equations in \eqref{target}.
+
+\section{Conclusion}
+
+Each solution for the parameters gives a Bell form vanishing on all tight pairs, by the component shifts in Section~5. These shifts affect only the prices at the third column. Distinct parameter vectors give distinct Bell forms, as one sees from the rectangular differences with the binary columns. In a row with a full answer the triangle functions have nonzero slopes and the full answer has zero slopes. In the exceptional row different triangles give different slope vectors, since each tip determines the two signs of those slopes.
+
+If no exceptional adjacent comparison occurs, there are at most two equations. By \eqref{atleast} the resulting space of forms has dimension at least three, contradicting the facet property. If an exceptional comparison occurs, there are at most four equations, leaving a nonzero parameter vector. Its form cannot be proportional to $L$. For the two links in any such comparison, their assigned functions agree with each other at both middle corners before price shifts. Thus the contrast between those answers has the same value at the two middle corners even after the price shifts. In $L$ they tie at one middle corner and are strictly ordered at the other. We again contradict the facet property.
+
+This disproves \eqref{test} for some two tight pairs and real potentials. The associated small rotations yield the violation in Theorem~\ref{main}. \hfill$\square$
+
+\paragraph{Scope and provenance.}
+This result concerns finite bipartite scenarios with the specified three measurements on one side. It leaves open the unrestricted question with three and four measurements and arbitrary outcomes on both sides. Kirill Romashov initiated and directed this research. OpenAI ChatGPT was used extensively to develop proofs, check arguments and draft the text. Independent mathematical review is requested. No priority claim is made.
+
+\begin{thebibliography}{9}\small
+\bibitem{oqp} IQOQI Vienna, \href{https://oqp.iqoqi.oeaw.ac.at/bell-inequalities-holding-for-all-quantum-states}{\emph{Bell inequalities holding for all quantum states}}, Open Quantum Problems, Problem 26.B.
+\bibitem{pironio} S. Pironio, \emph{All CHSH polytopes}, J.\ Phys.\ A \textbf{47} (2014), 424020. \href{https://arxiv.org/abs/1402.6914}{arXiv:1402.6914}.
+\bibitem{yq} Y.-G. Yang and C. Qian, \emph{Generation of Bell facets and exact quantum bounds}, \href{https://arxiv.org/abs/2612.25647}{arXiv:2612.25647}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,372 @@
+% Standalone mathematical section. Dependencies: amsmath, amssymb.
+\section{Rank bounds for domains on the ternary cube}\label{sec:ternary-rank}
+
+Here we give two finite rank estimates used for three ternary measurements.
+They are purely geometric and apply to a single row.
+Write $X=\{0,1,2\}^3$ and
+\[
+ v_t=(1,\mathbf 1_{x=1},\mathbf 1_{x=2},
+          \mathbf 1_{y=1},\mathbf 1_{y=2},
+          \mathbf 1_{z=1},\mathbf 1_{z=2}),\qquad t=(x,y,z).
+\]
+The rank of a set of words is the rank of the vectors $v_t$.
+A spanning set has rank seven. An affine cost is a linear function of
+$v_t$. Thus it is a sum of three single-coordinate functions, up to a
+constant.
+
+Consider a finite family of spanning sets $A_a\subseteq X$ with
+corresponding affine costs $f_a$. Impose the following conditions on distinct
+members $a,b$.
+\begin{enumerate}
+\item On $A_a$, $f_a\le f_b$, with equality precisely on $A_a\cap A_b$.
+The reverse condition holds on $A_b$.
+\item Every single-coordinate contribution to $f_a-f_b$ is nonconstant.
+On $A_a\cap A_b$ each such contribution is separately constant.
+\end{enumerate}
+In particular these conditions persist on restriction to any subfamily
+without changing the sets. They are the optimal-answer and tie conditions
+for the application to Bell facets.
+
+On any subfamily $F$ of $n$ answers let $R(F)$ be the rank of the gluing
+equations, with one real seven-vector $u_a$ for each answer,
+\[
+              (u_a-u_b)\cdot v_t=0\qquad(t\in A_a\cap A_b).
+\]
+Set $\delta(F)=7(n-1)-R(F)$. This counts the dimension of functions on
+the union that are affine on every member, modulo global affine functions.
+Indeed the vectors $u_a$ are uniquely determined by their restrictions,
+and all gluing conditions are displayed above.
+
+\paragraph{Rank proposition.}
+For three spanning sets, $\delta(F)\ge5$.
+For any number $n\ge4$ of spanning sets each having at least eight words,
+$\delta(F)\ge6$.
+
+For a row on the tight set $T$ call a domain large if it contains at least
+eight words. A domain of size seven imposes no condition on function values,
+by spanning. Hence for any nonempty $F$ containing all large domains,
+\[
+          g_i=\delta(F)+\left|T\setminus\bigcup_{a\in F}A_a\right|.
+\]
+Thus bounds on $\delta$ give the corresponding bounds on $g_i$. In
+particular if there are at least three answers but at most three large
+domains, we can select three answers including all the large ones.
+
+\subsection{Products of tie projections}
+
+For a pair with nonempty intersection write $P_{ab}$ for the product of
+its three projections. Each projection uses one or two labels, since the
+corresponding contribution is nonconstant. For empty intersection use the
+empty product set $P_{ab}=\varnothing$. The tie condition gives
+\[
+       f_a=f_b\text{ on }P_{ab},\qquad
+       A_a\cap P_{ab}=A_b\cap P_{ab}=A_a\cap A_b.
+\]
+For the first equality, on the entire product each contribution to the
+difference has the same value it has at a tie. The other equalities then
+follow by optimality.
+
+Enlarging the gluing equations to all words of each $P_{ab}$ gives a rank
+$\widehat R\ge R$ and a deficiency $d=7(n-1)-\widehat R\le\delta$.
+The actual costs solve these enlarged equations. We compute their solution
+space modulo common affine functions by setting the last piece to zero.
+For a nonempty product it suffices to impose equality at one corner and
+equality of the two single-coordinate increments for every two-element
+projection, one increment equation per such coordinate. This works because
+the costs are affine. A box of projection sizes $s_1,s_2,s_3$ therefore has
+rank $\sum_j s_j-2$. Empty boxes have rank zero.
+
+\paragraph{Testing a pattern of products.}
+The first verifier, \texttt{cones333.cpp}, applies the following necessary
+conditions. For each pair and each coordinate at least one of its two
+contrast coefficients must be free to take a nonzero value in the solution
+space. Otherwise the pair has a constant contribution there. Test this by
+asking whether adding the corresponding linear equation increases rank.
+
+At each word $t$ draw the graph of all pairs with $t\in P_{ab}$. A word
+can occur at $a$ only if the component of $a$ is complete. Indeed all
+costs in that component coincide at $t$, so optimality of $a$ within its
+original domain would require every member to contain $t$. In addition
+$f_a(t)<f_b(t)$ is required for every $b$ outside this component.
+Call a word satisfying these requirements \emph{available} at $a$.
+It is sufficient for our exclusion test to require the following
+properties of the sets of available words.
+\begin{itemize}
+\item They span, and have at least seven words for triples or eight for
+quadruples.
+\item For each nonempty $P_{ab}$ every label of each of its three
+projections occurs at an available word in $P_{ab}$ at $a$. At such a word
+$b$ is automatically available.
+\end{itemize}
+These tests only enlarge the possibilities. They do not assume that every
+available word lies in the original domain or even in $T$.
+
+\paragraph{Exact treatment of strict inequalities.}
+Choose an integer basis of the real nullspace by elimination and clearing
+denominators. Each comparison required for availability becomes the sign
+of a linear form in $d$ parameters. An identically zero form cannot have
+strictly positive sign. It suffices to inspect chambers that avoid all
+other comparison hyperplanes. Indeed at any feasible point all strict
+inequalities witnessing the required available words persist under a small
+perturbation in this nullspace. A finite union of proper hyperplanes has
+empty interior.
+
+At a node of the search take the cone given by the weak closures of the
+signs already fixed. The node represents its open interior. A comparison
+has a fixed strict sign there if the corresponding nonzero form is
+nonnegative or nonpositive on the cone. For each answer retain two sets.
+The upper set consists of words for which no required sign has failed and
+the completeness test holds. In the lower set all required signs already
+hold. Reject the node if the upper sets fail a requirement and accept if
+the lower sets meet all requirements. Otherwise branch on an undecided
+required sign at a word in an upper set outside its lower set.
+For a membership count with zero surplus, all the words still possible
+must be retained, so the sign chosen at such a word is compulsory.
+
+For clarity, the verifier implements the cone update directly. It stores
+a basis of the lineality space and the extreme rays of the pointed quotient,
+with the set of active inequalities at each ray. Start with the whole
+parameter space. For a new inequality $v\ge0$, if $v$ is nonzero on the
+lineality space choose a basis line $p$ oriented so $v(p)>0$. Project the
+remaining lines and all rays to $v=0$ along $p$, then add $p$ as a ray.
+This is exact since every point decomposes into its projection and a
+nonnegative multiple of $p$. Otherwise work in the pointed quotient.
+Keep all nonnegative rays and add
+\[
+              v(p)q-v(q)p
+\]
+for every adjacent pair with $v(p)>0>v(q)$. A new extreme ray on the
+cut must arise in a two-dimensional face, since a hyperplane through the
+relative interior of a higher-dimensional face leaves dimension at least
+two. Two distinct extreme rays span a two-dimensional face precisely when
+no other extreme ray lies on all their common active constraints. This
+follows by describing their smallest common face by those constraints.
+Its codimension is at most the number of common active constraints, giving
+an additional quick rejection test. A cut with no strictly positive side
+is infeasible as an open sign. Testing a linear form on all lines and rays
+now decides whether the form has one fixed sign. The arithmetic uses
+integers, with primitive scaling by common divisors.
+
+\subsection{Triples and quadruples}
+
+A product is encoded by three masks in $\{1,\ldots,6\}$, with bit $j$
+indicating label $j$. The empty product has three zero masks. For a triple
+of answers the three edges are $01,02,12$. List the nonempty edges first.
+Within each coordinate minimize its triple of masks over label
+permutations. Sort the three coordinates and minimize the result over
+edge permutations preserving the initial nonempty block, normalizing
+coordinates afresh after each permutation. Every edge permutation comes
+from an answer permutation. This gives $2\,269$ patterns. Restoring the
+symmetries supplies a lookup table for labeled triples.
+
+For the rank bound on triples only $d<5$ must be excluded. We retain
+values through $d=9$ for the next step. Here are the counts before and
+after the necessary tests, using just spanning and size at least seven.
+\[
+\begin{array}{c|rrrrrrrr}
+ d &2&3&4&5&6&7&8&9\\\hline
+ \text{patterns}&4&28&126&332&536&553&395&195\\
+ \text{retained}&0&0&0&7&26&78&128&112
+\end{array}
+\]
+No smaller value occurs. The seven surviving projection types at $d=5$
+are printed by the verifier in the coordinate order above.
+
+For a quadruple, choose a basis from its enlarged gluing equations.
+Each basis row involves one edge, hence belongs to two of the four induced
+triangles. The basis rows lying in any one triangle remain independent
+there. This argument can be made before setting the last piece to zero,
+which does not change rank. Therefore
+\[
+      2\widehat R(F)\le\sum_{|J|=3}\widehat R(J).
+\]
+If $d(F)\le5$ then $\widehat R(F)\ge16$, and the four triangle
+deficiencies sum to at most $4\cdot14-32=24$. Since each is at least five,
+the least is at most six and none exceeds nine.
+
+Start with a normalized triangle of least deficiency $d_0$, giving
+$7+26=33$ choices. Try the $217^3$ labeled choices for the three additional
+products, allowing the empty product. Consult the triangle table, imposing
+the minimum and sum bounds just proved. The sum of the three additional
+box ranks must be at least $16-(14-d_0)=2+d_0$, since their combined
+rank increase cannot exceed their sum. These filters leave $15\,566$
+tests of the enlarged rank. Requiring $d(F)\le5$ and nonconstant
+contributions still possible in every coordinate leaves $13\,035$
+patterns. Of these, $153$, $1\,703$ and $11\,179$ have deficiencies
+three, four and five respectively. The sign search with size at least
+eight for each of the four domains visits $38\,439$ nodes and retains
+zero patterns. This proves the assertion for four large domains.
+
+
+\subsection{Any number of large domains}
+
+The second verifier, \texttt{support333.cpp}, uses the original rank $R$
+on actual contacts. This distinction matters when there are many answers.
+
+\paragraph{A minimal family.}
+Suppose the rank proposition fails for some number of large domains.
+Take a smallest subfamily $F$ with $n\ge4$ and $\delta(F)\le5$.
+The preceding calculation gives $n\ge5$. For each $a\in F$,
+\[
+ R(F)-R(F\setminus\{a\})
+     =7+\delta(F\setminus\{a\})-\delta(F)\ \ge\ 8 .
+\]
+At each word common to $A_a$ and any other members of $F$, the latter
+already have equal values modulo their own gluing equations. Thus adding
+$a$ contributes at most one equation at that word. It follows that every
+$A_a$ contains at least eight words shared with other members of $F$.
+
+Keep all these shared words in $A_a$ and add an inclusion-minimal subset
+of its private words sufficient for spanning. This can be done separately
+for each answer since private words occur in only one member. The resulting
+sets still have size at least eight, still span, and have the same pair
+intersections as before. They still obey the comparison conditions.
+For a spanning mask $A$ call
+\[
+             D(A)=\{t\in A:\operatorname{rank}(A\setminus\{t\})=7\}
+\]
+its set of removable words. By the minimal choice of private words,
+every member of the resulting family must satisfy both support conditions
+\[
+  D(A)\ \subseteq\ \bigcup_{B\ne A} B,\qquad
+  \left|A\cap\bigcup_{B\ne A}B\right|\ge8 .
+\]
+All unions in these conditions are over the family in question.
+We will exclude even a family of pairwise compatible sets of size at
+least five satisfying these two conditions. No upper bound on $n$ is
+assumed.
+
+\paragraph{Pairwise compatibility.}
+For $A,B$ perturb $f_a-f_b$ within the space of affine functions vanishing
+on $P=P_{ab}$. Keep its strict signs on $A\setminus B$ and $B\setminus A$
+and avoid zeros elsewhere outside $P$. Indeed each word outside a nonempty
+$P$ has a label indicator vanishing on $P$ but not at that word. Thus each
+extra zero represents a proper hyperplane. For empty $P$ the same conclusion
+is immediate. If $L,H$ are the strict negative and positive sets of the
+perturbed function, they partition $X$ together with $P$ and satisfy
+\[
+             A\cap H=B\cap L=\varnothing,\qquad A\cap P=B\cap P .
+\]
+Both $L$ and $H$ are nonempty by spanning and have size at most nineteen,
+since each avoids a set of at least eight words. We call two spanning sets
+of at least eight words compatible if such a comparison exists, with $P$
+empty or a product using at most two labels per coordinate. Compatibility
+is a necessary pairwise test. The comparison used for one pair is free to
+differ from those for other pairs.
+
+\paragraph{Listing every comparison.}
+Impose unit margins on all strict signs and zero on $P$. This is feasible
+by positive scaling. The seven-parameter polyhedron has no line since the
+$27$ vectors $v_t$ span. It therefore has a vertex, determined by seven
+independent active rows with values in $\{-1,0,1\}$. Multiply this solution
+by the absolute determinant of those rows.
+
+Expanding determinants on all six-word subsets gives maximum absolute
+six-row minor three for each omission of one of the six nonconstant
+columns. By Cramer's rule the resulting six integer coefficients have
+absolute values at most $7\cdot3=21$. After changing a reference label
+the same statement holds, since a permutation of labels induces an
+integer coordinate transformation with integer inverse and preserves
+absolute determinants. Hence each coordinate function can be sorted and
+translated, with the constant adjusted, to a list $(0,a,b)$ with
+$0\le a\le b\le21$.
+
+Enumerate three such lists in lexicographic order and test thresholds
+at and between their distinct sum levels. Keep the size and product
+conditions above. This gives $1\,991$ comparisons before restoring the
+$6^4=1\,296$ permutations of coordinates and labels, and $745\,758$
+distinct oriented comparisons after restoration. For fixed $A$ consider
+the comparisons with $H$ disjoint from $A$. For each such comparison
+put $U=A\cap P=A\setminus L$. All its possible neighbors of $A$ are
+precisely the spanning sets of size at least eight of the form
+\[
+                     B=U\cup V,\qquad\varnothing\ne V\subseteq H.
+\]
+This follows directly from the compatibility conditions. The empty
+choice of $V$ could not span.
+
+\paragraph{Removing impossible vertices.}
+Encode a set by a bit mask with bit $x+3y+9z$ for $(x,y,z)$.
+Enumerate spanning masks of size seven by determinant and larger spanning
+masks by the existence of a spanning one-point deletion. Restrict the
+vertices to size at least eight. Use the least numerical mask in each
+orbit as its representative. Remove any vertex for which the union of
+\emph{all} current neighbors fails either support condition. Such a
+vertex cannot belong to the hypothetical family if all its members are
+still present. Repeat with the surviving vertices. On the first pass
+one only needs to test $U\cup H$ for each comparison, since it spans
+and has size at least eight whenever a neighbor for that comparison does.
+Every neighbor arising from that comparison covers the same set $U$ in
+$A$.
+
+\[
+\begin{array}{l|r|r}
+ \text{stage}&\text{vertices}&\text{orbits}\\\hline
+ \text{initial}&130\,646\,518&107\,954\\
+ \text{first pass}&1\,202\,544&1\,089\\
+ \text{second pass}&1\,060\,668&952\\
+ \text{third pass}&1\,060\,668&952
+\end{array}
+\]
+There are $397\,629$ independent seven-word sets.
+At the fixed point the numbers of orbits of sizes eight through thirteen
+are $347,390,161,45,7,2$ respectively, with none of higher size.
+Here size refers to the words in a representative. Deduplicating the
+neighbor lists of these $952$ representatives gives a combined length
+of $6\,667\,198$. Weighting each list by the cardinality of its orbit
+and dividing the sum by two gives $3\,442\,655\,304$ unordered edges.
+
+\paragraph{Searching for simultaneous support.}
+Order the orbits by increasing degree and then increasing representative.
+A family can be moved by a permutation so one member is the representative
+of the first orbit it uses. Start from each such representative and take
+its neighbors in the same or later orbits as candidates. Keep the full
+candidate set $S$ of common neighbors in those orbits at every subsequent
+node. Neighbor lists are transported from representatives by a recorded
+permutation.
+
+If the chosen sets and $S$ together have fewer than five members,
+reject the node. For each chosen set $A$ test the two support conditions
+using as neighbors all other chosen sets and all of $S$. Reject if either
+test fails. Otherwise an extension has to meet the following obligations.
+\begin{itemize}
+\item Any word of $D(A)$ still uncovered by the other chosen sets requires
+a candidate containing that word.
+\item If $r>0$ further words of $A$ must be covered to reach eight, let
+$W$ consist of the still uncovered words of $A$ present in candidates.
+The extension must cover at least one word of any subset of $W$ obtained
+by discarding $r-1$ words.
+\end{itemize}
+Choose any one obligation and branch over all candidates meeting it.
+For efficiency, in the second rule discard the $r-1$ most frequent words,
+then choose the obligation with the smallest sum of candidate frequencies
+over its remaining words. When no obligation is outstanding, branch over
+all candidates. After adding $B$, intersect $S$ with the neighbors of $B$.
+Thus if a desired family extends the node, some branch still allows the
+entire family. The order of choices after the initial representative is
+unrestricted.
+
+The numbers of calls with one, two and three chosen sets are respectively
+$952$, $45\,369$ and $2\,006$. There are no calls with four chosen
+sets. The code would report failure if it reached four with the necessary
+support tests and room for a fifth. Consequently no family of five or
+more satisfying the support conditions exists. This contradicts the
+minimal-family construction, proving the rank proposition.
+
+\paragraph{Reproduction.}
+The following two programs are self-contained and have no data inputs.
+They use the GNU C++17 standard library and integer built-ins. No
+optimization solver is required.
+\begin{verbatim}
+g++ -std=c++17 -O3 -ftrapv cones333.cpp -o cones333
+./cones333
+g++ -std=c++17 -O3 -march=native support333.cpp -o support333
+./support333
+\end{verbatim}
+Both runs must end with \texttt{PASS}. In the first program signed
+integer arithmetic in the linear algebra is compiled with overflow
+trapping. In the second, all masks have 27 bits, determinants of
+zero-one matrices have magnitude at most $7!$ by expansion, and
+aggregate edge counts use 64-bit integers. Reported CPU times play
+no role in either test.
+
