@@ -6,6 +6,8 @@ Scott R. Shannon’s binary knight takes the smallest unused nonnegative integer
 
 ## CHSH extraction and Bell inequalities · 29 December 2026
 
+[CHSH update of 30 December](notes/2026-12-29-bell/chsh/2026-12-30/) · [Two qutrits](notes/2026-12-29-bell/chsh/2026-12-30/CHSH-Two-Qutrits.pdf) · [One forward bit](notes/2026-12-29-bell/chsh/2026-12-30/CHSH-One-Bit.pdf)
+
 [Research collection](notes/2026-12-29-bell/) · [По-русски](notes/2026-12-29-bell/README-RU.md) · [Verification](notes/2026-12-29-bell/VERIFICATION.md) · [Machine-readable index](notes/2026-12-29-bell/index.json)
 
 These AI-assisted working papers give bounds on singlet extraction without communication, a separate one-bit protocol and partial results on Bell facets. The exact no-communication threshold and general problem 26.B remain open.

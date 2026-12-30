@@ -1,0 +1,96 @@
+
+Hereafter $c$ again denotes $\pi/4$. We omit the argument of $\theta(R)$.
+\begin{lem}[Normal derivative]\label{geo}
+If $E\le r_Km/8$ and $r_K>0$, then
+\[
+ r_K|\sin(a-\theta)|\le E+40E^2/(r_Km).
+\]
+\end{lem}
+\begin{proof}
+Put $e_j=z_j-v_j$, $[u,v]=\det(u,v)$ and $[v_1,v_2]=r_K e^{i\omega}$. The projection onto $(\cos a,-\sin a)$ of the differential of $u$ is
+\[
+ \tfrac12\Re e^{-i\omega}
+ ([e_1,v_1]+[e_2,v_2]+[v_3,e_3]+[v_4,e_4]).
+\]
+Take half the sum of magnitude derivatives in each matching, with the negative sign of $[v_2,v_3]$ before removing its phase, then use the two basis relations. Its norm is one by the sum of squared norms. Each determinant changes by at most $3E$ by telescoping, with nonlinear part at most $E^2$. For old modulus $d'\ge r_Km$ the modulus remainder after the linear part is at most $E^2+9E^2/d'$ by rationalizing with real part at least $d'/2$. Passing from arithmetic to geometric mean costs at most $(6E)^2/(4d')$ since each argument is at least $d'/2$. To bound $r_K|\sin(a-\theta)|$ project the full difference onto the normal at $\theta$. The change of normals has length at most $2|\sin(a-\theta)|\le4E/r_K$ and multiplies a vector of norm at most $2E$ by Lemma~\ref{global}. The combined constant is at most $19\sqrt2+8<40$.
+\end{proof}
+\section{An effective converse}
+\begin{prop}\label{explicit}
+For the preceding witness set $\lambda=10^{-4},\ \tau=\lambda m/16$, and
+\[
+ e=3\sqrt{V_0},\quad w=\pi e/\tau,\quad L=\frac{40(2e+2w)}{\tau m},\quad
+ A_0=\frac{1+40e/(\tau m)}{1-w^2/6}.
+\]
+Suppose $e\le\tau m/8$, $w\le1$, $2w<g/2$ and $L/\tau\le1$. Let $L'$ use $\tau'=1/2$ and $w'=2\pi e$ in the definition of $L$. Set
+\[
+ R_0=\max\{2^{-1/2}(1+L/\tau)^{3/2}, (1+2L')^{3/2}\},
+\]
+\begin{align*}
+ P&=\frac43 b_0^{3/2}\frac{A_0 R_0}{\sqrt{1-V_0}}
+ \left(1+\frac{4w}{g}\right)^{3/2}+lV_0/2,\\
+ B(R)&=4\pi(3/2)^{3/2}b_0^{3/2}\sqrt R
+ +2l V_0+\frac{\pi^2 b_0^2}{\sqrt g}
+ \left(\frac{32}{g}+\frac{128l}{g^2}\right).
+\end{align*}
+With $C_0=\max\{P,B(\lambda)\}$ set
+\[
+ R_*=\min\left\{1,\ \frac{4}{m}\sqrt{\frac{8M C_0}{\xi J_n}}+\frac{9e^2}{m^2}\right\}.
+\]
+Then for $2n+1\le d$,
+\begin{equation}\label{upper}
+ \GG_{M,d}(\delta)\le\frac{1-\xi}{J_n}\left(q C_0+B(R_*)\right).
+\end{equation}
+For $d=\infty$ put $l=0,J_n=J_A$ by passage to the limit.
+\end{prop}
+\begin{proof}
+A branch with $U>0$ has $E^2<4\nu r_K/(1-\nu)\le8 V_0r_K$, hence $E\le e$. On a lattice, $l$ times the sum of a nonnegative function with interval superlevels is at most its integral plus $l$ times its height, by counting points level by level.
+
+\paragraph{Small determinants.}
+Suppose every positive branch of one message has $r_K\le R\le1$. Lemma~\ref{global} and $\sin|u|\ge2|u|/\pi$ imply
+\[
+ [U]_+\le\min\left(\frac{\nu R}{2},\frac{\pi^2 \nu^2}{|a-\theta|^2}\right)
+\]
+by optimizing $\nu r_K/2-r_K^2|a-\theta|^2/(16\pi^2)$. On rows $|a-\theta|\le g/8$ the ratio of largest to smallest $G$ is at most $3/2$. Freeze $\nu$ and $G^{3/2}$ at their separate maxima on these rows. For constant $\nu$ the roof has integral at most $4\pi\nu^{3/2}\sqrt R$, and the weighted height is at most $V_0$. This gives the first term of $B(R)$ and a mesh correction. Omit this part if there are no such rows. On remaining rows use the weighted bound $\pi^2 b_0^2/(\sqrt g\,|a-\theta|^2)$. Each half-tail contributes at most $8/g+64l/g^2$ to the sum of $l/|a-\theta|^2$ by integral comparison. Thus $B(R)$ bounds the unnormalized weighted area of this message.
+
+\paragraph{Separated rays.}
+Call a message useful if some normalized matrix on some row has $U>0$ and $r_K\ge\lambda$. Its four unit target rays have every cross determinant (one index from each basis) at least $\lambda m/4$ in modulus. Before projection the determinants are at least $\lambda m$, each change is at most $2\sqrt2 e$ by telescoping and each projected norm is at most $\sqrt2$. For any positive branch of this message choose an image of norm at least one in each basis, possible by normalization. Their projected norms are at least $1-e$. Therefore
+\[
+ r_K\ge(1-e)^2\lambda m/4-2\sqrt2 e\ge\tau .
+\]
+This prevents one label from combining a regular peak and an uncontrolled near-singular tail. Every positive branch of this message has $|a-\theta|\le w$, and Lemma~\ref{geo} gives $E\ge r_K |a-\theta|/A_0$.
+
+Take two such matrices $K,K'$ in their own coordinate bases and identify the bases. Compare both at $a$ for the first matrix. The other input vectors change by at most $2w$. Their images under $K'$ are within $e+2\sqrt2 w$ of the common lines, while the first are within $e$. Hence for $Z=K^{-1}K'$,
+\[
+ |[\psi_j,Z\psi_j]|\le D_1=(2\sqrt2 e+4w)/\tau.
+\]
+Indeed expand a determinant using the two projections (whose mutual determinant is zero) and use $\|K\|,\|K'\|\le\sqrt2$. The first two rays bound both off-diagonals of $Z$ by $D_1$ and the third bounds its diagonal difference by $2D_1/(\sin a\cos a)\le4D_1/m$. Thus $\|Z-\alpha I\|_F\le5D_1/m$ for $\alpha=\tr Z/2$. Replacing $\alpha$ by a unit scalar at most doubles the Frobenius error in $K'-\alpha K$ by equal normalization. The determinant on the Frobenius ball of radius $\sqrt2$ is $\sqrt2$-Lipschitz by differentiation, hence the two determinant moduli differ by at most $20D_1/m\le L$.
+
+Let $r_-$ be the infimum of these moduli and $G_-,G_+$ the minimum and maximum of $G$ on their rows. Then $G_+/G_-\le1+4w/g$. Rowwise the weighted positive gain from this class is bounded by the single parabola
+\[
+ G_+^{3/2}\left[
+ \frac{b_0 r_-(1+L/\tau)}{2G_-}-
+ \frac{(1-V_0)r_-^2(a-\theta)^2}{8 A_0^2}
+ \right]_+ .
+\]
+Integrating $[a_0-b_1 x^2]_+$ gives $4a_0^{3/2}/(3\sqrt{b_1})$. This yields the area term of $P$ with $R_0$ replaced by $\sqrt{r_-}(1+L/\tau)^{3/2}$. For $r_-\le1/2$ this is at most the first term of the maximum. Otherwise repeat the determinant variation argument with $\tau', w'$ since every positive branch has modulus at least $1/2$ and distance at most $2\pi e$. This replaces the factor by $\sqrt{r_-}(1+2L')^{3/2}$, at most the other term. We retain the original factor as a separate estimate for stability. For the lattice correction clip the weighted parabola at $V_0/2$, a valid bound on the actual gain.
+
+Finally, on the extra scalar row even the best state against two positive flag rays of unit representatives $u_1,u_3$ loses $(1-|\langle u_1,u_3\rangle|)/4\ge|[u_1,u_3]|^2/8$ from $1/2$. Total gain is nonnegative. Before accounting for this loss the gain on all other rows is at most $MC_0/J_n$. Thus on some message with positive scalar probability, $d_f=|[u_1,u_3]|\le\sqrt{8MC_0/(\xi J_n)}$. For each positive branch of the exceptional message we have $E\le e\sqrt{r_K}$, hence $r_K m\le 2d_f+3e\sqrt{r_K}$. Absorb half the left side by Young's inequality to get $r_K\le R_*$. Its cost is at most $B(R_*)$. Charge each of the other $q$ messages either $P$ or $B(\lambda)$ and use the sum to bound the maximum. This proves \eqref{upper}.
+\end{proof}
+
+\paragraph{Rates and equality conditions.}
+For finite $d$ take $n=\lfloor(d-1)/2\rfloor$ (reserve another qubit for mixing when needed). Put $z=\sqrt\delta+1/(d\sqrt\delta)$ and $\eta=z^{1/5},\ \xi=z^{1/2}$. As $z\to0$, $m,g,\tau\asymp z^{1/5}$, $e=O(z^{9/10})$, $w=O(z^{7/10})$, $L/\tau=O(z^{1/10})$, $L'=O(z^{7/10})$ and $A_0=1+O(z^{1/2})$. Thus eventually the second term defines $R_0$ and all hypotheses hold. Relative to $b_0^{3/2}$ the mesh cost is $O(z^{4/5})$ (use $l/\sqrt\delta=O(z)$) and the remote tail is $O(z^{7/10})$. Hence $P/b_0^{3/2}=4/3+O(z^{1/2})$, whereas $B(\lambda)/b_0^{3/2}$ has limit $4\pi(3/2)^{3/2}/100<1/4$. We get
+\[
+ R_*=O(\sqrt M\,z^{21/20}+z^{7/5}),\qquad B(R_*)/(q b_0^{3/2})=O(z^{21/40})
+\]
+since $M^{1/4}/q$ is bounded. Also $J-J_A=O(\eta^{5/2})=O(z^{1/2})$.
+
+This proves the first converse. In the first region any sequence of optimal protocols on these finite witnesses (choose $l=O(\delta)$ if uncapped) must have $q-o(q)$ useful messages among the nonexceptional ones and $\sum(1-\sqrt{r_-})=o(q)$ over those useful messages, by the sharpened area estimate and the universal lower bound. For fixed $M$ all $q$ have $r_-\to1$. The singular values of their useful normalized matrices tend to one by the trace identity. This statement concerns positive branches of these witnesses only.
+
+\paragraph{Mixing at the tangent score.}
+At $\delta_q$ the first converse gives gain at most $(2/3)k\delta_q(1+O((1/q+q/d)^{1/2}))$. Use this finite witness with weight $(\Delta-\delta)/(\Delta-\delta_q)$ and a fresh ideal row with the remaining weight. Share Bob's central qubit. Even revealing the component to both parties cannot exceed the weighted sum of their optimal gains, since each conditional protocol still uses at most $M$ symbols. Allow two more sender dimensions, already reserved above. The deficit is therefore bounded below by
+\[
+ \frac{\Delta-\delta}{\Delta-\delta_q}\frac{k\delta_q}{3}
+ \left(1-O((1/q+q/d)^{1/2})\right).
+\]
+Since $k\delta_q/3=D/q^2$, comparison with \eqref{def} proves Theorem~\ref{main}. This argument avoids subtracting two uncontrolled errors close to the ideal point.
+

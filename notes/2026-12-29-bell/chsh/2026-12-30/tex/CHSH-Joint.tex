@@ -1,0 +1,347 @@
+\newcommand{\shortname}{Joint dimension and alphabet scaling}
+\newcommand{\longname}{The first finite-density regime of\\[2pt] one-way CHSH extraction}
+\input{style}
+\begin{abstract}
+Let $n=\lfloor d/2\rfloor$ count the available sender qubits in a direct sum and let $q+1$ be the alphabet size. We determine a region of the two-parameter limit in which $n\sqrt\delta$ is positive and finite. For one bit this includes every limit $0<n\sqrt\delta\le 0.37574$ and gives an explicit integral coefficient strictly larger than the separate-block lower bound. We also obtain a portion of the transition for a growing alphabet. The proof uses interval rounding and its dual with a price per transmitted group, a change of the trial angle to remove the unknown first variation on each row, and a nonuniform lattice whose unit-price spacing is sufficient against arbitrary instruments.
+\end{abstract}
+
+\section{Formula and interpretation}
+We use the single-copy model, notation and block reduction in Part I \cite{main}. In particular the overlap is squared fidelity, the state and contractions may be arbitrary in tensor product, Alice sends one forward message and there is no postselection or ancillary entanglement. Write $u=\sqrt\delta$, $q=M-1\ge1$, $n=\lfloor d/2\rfloor$ and let $\GG_{M,d}$ denote the worst optimized gain over $1/2$. Suppose
+\[
+ nu\longrightarrow\lambda\in(0,\infty),\qquad qu\longrightarrow x\ge0 .
+\]
+Set $G(a)=2(\cos a+\sin a-1)$ on $[0,\pi/2]$, $\Delta=\max G=2\sqrt2-2$, $k=1/(2\Delta)$. Define, for $0\le\gamma<\Delta$,
+\[
+ I=I(\gamma)=\int (G-\gamma)_+^{1/2}\,da,\quad
+ J=J(\gamma)=\int (G-\gamma)_+^{3/2}\,da,
+\qquad A(\gamma)=\gamma+J/I .
+\]
+The following functions depend also on $\lambda$,
+\[
+ H_\gamma=\frac{I^3}{16\lambda^3 J},\qquad
+ b_\gamma(H)=\gamma\lambda H+(H^2/16)^{1/3}J^{2/3},\qquad
+ X_\gamma=\frac{\lambda}{\Delta}\left(\gamma+\frac{2J}{3I}\right).
+\]
+In particular $b_\gamma(H_\gamma)=\lambda H_\gamma A(\gamma)$ and $b_\gamma'(H_\gamma)=\Delta X_\gamma$.
+
+\begin{thm}\label{joint}
+Take $\Delta/8\le\gamma<\Delta$.
+\begin{enumerate}
+\item If $\lambda H_\gamma A(\gamma)=1/2$ and $0\le x\le X_\gamma$, then
+\[
+ \boxed{\quad\frac{\GG_{M,d}(u^2)}{q u^3}\longrightarrow H_\gamma .\quad}
+\]
+\item If $\lambda H_\gamma A(\gamma)\le1/2$ and $x=X_\gamma$, then
+\[
+ \boxed{\quad\frac{\GG_{M,d}(u^2)}{u^2}\longrightarrow
+ x H_\gamma+\frac{1/2-\lambda H_\gamma A(\gamma)}{\Delta} .\quad}
+\]
+\end{enumerate}
+Only the specified part of the joint limit is asserted. Both statements allow either parity of $d$.
+\end{thm}
+
+For part 1 use the parametrization
+\[
+ \lambda(\gamma)=\frac{I}{\sqrt8}\sqrt{\frac{J+\gamma I}{J}},\qquad
+ H_\gamma=\frac{\sqrt{2J}}{(J+\gamma I)^{3/2}} .
+\]
+Here $\lambda(\gamma)$ decreases continuously from $\lambda(\Delta/8)\simeq .3757437832$ to zero as $\gamma\uparrow\Delta$. In particular the one-bit result is on the full interval of those positive $\lambda$. Its ratio to $k/\lambda$ is $\Delta/A(\gamma)>1$. For fixed $\lambda$, $X_\gamma$ increases with $\gamma$. For $\lambda\le\lambda(\Delta/8)$, part 2 describes the adjacent range from the first transition up to $x<\lambda$ as $\gamma$ increases from the part 1 solution to $\Delta$. For larger $\lambda$, part 2 still holds for $X_{\Delta/8}\le x<\lambda$. For any $\lambda>0$, if $x\ge\lambda$ then $\GG_{M,d}/u^2\to k$ by the top $q$ singletons and the full-information upper bound in Part I. Thus the entire alphabet dependence is determined for $0<\lambda\le\lambda(\Delta/8)$.
+
+To see monotonicity use $J'=-3I/2$ and $I'=-(1/2)\int_{G>\gamma}(G-\gamma)^{-1/2}da$. Differentiation follows by changing variable to $G$ near each moving endpoint, whose slope is nonzero. The logarithmic derivative of $I^3/J$ is strictly negative by strict Cauchy--Schwarz. Also $A'=-1/2-J I'/I^2>0$. Directly,
+\[
+ \frac{d}{d\gamma}\log(I^3 A/J)=
+ \frac{I'}{I}\left(3-\frac{J}{IA}\right)+\frac{3I}{2J}-\frac{1}{2A}<0 ,
+\]
+again using $I'/I<-I/(2J)$. Finally $X_\gamma=\frac{\lambda}{3\Delta}(\gamma+2A)$ at fixed $\lambda$. The limit at $\Delta$ follows also from the expansion below.
+
+\section{A lower bound by charging for each group}
+Fix a sequence of realizations and let $F$ be their optimized gains. It suffices to treat a subsequence on which $F/(q u^3)$ is bounded. Replace contractions by reflections and decompose Alice into rows as in Part I. Keep only the qubit rows of positive weighted score excess $m_i$ over two. With row mass $w_i$ and angle $a_i$, put $G_i=G(a_i)>0$. We have $\sum m_i\ge u^2$, $\sum w_i\le1$ and at most $n$ such rows. The block reduction allows retaining the sender qubit and using any one of the indicated Bob responses for a group of rows. The last symbol serves all unused rows by matched preparation.
+
+Fix $0<\epsilon<1/10$ and introduce prices and slightly enlarged masses
+\[
+ p_i=(1-\epsilon)m_i/(2G_i),\qquad W_i=(1+\epsilon)w_i+\epsilon u.
+\]
+A singleton can return at least $p_i$ by the known-angle bound. We prove that on $G_i\ge\gamma$ there are positions $a_i'$ with $|a_i'-a_i|\le T u$ such that a common trial at $\theta$ gives on each row at least
+\begin{equation}\label{shift}
+ p_i-\frac{W_i}{8}|\theta-a_i'|^2
+ \qquad \text{whenever }|\theta-a_i'|\le Tu .
+\end{equation}
+This holds for any fixed $T$, for all small enough $u$. The trial response is independent of the row and its displacement.
+
+Indeed use $s(a)=(1-\epsilon)/(2G(a))$ on a compact neighborhood in the open interval and the response
+\[
+ H(\theta,b)=(Q_{s(\theta)}(\theta,b))_+
+ +\tfrac14\big(1-\tr(Q_{s(\theta)}(\theta,b))_+\big)I_4,\qquad
+ Q_s=I_4/2+s(W(\theta,b)-2 I_4),
+\]
+where $W(\theta,b)$ is the CHSH operator. Part I proves feasibility. At $v=\sin(2b)=0$, $H=I_4/4+W(\theta,b)/8$. For $v$ sufficiently small the top eigenvalue in each $YY$ sector is simple and the positive part keeps precisely these two. Hence the second derivative in $\theta$ has norm at most $(1+\epsilon)/4$ on a fixed collar $v\le v_0(\epsilon)$ by smoothness and compactness. Outside this collar the padding at $a_i$ is uniformly positive. The largest eigenvalue of $Q_s$ is at most $1-\epsilon/2$, and the sum of the two upper ones is uniformly below one since $\sin(2a_i)v$ stays away from zero. By uniform continuity $H(\theta,b)\succeq Q_{s(a_i)}(a_i,b)$ there for $|\theta-a_i|\le2Tu$ and small $u$.
+
+Integrate the Taylor bound on the collar and the last bound elsewhere. The gain on a row, with its weight included, is at least
+\[
+ p_i+D_i(\theta-a_i)-W_i(\theta-a_i)^2/8
+\]
+for a real number $D_i$. Let $a_i'-a_i$ be $4D_i/W_i$ clipped to $[-Tu,Tu]$. For an unclipped maximum complete the square. At a clipped maximum, $\theta-a_i$ has the sign of the displacement or is zero throughout the interval in \eqref{shift}. Replacing $D_i$ by $W_i(a_i'-a_i)/4$ can then only decrease the bound. This proves \eqref{shift} without estimates on the individual first variations.
+
+\paragraph{A finite interval dual.}
+On the line of trial positions assign to row $i$ with $G_i\ge\gamma$ the profit
+\[
+ P_i(y)=\begin{cases}
+ [p_i-W_i(y-a_i')^2/8]_+,&|y-a_i'|\le Tu,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Supply each remaining row with one private candidate of profit $p_i$ just for that row, in a separate ordered segment. All positive superlevel sets are intervals in the resulting order. For any finite ordered set of candidates including the centers and private points, one can select at most $q$ of them and collect the sum of the rowwise best profits by \eqref{shift}. Bob uses the trial or private response designated by the symbol. Alice routes rows with zero profit to the spare symbol.
+
+The rounding below is the ordered random-shift argument of Bertsimas, Teo and Vohra \cite{btv}, applied at every profit level. For related unimodal location problems see \cite{cx}. The corresponding fractional linear program has candidate capacities $b_j\ge0$ summing to at most $q$. It assigns $0\le z_{ij}\le b_j$ with $\sum_j z_{ij}\le1$ to maximize $\sum_{ij}P_i(y_j)z_{ij}$. There is no gap from selecting at most $q$ candidates. Indeed concatenate intervals of lengths $b_j$ in order and sample the points $U,U+1,\ldots,U+q-1$ with $U$ uniform on $[0,1)$. Unused length is empty. Duplicate selections are harmless. At every positive level the hit probability for a given row equals one capped by the total length of its superlevel intervals, i.e.\ the minimum of these two numbers. It therefore dominates the corresponding sum of fractional assignments. Integrating in the level and summing proves the claim.
+
+By finite linear programming duality there are $C,D_i\ge0$ such that
+\[
+ q C+\sum_i D_i\le F,\qquad
+ \sum_i[P_i(y_j)-D_i]_+\le C \quad\text{for all candidates}.
+\]
+Indeed $C$ prices the total length, $D_i$ the row capacity, and the least multiplier for $z_{ij}\le b_j$ is the displayed positive part. Decrease $D_i$ to $p_i$ if larger. Let $B$ bound $F/(q u^3)$ and take $T>\sqrt{8B/\epsilon}$ before constructing the positions. Apply the result to increasing finite subsets dense in the trial interval, always including all row centers and private candidates. Compactness at fixed realization gives limiting prices with
+\[
+ 0\le C\le Bu^3,\quad 0\le t_i=p_i-D_i\le C,\qquad
+ \sum_{i:G_i\ge\gamma}[t_i-W_i(y-a_i')^2/8]_+\le C
+ \quad (y\in\mathbb R).
+ \tag{1}
+\]
+In fact the cutoff is immaterial for these last positive parts since $W_i\ge\epsilon u$ and $t_i\le Bu^3$. The uncropped inequality extends by continuity. The trial interval can be enlarged to contain the cutoff neighborhoods. Write $R=\sum_i D_i$.
+
+\paragraph{A local merging inequality.}
+Assume $C>0$. Consider any interval of length $l$ containing a collection of the displaced positions from (1), with $G_i\le g$ there and $g>\gamma$. Set $\alpha=\gamma/g\ge1/8$. We claim
+\begin{equation}\label{dualbound}
+ \sum_{i\text{ in interval}}(t_i/C-\alpha)
+ \ \le\ (1-\alpha)\left[1+\left(\frac{l^2\sum W_i}{16 C}\right)^{1/3}\right].
+\end{equation}
+Drop nonpositive summands. Merge two entries whenever
+\[
+ h=\frac{(a_i'-a_j')^2}{8C(1/W_i+1/W_j)}\le\alpha.
+\]
+Use the weighted mean position with combined mass $W_i+W_j$ and new height $t_i+t_j-Ch$. The new parabola before taking the positive part is precisely the sum of the two, hence (1) is preserved. Its peak cannot exceed $C$. Its contribution on the left increases by $\alpha-h\ge0$. Continue until no such pair remains. Merging conserves the total retained mass and the positions stay in the interval.
+
+In the resulting order, adjacent normalized heights $p,p'$ satisfy $p+p'\le 1+h$ by evaluating the two parabolas at the weighted mean, and individually they are at most one. For $h\ge\alpha$,
+\[
+ \frac{(p+p')/2-\alpha}{1-\alpha}
+ \le\min\left(1,\frac{(1+h)/2-\alpha}{1-\alpha}\right)\le h^{1/3}.
+\]
+For $\alpha\le h\le1$ use concavity of the cube root and the endpoint inequalities $1/2\le\alpha^{1/3}$ and $1=1$. Sum over adjacent gaps, paying at most one for the two endpoints. The assertion for zero or one surviving point is immediate. The harmonic mean bound and H\"older's inequality give
+\[
+ \sum h^{1/3}\le (16C)^{-1/3}
+ \sum |a_i'-a_j'|^{2/3}\left((W_i+W_j)/2\right)^{1/3}
+ \le(l^2\sum W_i/(16C))^{1/3}.
+\]
+This proves \eqref{dualbound}. Its merging is an inequality on the dual data, not a physical operation on the input.
+
+Partition the full angle interval into $O(u^{-1/2})$ intervals of length at most $\sqrt u$, assigning endpoints once. Take $g$ on each to be the maximum of $G$ on its $Tu$ enlargement within the original domain, so $G_i\le g$ for the assigned rows. Displaced positions of the eligible rows remain inside for small $u$. Rows below $\gamma$ in $G_i$ satisfy $G_it_i\le\gamma C$ directly. Apply \eqref{dualbound} on the other rows in cells with $g>\gamma$ and multiply by $g C$. This gives
+\[
+ \sum_i G_i p_i\le \gamma n C+\Delta R+O(C/\sqrt u)
+ +(C^2/16)^{1/3}\left(\sum_{\rm cells}l(g-\gamma)_+^{3/2}\right)^{2/3}
+ \left(\sum_i W_i\right)^{1/3}.
+\]
+Here we used H\"older once more, now across cells. The sum in the first parenthesis tends to $J$ by continuity. Since $C=O(u^3)$ and $\sum W_i\le1+\epsilon(1+nu)$, putting $H=C/u^3$ gives
+\[
+ \frac{1-\epsilon}{2}
+ \le \gamma(nu) H+(H^2/16)^{1/3}(J+o(1))^{2/3}
+ (1+\epsilon(1+nu))^{1/3}+\Delta R/u^2+o(1).
+\]
+Here the left side uses the sum of the positive score excesses. The same bound holds at $C=0$ by the singleton term alone. The estimate is uniform over bounded $H$.
+
+\paragraph{Optimization.}
+For $x>0$, pass to limits using $F\ge q C+R$ and then let $\epsilon$ decrease to zero. This yields
+\begin{equation}\label{general}
+ \liminf F/u^2\ \ge\
+ \inf_{H\ge0}\left\{xH+\Delta^{-1}[1/2-b_\gamma(H)]_+\right\}.
+\end{equation}
+For $x=0$, $R/u^2\le F/u^2\to0$, hence every accumulation value of $F/(q u^3)$ is at least the positive solution of $b_\gamma(H)=1/2$. This follows by the same uniform bounds and monotonicity of $b_\gamma$. The function in braces in \eqref{general} is convex. In part 1 its minimum is at $H_\gamma$ by the two one-sided derivatives. In part 2 that point has zero in its subgradient. These arguments apply also to realizations approaching the infimum with error $o(q u^3)$.
+
+\section{Matching upper bound against arbitrary instruments}
+Fix $H=H_\gamma$, $b=b_\gamma(H)\le1/2$. The limiting number of rows per unit angle after multiplying by $u$, and the state mass per unit angle, are
+\[
+ \rho(a)=\lambda (G(a)-\gamma)_+^{1/2}/I,\qquad
+ f(a)=16H\rho(a)^3 .
+\]
+They integrate to $\lambda$ and one, respectively. Also $H\int G\rho=b$. We first explain a harmless regularization of the ends of the support. Restrict $\rho$ to the closed interval $G\ge\gamma+\eta$ for a fixed sufficiently small $\eta>0$. Scale it there so that it integrates to $\lambda$ and call the result $\rho_\eta$. On that interval it is smooth, bounded above and bounded away from zero. Set
+\[
+ H_\eta=(16\int\rho_\eta^3)^{-1},\qquad f_\eta=16H_\eta\rho_\eta^3 .
+\]
+Then $H_\eta\to H$ and $H_\eta\int G\rho_\eta\to b$ as $\eta\downarrow0$. All limits in $u$ below are taken first at fixed $\eta$.
+
+Use $N=n-2$ rows, one extra scalar block and a reserved ideal qubit. Choose $a_i$ at the midpoint quantiles of $\rho_\eta/\lambda$ with $N$ equal bins. Their masses $w_i$ are the integrals of $f_\eta$ over these bins. Uniformly, with one-sided gaps at the endpoints,
+\[
+ a_{i+1}-a_i=(1+o(1))u/\rho_\eta(a_i),\qquad
+ w_i=(1+o(1))16H_\eta u\rho_\eta(a_i)^2 .
+\]
+Bob has one central qubit and four common scalar flags as in Part II \cite{second}. Give row $i$ a conditional Bell probability $\nu_i=2H_\eta u^3/w_i$ and put the rest equally on the four matching product flags. The flags score two and the Bell component scores $2+G_i$. Thus $\nu_i\asymp_\eta u^2$. Before the reserved blocks the excess is
+\[
+ 2H_\eta u^3\sum_i G_i=(2H_\eta\int G\rho_\eta+o(1))u^2 .
+\]
+
+Give the extra scalar mass $\xi=u$ and use the two positive flags with equal probability as in Part I. Its score is two. Use ideal mass $v\ge0$ on the reserved qubit if the score after scaling down the ordinary rows would otherwise be too small. Explicitly, with $a_0=2H_\eta u^3\sum_i G_i$, take $v=[u^2-(1-\xi)a_0]_+/(\Delta-a_0)$. Ordinary rows have total mass $1-\xi-v$. When $x=0$ this prescription could cost too much compared with $q u^3$. For that case, which only occurs in part 1, use $v=0$ and multiply all $\nu_i$ by $\max(1,u^2/((1-\xi)a_0))$. This factor tends to one in the successive limits. More generally one may use this latter prescription throughout part 1.
+
+\paragraph{One-symbol estimate.}
+Write $L$ for the multiplier of the $\nu_i$ just used, taking $L=1$ in the unmodified construction. For one forward symbol optimize the four flag outputs to pure states with the other operations fixed. On each row use the normalized Kraus notation from Part II. In particular with $r=|\det K|\le1$ and $E$ the four projection error norm, the gain per unit branch weight is at most
+\[
+ U_i=L\nu_i r/2-(1-L\nu_i)E^2/8 .
+\]
+Here the branch weight is the probability on the maximally mixed qubit, and the sum over all symbols and branches is one on each row. Define
+\[
+ V=\sum_i w_i\sup_K[U_i]_+ .
+\]
+We prove $V\le H_\eta u^3(1+o(1))$ in the successive limits, uniformly in the symbol data.
+
+First, if all positive matrices have determinant at most $\kappa$, the global angle inequality of Part I gives
+\[
+ [U_i]_+\le C_\eta\min\{\kappa u^2,u^4/(a_i-\theta)^2\},
+\]
+where $\theta$ is the common projective angle of the target rays. Counting midpoint nodes at spacing at least $c_\eta u$ and summing the decreasing tail gives $V\le C_\eta u^3(\sqrt\kappa+\kappa)$. In particular such contributions vanish after division by $u^3$ if the largest positive determinant tends to zero at fixed $\eta$.
+
+Otherwise take a subsequence with a positive anchor determinant bounded below. All positive matrices then have $r$ bounded below, $|a_i-\theta|=O_\eta(u)$ and $E=O_\eta(u)$, with constants also depending on this determinant lower bound. Indeed each input cross determinant at the anchor is bounded below. Projection costs $O_\eta(u)$, so all cross determinants of target lines are bounded below. On any positive matrix choose an image of norm at least one per basis to bound $r$ below, then use the global angle inequality. Part II's comparison of normalized matrices at an anchor now gives a common limit $r_*>0$ along a further subsequence. Its local determinant inequality gives $E\ge r|a_i-\theta|-O_\eta(u^2)$. These statements require only compactness away from the endpoints and do not assume that the protocol uses a single Kraus matrix.
+
+Only a bounded number of consecutive lattice sites can contribute for fixed $\eta$ and determinant lower bound. Center the lattice at the anchor and divide angle distances by $u/\rho_\eta(a_{\rm anchor})$. The asymptotic spacing is one. Each contribution divided by $H_\eta u^3$ has upper limit
+\[
+ [L_* r_*-2 r_*^2(j-y)^2]_+ ,
+\]
+where $L_*$ is a limiting multiplier, $j$ an integer and $y$ the limiting position of $\theta$. Even at an endpoint we may extend this bound to the entire integer lattice. If $m$ terms are positive their sum is at most
+\[
+ m L_* r_*-\frac{m(m^2-1)}6 r_*^2.
+\]
+Indeed the minimum sum of squares around one point for $m$ distinct integers is $m(m^2-1)/12$. For $m=1$ use $r_*\le1$. For $m\ge2$ maximizing the quadratic gives $3m L_*^2/(2(m^2-1))\le L_*^2$. Thus the normalized bound is $\max(L_*,L_*^2)$ even when taking suprema over all symbol data. This goes to one as $\eta\downarrow0$. The small determinant case was disposed of before this second limit.
+
+\paragraph{Accounting for the spare symbol.}
+For $x>0$ the difference between $M$ and $q$ is negligible after division by $q$. The ideal block gives at most $v/2$ gain and the scalar at most zero. Hence the limit superior of the normalized gain on scale $u^2$ is at most $xH+[1/2-b]_+/\Delta$.
+
+For $x=0$ take protocols of nonnegative total gain. On the extra scalar, whose two flags are equally probable, some symbol has positive probability and its two positive-flag target lines have determinant $d_f$ with
+\[
+ \xi d_f^2/8\le M\sup V=O_\eta(M u^3).
+\]
+Indeed for a particular symbol the scalar loss per probability is at least $d_f^2/8$ by the largest eigenvalue of the two-line average. Thus $d_f=o(1)$ since $q u\to0$ and $\xi=u$. For that symbol every positive determinant tends to zero by the cross determinant bound on the compact interval. Its contribution is $o_\eta(u^3)$ at fixed $\eta$. At most $q$ other symbols remain, proving the upper bound also when $q$ is bounded. This proves Theorem~\ref{joint}.
+
+
+\section{A strict dimension penalty at every finite density}
+The interval dual gives a further result in the region where we do not have the full formula. Write $J_0=J(0)$, $C_*=4/(3J_0)$, $x_*=kJ_0/2$, and $D=k^3J_0^2/12$. The following constants are deliberately conservative.
+
+\begin{thm}\label{penalty}
+For every finite $\lambda>0$, set $c_0=10^{-8}$. In the scaling of Section 1,
+\[
+ \begin{array}{ll}
+ \displaystyle\liminf\frac{\GG_{M,d}(u^2)}{q u^3}\ge
+ C_*\left(1+\frac{c_0}{1+\lambda^2}\right)
+ & (0\le x\le x_*),\\[7pt]
+ \displaystyle\liminf\frac{\GG_{M,d}(u^2)}{u^2}
+ \ge k-D/x^2+\frac{c_0D}{2\lambda^2}
+ & (x_*\le x\le\lambda).
+ \end{array}
+\]
+For $x>\lambda$ the full slope already applies. Thus a bounded positive limit of $nu$ always leaves a strictly positive dimension effect at finite $x$. For large $\lambda$ and fixed $x$, the powers of $\lambda$ in these two lower bounds are sharp.
+\end{thm}
+
+\begin{proof}
+Fix a small cutoff $\sigma>0$ and use the displaced-position and interval dual construction of Section 2 for $G_i\ge\sigma$ in place of $G_i\ge\gamma$. This part of the proof needed only a positive lower bound on $G_i$. On the remaining rows use the private points. Their capped contribution to $\sum G_i t_i$ is at most $\sigma n C$. Let $H=C/u^3$ as before. We first give the estimate when $H$ has a strictly positive limit (denoted by the same letter in limiting formulas). For the varying value use
+\[
+ b=b(H)=(3J_0H/(4\sqrt8))^{2/3}
+     =\tfrac12(H/C_*)^{2/3},\qquad A_i=\frac{G_i t_i}{u^2 W_i}.
+\]
+Unless specified otherwise sums below are restricted to $G_i\ge\sigma$. Define
+\[
+ U_i(y)=C^{-1}[t_i-W_i(y-a_i')^2/8]_+,\qquad
+ U=\sum U_i\le1,\qquad U_g=\sum_{A_i\le9b}U_i .
+\]
+All supports lie within $O_{\epsilon,\sigma,B}(u)$ of $a_i$. For either collection of indices (all, or just those in $U_g$) integration gives
+\[
+ \sum W_i A_i^{3/2}
+ =\frac{3H}{4\sqrt8}\int G^{3/2}\sum U_i\,dy+o(1).
+\]
+Indeed $\int C U_i=(4\sqrt8/3)t_i^{3/2}/\sqrt{W_i}$, and the error from changing $G_i$ to $G(y)$ is controlled by uniform continuity and $\sum U_i\le1$.
+
+The tangent inequality
+\[
+ A_i\le b/3+\frac{2 A_i^{3/2}}{3\sqrt b}
+ -\frac{\mathbf 1_{\{A_i>9b\}} A_i^{3/2}}{3\sqrt b}
+\]
+holds by convexity for the first two terms and directly for $A_i>9b$. Multiply by $W_i$, sum, and apply the two integral identities. With $\sum W_i\le1+\epsilon(1+nu)$ this yields
+\begin{equation}\label{strict}
+ \sum G_i t_i/u^2
+ \le b\left(1+\frac{\epsilon(1+nu)}3
+ -\frac1{3J_0}\int G^{3/2}(1-U_g)\,dy\right)+o(1).
+\end{equation}
+
+On $[1/2,1]$ one has $G(y)>1/2$ and for small $u$ every contributing $G_i\ge1/2$. Divide this interval at all endpoints of the positive arcs in $U_g$, into at most $2n+1$ pieces. On a piece of length $l$, if $U_g$ never exceeds $1/2$ the unweighted integral of $1-U_g$ is at least $l/2$. Otherwise, for indices active on its interior,
+\[
+ -U_g''=\sum_{\rm active}W_i/(4C)
+ \ \ge\ \frac{1}{72b u^2}\sum_{\rm active}t_i/C
+ \ \ge\ \frac{1}{144 b u^2}.
+\]
+This follows from the definition of the good indices. A nonnegative quadratic on the piece with this lower bound on the second derivative has integral at least $l^3/(3456 b u^2)$ by integration about the midpoint. Either the first kind has total length at least $1/4$, or the second kind does. In the latter case the sum of cubes of its lengths is at least $1/(64(2n+1)^2)$. Thus in the limit the integral in \eqref{strict} is at least
+\[
+ \frac13\min\left(\frac18,\frac{1}{884736\,b\lambda^2}\right).
+\]
+Since $J_0<2$ this gives a relative subtraction of at least $c_0/(1+\lambda^2 b)$ in \eqref{strict}.
+
+If $H$ tends to zero, use $\sum G_i t_i/u^2\le\Delta n C/u^2\to0$. Combining subsequences, then sending $\epsilon,\sigma$ to zero as in Section 2, proves the following bound. For $x>0$ we may replace $b_\gamma(H)$ in \eqref{general} by
+\[
+ b(H)\left(1-\frac{c_0}{1+\lambda^2 b(H)}\right).
+\]
+For $x=0$ the replacement must reach $1/2$ at some $H$ no greater than the limiting normalized gain. The two cutoff limits are valid because the final inequality is continuous in bounded $H$ and the discarded term is at most $\sigma (nu)H$. All limits in $u$ are taken at fixed cutoffs first.
+
+Put $h=H/C_*$. For $0<x\le x_*$ the objective divided by $x$ is smallest at $x=x_*$ for each $h$. If $h\ge2$ its linear term alone suffices. Otherwise $b\le1$, so put $a=1-c_0/(1+\lambda^2)$ and lower bound the objective at $x_*$ by
+\[
+ x_* C_* h+k(1-a h^{2/3}).
+\]
+Its minimum over $h\ge0$ is $k(1-a^3/3)$, since $x_*C_*=2k/3$. The relative gain over $x_*C_*$ is $(1-a^3)/2\ge1-a$. At $x=0$, if $h\le2$ the constraint forces $h\ge a^{-3/2}$, which also suffices.
+
+For $x_*\le x\le\lambda$, if $h\ge (3x_*/(2x))^3$ then $xC_* h\ge k h^{2/3}$ and the untruncated lower expression already reaches $k$. Otherwise $b\le(9/8)(x_*/x)^2$, hence $1+\lambda^2 b\le 2(\lambda/x)^2$. With $a=1-c_0(x/\lambda)^2/2$, minimize $xC_*h+k(1-a h^{2/3})$ over $h\ge0$. This gives $k-a^3 D/x^2$, proving the second bound.
+
+For sharpness of the order, consider the supremal subsequential normalized gains at each fixed $\lambda,x$. Along a sequence $\lambda_j\to\infty$ approximate each such value to $o(\lambda_j^{-2})$ by a realization of the parameters with $|nu-\lambda_j|=o(1)$, $|qu-x|=o(\lambda_j^{-2})$ and $u^{5/3}=o(\lambda_j^{-2})$. Here the values approximated are infima over inputs at those parameters. Part II applies to this diagonal sequence since $du\to\infty$. Its remainder gives $O(\lambda_j^{-2})$ in the first normalization when $x<x_*$, and in the second for fixed $x>x_*$. At the join use either bound since the leading formulas agree and $x_*>0$. This proves the claimed order, without asserting a unique limit for every $\lambda$.
+\end{proof}
+
+\section{Evaluation and a consistency check}
+Write $z=\Delta-\gamma$ and put $\eta=z/(4\sqrt2)$. Substitution $\sin((a-\pi/4)/2)=\sqrt\eta\,t$ yields, for $s=1/2,3/2$,
+\[
+ \int(G-\gamma)_+^s da=\frac{2z^{s+1/2}}{2^{1/4}}
+ \int_0^1\frac{(1-t^2)^s}{\sqrt{1-\eta t^2}}\,dt .
+\]
+Expanding the denominator and using beta integrals gives a positive series with first terms $\pi/4$ and $3\pi/16$ respectively before the outer factor. The ratio from index $i$ to $i+1$ is
+$\eta(i+1/2)^2/((i+1)(i+s+3/2))<\eta$. The code \texttt{joint.py} uses 61 terms and the geometric tail, e.g.
+\[
+ .37574378317091<\lambda(\Delta/8)<.37574378317092 .
+\]
+The following figures along part 1 of Theorem~\ref{joint} are rounded.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$\gamma/\Delta$&$\lambda$&$H_\gamma$&$X_\gamma$&$\lambda H_\gamma/k$\\
+\midrule
+.125&.375744&2.065877&.210425&1.286117\\
+.50&.298533&2.313680&.223664&1.144404\\
+.60&.270269&2.483364&.216079&1.112040\\
+.70&.236809&2.756595&.201221&1.081572\\
+.80&.195546&3.249586&.175967&1.052837\\
+.90&.139786&4.428600&.132793&1.025689\\
+.95&.099370&6.150730&.096885&1.012670\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $I\sim\pi z/(2\cdot 2^{1/4})$, $A=\Delta-z/4+O(z^2)$ and
+$\lambda(\gamma)^2=\pi^2\Delta z/(24\sqrt2)+O(z^2)$. Thus on the first branch
+\[
+ \frac{\lambda H_\gamma}{k}=1+\frac{6\sqrt2}{\pi^2\Delta^2}\lambda^2+O(\lambda^4)
+ \qquad(\lambda\downarrow0).
+\]
+The coefficient agrees with the semicircle limit of Part III \cite{third} for fixed alphabet. This consistency check uses two distinct iterated limits. It gives no uniform expansion for the regime $nu\to0$.
+
+\paragraph{Boundary of the method.}
+The cut at $\gamma=\Delta/8$ is a sufficient condition. Below it the local merging estimate can fail at the step $1/2\le\alpha^{1/3}$. That step balances the cost of merging two entries against the saving of one price. The proof does not identify a physical singularity at the cut. For higher densities at small $x$ it leaves a gap.
+
+Kirill Romashov initiated and directed this research. OpenAI ChatGPT developed the arguments and prepared this manuscript. This is a working draft for independent mathematical review.
+
+\begin{thebibliography}{3}
+\bibitem{main} K. Romashov, \emph{The communication crossover in single-copy singlet extraction from CHSH}, Part I of this collection.
+\bibitem{second} K. Romashov, \emph{No quadratic term in one-bit singlet extraction from CHSH}, Part II.
+\bibitem{third} K. Romashov, \emph{Fixed sender dimension}, Part III.
+\bibitem{btv} D. Bertsimas, C. Teo and R. Vohra, On dependent randomized rounding algorithms, \href{https://doi.org/10.1016/S0167-6377(99)00010-3}{Operations Research Letters 24 (1999), 105--114}, pp.\ 110--111.
+\bibitem{cx} Y. Chen and C. Xu, Unimodal-Cost $k$-Median on a Line, \href{https://doi.org/10.4230/LIPIcs.ESA.2026.79}{ESA 2026, Article 79}.
+\end{thebibliography}
+\end{document}
+
+

@@ -1,0 +1,280 @@
+\newcommand{\shortname}{The two-qutrit threshold and onset}
+\newcommand{\longname}{The exact CHSH threshold for singlet extraction\\[2pt] from two qutrits without communication}
+\input{style}
+\fancyhead[R]{\small\color{soft}For review \quad 30 December 2026}
+\begin{abstract}
+We propose an exact solution of the threshold problem with both local input dimensions at most three. The threshold is $2.02071485676204649\ldots$. The upper proof uses one pair of unitary actions on the qubit blocks and pure actions on the scalar blocks, or the constant strategy. The converse uses a five-component state with two different Bell inputs on the same pair of qubits. Its proof covers arbitrary channels, using a common output axis and two linear lower supports for the loss on the three product components. Thus local dimension three on both sides is sufficient for a strictly positive threshold above two. The curve is determined up to overlap $0.502$ and has strictly negative right curvature at onset.
+\end{abstract}
+
+\section{Setting and exact value}
+Let $W=A_0\otimes(B_0+B_1)+A_1\otimes(B_0-B_1)$ for self-adjoint contractions on two spaces of dimensions at most three. For a state $\rho$ on this tensor product set
+\[
+  F(\rho)=\max_{\mathcal A,\mathcal B}
+  \tr[T(\mathcal A\otimes\mathcal B)(\rho)],\qquad
+  T=\ket{\Phi^+}\langle\Phi^+|,\quad
+  \ket{\Phi^\pm}=(\ket{00}\pm\ket{11})/\sqrt2 .
+\]
+Both channels are arbitrary trace-preserving completely positive maps with qubit output. All outcomes count. No communication, auxiliary entanglement or conditioning on success is allowed. The channels may depend on the realization. Constant preparation gives $F\ge1/2$. Our threshold is the maximum score with $F=1/2$. Compactness gives attainment. Use $\ket{\Psi^\pm}=(\ket{01}\pm\ket{10})/\sqrt2$.
+
+For $0\le r\le .95$ and $y$ in the interval below, put
+\[
+ A=\frac{2-ry}{y-2r},\quad B=\frac{4-y-2r}{y-2r},
+ \quad \alpha=\arccos A,\qquad \omega=\arccos B ,
+\]
+\begin{equation}\label{rootq}
+ C(r,y)=(1-r-r^2)\cos(2\alpha+\omega)
+       +(1+r)\sqrt{1-r^2}\sin(2\alpha+\omega)-A .
+\end{equation}
+All angles are in radians. This function is algebraic, using the positive sines.
+\begin{thm}\label{mainq}
+There is a unique pair $(r_*,y_*)$ in the following open rectangle with $C=C_r=0$:
+\begin{align*}
+ .75770711175952 &< r_* < .75770711175953,\\
+ 2.02071485676204649 &< y_* < 2.02071485676204650 .
+\end{align*}
+The threshold for local dimensions at most three is exactly $y_*$. More precisely
+\begin{equation}\label{lineq}
+        \tr W\rho\le y_*+2y_*(F(\rho)-1/2)
+\end{equation}
+for every such realization, and there is a state with score $y_*$ and $F=1/2$.
+\end{thm}
+The coefficient of the linear bound is not asserted optimal. The number in the theorem is strictly smaller than the dimension-free threshold. The two quantities should not be identified.
+
+\paragraph{The root certificate.}
+Section~\ref{checkq} gives the exact arithmetic details. On the lower and upper $y$ faces the signs of $C$ are respectively negative and positive. Throughout the rectangle $C_y>0$. On the left and right $r$ faces the signs of $C_r$ are negative and positive. Further, throughout the same $y$ range,
+\[
+ C>0\quad\text{on }[0,.71]\cup[.81,.95],\qquad
+ C_{rr}>0\quad\text{on }[.71,.81].
+\]
+Minimize over the closed $r$ interval of the rectangle. The minimizer is unique and interior at each $y$. Its value is continuous, strictly increasing and crosses zero. Strict convexity on the larger central interval now gives
+\begin{equation}\label{globalq}
+                    C(r,y_*)\ge0\qquad(0\le r\le.95).
+\end{equation}
+
+\section{A channel bound for every realization}
+Replace the four observables successively by the signs of the Hermitian coefficients of their individual linear objectives. The score cannot decrease and the state is unchanged. For two reflections the eigenspaces of their product at nonreal conjugate eigenvalues pair into two-dimensional invariant spaces by either reflection. At real eigenvalues the reflections commute and split into scalar blocks. A violation needs one qubit block per side, leaving at most one scalar per side. Dephasing between these blocks does not change the score and can be part of a channel.
+
+Pad any missing flags. By CHSH symmetries one can take the scalar on Alice to have outputs $(+,+)$ and that on Bob to have $(+,+)$ or $(-,-)$. Indeed a swap of Bob's settings changes the sign of the second Alice observable, and conversely. These operations first make each pair equal. A simultaneous sign reversal on both sides then fixes the first scalar pair. Use local qubit bases in which the first observables are $Z$ and the others have the form $\cos(2a)Z+\sin(2a)X$ and $\cos(2b)Z+\sin(2b)X$, respectively, with $a,b\in[0,\pi/2]$. Here $X,Y,Z$ are the usual Pauli matrices.
+
+Put $g=\sin(2a)\sin(2b)$, $r=\sqrt{1-g}$ and
+\[
+            w=2\sqrt{2-r^2},\qquad v=2r,\qquad y=y_* .
+\]
+Only $w>y$ needs consideration. On the Bell plane $(\Phi^-,\Psi^+)$ the score has eigenvalues $\pm w$ and diagonal entries $\pm w\cos\chi$. On the complementary plane the eigenvalues are $\pm v$. This follows by multiplication or by squaring $W$. Write
+\[
+ P(q)=\ket{\psi(q)}\langle\psi(q)|,\qquad
+ \ket{\psi(q)}=\cos(q/2)\ket{\Phi^-}+\sin(q/2)\ket{\Psi^+}.
+\]
+The top projector is $P(\chi)$, with $\chi\in[0,\pi]$, since the off-diagonal entry is $\sin(2a)(1-\cos(2b))+\sin(2b)(1-\cos(2a))$. Moreover
+\[
+ w\cos\chi=2-4\sin^2a\sin^2b+g\ \ge\ 2(1-r-r^2).
+\]
+Indeed $\cos(2a)\cos(2b)\le1-g$ follows by Cauchy, and
+$|\cos(2a)|+|\cos(2b)|\le2\sqrt{1-g}$ by the sum of squares. Equality is attained when $\cos(2a)=\cos(2b)=-r$. Denote this largest possible angle by $\chi_0$, so that
+\[
+    \sqrt{2-r^2}\,(\cos\chi_0,\sin\chi_0)
+       =(1-r-r^2,(1+r)\sqrt{1-r^2}).
+\]
+
+\paragraph{Choosing the four actions.}
+Set $L=2(y-2r)>0$, extend $A,B,\alpha,\omega$ by the same formulas to the range $w>y$, and put
+\[
+        \theta=\arccos\frac A{\sqrt{2-r^2}} .
+\]
+The arguments of these inverse cosines are in $[-1,1]$. Indeed $w>y$ implies $r<\sqrt{2-y^2/4}\le2/y$, giving $A>0$. It also implies $r<2-y/2$ by squaring, so $B>-1$. All upper bounds follow from $y>2$. We have
+\begin{equation}\label{budgetq}
+                 \chi\le\theta+2\alpha+\omega .
+\end{equation}
+For $r\le.95$ this follows from \eqref{globalq}, which says
+$\cos(\chi_0-2\alpha-\omega)\ge\cos\theta$. If the difference is negative the desired bound is immediate, otherwise it lies in $[0,\pi]$. Beyond $.95$, $A,B$ are decreasing in $r$ and already below $.70$, so each of $\theta,\alpha,\omega$ is at least $\pi/4$.
+
+Let $E$ be the pullback of $T$ for the following local channels. Choose qubit unitaries giving $E=P(\eta)$ on the primary pair with $|\chi-\eta|\le\theta$. In real plane coordinates the Bell correlation of $P(\eta)$ sends a Bloch direction of angle $d$ from $Z$ to one of angle $\eta-d$. Use pure preparations on the scalar blocks, represented in the corresponding input frames of these unitaries. For two positive flags choose angles $d_A,d_B$ so that
+\[
+           |d_A|,|d_B|\le\alpha,\qquad
+           |\eta-d_A-d_B|\le\omega .
+\]
+Here $d_A,d_B$ denote the directions selected on the opposite qubit by the scalar preparations. In their own input frames the preparations have angles $\eta-d_A,\eta-d_B$. Such choices exist by distributing $\chi$ among the four nonnegative allowances in \eqref{budgetq}. For a negative Bob flag instead take $\eta=\chi$ and choose both preparations to match their signed qubit tests exactly. The scalar-scalar score is then $-2$.
+
+We verify on each block that
+\[
+                  W-L(E-\I/2)\preceq y\I .
+\]
+On the main plane the upper eigenvalue is at most
+$\sqrt{w^2+L^2/4-wL\cos\theta}=y$, and on its complement it is $v+L/2=y$. On a product block the corresponding upper bound is
+$L/4+\sqrt{4+L^2/16-L\cos\alpha}=y$. With two positive flags the remaining test is $2+L(1-\cos\omega)/4=y$. With opposite flags use $-2+L/2\le y$. Integration gives \eqref{lineq} since $0<L\le2y$ and the optimal overlap is at least the constant baseline. This argument works with arbitrary input coherences.
+
+\section{The five-component state}
+From now on use $(r,y)=(r_*,y_*)$ and the equal angles giving $\chi_0$. Both flags have outputs $(+,+)$. At the root $\chi_0=\theta+2\alpha+\omega$ since $\chi_0>\pi/2$ and $0<2\alpha+\omega<\pi/2$. In the preceding construction take $d_A=d_B=\alpha$ and $\eta=2\alpha+\omega$. Define angles $\phi,z$ by
+\[
+ \begin{split}
+ (\cos\phi,\sin\phi)&=\frac{(2-L\cos\alpha/4,\ L\sin\alpha/4)}{y-L/4},\\
+ (\cos z,\sin z)&=\frac{(w\cos\theta-L/2,\ w\sin\theta)}y .
+ \end{split}
+\]
+Put $\rho_0=\alpha+\phi$, $m=\rho_0+\omega/2$ and
+\[
+ U=\frac{2\sin z}{\sin\rho_0},\quad V=\frac{2\sin z}{\sin\omega},
+ \quad a_0=U(1-\cos\rho_0)+\frac V2(1-\cos\omega),\quad
+ q=\cos z-a_0 .
+\]
+In particular $U\simeq3.52846$, $V\simeq3.75143$, $q\simeq.185635$, all strictly positive. A real pure input at angle $d$ means the projector of $(\cos(d/2),\sin(d/2))^\top$. Use the following components with the indicated unnormalized masses:
+\[
+\begin{array}{llr}
+\toprule
+\text{Block}&\text{Input}&\text{Mass}\\ \midrule
+\text{qubit, qubit}&P(\eta+z)&1\\
+\text{qubit, qubit}&\ket{\Psi^-}\langle\Psi^-|&q\\
+\text{qubit, scalar}&\text{angle }-\phi\text{ on Alice}&U\\
+\text{scalar, qubit}&\text{angle }-\phi\text{ on Bob}&U\\
+\text{scalar, scalar}&\text{both scalar}&V\\ \bottomrule
+\end{array}
+\]
+Divide by $1+q+2U+V$. Each input attains the largest eigenvalue $y$ of its test in the proof of \eqref{lineq}. In particular the other plane has upper eigenvector $\Psi^-$ since $W$ there is diagonal with entries $-2r,2r$ in order $\Phi^+,\Psi^-$. The definitions of $\phi,z$ give the eigenvectors on the product blocks and on the main plane by subtracting the indicated vectors. Twice the unnormalized overlap excess for the selected unitaries and preparations is
+\[
+          \cos z-q-U(1-\cos\rho_0)-V(1-\cos\omega)/2=0 .
+\]
+The state therefore has score $y$. It remains to rule out better channels on this same state.
+
+\section{The converse for arbitrary local channels}
+In both qubit inputs change coordinates so that the product input of angle $-\phi$ becomes the north pole $e_3$. The two central inputs have maximally mixed marginals and their unnormalized joint correlation matrix is
+\begin{equation}\label{cq}
+ C_0=
+ \begin{pmatrix}
+ -\cos\xi&0&\sin\xi\\0&1&0\\\sin\xi&0&\cos\xi
+ \end{pmatrix}
+ -q I_3,\qquad \xi=\eta+z+2\phi=z+2m .
+\end{equation}
+The singlet is unchanged by identical rotations. The contribution $-q I_3$ is essential.
+
+Use Bloch coordinates for the outputs, with the second output reflected in the $XZ$ plane, so that a product of Bloch vectors $x,y'$ has overlap $(1+x\cdot y')/4$. Denote the two image vectors of the north poles by $x,y'$ and the scalar output vectors opposite them by $p,p'$. They may be taken pure on the scalars by maximizing successively in the two scalar states, a bilinear optimization on compact balls. A channel on the direct sum restricts to a channel on each block and conversely every collection is allowed after dephasing. Twice the unnormalized loss on the three product inputs is
+\[
+ S=\frac U2(2-x\cdot p-y'\cdot p')+\frac V2(1-p\cdot p').
+\]
+We will show it covers twice the unnormalized gain on the central pair.
+
+\subsection{Two lower supports for the product loss}
+Put $d=2-\|x+y'\|$ and set
+\[
+ H=\frac{\sin z}{\sin m},\quad h=\frac{UV}{U+2V},\quad
+ b_0=2H(1-\cos m)-a_0,\qquad M=a_0+H\cos m .
+\]
+We use the following strict bounds certified in Section~\ref{checkq}:
+\begin{equation}\label{numbersq}
+ b_0>0,\quad M-1-q>.29,\quad 0<H-h<.048,\quad H/h<1.05 .
+\end{equation}
+Then
+\begin{equation}\label{twosupq}
+                 S\ge h d,\qquad S\ge H d-b_0 .
+\end{equation}
+Indeed, for $t=h,H$ set $j=\|p+p'\|/2$. In $S-td$ replace $t\|x+y'\|$ by its component along $p+p'$ times $t$, taking any orthogonal bisector when $j=0$. Minimizing separately over $x,y'$ in the unit ball gives the lower bound
+\[
+       B_t(j)=U-2t+V(1-j^2)-2\sqrt{U^2/4+t^2-Utj}.
+\]
+Its first derivative is $-2Vj+Ut/\sqrt{U^2/4+t^2-Utj}$, a strictly convex function on $[0,1]$. For $h$ it vanishes at $1$ with positive derivative there. For $H$ it vanishes at $j=\cos(\omega/2)$ with positive derivative there. To see the second equality, write $D$ for the square root there. Resolution along and transverse to the direction at angle $m$ gives $D\sin m=(U/2)\sin(\omega/2)$ and $H\sin m=(U/2)\sin\rho_0=\sin z$. These imply $UH/D=2Vj$. Both $B_t(0)$ are positive. Since the first derivative starts positive and is strictly convex, the indicated minima and $0$ exhaust the candidates for a global minimum. We have $B_h(1)=0$ and $B_H(\cos(\omega/2))=a_0-2H(1-\cos m)=-b_0$. The latter also follows by taking $x,y'$ at angles $\pm m$ and $p,p'$ at angles $\pm\omega/2$ about the bisector. This proves \eqref{twosupq}.
+
+\subsection{One common axis and the Bell gain}
+Let $n$ point along $x+y'$ or take an arbitrary unit vector if the sum vanishes. Pull the observable on this axis back through each qubit channel, respecting the output reflection. Write the resulting contractions as
+\[
+           \lambda_i I+r_i u_i\cdot\sigma,\qquad
+             \|u_i\|=1,\quad 0\le r_i\le1-|\lambda_i| .
+\]
+In particular, writing $d_i=1-u_i\cdot e_3$,
+\begin{equation}\label{dineq}
+                    d\ge r_1d_1+r_2d_2 .
+\end{equation}
+Let $F_c$ be the overlap on the normalized central input and $g_c=2F_c-1$. We need consider only $g_c>0$. The correlation of the two measured observables on that input is
+\[
+       P_c=\lambda_1\lambda_2+
+                       r_1r_2 u_1^\top C_0 u_2/(1+q).
+\]
+In the two matched output bases the target is supported on $00,11$ with equal absolute amplitudes. The populations are $(1+P_c\pm(\lambda_1+\lambda_2))/4$. Positivity bounds the magnitude of the coherence by the geometric mean. Consequently
+\[
+ F_c\le\frac{1+P_c+\sqrt{(1+P_c)^2-(\lambda_1+\lambda_2)^2}}4,
+ \quad
+ P_c\ge g_c+\frac{(\lambda_1+\lambda_2)^2}{4(1+g_c)} .
+\]
+The second statement follows by squaring with $1+2g_c-P_c>0$. Thus $P_c-\lambda_1\lambda_2\ge g_c(r_1+r_2-r_1r_2)$. For opposite signs use $P_c\ge g_c$. For equal signs use $(\lambda_1+\lambda_2)^2/4\ge\lambda_1\lambda_2$ and $\lambda_1\lambda_2\le(1-r_1)(1-r_2)$. If either radius vanishes the same inequality excludes positive gain except possibly when both vanish. In that case the population bound gives $g_c\le0$ as well, since $P_c=\lambda_1\lambda_2$ and $1-\lambda_1\lambda_2/(1+g_c)>0$ for like signs. Hence
+\begin{equation}\label{gainq}
+      (1+q)g_c\le E\, u_1^\top C_0u_2,\qquad
+      E=\frac{r_1r_2}{r_1+r_2-r_1r_2}\in(0,1] .
+\end{equation}
+
+\subsection{A quadratic estimate and the two cases}
+Put $u_*=(\sin m,0,\cos m)^\top$. Equation \eqref{cq} gives
+\[
+  u_*^\top C_0u_*=a_0,\qquad C_0u_*+H e_3=M u_*,
+                \qquad \|C_0\|=1+q .
+\]
+Expand around $u_*$ and use $u_*\cdot(u_i-u_*)=-\|u_i-u_*\|^2/2$. For $D=d_1+d_2$ this gives
+\begin{equation}\label{quadq}
+ u_1^\top C_0 u_2
+ \le H D-b_0-\frac{M-1-q}{2}
+        \left(\|u_1-u_*\|^2+\|u_2-u_*\|^2\right).
+\end{equation}
+If $\min d_i\le D/20$, the sum of squares is at least
+$(\sqrt{d_1}-\sqrt{d_2})^2\ge(1-\sqrt{.19})D$. Indeed use the triangle inequality for distances to $e_3$ and $\|u_i-e_3\|=\sqrt{2d_i}$. By \eqref{numbersq} the subtraction dominates $(H-h)D$. Thus \eqref{gainq} is at most $E h D\le h d\le S$, since $E\le r_i$.
+
+Otherwise $r_1+r_2\ge4E/(1+E)$ by adding the reciprocals and using the arithmetic-harmonic mean inequality. Hence
+\[
+ d\ge E D+(r_1+r_2-2E)D/20
+       \ge E(1+(1-E)/20)D .
+\]
+Take the convex combination of \eqref{twosupq} with weight $E$ on the second inequality. Then
+\[
+ S\ge (EH+(1-E)h)d-E b_0\ge E(H D-b_0).
+\]
+For the last step use $(EH+(1-E)h)(1+(1-E)/20)\ge H$, a concave quadratic in $E$ bounded below by $H$ at both ends by \eqref{numbersq}. This again covers \eqref{gainq}. The converse is proved. In particular neither tilted product outputs nor nonunitary, nonunital or complex response maps are excluded by assumption.
+
+\section{Exact sign checks and reproducibility}\label{checkq}
+The complete verifier is \texttt{code/trio/b3.py}. It uses only Python integers, rational input conversion and the integer square root. Endpoints are rounded outward on a $10^{-62}$ lattice after each multiplication, reciprocal and square root. Denominators of interval reciprocals are required to be positive. The formulas of Sections 1--4 specify the calculation independently of any optimizer.
+
+\paragraph{Root and global inequality.}
+Replace $\cos(2\alpha+\omega)$ and $\sin(2\alpha+\omega)$ in \eqref{rootq} by
+\[
+  (2A^2-1)B-2A\sqrt{1-A^2}\sqrt{1-B^2},
+     \qquad 2A\sqrt{1-A^2}B+(2A^2-1)\sqrt{1-B^2}.
+\]
+Differentiate by the ordinary product rule through order two. For $b=\sqrt f$ use $b'=f'/(2b)$ and $b''=(f''-2(b')^2)/(2b)$. For each $y$ face first evaluate $C$ at $r_0=.757707111759526$ and add $(R-r_0)C_r(R,y)$ with $R$ the full $r$ interval. The results are below $-1.72\cdot10^{-17}$ and above $2.22\cdot10^{-16}$, respectively. On the two $r$ faces the first derivative is below $-4.52\cdot10^{-14}$ and above $2.92\cdot10^{-14}$. Check $C_y>0$ on the rectangle by the same differentiation.
+
+With the entire $y$ interval held fixed, bisect the following $r$ intervals until the indicated lower bound is positive. Bisect also on a failed domain test. Abort after depth 24.
+\[
+\begin{array}{lrrrr}
+ \toprule
+ \text{Interval}&\text{Test}&\text{Leaves}&\text{Depth}&\text{Lower bound}\\\midrule
+ {[0,.71]}& C&484&13&5.79\cdot10^{-6}\\
+ {[.71,.81]}& C_{rr}&256&8&1.85\\
+ {[.81,.95]}& C&241&10&1.61\cdot10^{-5}\\\bottomrule
+\end{array}
+\]
+These strict bounds also guard the sign of the algebraic branch needed in Section 2.
+
+\paragraph{Constants for the converse.}
+Compute sines and cosines by positive square roots and the addition formulas, including the half-angle formula for $\omega/2$. The full root rectangle yields
+\[
+\begin{array}{c|ccccc}
+ &H&h&M&b_0&q\\\hline
+ \text{lower}&1.24702&1.19992&1.48363&.00952&.18563\\
+ \text{upper}&1.24703&1.19993&1.48364&.00953&.18564
+\end{array}
+\]
+For $t=h,H$ check $U/2-t>0$ and $B_t(0)>0$. For the respective minimizing argument $j$ check
+\[
+             -2V+\frac{U^2t^2}{2(U^2/4+t^2-Utj)^{3/2}}>0 .
+\]
+The support equalities themselves are algebraic consequences of the definitions, not floating-point stationarity claims.
+
+\section{Consequences and comparison}
+With at most two input dimensions on either side, the threshold is two. For completeness fix the single qubit there and act identically on it. On each opposite qubit block the operator $Q=I/2+k(W-2I)$, $k=1/(4\sqrt2-4)$, has positive part of trace at most one. For a single contributing level this follows from $w\le2\sqrt2$, and for two from $w+v\le4$. Its Bell eigenbasis gives both marginals of the positive part proportional to the identity. Add the missing trace as a multiple of $I/4$ and use the normalized Choi identity on the opposite block. Scalar inputs embed by restriction. These maps give gain at least $k(\tr W\rho-2)$. Thus three on both sides is the first possible pair of local dimensions with a threshold above two.
+
+This exact small-dimensional result differs from the earlier restricted model of a single scalar flag and a maximally violating central measurement pair. Its threshold is two. Here the two central measurement angles are free and the extremal construction has nonzero mass on the second Bell plane. The proof of the population inequality is related to the earlier four-angle argument in the project notes. The common output direction, two lower supports and simultaneous use of both Bell planes are used to handle the obtuse separation of the marked inputs.
+
+For comparison see Coopmans, Kaniewski and Schaffner, \emph{Phys. Rev. A} \textbf{99}, 052123 (2019), and Valcarce et al., \emph{Quantum} \textbf{4}, 246 (2020). Their dimension-free threshold question remains separate. The present result is offered for independent verification, without an assertion of priority. It gives no reduction of the general threshold to two qutrits. Prepared with ChatGPT under the research direction of Kirill Romashov.
+\input{curve3}
+\begin{thebibliography}{3}
+\bibitem{K} J. Kaniewski, Analytic and nearly optimal self-testing bounds for the CHSH and Mermin inequalities, \href{https://arxiv.org/abs/1604.08176}{arXiv:1604.08176} (2016).
+\bibitem{C} T. Coopmans, J. Kaniewski and C. Schaffner, Robust self-testing of two-qubit states, \href{https://arxiv.org/abs/1902.00870}{arXiv:1902.00870} (2019), Prop.~1.
+\bibitem{V} X. Valcarce et al., What is the minimum CHSH score certifying that a state resembles the singlet?, \href{https://doi.org/10.22331/q-2020-03-23-246}{Quantum 4, 246} (2020).
+\end{thebibliography}
+\end{document}
+
+

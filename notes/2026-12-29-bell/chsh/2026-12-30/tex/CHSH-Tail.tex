@@ -1,0 +1,245 @@
+\newcommand{\shortname}{Optimal endpoint measures}
+\newcommand{\longname}{The endpoint game on the half-line\\[2pt] Attainment, truncation rate and local rigidity}
+\input{style}
+\begin{abstract}
+We study the variational number in the second coefficient of Part VII. Its finite-window approximations have error of exact order $L^{-1/2}$. The infinite packing problem has a minimizer of a nonnegative defect integral. A limiting optimal pair can be chosen with no filter imbalance outside a bounded set. At the scale of a single distant cell, the rescaled trial measure converges to Lebesgue measure. We give an algorithm for enclosing the value to arbitrary precision without an effective constant in the truncation estimate. Improved certificates narrow the numerical bracket. These results concern a one-dimensional variational problem and do not require the physical reduction of Part VII.
+\end{abstract}
+
+\section{Definitions and statements}
+With $f(z)=k_0z^{3/2}$, $k_0=\sqrt{2/3}$, $R(A)=\sqrt{6/A}$ and $m=f/16$, set
+\begin{align*}
+ K(A,p;y)&=[p-(A-y)^2]_+,\qquad U(A,p)=4Ap-8,\\
+ H(A,p;P,D)&=\max_{0\le z\le1}\Big[(p+2AP)z
+     -\tfrac12(A^2+(P+D)^2)z^2-\tfrac12(A^2+(P-D)^2)\Big]_+ .
+\end{align*}
+All variables except the internal $z$ are nonnegative, with $D\le P$. Think of $(A,p)$ as rows and $(P,D)$ as labels. For $D=0$, $H=K(A,p;P)$. A covering is a positive locally finite label measure $\lambda$ with $\int H\,d\lambda\ge U$ on every row. At cutoff $L\ge10$ the labels beyond $P=L$ are prescribed as $f(P)\,dP$ at $D=0$. Let $\lambda_L$ minimize the remaining mass and let $W_L$ be the resulting saving from $\int_0^L f$. Write $W=\sup_{L\ge10}W_L$. We use the finite-window duality of Part VII and the explicit reference-tail caps of Part VIII. In particular $0\le W_L\le W<1.047$.
+
+For a positive locally finite row measure $\mu$ supported on $Ap\ge2$ write
+\[
+  G_\mu(P,D)=\int H\,d\mu,\qquad F_\mu(y)=G_\mu(y,0),\qquad
+  E(A,p)=\int_0^\infty K(A,p;y)f(y)\,dy-U(A,p).
+\]
+Call $\mu$ a packing if $G_\mu\le1$ on every label. Its defect is
+\begin{equation}\label{def9}
+  \mathcal D(\mu)=\int_0^\infty(1-F_\mu)f+\int E\,d\mu .
+\end{equation}
+Both integrands are nonnegative, since for $s=\sqrt{Ap/6}$ the tangent inequality gives $E\ge8(s-1)^2(2s+1)$.
+\begin{thm}\label{main9}
+There is a packing $\mu$ minimizing \eqref{def9}, and $\min\mathcal D=W$. It can be chosen supported where $A\ge1/C$, $2\le Ap\le C$ for an absolute $C$ and paired with a covering $\lambda$ so that
+\[
+      G_\mu=1\quad \lambda\text{-a.e.},\qquad
+      \int H\,d\lambda=U\quad \mu\text{-a.e.}
+\]
+On this pair the following properties hold.
+\begin{enumerate}
+\item Above a fixed label size $P_0$, every point of the support of $\lambda$ has $D=0$.
+\item At the scale of the reference radius, as $T\to\infty$,
+\[
+  \frac1{2T}\int \varphi\left(\frac{P-T}{R(T)}\right)d\lambda
+                 \ \longrightarrow\ \int_\R\varphi(x)\,dx
+               \qquad(\varphi\in C_c(\R)).
+\]
+In particular no individual label at large $P$ carries more than $o(P)$ mass. On the support of $\mu$, $Ap\to6$ uniformly as $A\to\infty$.
+\end{enumerate}
+The window error and the defect outside the window satisfy
+\[
+ W-W_L=\Theta(L^{-1/2}),\qquad
+ \int_L^\infty(1-F_\mu)f+\int_{A>L}E\,d\mu=O(L^{-1/2}).
+\]
+The real number $W$ is computable by a terminating two-sided approximation for every positive rational tolerance.
+\end{thm}
+The compact set of labels left open in the first assertion is essential to the scope of the result. It remains unknown whether the optimum changes if all labels are required to be scalar.
+
+\section{Compactness with no exceptional radii}
+At cutoff $L$ use a minimizing covering and a dual packing $\mu_L$ on $0\le A\le2L$ with caps imposed only on $P\le L$. Recall that the dual objective is the integral of
+\[
+       B_L(A,p)=U(A,p)-\int_L^\infty K(A,p;y)f(y)\,dy .
+\]
+An optimal dual exists. Indeed retain only positive $B_L$. Its closure lies on a compact set of rows since the supplied tail dominates for large $p$ and $U<0$ for small $p$ on this bounded interval. On this closure some label in the triangle has positive payoff. Otherwise the scalar kernel misses the triangle and its full integral against $f$ strictly exceeds $U$ by strict convexity at $A>0$. Compactness gives a finite list of labels whose summed payoffs have strictly positive minimum there, uniformly bounding the approximating mass for this fixed $L$. Take a weak limit and drop zero-objective rows. We have
+\begin{equation}\label{finite9}
+ W_L=\int_0^L (1-F_{\mu_L})f+\int E\,d\mu_L .
+\end{equation}
+Equality in duality implies both contact statements of Theorem~\ref{main9}, with the first restricted to $P\le L$. In particular the row equality uses the entire covering, including the prescribed tail.
+
+\paragraph{Bounded mass of very imbalanced labels.}
+Here and below constants do not depend on $L$. Use a fixed packing $\gamma$ consisting only of the continuous reference rows for $A\ge9$ of Part VIII. If needed discount this density once more by $1-(1+A)^{-3}$. Its cap is strictly below one on every compact label set, by continuity and the bounded range of contributing rows there. It has a uniform margin on $D/P\ge1/2$ at large $P$ by the large-label estimate of Part VIII. We claim
+\begin{equation}\label{compact9}
+ \int_{P\le L}(1-G_\gamma)\,d\lambda_L
+ \le \int_0^\infty(f(A)\,dA-U\,d\gamma)-W_L ,
+\end{equation}
+where the first integral on the right is a difference of densities in $A$, absolutely integrable after cancellation. Test the covering by $\gamma$ with a smooth cutoff in $A/T$, one through argument one and zero after two, $T\gg L$. As in Part VIII move that cutoff to $y/T$ in the supplied scalar term, at cost $O(T^{-1/2})$ by odd cancellation of the first variation. Use the scalar cap there and then send $T$ to infinity. This gives \eqref{compact9}. It bounds the mass of $\lambda_L$ on every fixed compact set and on the entire exceptional region $D/P\ge1/2$ with $P>0$. For fixed compacts including prescribed labels, add their bounded reference mass.
+
+\paragraph{Every tight row has bounded $Ap$ and $p$.}
+Here is why estimates on very large $p$ do not need a truncation whose constants deteriorate with $L$. At a large auxiliary location $a$ test the row $p=4/a$. It requires payoff eight. The exceptional labels contribute $O(1/a)$, since $H\le p$. All other contributing labels have $P\asymp a$ and $|\theta-a|\le C_0/\sqrt a$ for $\theta=\sqrt{P^2-D^2}$. Indeed in the representation
+\[
+ H=\max_{-1\le\tau\le1}
+ \frac{[w p-(a-wP)^2-(\tau P+D)^2]_+}{1+|\tau|},
+ \qquad w=\sqrt{1-\tau^2},
+\]
+a positive action requires $P\ge a-\sqrt p$, $|\tau+D/P|\le\sqrt p/P$ and hence $w\ge3/4$ at large $a$. The stated localization follows by the Lipschitz bound for $w$ there. Thus the nonexceptional labels in each of these neighborhoods have mass at least $a$ for all sufficiently large $a$.
+
+For a large test center $A$ use 32 such locations $a=A+jK_0/\sqrt A$, $1\le j\le32$, with $K_0>3C_0$. Their label sets are disjoint. On each, taking $\tau=-D/P$ gives $H(A,p;P,D)\ge p/3$ when $Ap$ exceeds a sufficiently large absolute constant. Their summed contribution exceeds $4Ap$. For centers in the remaining bounded interval take instead 32 fixed auxiliary locations all larger than the interval and mutually separated as above. For $p$ sufficiently large the same comparison again gives strict inequality. Since $Ap>2$ on the retained rows, there is one constant $C$ such that
+\begin{equation}\label{support9}
+       A\ge 1/C,\quad p\le C,\quad 2\le Ap\le C
+\end{equation}
+on the support of every $\mu_L$. The proof uses the covering constraints on the whole half-line, which hold automatically beyond $2L$ by the scalar tail.
+
+\paragraph{Passage to the limit.}
+The scalar cap bounds the mass of every interval of length $a^{-1/2}$ near $1\ll a\le 3L/4$ by $O(a)$, by the midpoint test and $Ap\ge2$. On bounded intervals use finitely many scalar tests. Extract a common vaguely convergent subsequence of both measures as $L\to\infty$. Tests on compact label sets see only bounded rows by \eqref{support9}. Tests on compact row sets see a uniformly vanishing contribution from $P$ tending to infinity. Indeed large contributing labels there must be exceptional, and the unconstrained quadratic vertex gives
+\[
+ H\le \frac{[p^2+4APp-(A^2-P^2+D^2)^2]_+}{2(A^2+(P+D)^2)}
+                       =O(1/P).
+\]
+Use \eqref{compact9} and the exceptional-mass bound. Both integrated payoff functions therefore converge locally uniformly by continuity on compact sets and local mass bounds. This proves feasibility and passes both contact conditions to the limiting supports. By nonnegativity in \eqref{finite9}, $\mathcal D(\mu)\le W$ by exhaustion.
+
+Conversely every full packing $\nu$ of finite defect satisfies $W_L\le\int_0^L(1-F_\nu)f+\int E\,d\nu$. In fact $\int B_L\,d\nu=\int_0^L F_\nu f-\int E\,d\nu$ and dropping the rows with nonpositive $B_L$ only increases the integral. The remaining rows are in the finite program, as the supplied tail suffices beyond $2L$. This proves the claimed minimum. Moreover for the minimizing $\mu$, $K$ vanishes on $[0,L]$ if $A>2L$ and $L$ is large, by \eqref{support9}. Keeping only rows up to $2L$ in the same comparison yields
+\begin{equation}\label{energy9}
+ \int_L^\infty(1-F_\mu)f+\int_{A>2L} E\,d\mu
+                  \le W-W_L .
+\end{equation}
+
+\section{Rigidity at the scale of one distant window}
+Let $T\to\infty$ and $R=R(T)$. In coordinates $x=(A-T)/R$, $v=p/R^2$, consider the pushed measure $R^2\mu$. The scalar cap and \eqref{support9} give uniform local bounds and compact $v$-ranges on bounded $x$ intervals. Every subsequential limit is $\nu(dx)\delta_1(dv)$ by the quadratic lower bound on $E$ and finite defect. For $k(x)=(1-x^2)_+$ one has
+\begin{equation}\label{tangent9}
+               k*\nu=1\quad\text{on }\R .
+\end{equation}
+Indeed scalar payoffs converge locally uniformly by localization, while $\int (1-F_\mu)f$ is finite and $R f(T)=2T$ grows. The interval mass bound
+$\nu([-a,a])\le3(a+1)/2$ follows by integrating \eqref{tangent9} on $[-a-1,a+1]$ and using $\int k=4/3$. It holds on translates too.
+
+\paragraph{Large imbalanced labels have slack.}
+Suppose saturated labels tend to infinity. Write $d=D/P$, $\sigma=\sqrt{1-d^2}$ and $\theta=P\sigma$. A subsequence with $d\to1$ gives height tending to zero by the small-$w$ shell bound of Part VII, Lemma 2, Step 2. That estimate applies by \eqref{support9} and the local interval bound, since $|\tau+d|P\le\sqrt p$ forces $w\to0$. On a subsequence with $d$ tending to an interior value, rescale at $T=\theta$. Using limiting values of $d,\sigma$ on the right, the limiting height is
+\[
+  \frac{\sigma}{1+d}\int (1-\sigma x^2)_+\,d\nu
+  \le \frac{\sigma}{1+d}
+     \left[1+\tfrac32(1-\sigma)(1+1/\sqrt\sigma)\right]<1 .
+\]
+For the limit, positive terms require $P(\tau+d)=O(R)$ and $A-\theta=O(R)$. Minimizing the limiting squared distance amounts to minimizing $(x-d y/\sigma)^2+y^2$ in $y=P(\tau+d)/R$, with minimum $\sigma^2 x^2$. The support is uniformly bounded in $x$ and the convergence is uniform on it after taking the positive part. For the upper estimate use $(1-\sigma x^2)_+\le k(x)+(1-\sigma)\mathbf1_{|x|\le1/\sqrt\sigma}$. For strictness compare $\tfrac32(\sigma+\sqrt\sigma)-1$ with $\sqrt{(1+\sigma)/(1-\sigma)}$ separately on $(0,1/2]$, $[1/2,3/4]$ and $[3/4,1)$, using monotonicity of both sides.
+
+Finally we need strictness for arbitrarily small nonzero $d$, where a limiting argument alone would not suffice. Fix $\theta$ large and increase $B=P+D$ from $\theta$ with $P=(B+\theta^2/B)/2$ and $D=(B-\theta^2/B)/2$. For $d\le1/10$ all active rows have $A=\theta+O(\theta^{-1/2})$, and $\int_{\rm active}p\,d\mu\le C_1$ uniformly. On a free vertex,
+\[
+ \frac{dH}{d\log B}=\frac{2ApD-2B^2 H}{A^2+B^2}\le d p-\tfrac12 H ,
+\]
+using $2AP\le A^2+B^2$. At a clipped vertex the derivative is $2D(A-2P)\le-d P^2$ for large $P$. Since $H\le p\le C/A$, for any fixed $K_1$ both derivatives are at most $d p-K_1 d H$ on active rows if $P$ is large and $d\le\min(1/10,1/(2K_1))$. Off the active set the derivative vanishes almost everywhere. Integrate along this bounded path at fixed $\theta$, using Lipschitz continuity on compact sets and Fubini. With $K_1>2C_1$ the height is strictly decreasing wherever above $1/2$ and $d>0$, in the sense of an almost everywhere strictly negative derivative there. Starting at height at most one it cannot reach one at a positive $d$. This excludes the last possible sequence with $d\to0$ and $D>0$, proving the support assertion by contact.
+
+\paragraph{The limiting covering is flat.}
+Consider the pushforward of $\lambda/(2T)$ by $y=(P-T)/R$. All labels on compact $y$ intervals are now scalar. To bound its local mass, take a fixed larger bounded $x$ interval. Contact and localization give
+\[
+ \int_{\text{given label interval}}d\lambda
+   =\int_{\text{given label interval}}G_\mu\,d\lambda
+   \le \int_{\text{larger row interval}} U\,d\mu=O(T).
+\]
+Here the larger interval includes every row that can contribute to the given one by \eqref{support9}. Pass to a common subsequence with limit $\Lambda$ and the preceding $\nu$. For any $x\in\R$ and $v\ge0$, rescale the covering inequality at $A=T+Rx$, $p=R^2v$ and divide by $2TR^2=12$ to get
+\begin{equation}\label{target9}
+    \int [v-(x-y)^2]_+\,d\Lambda(y)\ \ge\ 2v-2/3 .
+\end{equation}
+Bounded non-scalar labels cannot contribute because $A$ tends to infinity. The convergence on compact $(x,v)$ sets is uniform, so equality holds at $v=1$ on $\operatorname{supp}\nu$ by contact. Both $\nu$ and $\Lambda$ are translation bounded, since the argument for the local mass works with the same bound on each translated unit interval of the limit.
+
+We give a rigidity argument, as a convolution equation alone need not force its unknown measure to be flat. Let $\omega=(4/3)\nu-dx$, $\xi=\Lambda-dx$ and $e=k*\xi$. We have
+\[
+  k*\omega=0,\qquad e\ge0,\qquad e=0\text{ on }\operatorname{supp}\nu .
+\]
+For $I=[-S,S]$, $S>1$, symmetry and finite range give
+\begin{align}
+ -\int_I e(x)\,dx
+ &=\int_I e\,d\omega-\int_I(k*\omega)\,d\xi \notag\\
+ &=\iint(\mathbf1_I(x)-\mathbf1_I(y))k(x-y)\,d\omega(x)\,d\xi(y).
+ \label{flux9}
+\end{align}
+The right side uses only the unit strips about the two ends of $I$, and is uniformly bounded by translation boundedness. Thus $e\in L^1$.
+
+Every translate limit of $\Lambda$ along shifts diverging in absolute value satisfies \eqref{target9} and equality for $v=1$ at every $x$, since the nonnegative continuous excess converges to zero in local integral. Such a measure $M$ must be Lebesgue measure. Indeed $k*M=4/3$ implies, by two distributional derivatives, that the sum of the translates of $M$ by $1$ and $-1$ is the absolutely continuous measure with density $\mathbf1_{[-1,1]}*M$. Positivity implies absolute continuity of $M$. Differentiating \eqref{target9} in $v$ at the contact gives $M([x-1,x+1])=2$ for all $x$. Its density is therefore two-periodic almost everywhere. The preceding sum of translates then gives density one. This proves that every such translate limit of $\xi$ vanishes.
+
+Return to \eqref{flux9} along any sequence $S\to\infty$, extracting translate limits on both strips. Limits of translates of $\nu$ also satisfy \eqref{tangent9} and are absolutely continuous by the same differentiation. Thus no boundary atom affects passage to the limit. More explicitly take products of the positive measures and Lebesgue measure before subtracting, and use weak convergence on fixed enlarged strips with zero mass on the discontinuity lines in each limiting product. Since the signed limit of $\xi$ on each strip vanishes, the right side tends to zero. Hence $e=0$ everywhere, and the same uniqueness argument gives $\Lambda=dx$. This is independent of the chosen subsequence.
+
+The assertion on single atoms follows by compact test intervals shrinking to zero in the limit. Finally any sequence of support rows with $A\to\infty$ can be rescaled at $T=A$. Pass to a limit of $v=Ap/6$ in its compact range. By row contact and the proved convergence, $(4/3)v^{3/2}=2v-2/3$, whose only nonnegative solution is one. This gives the uniform assertion about $Ap$.
+
+\section{The cost of cutting off the half-line}
+\paragraph{Lower estimate.}
+In an optimal cutoff covering thin the scalar tail for $P\ge L+2$ to $f(P)(1-\ell/P^3)$ with $\ell=17/40$. For $A\ge L+1$ the original and new trial mass within $R(A)<1$ is at least that in Part VI, Lemma 2. Its coverage and cost suffice. For $A\le L+1$ all tests at $\sqrt p\le L+2-A$ are unchanged. At the endpoint of that price range the right derivative of the integrated payoff in $p$ is already at least $4A$ from the interval of supplied scalar labels between $L$ and $L+2$ inside that radius. This interval has length at least one, so this holds for all large $L$. Convexity in $p$ finishes the proof for larger prices. Truncate the thinning at any more distant cutoff and then let it tend to infinity. Thus
+\[
+           W-W_L\ge2 k_0\ell/\sqrt{L+2}.
+\]
+In fact the improved tail in Section 6 below gives $\liminf\sqrt L(W-W_L)\ge.9 k_0$ by the same argument.
+
+\paragraph{Upper estimate.}
+We specify the changes to the gluing proof of Part VII, Lemma 2. The input is an exact $\mu_L$. By \eqref{support9} no large-radius truncation is required. All local estimates there apply with fixed constants, including when $Ap=2$ on the support. Use a gluing scale $l=cL$ with fixed sufficiently small $c>0$ as in Step 3 of that proof. Use $r=l^{-1/2}$, $e=r/l$, $N=l^{5/2}$, $\rho=|Ap/6-1|$. Take the same smooth upper cutoff $\psi(A/l)$ and require that $b(A)=\sqrt{1-\psi(A/l)}$ be Lipschitz with constant $O(1/l)$, for instance by choosing $b$ first as a smooth step. Put
+\[
+             Q=\int b^2 E\,d\mu_L+\int_0^L b^2(1-F_{\mu_L})f .
+\]
+This is bounded by $W_L$. In the strip one has $\int b^2\rho^2\,d\mu_L=O(Q)$ by the tangent bound.
+
+Retain the terms discarded in Step 5 of that proof. Moving the weight $b^2$ from $A$ to $y$ in $\int K f$ still costs $O(e^2N)$ by symmetric first-order cancellation. But the loss in replacing $U$ by $\int K f$ is exactly $b^2 E$ and the slack of the scalar cap is also available. More explicitly,
+\begin{align*}
+ \int b^2 U\,d\mu_L
+ &\le\int_0^L b^2 f+\int_L^\infty F_{\mu_L}(y) f(y)\,dy
+         -Q+O(e^2N).
+\end{align*}
+The objective change of the transported, averaged inside portion is $O(e^2N)$ by the centered transport in Part VII. Since $U m=f$ on the added reference, the tentative packing there has renormalized cost at most $W_L-Q+O(e^2N)$. Here cost of an eventually discounted reference measure $\gamma$ means $\lim_{T\to\infty}(\int_0^T f-\int_{A\le T} U\,d\gamma)$.
+
+We bound the cost of restoring the caps, retaining the vanishing derivative of the cutoff where $b$ vanishes. In the switching strip the averaged transported law $\bar\mu$ has first marginal density $g$. On that strip and a fixed $O(r)$ enlargement,
+\begin{equation}\label{weighted9}
+   \int b|g-m|+\int b\rho\,d\bar\mu
+             \ \le C(1+\sqrt{NQ}+eN).
+\end{equation}
+Indeed transport moves the position by $O(r)$, changes $\rho$ by $O(e)$ and changes $b$ by $O(e)$. The weighted first moment of the original $\rho$ there is $O(\sqrt{NQ})$ by Cauchy. For the other term, in the region of full averaging the transported position kernel before the mass adjustment is $m(A)K(A,R(A)^2;y)$. The multiplicative mass correction and the replacement by $m(y)$ cost $O(eN)$. Replacing the nominal squared radius by $p$ costs at most $C\int (b(A)+O(e))\rho\,d\mu_L$ on this strip by the support length and Lipschitz bound in Part VII. The remaining difference from $m(y)$ costs at most $\int_0^L(1-F_{\mu_L})f/16=O(1)$. This proves \eqref{weighted9}.
+
+In a cell of width $r$ containing a label center $\theta$, take the same fixed enlargement $I^+$ as in Step 4. In place of the old $O(e)$ use
+\[
+    |\psi(A/l)-\psi(\theta/l)|\le C e(b(A)+e)
+             \quad (A\in I^+).
+\]
+Thus the extra height from the cutoff is bounded by
+\[
+ C e r^2\left(\int_{I^+}(b+e)|g-m|+
+                    \int_{A\in I^+}(b+e)\rho\,d\bar\mu\right).
+\]
+As before, divide all contributing weights by one plus the error and the $O(e^2)$ transport allowance, using the largest required divisor on overlaps. Each enlarged cell has mass $O(l)$ and bounded $|U|$, and $lr^2=1$. Summing costs at bounded overlap gives
+\[
+ O(e^2N+e+e\sqrt{NQ})\le Q/2+O(e^2 N+e).
+\]
+This bound includes the $O(e^2)$ allowance over the full affected strip. The reference tail discount costs $O(l^{-1/2})$. Large $d$ labels have uniform margin as in Part VII, and rows passing to $A'p'\le2$ may be removed. The resulting packing has cost at most $W_L+O(L^{-1/2})$. Any full packing with this kind of tail bounds $W$ above by its cost, by the smooth-cutoff comparison in Part VIII. This proves the upper estimate, and \eqref{energy9} yields the remaining defect bound.
+
+\section{Computability without an effective gluing constant}
+We describe a terminating search. First enumerate finite rational trial laws on a rational triangle of size $L\ge10$, with the prescribed scalar tail. Require the exact covering inequalities on $0\le A\le2L$, all $p\ge0$. This is a sentence over the real closed field of real algebraic numbers. The quadratic maximum has the finite formula above and the tail integral has algebraic endpoints and elementary half-integer powers. Quantifier elimination therefore decides it. By strict perturbation and compact discretization as in Part VII, the supremum of these lower bounds is $W$. In more detail positive or zero residual demands range over compact rows, and on every such row some label pays strictly positively. A finite list covers that compact set with a strictly positive minimum of the summed payoffs. Add tiny mass there, then approximate on the triangle. Negative residual demands need no lower approximation. Large integer cutoffs suffice by monotonicity.
+
+For upper bounds enumerate rational atomic row measures on bounded sets, with $Ap>2$, followed after an integer $B\ge9$ by a tail $p=6/A$, density $m(1-c/A^3)$ with rational $c\ge2$ and $B^3>c$. Use strict interval checks on compact sets and the following effective far test. Choose an integer $P_0$ sufficiently large. For $P\ge P_0$, $D/P\ge1/5$, the continuous contribution is bounded by
+\[
+             1.14\left(\frac{24P+4/9}{24\cdot1.2P}\right)^{3/2}.
+\]
+This is the continuous comparison in Part VIII, using $A\ge B$. Add the atomic upper bound $\sum m_i(p_i^2+4A_i Pp_i)/(2P^2)$. These decreasing bounds have sum strictly below one at a computable threshold. For $D/P\le1/5$ take $P_0\ge 3B+20$ large enough that on the path from the scalar center $\theta$ in Part VIII all atoms are absent. It suffices that $(.96P^2-\max A_i^2)^2>\max p_i^2+4P\max A_i p_i$ and $.96P^2>\max A_i^2$ throughout the path, which can be checked for $P\ge .95P_0$ by polynomial signs. The continuous law is bounded by that of Part VIII wherever present since $c\ge2$. Apply its full cap.
+
+On the remaining compact label triangle the continuous integral sees only $A\le P_0+2$, since $A\le P+\sqrt p$. Ordinary rational interval subdivision gives upper tests converging uniformly, using square root enclosures. There is no singular denominator since $A>0$ on all rows used. A strict cap on that compact set will eventually pass. The cost of the tail after subtracting the reference is elementary, as is the full cost. Dovetail these tests with the lower search and compare by outward rational bounds.
+
+To prove exhaustiveness use Part VII, Lemma 2. Its construction has strict caps on compacts and is a reference times $1-O(A^{-3})$ at infinity, with \eqref{support9} for a constant depending on the construction. Choose $c\ge2$ larger than its tail discount constant, and replace the law beyond an arbitrarily large integer $B$ by the smaller prescribed tail, costing $O(c B^{-1/2})$. Choose a common $P_0$ using bounds on the retained atomic parameters and mass, slightly enlarged, before approximating the compact part. Uniform approximation of integrated continuous kernels on $P\le P_0$ by atomic rational data preserves its strict margin. This gives upper certificates arbitrarily close to $W$. The search thus halts for every rational tolerance. No useful complexity estimate follows.
+
+\section{A refined pair of explicit certificates}
+\label{explicit9}
+The two files in \texttt{code/nine} give
+\[
+ \boxed{.9866341<W<1.0358645},\qquad
+ 7.69580<C_1<8.07981
+\]
+for the coefficient expression of Part VII. The large-alphabet relative subtraction coefficient lies in $(.579386,.608297)$. We give the changes from the verification in Part VIII, whose conventions and denominator scales are unchanged.
+
+\paragraph{Lower bound.}
+Use 390 scalar atoms below or at $b=6.615$ and density
+\[
+             f(y)(1-.45/y^3+2/y^6),\qquad y\ge b .
+\]
+The total saving is $k_0(2 b^{5/2}/5+.9/\sqrt b-(4/7)b^{-7/2})$ minus the atom mass. For moments $j=0,1,2$ use the same primitive in $s$, $y=3s^2/2$, replacing $\ell$ by $.45$ and adding $4s y^{j-4}/(2j-7)$. Exact selection with rational mixing and Bernstein coefficients as in Part VIII on 32\,000 cells up through $b+1$ gives slack greater than $.0000447$ in the cost inequality.
+
+For $A\ge b+1$ use $R_0=\sqrt{6/A}$, $R=zR_0$, $0\le z\le1$. The mass within $R_0$ is at least $4A$ by the even binomial lower bound of Part VI on the main term and $.45(1-R_0/A)^{-3/2}<.75$. In the parabolically weighted mean the factor of the subtracted power $y^{-3/2}$ relative to $A^{-3/2}$ is at most $1+.39(R/A)^2$, by the exact formula of Part VI for $(R/A)^2\le .014$. This follows also by convexity and the chord bound at $.014$. The added inverse power uses Jensen. Consequently, with $I(R)$ the integrated parabolic payoff at price $R^2$,
+\begin{align*}
+ I(R)-4AR^2+8\ \ge\
+ 8(1-z)^2(1+2z)+16z^3\left[-\frac{.90(1-z)}{A^3}
+                      +\frac{2-.45\cdot.39\cdot6}{A^6}\right]>0.
+\end{align*}
+Use $1+2z\ge3z^3$ and complete the square. At the nearest selection radius this is the desired cost bound. The same proof works whenever $A$ is large and the window sees only this tail, proving the strengthened lower rate in Section 4.
+
+\paragraph{Upper bound.}
+Use 1\,106 atoms, the unchanged continuous packing of Part VIII from nine, and the same exact tests. All atom location, price, support, mass and cumulative discrepancy restrictions in that proof pass. The scalar cap on 98\,101 grid positions has slack after interpolation exceeding $3.49\cdot10^{-8}$. The imbalance test on the compact triangle closes one box automatically, 853 by derivative and 1\,414 by height, to depth 16. The infinite estimates in Part VIII remain unchanged. The four programs \texttt{prcheck.py}, \texttt{scalar.py}, \texttt{dercheck.py} and \texttt{coeff.py} certify the finite inequalities and the conversion of constants. The optimization did not enter those checks.
+
+\paragraph{Scope.}
+The support and rigidity statements concern a limiting pair for the endpoint program. No convergence of arbitrary nearly optimal quantum protocols to that pair is asserted. The truncation power is sharp but the leading constant of the truncation error and an effective bound on the last potentially imbalanced label are unknown. Kirill Romashov initiated and directed this research. OpenAI ChatGPT developed these mathematical arguments, programs and text. This is a working draft for independent review.
+\end{document}
+

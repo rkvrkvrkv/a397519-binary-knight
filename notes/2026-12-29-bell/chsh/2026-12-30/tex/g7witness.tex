@@ -1,0 +1,29 @@
+
+\section{Realizing the dual by adverse quantum states}
+Fix a measure $\gamma$ in Lemma~\ref{join}. Put $t>0$, $h=t^{2/3}$ and $u=\sqrt3\,t$. As in Part II use one qubit on each sender row and one common central qubit and four common scalar flags on Bob's side. We describe the two ends symmetrically in the physical angle $a\in[0,\pi/2]$. On each half let $a_0$ be distance from its endpoint, $A=a_0/h$. Fix $T$ beyond the onset of the reference tail, to be increased later. Let $N$ denote total unnormalized state mass, $E_{\rm sc}$ total unnormalized score excess.
+
+\paragraph{Rows and weights.}
+Up to $A\le T$ use measure $8h^{-2}\gamma$ and put probability $\nu=h^2 p/4$ on the central top Bell projector at $b_{\rm rec}=\pi/4$. For $A>T$ use
+\begin{equation}\label{bulk7}
+ \frac{G(a)^{3/2}}{4\sqrt3\, t^3}
+ \,\ell(A)\left(1-H_0 u^2/G(a)^3\right)\,da ,
+ \qquad \nu=\frac{3t^2}{G(a)}.
+\end{equation}
+Here $\ell(A)$ is the tail factor in \eqref{tail7}, and $H_0$ is a sufficiently large absolute constant as in Part II, increased if necessary. Choose $T$ large after $H_0$, so all factors are nonnegative. At bounded scaled angles beyond $T$, the limiting measure after multiplication by $h^2/8$ is $\gamma$ with an extra discount $1-3H_0/(8A^3)$, and $4\nu/h^2\to6/A$. For convenience choose $T$ a continuity point of the marginal.
+
+At \emph{every} row put additional probability
+\[
+ b_{\rm cl}=h^{3/2}(1+A)^{-6}
+\]
+on the classical equal mixture of $\ket{00}$ and $\ket{11}$ in the local bases of Section 2, using the same physical Bob qubit as the top Bell projector. The basis at the other end uses the interchanged Bob setting. Its score is $2\cos a_0$. Divide the remaining probability $1-\nu-b_{\rm cl}$ equally among the four matched product flags of Part II. They have score two. The classical component is used to enforce orthogonality in the limit. It would have no such effect on a separate receiver flag.
+
+These continuous weight formulas are shorthand for finite witnesses. For example partition the physical angle and $\nu$ into cells of diameter at most $t^{14}$ separately on each side and type, take one representative from the support in each nonempty cell and keep the exact cell mass. One can choose representatives in the full-measure range of all bounds. Variations of $b_{\rm cl}$ have Lipschitz bound $O(1/h)$, the physical pure states and angle bases are uniformly Lipschitz on each half, and the total mass is $O(t^{-3})$. At $b_{\rm rec}=\pi/4$ the top line is smooth through each closed half by the sector formula. Thus all integrated payoffs with fixed receiver maps and a pointwise supremum over sender contractions have error $O(t^{11}/h)$, uniformly in those maps. The same applies to positive parts and to the score integrals. We may therefore use integrals in area estimates, with additive $o(t^{5/3})$ per symbol from discretization. Lower mass bounds on fixed intervals with $O(1/t)$ holes persist since the mesh is $o(t)$ there. The arguments below use only the ordinary finite-dimensional instruments on these finite witnesses.
+
+The normalizations satisfy
+\begin{align}
+ N&=\frac{B_0}{2t^3}(1+O_{\gamma,T}(t^{5/3})),\qquad
+ E_{\rm sc}/N=3t^2(1+O_{\gamma,T}(t^{5/3})),\label{norm7}\\
+ E_{\rm sc}-t^2 N&=\frac{B_0}t-2h\left(
+ \int_0^T f-\int_{A\le T}U\,d\gamma+O_\gamma(T^{-1/2})+o_{\gamma,T}(1)\right).\label{profit7}
+\end{align}
+Indeed the undecorated reference has exactly $N=B_0/(2t^3)$ and excess $3t^2 N$. On one end its mass up to $Th$ is $O_T(h^{-2})$ and its contribution to \eqref{profit7} is $h\int_0^T f+o_T(h)$. The new contribution there before the classical term is $h\int U\,d\gamma+o_T(h)$ by $G(hA)=2hA+O_T(h^2)$. The tail discounts cost $O_\gamma(h\int_T^\infty A^{-3/2}\,dA)$ in this expression, by $G(a)\asymp a_0$. The classical score loss over both ends is $O_\gamma(h^{3/2}\int(1+A)^{-6}A^2\,d\gamma)=o(h)$, while $b_{\rm cl}/h^2\to\infty$ at every bounded $A$. This is the reason for the exponent $3/2$ in $b_{\rm cl}$.

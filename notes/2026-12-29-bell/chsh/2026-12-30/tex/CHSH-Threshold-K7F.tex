@@ -1,0 +1,230 @@
+\newcommand{\shortname}{The threshold without communication}
+\newcommand{\longname}{The CHSH extraction threshold\\[3pt] Signed comparisons and new certificates}
+\input{style}
+\fancyhead[R]{\small\color{soft}For review \quad 30 December 2026}
+\begin{abstract}
+We study deterministic product extraction on one copy, with no classical communication. Two computer-assisted certificates give
+\[
+ 2.07263217770165<\beta_*<2.07266119708916 .
+\]
+We reduce the available universal upper bound on the mass of an exact supporting measure from $10^8$ to $131$. We prove a full correlation operator gap of at least $.0010918$. We prove a normal transport norm bound of $.85871$ and show that all local sign rules fail with probability above $.34130$ at the threshold. The lower input has 101 components in dimensions $22$ by $22$. The upper law uses ten fields and finite symmetries. We certify optimality of the weights to within $9\cdot10^{-13}$ in slope for the five earlier fixed symmetrized columns, using a five-point obstruction. The new fields strictly outperform all their mixtures. Separately, a free atomic label with suitable correlations has a uniform quadratic conditional regret bound over all globally optimizing pairs of response lists. Under the optimizer and contact hypotheses of the previous threshold analysis this improves qualitative continuity to an $L^2$ Lipschitz estimate at the central label. It does not imply finite support or determine the exact threshold.
+\end{abstract}
+
+\section{Setting and scope}
+Let $W=A_0\otimes(B_0+B_1)+A_1\otimes(B_0-B_1)$ for binary self-adjoint contractions. Let $\mathcal F(\beta)$ be the infimum, over tensor product density operators and observables scoring at least $\beta$, of the supremal overlap with a fixed maximally entangled two-qubit projector under a product of two local channels. There is no postselection or ancillary entanglement. Put $\beta_*=\sup\{\beta:\mathcal F(\beta)=1/2\}$, with the baseline attained by product preparation. This is a separate problem from a forward message of two possible values. The previous certificates \cite{rom} bracketed the threshold between $2.07261682935828$ and $2.07266125466431$. The interval is 34.68 percent shorter, mainly from the lower side. The absolute change is small.
+
+The enclosure is independent of the existence of exact threshold optimizers in a measure model. The regularity result is first an abstract theorem about such measures. Its application explicitly lists the inputs needed from the earlier work.
+
+\section{Uniform regret at an occupied atom}
+Use normalized Choi matrices $J\ge0$, $\tr_{\rm out} J=I/2$. Distances are Frobenius distances. For a qubit channel write the Bloch map as $v\mapsto d+Mv$.
+
+\begin{lem}[Unique faces]\label{faces}
+Let a real affine payoff on qubit channels have a unique maximizer $J_*$. Then for some $a>0$ the regret at $J$ is at least $a\|J-J_*\|_F^2$. The constant can be chosen uniformly over a compact family of such payoffs.
+\end{lem}
+\begin{proof}
+For the linear part $H$ choose a positive dual slack $Z=Y\otimes I-H$ with $\tr ZJ_*=0$. Semidefinite duality applies since $I/4$ is strictly feasible and a sufficiently large scalar $Y$ is strictly dual feasible. Thus $\tr ZJ$ is regret. For $K=\ker Z$, the partial trace on Hermitian matrices supported in $K$ must be injective. First exclude dimension at least three. In a hyperplane orthogonal to $\alpha|00\rangle+\beta|11\rangle$ in Schmidt coordinates there are two orthogonal unitary Choi vectors $(|01\rangle\pm|10\rangle)/\sqrt2$. If $\dim K=2$ and $J_*$ has rank two, a trace-kernel direction permits both small perturbations. If $J_*$ has rank one, the corresponding channel is unitary. Take the two Kraus directions spanning $K$ to be $I$ and $V=v\cdot\sigma$ with $V$ traceless and $v\in\mathbb C^3$. Up to transpose and scaling the partial trace involves $I$, $\Re v\cdot\sigma$, $\Im v\cdot\sigma$ and $V^*V$. Its last traceless part is proportional to $(\Re v\times\Im v)\cdot\sigma$. Dependence requires parallel real and imaginary parts, in which case $V$ is proportional to another unitary. This contradicts uniqueness. The one-dimensional case is immediate.
+
+For uniformity suppose the ratio of regret to squared distance tends to zero for a sequence in the compact family. Pass to limits in the payoffs, maximizers and dual slacks. The latter are bounded because their traces equal four times the regrets at $I/4$. The limiting slack is optimal. Let $P_i$ project onto the eigenvalues below half its smallest strictly positive eigenvalue, so $P_i\to P_K$. The partial trace remains bounded below on the supported Hermitian spaces by compactness. Also $\tr[(I-P_i)J_i]=O(\tr Z_iJ_i)$ and the corresponding maximizing Choi matrix is supported on $P_i$. Positivity bounds the trace norm of the off-diagonal block by the geometric mean of the traces of the two diagonal blocks, by factoring through $J_i^{1/2}$. Consequently $J_i-P_iJ_iP_i$ is $O(\sqrt{\tr Z_iJ_i})$ in norm. The trace condition and the lower bound on partial trace give the same estimate for $P_iJ_iP_i-J_{*,i}$. This contradicts the assumed ratios.
+\end{proof}
+
+Consider a probability measure on pairs of standard Borel labels. A channel can be chosen measurably at each local label. All responses are free. Given the labels, both input marginals are maximally mixed and the input is a mixture of at most two Bell projectors (maximally entangled pure states). In common output coordinates with the fixed target reflection absorbed at both ends of Bob's map the variable part of four times the payoff is
+\[
+ d_A\cdot d_B+\langle M_A,M_B C^t\rangle_F .
+\]
+Two improper coordinate changes on Bob's channel preserve the channel set by conjugation of Kraus operators combined with rotations. The matrix $C$ is a convex combination of two proper rotations. Thus its singular values are $(1,r,r)$ and $\det C=r^2$, by reducing one rotation to the identity and splitting the relative rotation into its axis and plane.
+
+\begin{thm}[Compactness of conditional payoffs]\label{uniform}
+Fix an atom $a_0$ of Alice's marginal. Suppose the conditional rank-one matrices $C$ at $a_0$ are absent almost surely, or their left axes are not concentrated on one line. For every globally optimal pair of lists the conditional best response at $a_0$ is unique and the conditional regret satisfies Lemma~\ref{faces} with a common constant depending only on the fixed input and atom. In fact every limit of conditional payoffs induced by asymptotically optimal pairs has a unique maximizer.
+\end{thm}
+\begin{proof}
+Let $\lambda$ be Bob's marginal, $\alpha>0$ the mass of $a_0$ and $p(b)$ the conditional probability of $a_0$ given $b$. At $p=0$ assign any fixed allowed correlation to $C(a_0,b)$. For an asymptotically optimal sequence keep, at each $b$, the data
+\[
+ (p(b), C(a_0,b), B_i(b), L_i(b)),
+\]
+where $B_i$ is Bob's response and $L_i$ the conditional affine payoff on Bob from all other Alice labels, with their conditional weights included. These vectors range over a bounded subset of a finite dimensional space with compact closure. Pass to a weak limit $\omega$ of their laws under $\lambda$. Its $(p,C)$ marginal is fixed. Write $\phi_C(P,B)$ for the edge payoff above. Alice's limiting conditional functional is
+\[
+ f(P)=\alpha^{-1}\int p\,\phi_C(P,B)\,d\omega .
+\]
+For every $P$ maximizing $f$, replacing Alice's response at $a_0$ by $P$ preserves asymptotic optimality. The change is bounded below by $-o(1)$ by uniform convergence of affine functions. Bob's integrated conditional regret for $L(B)+p\phi_C(P,B)$ therefore vanishes in the limit. The integrand is continuous by compact maximization and optimal measurable responses can be approximated with countable dense choices. Hence almost every data tuple has $B$ simultaneously optimal for every such $P$, using a countable dense subset of the maximizing face. This avoids any continuity assumption on a joint product of weakly convergent channel fields.
+
+We now rule out a nonunique face. Every such face contains a whole dephasing disk. Indeed the dual kernel of dimension at least three contains the two unitaries used in Lemma~\ref{faces}. In dimension two extend a line segment of distinct solutions to the boundary in both directions. The endpoints have rank one and are unitary. In either case make the first unitary the identity and diagonalize the second by coordinate changes. The diagonal Kraus space then gives all maps preserving populations and multiplying off-diagonals by a complex number of modulus at most one. At the disk center $M_A=e_3 e_3^t$, $d_A=0$ and variations in $M_A$ are planar $D$ spanned by the identity and the quarter turn on $e_3^\perp$.
+
+At a tuple with $p>0$, any extreme channel in a convex decomposition of $B$ still simultaneously maximizes all these functionals, since the functions are affine. We may analyze each such extreme point separately without measurable choices. By the extreme-qubit form \cite{rsw}, the linear part $M$ is invertible of positive determinant, rank one with singular value $0<s<1$, or zero with a pure output. For any two-sided differentiable channel path through this response, stationarity at the center and at both disk variations gives
+\[
+ \langle D,M'(0)C^t\rangle_F=0 .
+\]
+Put $L_1=MC^t$. Using output and input rotations gives $L_1D^t$ and $M^tDC$ symmetric. In particular $(L_1)_{31}=(L_1)_{32}=0$ and the leading planar block of $L_1$ is traceless symmetric, by using both planar generators.
+
+If $C=u v^t$ has rank one and $u$ has nonzero planar projection, the planar block must vanish by rank, hence $Mv=0$. Since the vectors $Du$ span the plane, all derivatives $M'(0)v$ must be vertical. This is impossible at a pure preparation. Use $M(t)=t n v^t$, $d(t)=\sqrt{1-t^2}d$ with $n\perp d$ unit and not vertical, implemented by measuring and preparing. At rank one, input rotations force the range of $M$ vertical. But in proper singular frames the channel path
+\[
+ M(t)=U\,\mathrm{diag}(s,t,st)V,\qquad
+ d(t)=U(0,0,\sqrt{(1-s^2)(1-t^2)})^t
+\]
+has derivative injective on the kernel of $M$ with image perpendicular to its range. Here frames are chosen by the extreme-channel normal form. Complete positivity follows from the two Choi block inequalities, with equality. Thus all rank-one edges would have to share the same left axis $e_3$.
+
+If $C$ is invertible, $(L_1)_{33}>0$ is impossible. Otherwise its planar block must vanish, since a nonzero traceless symmetric block has negative determinant and $\det L_1\ge0$. This forces rank one for $M$. From symmetry of $L_1^t D CC^t$ for the planar identity $D$, the planar entries of the last column of $L_1$ vanish too, as the leading block of $CC^t$ is invertible. Use the same singular-value path. Its planar derivative in $M(t)C^t$ must be traceless symmetric by the two derivative conditions. The quadratic coefficient of the determinant is the positive last entry times a nonpositive planar determinant, whereas the path gives $s^2\det C>0$.
+
+If rank-one correlations have positive conditional mass we already have a contradiction. Otherwise $f$ at the disk center has variable value at most zero by the last paragraph. Complete depolarization attains zero and is interior, so the functional must be constant. Then all disks in every basis are optimal. Differences of arbitrary maximizers span all linear variations, forcing $M'(0)C^t=0$ for every path. Output rotations if $M\ne0$, or the preparation paths if $M=0$, contradict this. Compactness of the closure of optimal conditional payoffs and Lemma~\ref{faces} finish the proof.
+\end{proof}
+
+\begin{cor}[Regularity of a supporting law]\label{holder}
+Suppose an optimal labelled input as above has an atom $a_0$ satisfying Theorem~\ref{uniform}, and a finite positive measure $\mu$ on measurable pairs of response lists satisfies, for every angle pair,
+\[
+ z I-W(a,b)+\int(K_X(a,b)-I/2)\,d\mu(X)\succeq0 .
+\]
+Here $K_X$ is the product pullback of the target and $z$ is the input score. Assume optimal overlap $1/2$ and joint measurability for the displayed averages. If $a_0$ is interior then
+\[
+ \int\|J_{X_A(a)}-J_{X_A(a_0)}\|_F^2\,d\mu(X)
+ \le C_{a_0}|a-a_0|^2 .
+\]
+In particular this gives $L^2$ Lipschitz control relative to the anchor, and the averaged operator converges at least linearly, uniformly in the opposite label.
+\end{cor}
+\begin{proof}
+Integration forces contact on the input almost everywhere and almost every draw to be optimal. Condition at the atom, and replace only its angle by $a$ in the all-angle inequality, keeping conditional states fixed. If $w(a)$ denotes this conditional mean score, the integrated conditional regret is bounded by $w(a_0)-w(a)$. It is nonnegative, so $w'(a_0)=0$. Since $w$ is a sine-cosine combination the difference is $w(a_0)(1-\cos(a-a_0))\le\sqrt2|a-a_0|^2$. Apply Theorem~\ref{uniform}, allowing for the factor four in the payoff. The last conclusion follows from bilinearity, boundedness and Cauchy--Schwarz.
+\end{proof}
+
+For the symmetry-averaged central label of \cite{rom}, the application uses its positive central mass, two Bell lines per edge, positive occupied score and reflection invariance. A rank-one axis must be planar since mixed $Y$ components vanish and a purely normal correlation gives score zero. The two planar operations are interchange of axes and sign reversal of one axis. No real line is invariant under both. The abstract theorem and the numerical enclosure do not require reusing that structural chain.
+
+For a finite atomic law each positive-weight response separately obeys the anchored Lipschitz estimate, with the constant divided by the square root of its mass in the norm estimate. For an arbitrary finite law Markov's inequality gives a quadratic tail bound on difference quotients. The quotients have weakly convergent subsequences in $L^2$ but there need not be a unique derivative. Nor do we get a bound on the number of input or dual atoms. Conditional quadratic growth with the opposite list fixed does not control a joint variation that cancels both unilateral losses. The sign of the curvature test of the earlier work remains open.
+
+
+\section{Adding intermediate labels}
+The isolated response itself was derived in v9 \cite{rom}. Here we expose its squared correction and compute the curvature jump. This gives a rule for finding new rows and testing their effect on a proposed optimum. Only in this section keep both centers equal to identity and prepare on each flag the vector \(\epsilon x e_k+\sqrt{1-x^2}e_Y\) in its physical axes. Take the witness graph of Appendix L with any finite number of rows carrying no joint mass. All those rows have independent responses at these boundary values. The first row may still have a joint mass.
+
+\begin{lem}[Exact response of an isolated row]
+Suppress its index. Let \(r>0\), \(0\le w\le\pi/4\), \(C=2^{-1/2}\cos w,\ D=2^{-1/2}\sin w\). Put
+\[
+ u=Cx+r,\quad v=Dx+r,\quad G=\sqrt{1-x^2},\quad
+ A=G^2-r^2,\quad K=G^2-(u+r)(v+r).
+\]
+In the gain normalization of Appendix L, the maximum contribution per unit \(m_i\), over arbitrary channels on this row, is
+\[
+ B(x)=u+v-1+
+ \begin{cases}
+ 0,& K\le0,\\[2pt]
+ \displaystyle\frac{K^2}{G\sqrt{(A+u^2)(A+v^2)}+A(u+v+r)-ruv},&K>0 .
+ \end{cases}
+\]
+At an interior zero \(x_c\) of \(K\), \(B\) is continuously differentiable and
+\[
+ B''(x_c-)-B''(x_c+)=
+ \frac{K'(x_c)^2}{A(u+v+r)-ruv}\bigg|_{x=x_c}>0 .
+\]
+\end{lem}
+\begin{proof}
+The translation and two-column singular-value estimates and the positive trace inequality of Appendix L give the objective
+\[
+ \max_{0\le s,t\le1}\{G\sqrt{(1-s^2)(1-t^2)}+us+vt+rst\}-1-r .
+\]
+This bound is attained for the maximizing pair by the diagonal linear part \((s,t,st)\) in primary, secondary, normal axes, and translation \(\sqrt{(1-s^2)(1-t^2)}\,e_Y\). The two Choi block inequalities are equalities. These are allowable responses on every reflected label. Maximizing over \(s\) leaves
+\[
+ f(t)=\sqrt{G^2+u^2+2urt-At^2}+vt.
+\]
+When \(G>0\), the numerator of \(f''\) over the cubed radical is \(-G^2(A+u^2)<0\). Also \(f'(0)>0\) and \(f'(1)=-K/(u+r)\). When \(G=0\) the function is increasing. For \(K>0\) we have \(A>ru+rv+uv>0\). Complete the square under the root to obtain the interior maximum \((G\sqrt{(A+u^2)(A+v^2)}+ruv)/A\). Subtract \(u+v+r\) and rationalize using
+\[
+ G^2(A+u^2)(A+v^2)-[A(u+v+r)-ruv]^2=AK^2 .
+\]
+At a zero the denominator of the gain correction is \(2[A(u+v+r)-ruv]>0\) and \(K'<0\). Differentiating on either side proves the jump.
+\end{proof}
+
+One consequence is an exclusion test for a continuum of active flag contrasts. If the remaining gain after removing a collection of positive-mass isolated rows is \(C^2\) near \(x_c\), the full fixed-boundary optimized gain cannot be constant across \(x_c\) if any removed row changes branch there. Indeed the jumps add with strictly positive weights. If \(x_c\) is itself a maximum, the right curvature must be at most minus the total jump. These statements also hold for a finite measure of rows with parameters in a compact subset of \(r>0,\ 0\le w\le\pi/4\), with the sum replaced by the integral over the atom of the transition location. For the latter assertion the second derivatives on each branch are uniformly bounded on a compact neighborhood in \(0<x<1\). On the closed active branch the denominator stays positive by the displayed formula and compactness. Dominated convergence on one-sided difference quotients of \(B'\) gives the result. It is the distribution of transition locations that matters, not whether the original parameter measure has atoms.
+
+For the numerical search we restricted only the \emph{trial} optimization of the joint row to diagonal responses. We searched for several equal maxima and a deliberately lower last peak in \(x\) while adding isolated rows with distinct branch changes. In the final rounded example the trial maxima lie near
+\[
+ .76925,\quad .79177,\quad .81363,\quad .83222,\quad .96227
+\]
+and the three isolated switches near \(.78687,.80880,.83074\). These figures describe the search. No exact equality or uniqueness of these maxima is needed. The unrestricted proof uses the separate matrix and interval inequalities of Appendix L. The curvature jump above concerns a response to prescribed flags and gives no conclusion about curvature of the full extraction curve or finiteness of an optimal supporting law.
+
+
+\section{Revised certified enclosure}
+\begin{thm}\label{enclose}
+For every CHSH score $\beta$ the unrestricted no-communication overlap obeys
+\[
+ \max(1/2,1-k_U(t-\beta))\le\mathcal F(\beta)
+ \le\frac12+\frac{[\beta-\beta_{\rm ex}]_+}{2(t-\beta_{\rm ex})},
+ \quad t=2\sqrt2,\quad k_U=.6615804996 ,
+\]
+where $2.07263217770165363194<\beta_{\rm ex}<2.07263217770165363195$.
+Consequently
+\[
+ \boxed{2.07263217770165<\beta_*<2.07266119708916}.
+\]
+\end{thm}
+\begin{proof}
+Appendix L proves the lower witness, including the comparison for arbitrary extreme channels with rotations and translations and the integer tests for the scalar inequalities. The input also gives the upper curve by interpolation with a separately labelled ideal pair. The two components can be revealed to both parties and even then their optimal overlap is at most the convex combination. The lower curve follows from the operator certificate below and matched preparations. The two bounds on the threshold follow by crossing $1/2$.
+\end{proof}
+The largest vertical gap between the displayed curves occurs at the upper crossing $z_U=t-1/(2k_U)$. It equals $(z_U-\beta_{\rm ex})/[2(t-\beta_{\rm ex})]$, below $0.000019198$. This is a guarantee for the whole graph. It gives no matching lower estimate on the actual error.
+
+\paragraph{Block reduction and upper data.}
+Replacing each observable by a sign of its trace-class coefficient increases or preserves the score without changing the state. For reflections the half-sum and half-difference anticommute with central absolute values, their squares adding to the identity. Their signs on common nonzero support form a Pauli pair with multiplicity. Diagonalizing the central absolute value gives angle-labelled observables $\cos a X\pm\sin a Z$. Kernels embed in endpoint eigenspaces. Restrict first to separable reducing spaces generated by measurement words on the marginal supports if needed, extending by constant preparation. Bounded measurable qubit-channel adjoints lift fibrewise as unital completely positive maps on the finite-dimensional output algebra. Thus a pointwise operator inequality integrates without measuring any individual atom. In axes $X,Z,Y$ write
+\[
+ W(a,b)=2(\cos a\cos b\,XX+\sin a\cos b\,ZX+
+              \cos a\sin b\,XZ-\sin a\sin b\,ZZ).
+\]
+Choose the target with $4T=I+YY+(XX+XZ+ZX-ZZ)/\sqrt2$. If $K$ denotes the pullback of $T$, our goal is $\mathbb E K\succeq I-k_U(tI-W)$. For every fixed realization some draw does at least as well as its mean. Use the channel polynomials in \texttt{code/upper/finalS.json}. The integer weights for this proof are
+\[
+(2938215023513,\ 5096520020098,\ 22256390834890,\ 38777866186940,\ 30931007934559).
+\]
+Here $k=k_U$. The wrapper \texttt{replay.py} sets the data for the exact verifier. The finite group averaging specifies a law of allowed channel pairs. No label is shared. The search used local rotation and diagonal-channel variations, a linearized separation problem with a quadratic penalty and a local search over the angle pair in each sector. Neither its convergence nor the adequacy of the sampled angles is required. The exact rounded channel coefficients are the input to the proof.
+\input{upperR}
+
+\section{A five-point obstruction to reweighting}
+Return here to the \emph{old} channel data, before the field variations, in the checkpoint's upper directory, file \texttt{final.json}. Let $k_{\rm mix}$ be the least slope certifiable by those five symmetrized columns, each column using one paired set of indices $m,m+5$ with equal probability and the same projection. Keep every channel field fixed, allowing any probability vector on the five columns. Compactness gives attainment. Then
+\[
+ \boxed{.6615805469711<k_{\rm mix}\le .661580546972}.
+\]
+This is a bound within a specified family. The lower endpoint does not bound the best slope achievable by general extraction laws.
+
+\begin{proof}
+For the upper endpoint use the same coefficient proof as above, with the old polynomials and integer weights
+\[
+ (293445188699,\ 510128296531,\ 2225366565094,\ 3877309713454,\ 3093750236222).
+\]
+The checkpoint test \texttt{mixture\_check.py} verifies 800 positivity polynomials on 826 leaves and all 650 sectors on 7971 leaves. At the lower endpoint take the following five rows $(i,j,e,U,V,Y,Z)$, recorded in \texttt{rawmix.json}.
+\begin{center}\small
+\begin{tabular}{rrr r r r r}
+\toprule
+$i$&$j$&$e$&$U$&$V$&$Y$&$Z$\\
+\midrule
+22&24&1&97140853&0&$-3800973422$&$-3800973422$\\
+9&9&$-1$&86619799&86619577&$-4794622388$&255\\
+13&15&$-1$&49097644&2257562&$-4543503781$&222452781\\
+18&24&1&87606773&64565279&$-3586178298$&$-3584808857$\\
+19&24&1&73146775&28777907&$-3639643769$&$-3639090606$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row use local parameters $U/10^8,V/10^8$ in patches $i,j$ and sector $e$. Evaluate the power-basis triple $(h,z,x)$ above for each pure column, with the same positive clearing factors across columns. Put $R=10^{36}$ and $n=1+\lfloor R\sqrt{Y^2+Z^2}\rfloor$. The Lorentz cone inequality implies
+\[
+ nh-R(Yz+Zx)\ge0.
+\]
+Write the left hand side in the cleared ring as $P+Q\sqrt2$. Set $b=\lfloor R\sqrt2\rfloor$ and take $A_{ij}=RP+bQ+\max(0,Q)$, where indices of $A$ now enumerate test rows and columns. These are upper bounds after common positive scaling. Thus necessary conditions are $Aw\ge0$ for the probabilities $w$.
+
+The small integer calculation in \texttt{dual.py} solves $A^t y=-\mathbf1$ by rational elimination and verifies every component of $y$ strictly positive and the five identities exactly. For orientation, after dividing by their sum the components are about $(.03080,.04940,.78530,.00477,.12973)$. Hence $0\le y^t Aw=-1$ is impossible. Monotonicity in slope follows from $tI-W\succeq0$.
+\end{proof}
+The obstruction came from local minima of sector margins and the active constraints of a linearized weight search. Neither the reported weights of an optimizer nor its stationarity were assumed in the proof. In particular adjusting these weights alone could improve the crossing by less than $1.03\cdot10^{-12}$, by differentiating $t-1/(2k)$ on the bracket. The new slope $k_U$ is strictly smaller than the obstruction, certifying the benefit of changing the fields. This comparison concerns sufficient operator inequalities. It gives no obstruction to other laws or proof methods.
+
+\input{massX}
+\input{transportX}
+\input{layer7}
+\input{stop17}
+\input{mirror19}
+\clearpage
+\paragraph{Limits and status.}
+The numerical search retunes a sufficient scalar bound on a four-row graph. A single random rotation couples the two comparison frames. The error in the normal is charged in its longitudinal component, with an explicit correction for the displacement of the mean frame. We also project the secondary error when the larger contrast is high, combine five variables in a single matrix and exploit a sharper loss estimate when the smaller channel singular value determines the secondary length. The new signed inequality pays a different price for upward and downward normal displacements. The ceiling on the positive displacement is essential. The normal and secondary references no longer end at one. Improving just a diagonal-channel test is unsafe. The rejected input at $2.07264365\ldots$ in \cite{rom} admits explicit counterrotations. See \texttt{code/B/blocks.py} and \texttt{obstruction.py}. This is a different input from the new certificate. The geometric arguments use known qubit-channel structure \cite{rsw}. The literature on faces of channel sets \cite{faces} and error bounds in conic programs \cite{ding} is relevant to Lemma~\ref{faces}. Our proposed distinction is the uniformity over competing responses for a potentially singular label measure and its use for the dual field. The history of the threshold includes \cite{kan,coop,val}. Solving it would still leave the full tight self-testing curve as another problem.
+
+Kirill Romashov initiated and directed this research. OpenAI ChatGPT developed the proposed proofs, revised the numerical searches and certificates, and drafted the manuscript. The earlier project appendix is adapted to the new data. No external refereeing, formal proof of the complete argument or priority determination is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{rom} K. Romashov, CHSH extraction at the threshold, project draft v9.1, Sections 1--10 and Appendix L, \href{https://github.com/rkvrkvrkv/a397519-binary-knight/tree/fe014af8e2e520381a4c0e86ce7a00300039630b/notes/2026-12-29-bell/chsh}{source and verification files} (2026).
+\bibitem{bene} E. Bene and T. V\'ertesi, The exact value of the complex Grothendieck constant of order two, \href{https://hexagonmath.org/pdf/2612.04502v1}{Hexagon preprint \href{https://hexagonmath.org/pdf/2612.04502v1}{2612.04502v1}}. Cited for comparison only.
+\bibitem{rsw} M. B. Ruskai, S. Szarek and E. Werner, An analysis of completely-positive trace-preserving maps on $M_2$, Eq.~(17), \href{https://arxiv.org/abs/quant-ph/0101003}{quant-ph/0101003}.
+\bibitem{faces} R. Loewy, On faces of the set of quantum channels, \href{https://arxiv.org/abs/1609.05890}{arXiv:1609.05890}.
+\bibitem{ding} L. Ding and M. Udell, A strict complementarity approach to error bound and sensitivity of solution of conic programs, \href{https://arxiv.org/abs/2012.00183}{arXiv:2012.00183}.
+\bibitem{kan} J. Kaniewski, Analytic and nearly optimal self-testing bounds for the Clauser--Horne--Shimony--Holt and Mermin inequalities, \href{https://arxiv.org/abs/1604.08176}{arXiv:1604.08176}.
+\bibitem{coop} T. Coopmans, J. Kaniewski and C. Schaffner, Robust self-testing of two-qubit states, \href{https://arxiv.org/abs/1902.00870}{arXiv:1902.00870}.
+\bibitem{val} X. Valcarce et al., What is the minimum CHSH score certifying that a state resembles the singlet?, \href{https://arxiv.org/abs/1910.04606}{arXiv:1910.04606}.
+\end{thebibliography}
+\input{lower17}
+\end{document}
+

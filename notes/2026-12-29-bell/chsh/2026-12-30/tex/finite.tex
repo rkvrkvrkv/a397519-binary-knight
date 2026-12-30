@@ -1,0 +1,43 @@
+\paragraph{An inverse law.}
+To retain a fraction $0<y<1$ of $k\delta$ in unrestricted dimension, let $q_{\min}$ be the least $M-1$ giving that guarantee. Strict monotonicity of \eqref{cross} at the solution and rounding the two bracketing alphabet sizes give
+\[
+ \lim_{\delta\downarrow0}\sqrt\delta\,q_{\min}=
+ x_*\begin{cases}3y/2,&y\le2/3,\\
+ 1/\sqrt{3(1-y)},&y>2/3.
+ \end{cases}
+\]
+Similarly the largest absolute deficit over all scores is asymptotic to $D/q^2$. On the first region maximize $kx^2-C_*x^3$ for $0\le x\le x_*$ and use the uniform bounds on the second. An integer bit cost requires rounding $\log_2 M$ up, which may change the limiting ratio.
+
+\section{Four finite guarantees with exact certificates}
+The asymptotic error bounds are too conservative for $\delta=.01$. We give a separate computer-assisted lower bound at this score. The rational lists in \texttt{code/finite/table1.json} through \texttt{table4.json} are part of the mathematical specification. Each list gives a supporting line at every score.
+\begin{prop}\label{finite}
+With $N=160$, $L=10^{11}$, and the integers below, for every sender dimension
+\[
+ \GG_{q+1,d}(\delta)\ \ge\ \max\{0,\ q[S(\delta-2\sqrt2/N^2)-D_0]/L\}.
+\]
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$q$ & $S$ & $D_0$ & span in units of $1/L$ & $\F_{q+1,d}(2.01)$ exceeds\\
+\midrule
+1 & 27561129557 & 89818729 & 99999999985 & 0.50182747463\\
+2 & 27561129557 & 90103668 & 45615527041 & 0.50364925048\\
+3 & 19200000000 & 44020305 & 31745915537 & 0.50437575123\\
+4 & 14400000000 & 26330247 & 23826928409 & 0.50464315050\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{prop}
+\begin{proof}
+Use nodes $a_i=b_i=2\arctan(i/N)$ on both axes, $0\le i\le N$. Partition the unit interval into 32 consecutive bins of lengths $p_j/L$, with unused residual mass at the end. On sender node $i$ let $y_{ij}/L$ be the acceptance length in bin $j$, the entries of the array $Y$. The table checks $0\le y_{ij}\le p_j$. Within the first occupied bin align the accepted part to the right, within the last align it to the left. If only one bin is used take any subinterval. Fill intermediate bins to their assigned lengths in any way. The span is the sum of the two outer lengths plus all intermediate bin lengths, or the sole occupied length, maximized over rows. It is at most $1/q$. Use the $q$ equally spaced random quantiles as before. Alice sends the index of the accepted quantile, if any, with her qubit retained. That index specifies the bin since the offset is fixed in a draw. Otherwise both use the fallback. Each bin contributes probability $q y_{ij}/L$.
+
+The table entry $A_{jb}=(u_+,u_-,z_+,x_+,z_-,x_-)$ defines an effect $H_{jb}$ equal to $(u_e I+z_e XX+x_e ZX)/L$ in sector $YY=eI$. Both $u_e\ge0$, $u_e^2\ge z_e^2+x_e^2$ and $u_++u_-=L/2$. This gives positivity and trace one. Both marginals are $I/2$ because expanding the sector projectors $(I+eYY)/2$ leaves only the identity and two-body terms. Thus Bob can implement it. The integer test is
+\[
+ \sum_j y_{ij}(H_{jb}-I/2) - S(W(a_i,b)-2I)+D_0 I\succeq 0 .
+\]
+In each sector $W$ has Pauli coordinates $2(\cos(a_i-eb),\sin(a_i+eb))$ on $XX,ZX$. Clearing positive denominators by $\cos a_i=(N^2-i^2)/(N^2+i^2)$ and $\sin a_i=2Ni/(N^2+i^2)$ gives a triple $(h,z,x)$. The verifier tests $h\ge0$ and $h^2\ge z^2+x^2$ for all $51\,842$ node sectors per table.
+
+At intermediate angles Alice and Bob interpolate separately between adjacent node strategies with linear probabilities in the actual angle. The resulting operator averages the four corner inequalities because the choices are independent for each fixed offset. The CHSH interpolation error is at most $2\sqrt2/N^2$ in operator norm. The largest angle step is at most $2/N$ and each pure second derivative is $-W$, of norm at most $2\sqrt2$. Apply the one-dimensional error bound (squared step times $2\sqrt2/8$) twice. This proves the claimed finite line. Final roundings use the rational upper bound $1.4142135623731$ for $\sqrt2$.
+\end{proof}
+The tables were designed by cutting planes for the two-dimensional sector cones, then restricted to short acceptance intervals and rounded. Floating-point feasibility is unnecessary for verification. The one-bit comparison in the preceding project paper was $\F_{2,d}(2.01)>.50075813706$. These finite guarantees do not assert optimality.
+

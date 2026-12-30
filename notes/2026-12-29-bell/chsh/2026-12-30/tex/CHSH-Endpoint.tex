@@ -1,0 +1,205 @@
+\newcommand{\shortname}{The first nonzero remainder}
+\newcommand{\longname}{The positive first remainder in\\[2pt] one-way CHSH extraction}
+\input{style}
+\begin{abstract}
+For deterministic extraction on a single copy with one forward bit and no dimension bound we obtain a strictly positive remainder of exact order $\delta^{7/3}$ after the leading term $C_*\delta^{3/2}$. The normalized lower limit is at least $6.6057$. The proof refines the achievability argument of Part II. Near a degenerate pair of sender observables, a large spectral gap permits a biased trial angle. We save a positive amount at the scale of the end intervals, then change the channel weights without paying a first-order averaging cost. The argument does not identify a limit for the normalized remainder.
+\end{abstract}
+
+\section{Statement}
+Use the one-copy, one-way model of Part I \cite{first}. Alice sends one of $M=q+1\ge2$ symbols to Bob in a deterministic protocol. There is no auxiliary entanglement or postselection. For any tensor product state and binary measurements with CHSH score at least $2+\delta$ optimize the squared overlap with a fixed maximally entangled two-qubit state. Write $\GG_{M,\infty}(\delta)$ for the infimum of this optimized overlap minus $1/2$, with no dimension cap. Put
+\[
+ G(a)=2(\cos a+\sin a-1),\quad J=\int_0^{\pi/2}G(a)^{3/2}\,da,\quad
+ B_0=J/\sqrt{12},\quad C_*=\frac4{3J},
+\]
+\[
+ \Delta=2\sqrt2-2,\quad k=1/(2\Delta),\quad x_*=kJ/2,\quad
+ D=k^3J^2/12,\qquad \delta_q=x_*^2/q^2 .
+\]
+Our new constants are
+\[
+ c_0=\tfrac32(223/250)^2,\quad b_0=21/5,\quad \ell=17/40,\qquad
+ W_0=2\sqrt{2/3}\left(c_0^{5/2}/5+\ell/\sqrt{b_0}\right).
+\]
+\begin{thm}\label{positive}
+Uniformly as $\delta\downarrow0$ with $1\le q\le x_*/\sqrt{\delta}$,
+\[
+ \boxed{\quad \GG_{q+1,\infty}(\delta)=qC_*\delta^{3/2}+q\Theta(\delta^{7/3}) .\quad}
+\]
+More precisely the lower and upper limits of
+\[
+ R_1=\frac{\GG_{q+1,\infty}(\delta)-qC_*\delta^{3/2}}{q\delta^{7/3}}
+\]
+are bounded below by $2W_0 C_* /(3^{5/6}B_0)>6.6057$ and above by a finite absolute constant. Uniformly as $q\to\infty$ with $\delta_q\le\delta<\Delta$, the corresponding quantity
+\[
+ R_2=q^{5/3}\left(1-\frac{k\delta-\GG_{q+1,\infty}(\delta)}
+ {(D/q^2)(1-\delta/\Delta)}\right)
+\]
+has lower limit at least $4W_0(kB_0)^{5/3}/B_0>0.4973$ and finite upper limit.
+\end{thm}
+The lower limits refer to all sequences in the indicated ranges. In particular for one bit the coefficient at order $\delta^2$ vanishes and the next scale is strictly positive. A single asymptotic coefficient at that next scale is not claimed. The upper bounds on $R_1,R_2$ are from Part II \cite{second}. The lower bounds below permit any sender dimension for which the score is attainable.
+
+\section{A one-sided allocation with smaller total mass}
+Write $d_0=\sqrt{2/3}$. On the half-line consider
+\[
+ f_0(z)=d_0 z^{3/2}\mathbf 1_{\{z\ge c_0\}}
+          (1-\ell z^{-3}\mathbf 1_{\{z\ge b_0\}}),
+\]
+with value zero below $c_0$. Relative to $d_0 z^{3/2}$ the total saving is exactly $W_0$. We use nearest points without imposing a mean constraint.
+\begin{lem}\label{scaled}
+For every $A>0$ select mass $4A$ nearest to $A$ in $f_0(z)\,dz$. The integral of $(z-A)^2$ over this selected submeasure is at most eight. If the density is increased to $(1+\eta)f_0$, $0\le\eta\le1$, the bound improves to $8(1-c_1\eta)$ for some absolute $c_1>0$. For $A\le 27/10$ the selected points stay in a fixed bounded interval. For larger $A$ their distance to $A$ is at most $\sqrt{6/A}$.
+\end{lem}
+\begin{proof}
+For $0<A\le27/10$ take simply $[c_0,U]$ with $U^{5/2}=c_0^{5/2}+10A/d_0$ and use the original density there. We have $U<b_0$. The cost of this selection is
+\[
+ 2d_0\left[\frac{U^{9/2}-c_0^{9/2}}9
+ -\frac{2A(U^{7/2}-c_0^{7/2})}7+\frac{A^2(U^{5/2}-c_0^{5/2})}5\right]
+ <8-\frac1{2000}.
+\]
+Here is a short rational certificate. Put $v=223/250$, $U=3s^2/2$ and $A=(sU^2-v c_0^2)/10$. Use $v\le s\le83/50$, which includes all required values by monotonicity and gives $U<b_0$. Replace $d_0U^{j+1/2}$ by $s U^j$, and use $v c_0^j$ at the lower end. Subtract the cost from $8-1/2000$. On affinely rescaling to $[0,1]$ write the coefficients in powers as $p_j$. For degree 15 use Bernstein coefficients $\sum_{j\le i}p_j\binom ij/\binom{15}j$, $0\le i\le15$. Bisect whenever a coefficient is nonpositive using pairwise averages. Seven leaves through depth six have positive coefficients, as checked by \texttt{code/endpoint.py}. This proves the claimed strict bound. A nearest selection is no more costly. With increased density its radius cannot grow. These radii are bounded, including at the origin.
+
+Now $A\ge27/10$. Put $R_0=\sqrt{6/A}$. We have $A-R_0>c_0$. The original mass in $[A-R_0,A+R_0]$ is at least $4A$. In fact the average of $z^{3/2}$ there is at least $A^{3/2}(1+R_0^2/(8A^2))$ by the even binomial terms. The subtracted average before multiplication by $d_0$ is at most $1.7\ell A^{-3/2}$. For $A\le b_0$ use the cutoff, and otherwise $R_0/A<.286$ and $.714^{-3/2}<1.7$. Now $R_0^2/(8A^2)=3/(4A^3)$ and $1.7\ell<3/4$, proving the mass claim.
+
+For $0<R\le R_0$, $z=R/R_0$, put
+\[
+ I(R)=\int_{A-R}^{A+R}(R^2-(x-A)^2)f_0(x)\,dx .
+\]
+The parabolically weighted mean of $x^{3/2}$ is at least $A^{3/2}(1+3R^2/(40A^2))$, again by the even binomial terms. For the subtracted part the weighted mean of $x^{-3/2}\mathbf 1_{\{x\ge b_0\}}$ is at most $1.035 A^{-3/2}$. For $A\le b_0$ this is immediate. Otherwise put $d=R/A$ and use
+\[
+ \frac34\int_{-1}^1 (1-y^2)(1+dy)^{-3/2}\,dy
+ =\left(\frac2{1+\sqrt{1-d^2}}\right)^{3/2}<1.035 .
+\]
+The equality follows by $v=\sqrt{1+dy}$. The inequality uses $d^2\le6/b_0^3$. Thus
+\begin{align*}
+ I(R)-4AR^2+8 &\ge
+ 8(1-z)^2(1+2z)+16 z^3 A^{-3}(.45z^2-.44) .
+\end{align*}
+This is positive. Use $1+2z\ge3z^3$ and $.45z^2-.44\ge.01-.90(1-z)$. The resulting quadratic after factoring out $16 z^3/A^3$ has minimum at least $.01-.81/(6A^3)>0$. For $z\le1/2$ the original displayed bound is at least three. For $z\ge1/2$, $I(R)\ge16z^3(1-.44/A^3)>1$. Inserting the factor $1+\eta$ thus gives a positive margin at least $\eta$ throughout. Take $R$ equal to the nearest-selection radius in the increased density. Its cost is exactly $4AR^2-(1+\eta)I(R)$. Combining the cases proves the lemma, for example with $c_1=1/16000$.
+\end{proof}
+
+\section{Implementation by channels}
+We use the reflection reduction, sector notation and the interior estimates of Parts I and II. The CHSH operator on a qubit pair at angles $a,b$ is denoted by $W(a,b)$. Let $v=\sin(2b)$. In the two sectors $YY=eI$ for $e=\pm1$ the eigenvalues are $\pm 2\sqrt{1+e v\sin(2a)}$. Denote the upper projector by $P_e(a,b)$ where simple. A convex combination of these two rank-one projectors is a feasible pullback of the target under a channel on Bob's side, since each projector is maximally entangled. Put
+\[
+ Q_s(a,b)=I/2+s(W(a,b)-2I).
+\]
+For a small parameter $t>0$ define $h=t^{2/3}$ and $r=\sqrt t$. These scales are distinct. Our goal is a channel law of total unscaled mass
+\begin{equation}\label{budget}
+ B_t=B_0-2W_0 t^{5/3}+o(t^{5/3}).
+\end{equation}
+For each row $a$ the selected submeasure should have mass $t/s(a)$ with $s(a)\ge s_c=k/(1-t^2/\Delta)$, and conditionally averaged pullback satisfying
+\begin{equation}\label{goal}
+ \mathbb E H(\theta,b)\succeq Q_{s(a)}(a,b)-s(a)t^2 I
+\end{equation}
+for every $b$. We allow uniform thinning of a selected window without changing the conditional law.
+
+\paragraph{Density and response.}
+Use the following construction near each endpoint, writing $a,\theta$ for distances from that endpoint in all scalar formulas. In projector and operator expressions the actual angles are used. The identities $\sin(2a)$ and $G(a)$ are unchanged by this convention and derivative signs from reflection do not affect the bounds. For $0\le\theta\le8r$ put
+\[
+ f_t(\theta)=(1+K r)\,h^{3/2} f_0(\theta/h)
+\]
+with $K$ a sufficiently large fixed constant. On the rest use the interior density in Part II,
+\[
+ f_{\rm int}(\theta)=G(\theta)^{3/2}(1+B t^2/G(\theta)^3)/\sqrt{12}.
+\]
+Here $B$ and the function $L$ in the interior prescription are fixed as in that proof. Since $G(\theta)=2\theta+O(\theta^2)$ at either end, the integral error from replacing the leading density by $d_0\theta^{3/2}$ on the end pieces is $O(r^{7/2})$. The inflation there has the same order. The extra interior mass is $O(t^2/\sqrt r)$. Both estimates are $O(t^{7/4})=o(t^{5/3})$. Since $8r/h\to\infty$, the two removed integrals give exactly \eqref{budget} to the stated precision.
+
+Use the end response
+\[
+ H_0(\theta,b)=\sum_{e=\pm1}(1+e v)P_e(\theta,b)/2
+\]
+up to $2r$, then a smooth convex mixture $(1-\chi)H_0+\chi H_{\rm int}$ up to $3r$, and the Part II interior response $H_{\rm int}$ thereafter. Use $0\le\chi\le1$ with $|\chi'|\le C/r$ and the indicated constant extensions. In the transition region the interior response is the positive part of $Q_{s_\theta}(\theta,b)$ plus its scalar padding, with $s_\theta=1/(2(G(\theta)+A_0t^2))$. Here $A_0$ is the sufficiently large constant called $A$ in Part II. We may choose $A_0$ first as large as needed below and then the other constants of Part II.
+
+\paragraph{Uncentered windows for $0<a\le r$.}
+Choose mass $4ta$ nearest to $a$ and set $s(a)=1/(2\sin(2a))$. The required mass $t/s(a)$ is at most $4ta$. With $a=hA$ the scaled mass is $4A$ since $th=h^{5/2}$. The window lies below $2r$ by Lemma~\ref{scaled}. Its mean squared displacement satisfies
+\[
+ V=\mathbb E(\theta-a)^2\le(2t^2/a)(1-c_1Kr).
+\]
+For $A\le27/10$ we also have $V\le C h^2$. No centering was imposed.
+
+Here and below we use uniform estimates on the two-dimensional sector projectors. For actual angles within $8r$ of the same end the sector eigenvalue gaps are bounded below. Their first two derivatives are uniformly bounded. At $v=0$ the squared norm of the first derivative of $P_e$ is $1/4$, since in this sector $P_e=I/2+W/4$ and $W^2=(W')^2=4I$. The sector entries depend smoothly on $b$ with uniform bounds in this region. The distance from $b$ to its nearer endpoint is $O(v)$. Hence the squared projection error of the upper eigendirection at $a$ onto the line at $\theta$ is at most
+\[
+ (1/4+C v)(\theta-a)^2 .
+\]
+Indeed this error is $\|P_e(\theta,b)-P_e(a,b)\|^2$ and the fundamental theorem of calculus applies.
+
+In the eigenbasis at $a$, the difference between the trial weight $(1+e v)/2$ and the upper eigenvalue of $Q_{s(a)}$ is
+\[
+ \frac{v^2\sin(2a)}{2(\sqrt{1+e v\sin(2a)}+1)^2}\ge c a v^2 .
+\]
+The lower eigenvalue of $Q_{s(a)}$ is at most $-c/a$, and the off-diagonal entry of the averaged effect is at most $C\sqrt V$ in modulus. The Schur complement therefore proves \eqref{goal} whenever
+\[
+ V/8+C(v+a)V-c a v^2\le s(a)t^2 .
+\]
+For $a\ge c_2 h$, with any fixed $c_2>0$, maximizing in $v$ gives an error beyond $V/8$ at most $C(a V+V^2/a)$. Since $a\le r$ and $V/a\le C_{c_2} h$, the variance margin suffices for large fixed $K$. For $a<c_2h$ first use the crude bound $C V\le C' h^2$ on the left and $s(a)t^2\ge h^2/(4c_2)$ on the right. Choose $c_2$ small and then $K$ large. At $a=0$ the row may always be rejected since $W\preceq2I$. This also avoids a divergent conditional parameter at the exact endpoint.
+
+\paragraph{A common averaged slope for $r\le a\le4r$.}
+In $[r/2,5r]$ one may thin the law to
+$(1+Kr/2)d_0\theta^{3/2}\,d\theta$ since $\ell h^3/\theta^3\le8\ell r$. Use a window of mass $4ta$ with mean $a$ in this thinned law. In particular
+\begin{equation}\label{transition}
+ |\theta-a|=O(t/\sqrt a),\qquad
+ V\le\frac{2t^2}{a}\frac{1+C t^2/a^3}{(1+Kr/2)^2}.
+\end{equation}
+For clarity, invert the integrated density about $a$, writing $\theta=X(y)$ with $X(0)=a$. For $|y|\le4ta$ the first three derivatives are $O(a^{-3/2}),O(a^{-4}),O(a^{-13/2})$, and $X'(y)\asymp a^{-3/2}$. The range is inside the specified strip since $t/a^{3/2}=O(t^{1/4})$. Translate the centered uniform interval of length $p=4ta$ in $y$ until the mean of $X$ is $a$. By monotonicity and Taylor's formula its shift is $O(p^2 a^{-5/2})$. The variance is at most
+$p^2 X'(0)^2(1+C p^2/a^5)/12$: the cross term of the linear term in the centered variable against the constant and quadratic terms vanishes. This gives \eqref{transition} with an absolute constant for $Kr\le1$.
+
+Write $g(\theta)=\sin(2\theta)$ and
+\[
+ b_1(\theta)=1+\chi(\theta)\left(\frac{g(\theta)}{G(\theta)+A_0t^2}-1\right),\qquad
+ s(a)=\frac{\mathbb E b_1(\theta)}{2g(a)} .
+\]
+This choice is made after fixing the window. We have $1\le b_1\le 1+C r$ and $|b_1'|\le C$, since $g=G+G^2/4$ and $G\asymp r$ in the strip. The constants are independent of fixed $A_0$ when $t$ is sufficiently small depending on it. Hence $t/s(a)\le4ta$ and $s(a)\gg s_c$. Set
+\[
+ w_e(\theta)=\tfrac12+\frac{e v b_1(\theta)}{1+\sqrt{1+e v g(\theta)}}.
+\]
+With $b_1$ replaced by one this is the signed upper eigenvalue at the end slope. With $b_1$ replaced by $g/(G+A_0t^2)$ it is the signed upper eigenvalue at the interior slope. Both lower eigenvalues are negative. The actual sector effect dominates $w_e(\theta)P_e(\theta,b)$ even when a signed upper eigenvalue is negative.
+
+The upper eigenvalue of $Q_{s(a)}(a,b)$ equals the expression with $g(a)$ and $\mathbb E b_1$ in the formula for $w_e$. Its difference from $\mathbb E w_e$ is bounded by $C v^2 V$. Indeed the first and second derivatives of $(1+\sqrt{1+e v g(\theta)})^{-1}$ are $O(v)$, the window is centered and $b_1$ is uniformly Lipschitz. This estimate needs no second derivative bound on $b_1$.
+
+For $0\le v\le v_0$ with $v_0$ a sufficiently small fixed positive number, both signed upper eigenvalues of each prescription are positive. The available additional margin along $P_e(\theta,b)$ is at least $c a v^2$. For the end response this was computed above. For the interior response the trace slack divided by four has that size by
+$2-\sqrt{1+x}-\sqrt{1-x}\ge x^2/4$ with $x=v g(\theta)$. The diagonal loss on the upper line at $a$ from using $\theta$ is at most $(1/8+C v)V$ by the projection estimate and $w_e=1/2+O(v)$. The margin retains at least half its size on that line for small $t$. Off-diagonal entries cost at most $C a V$ by the Schur complement as above. Thus it suffices to have
+\[
+ V/8+C(v+a)V-c a v^2\le s(a)t^2 .
+\]
+Now $t^2/a^3\le r$, $V/a=O(t)$ and $a\le4r$. The inequality follows from \eqref{transition} by choosing $K$ large.
+
+For $v\ge v_0$ the additional margin along the trial line is at least $c A_0t^2/a$. The end margin is at least $c a v_0^2$, which suffices for fixed $A_0$ since $t^2/a^2\to0$. For the interior channel with two positive upper eigenvalues use the preceding trace bound. With just one positive upper eigenvalue, the largest is bounded by $1-A_0 t^2/(2(G(\theta)+A_0t^2))$ since the upper score is at most $2+G(\theta)$. Thus the scalar padding suffices for either sector. These lower bounds are preserved by the mixture. The loss on the upper line is now at most $C V$ even for signed weights, using the expectation estimate. The off-diagonal entries of the actual effect are still $O(\sqrt V)$ because its sector matrices are diagonal in the trial eigenbasis with eigenvalues in $[0,1]$. A sufficiently large fixed $A_0$ absorbs all these costs. This proves \eqref{goal} across the transition.
+
+\paragraph{Interior and implementation.}
+For all angles at distance at least $4r$ from both endpoints use the mean windows and response of Section 2 of Part II. They are supported beyond $3r$ from the endpoints since their half-width is $O(t/\sqrt{G(a)})=o(r)$. The lower cutoff of that result is a fixed multiple of $t^{2/3}$, below $4r$ for small $t$. Where these windows meet the new density, $3r\le\theta\le8r$ in endpoint coordinates and $f_t\ge f_{\rm int}$ by $G\le2\theta$, $G\asymp r$, $t^2/r^3=r$ and a sufficiently large choice of $K$ after $B$. Thin to the original density on this overlap. This completes \eqref{goal} for all angles. The choices were in order $A_0$, the constants of Part II, then $K$, and finally sufficiently small $t$.
+
+Take any $0<S\le s_c$ with $S B_t\le qt$. Scale the whole trial measure by $S/(qt)$ and add a dummy point to make a probability law. Draw $q$ equally spaced quantiles with a single uniform random offset as in Part II. For a row whose window is unchanged the window length in probability coordinates is $S/(q s(a))\le1/q$. When any thinning is needed the whole unthinned window is still at most $1/q$. Indeed in the end and transition regions, including interior windows meeting the modified density, its unscaled mass is $O(tr)$, since the width in the transition strip is $O(t/\sqrt r)$ with density $O(r^{3/2})$. For uncentered windows the mass is exactly $4ta$, and for interior windows crossing the seam the density ratio is bounded. Use half-open conventions. There is therefore at most one trial point for a row before thinning. Alice can implement all thinning by a private coin conditional on the point. All these intervals and choices can be taken measurable by the continuous cumulative integrals and monotone choices of radii or shifts.
+
+The total acceptance probability is $S/s(a)$. On acceptance retain the qubit and send the point index. On rejection send the spare symbol for matched preparation. The averaged gain operator is bounded below by $S(W-2I-t^2 I)$ by \eqref{goal}, also on rejected exact endpoints. These operators after multiplication by the acceptance probability are bounded uniformly in the angle, despite the unbounded auxiliary slope near zero. A fixed offset achieves at least the mean on any given realization, so no additional classical resource is required. We conclude
+\[
+ \GG_{q+1,\infty}(\delta)\ \ge S(\delta-t^2).
+\]
+
+\section{Optimizing the line}
+Fix $0<\zeta<2W_0/B_0$ and use $t=t_0(1-\zeta t_0^{5/3})$. By \eqref{budget},
+\[
+ \frac{qt}{B_t}=\frac{qt_0}{B_0}
+ \left[1+(2W_0/B_0-\zeta)t_0^{5/3}+o(t_0^{5/3})\right].
+\]
+In the first region take $t_0=\sqrt{\delta/3}$ and $S=qt_0/B_0\le k$. Then
+\[
+ S(\delta-t^2)=q C_*\delta^{3/2}
+ \left[1+\zeta\,3^{-5/6}\delta^{5/6}+o(\delta^{5/6})\right].
+\]
+Changing $t$ while keeping this slope makes the argument valid at the junction as well. In the second region take $t_0=kB_0/q$ and $S=s_c$. The budget holds since $s_c/k=1+O(t_0^2)$. Thus
+\[
+ k\delta-\GG_{q+1,\infty}(\delta)
+ \le k t^2\frac{\Delta-\delta}{\Delta-t^2}
+ =\frac{D}{q^2}(1-\delta/\Delta)
+ \left[1-2\zeta(kB_0/q)^{5/3}+o(q^{-5/3})\right].
+\]
+Let $\zeta\uparrow2W_0/B_0$. The opposite order bounds in Part II complete the proof of Theorem~\ref{positive}. The decimal comparisons follow from the interval for $J$ in the preceding parts, with the finite check supplied in the archive.
+
+\paragraph{Limitations.}
+The particular cut and the algebraic thinning in Section 2 give a feasible law. We do not claim they minimize its mass. No explicit onset in $\delta$ is proved for the asymptotic numerical coefficient. In particular one must not add $6.6057\delta^{7/3}$ to a finite-score guarantee without a new estimate. The fixed-score bounds in Part II remain separate. The result here is also distinct from the iterated dimension correction in Part V.
+
+Kirill Romashov initiated and directed this research. OpenAI ChatGPT developed these mathematical arguments and computations and prepared the manuscript. This is a working draft for independent review.
+\begin{thebibliography}{2}
+\bibitem{first} K. Romashov, \emph{The communication crossover in single-copy singlet extraction from CHSH}, Part I.
+\bibitem{second} K. Romashov, \emph{No quadratic term in one-bit singlet extraction from CHSH}, Part II.
+\end{thebibliography}
+\end{document}
+

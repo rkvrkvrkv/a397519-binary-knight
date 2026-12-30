@@ -1,0 +1,65 @@
+
+\paragraph{Area of one symbol.}
+For a fixed receiver channel (including its four pure flag outputs, chosen pure as in Part II), optimize independently at each row over Alice's trace-nonincreasing operation for that single symbol. Include the zero operation. The integral of this nonnegative optimum is its area. We claim an upper bound $1+o(t^{5/3})$ uniform in the receiver. In the following proof it suffices to show the continuous bound one for all sufficiently small $t$, and then use the discretization estimate.
+
+Write branch matrices as $\sqrt l K$, $\tr K^*K=2$, and $r_K=|\det K|$. For each of the four flag inputs $\psi_j$ let $w_j$ be the receiver's matched unit target on Alice's side. Set $E_f^2=\sum_j\|(I-w_j w_j^*)K\psi_j\|^2$. The branch gain per $l$ is bounded above by
+\begin{equation}\label{roof7}
+ \nu r_K/2-(1-\nu-b_{\rm cl})E_f^2/8 .
+\end{equation}
+This drops a nonpositive classical contribution. Call a branch positive only if its actual gain is positive. We may discard all other branches for the area bound. The global determinant angle $\theta_f$ in Part II gives $r_K|\sin(a-\theta_f)|\le2E_f$. In particular the contribution from $r_K<\lambda$ can be made uniformly small with $\lambda$. To see this near either end in scaled coordinates, use $\nu\lesssim h^2/A$ and the angle bound. After dividing the gain by $h^2$, the majorant is
+\[
+ C\min\{\lambda/A,\,(A^2|A-\Theta|^2)^{-1}\}
+\]
+where $\Theta$ is the distance of $\theta_f$ from the same end divided by $h$. Integrate against $h^2$ times the state measure. The interval and shell proof of Lemma~\ref{join}, Step 2, applies on both halves by \eqref{bulk7}. Constants may depend on the fixed packing and $T$. Fix a sufficiently small $\lambda>0$ so symbols with no positive branch of determinant at least $\lambda$ have area at most $1/4$. Call the others strong.
+
+For clarity choose all mesh representatives in a full-measure set of admissible rows before optimizing the channels. Define strength by the existence of a positive branch on this set including the chosen representatives. The determinant comparisons involving an anchor are pointwise, even when the anchor has zero mass. A weak symbol satisfies the small-determinant estimate in both descriptions. For a fixed receiver the supremum of the payoff over the sender subchannels has the common Lipschitz bound in the mesh argument, so the integrated estimate transfers to the finite system. We do not infer preservation of strict positivity of a branch from a quadrature error.
+
+Assume a sequence of strong symbols has area greater than one. Choose a positive anchor of determinant at least $\lambda$. Pass to a subsequence according as its scaled distance $A$ tends to infinity or stays bounded.
+
+\emph{Escaping anchors.}
+For every positive branch $E_f=O(h)$, while the smallest cross determinant of the input rays at the anchor is much larger than $h$. The localization argument in Part II, Section 3, therefore applies with the anchor's distance in place of the cutoff. More explicitly, all target cross determinants are bounded below by a fixed multiple of the corresponding input determinant at the anchor. Choosing one output of norm at least one per basis at another positive branch gives
+$r_K h_{ij}(a)\gtrsim_\lambda h_{ij}(a_{\rm anc})$
+for its cross pair, with $h_{ij}$ equal to sine or cosine in modulus. The error $O(h)$ is negligible here. In particular $r_K\gtrsim_\lambda a_{0,\rm anc}\gg h$. Hence the distances of the two angles to $\theta_f$ tend to zero by the angle bound. For nearby angles the same cross comparison gives
+$r_K\gtrsim_\lambda\min(1,a_{0,\rm anc}/a_0)$. Thus
+$|a-\theta_f|\lesssim_\lambda t/\sqrt{\min(a_0,a_{0,\rm anc})}=O_{\gamma,T,\lambda}(h)$,
+since $a_0\gtrsim_\gamma h$. Both angles are now comparable in distance to the end and all positive branches lie in the reference region. The proof of Part II, Sections 3--4, bounds the integral by one with a deficit $c(1-r_{\rm anc})$, after normalization by $4\sqrt3\,t^3=4u^3/3$. Indeed its small parameter $u/G(\theta_f)^{3/2}$ tends to zero. The only extra error in \eqref{roof7} is $b_{\rm cl}=O(u^2/G^3)$ with an absolute constant, absorbed by increasing $H_0$. The factor $\ell\le1$ can only help. This excludes escaping anchors. The choice of $H_0$ here needs one clarification about constants depending on $\lambda$, given below.
+
+\emph{Bounded anchors.}
+Use coordinates at the anchor's end. At the opposite end reorder the flag inputs by exchanging the two rays of the second basis when necessary. In the midpoint coordinates the two bases are rotations through $\pm a_0/2$. By compactness take limiting receiver maps and limiting target lines. At the anchor the two images in each basis have norms bounded below. Thus each pair of corresponding targets is within $O(h)$ by $E_f=O(h)$. Their two distinct limiting lines must be orthogonal. Indeed $b_{\rm cl}/h^2\to\infty$ and \eqref{roof7} force loss tending to zero on each component of the classical mixture. Bob's limiting channel must map the two computational states to the matched pure lines. If these were nonorthogonal, its Stinespring images would have orthogonal environment vectors. It would kill both off-diagonals and be entanglement breaking.
+
+The flag angle is within $O(h)$ of this end by the anchor and angle bound. For $A$ larger than twice that fixed scaled location plus a constant the majorant without determinant restriction is $O(A^{-4})$ in scaled coordinates. Its integral tends to zero uniformly as the lower cutoff tends to infinity. On the other physical half use $|\sin(a-\theta_f)|\gtrsim1$ and integrate $O(\nu^2)$, giving $o(1)$ in the area normalization. On bounded $A$, if the limiting pair of lines is nonorthogonal, the limiting channel is entanglement breaking by the preceding argument. All central gains then have positive parts tending uniformly to zero per $\nu$ by compactness, giving the same contradiction.
+
+Let the limiting sine distances of the two corresponding target pairs divided by $h$ be $P+D$ and $P-D$, passing to a subsequence and interchanging coordinates to order them. For any positive branch with nonvanishing limiting determinant the limiting output column norms are $x=\sqrt{1+\tau}$ and $y=\sqrt{1-\tau}$. Then
+\begin{equation}\label{loss7}
+ \liminf E_f^2/h^2\ \ge\
+ \big((Ay-x(P+D))^2+(Ax-y(P-D))^2\big)/2=d_\tau .
+\end{equation}
+Indeed the projective sine distance between the two images of the first near-coincident inputs divided by $h$ tends to $Ay/x$, by the determinant formula and limiting orthogonality. Compare their distances to their target rays by the triangle inequality for the norm of the difference of line projections. The sum of the two squared residuals is at least half the squared difference of the distances times the smaller squared image norm. The other pair interchanges $x,y$. This proves \eqref{loss7} without assumptions on complex phases.
+
+A qubit subchannel needs at most four Kraus operators. For fixed limiting $A,p$ take convergent subsequences of the optimizing operations and their normalized branches. Drop vanishing weights and determinants, which have vanishing positive contributions in the scaled units. The remaining weights obey $\sum l(1\pm\tau)\le1$. Their gains in units $h^2/8$ are, in the upper limit, bounded by
+\[
+ \sum l(wp-d_\tau),\qquad wp-d_\tau=(p+2AP)\sqrt{1-\tau^2}-A^2-P^2-D^2-2\tau PD .
+\]
+This is concave in $\tau$. Jensen's inequality and $\sum l\le1/(1+|\bar\tau|)$ for the weighted mean prove the upper bound $H(A,p;P,D)$. On bounded scaled intervals the measures are fixed up to bounded density factors converging pointwise to factors at most one relative to $\gamma$, by \eqref{bulk7}. Reverse Fatou with the bounded envelope, then the preceding tail estimate, bounds the limiting area by $\int H\,d\gamma<1$. This excludes bounded anchors.
+
+\paragraph{Order of constants for escaping anchors.}
+The area estimate at an escaping anchor initially uses constants depending on $\lambda$. There is no circular choice of a tail discount. Before applying the $H_0$ cancellation, the unmodified strong-symbol bound of Part II gives $\sqrt{r_{\rm anc}}+o(1)$ with constants allowed to depend on the present $\lambda$, since the angle parameter tends to zero. This argument uses only the density upper bound without either discount. Thus on a sequence violating the cap the anchor determinant must tend to one. Repeat that estimate with the fixed threshold $1/2$ at the same anchor. Its constants are now absolute, so $H_0$ may have been fixed at the start. In particular an escaping strong anchor with determinant at most $.98$ incurs a fixed deficit along every such sequence, whether or not the cap is violated.
+
+\paragraph{Removing one symbol.}
+We record details to ensure the strict cap for a single trace-nonincreasing map is sufficient. For the finite witnesses, every symbol has area at most $P_t=1+O(t^{11}/h)$, taking a sufficiently large fixed constant. A strong symbol with no positive branch of determinant $\ge .98$ and with a positive anchor of scaled position bounded by a fixed constant has area bounded away from one by the bounded-anchor argument and compactness. For unbounded positions the preceding paragraph gives the same conclusion by subsequences. Thus there is a uniform deficit for all such non-close strong symbols for the fixed witness family. Weak symbols have area at most $1/4+o(1)$.
+
+Suppose total gain exceeds $qP_t$. Then the sum of area deficits is less than $P_t$. There is at most one weak symbol, and only boundedly many non-close strong ones. Use $I=[.1,\pi/2-.1]$ as in Part II, with $qu\le x_*+o(1)$. Every strong symbol has a within-basis target determinant bounded below by the anchor comparison. At a row of $I$ any branch of actual gain at least $-\epsilon u^2$ has $E_f=O(u)$ and hence determinant bounded below for such a symbol, since three images have norms bounded below. The same holds for any weak symbol with all cross determinants at least $.001$ by choosing a large image in each basis. The angle bound places these branches within $O(u)$ of the symbol angle. For close symbols the anchor is then in a compact interior interval and the comparison of matrices in Part II gives $r_K\ge .98-O(u)$, so their possible positions in $dL_0=\sqrt G\,da$ are within $2.1u$ of that angle. All these estimates use only \eqref{roof7}, with $b_{\rm cl}=o(1)$ on $I$.
+
+As $\int_I\sqrt{G}>.91>4.2x_*$, a set $I_*$ of normalized mass bounded below remains after deleting those intervals. Here and only here write $\mu_{\rm n}$ for the state measure divided by $N$. The mass bound follows from the uniform positive density on $I$ and the mesh estimate. If there is no exceptional weak symbol with a cross determinant $<.001$, the total loss on $I_*$ exceeds the available $O(1/N)=O(u^3)$ deficit budget. Otherwise the other symbols have total branch weight $\tau_*(a)$ satisfying $\int_{I_*}\tau_*\,d\mu_{\rm n}=O(u)$ by the same budget. Thus $\tau_*$ is below a fixed small constant on a subset of mass bounded below.
+
+For this exceptional symbol let $L_f$ be the unnormalized sum of the four flag residual squares over its Kraus operators on a row, and $\rho_f$ its maximum target sine distance. The Stinespring Gram argument of Part II, Section 5, on that subset gives $\int L_f\,d\mu_{\rm n}\gtrsim\rho_f^2$. Let $b_0$ be the central probability for Bob to miss his first matched line on input $I/2$. If $B_1$ is the subnormalized probability of that event on a row of the central Bell component, then $B_1\ge(1-2\tau_*)b_0$. As in that argument, the joint miss probability is at most $C b_0(L_f+\rho_f^2)$ by the Bell projector bound. Hence the central gain before weighting is at most $-B_1/2+C\sqrt{b_0}(\sqrt{L_f}+\rho_f)$. We have
+\[
+ \int\nu\,d\mu_{\rm n}=O(u^2),\quad
+ \int\nu^2\,d\mu_{\rm n}=O(u^4),\quad
+ \int\nu B_1\,d\mu_{\rm n}\gtrsim u^2 b_0.
+\]
+For the first two use integrability of $G^{-1/2}$ in the bulk and normalized mass $O_T(h^{5/2})$ with $\nu=O_T(h^2)$ on the added compact portions. The last uses the subset in $I_*$. Discard the classical loss, retain the product penalty bounded below by a constant times $L_f$, and integrate. Completing squares gives at most
+$C u^4 b_0+C u^2\rho_f\sqrt{b_0}-c\rho_f^2-c' u^2 b_0\le0$.
+This contradicts total gain greater than $qP_t$. It establishes the required upper bound, including growing $q$ up to the join.
+
+

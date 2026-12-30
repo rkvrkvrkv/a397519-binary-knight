@@ -1,0 +1,66 @@
+
+\begin{lem}[Explicit windows]\label{window}
+Let $0<r\le1/10$, $t=r^2/1000$, $s_c=k/(1-t^2/\Delta)$. Partition $\full$ into end intervals of length $r$, the middle interval $|a-c|\le r$ and cells of length at most $r$ elsewhere. Assign seams once. Except on the ends put $d_P=\min_P\sin(2a)$ (using closures), $v_P=r^2/(10d_P^{3/2})$. Use $s=s_c$ on ends and middle and
+\[
+ s=\frac1{2(\max_P G+r^2/(4\sqrt{d_P}))}
+\]
+elsewhere. All $s\ge s_c$. On the ends let $h=t$, elsewhere set $h=t\sqrt{24s/(1+128s v_P)}$. There are receiver channels depending only on the cell label, $\theta,b$ with pullbacks satisfying
+\[
+ \frac1{2h}\int_{a-h}^{a+h}H(\theta,b)\,d\theta\succeq Q_s(a,b)-s t^2 I \qquad(a\in P).
+\]
+\end{lem}
+\begin{proof}
+We have $\Delta-G(c\pm r)=2\sqrt2(1-\cos r)\ge r^2$ and $G(r)\ge r$. Off the ends $r\le d_P\le1$. Since $.8\sin(2a)\le G(a)\le\sin(2a)$, one has $s\le1/d_P$ and $h\le .005r^2/\sqrt{d_P}$. Thus $d_P/2\le\sin(2\theta)\le4d_P$ throughout the padded cell by the derivative bound two (on the middle cell use $d_P\ge\cos(2r)$). Moreover $1/s\le10d_P$. To see $s\ge s_c$ outside the middle and ends, for $d_P\ge1/4$ use the gap $r^2$ and for smaller $d_P$ use $\max_PG\le d_P+2r$ and the padding term $r^2/(4\sqrt{d_P})\le r^{3/2}/4$.
+
+On an end interval even the real extensions have $2(|\cos\theta|+|\sin\theta|-1)\le 2(r+h)$. Average $H_s\succeq Q_s$ using $\av W(\theta,b)=(\sin h/h)W(a,b)$ and $T_0/6<1$.
+
+In the middle if $\sin 2b\ge4/5$, take the fixed top Bell projector $P_*$ of $W(c,c)$. In the $YY=+1$ plane, in its eigenbasis at the center, $W/T_0$ has diagonal entries $z,-z$ and off-diagonal magnitude $|v|$, where $z=\cos(a-c)\cos(b-c)$ and $v=\sin(a-c)\sin(b-c)$ by the Pauli formula. Here $z\ge1/2$ and $|v|\le1-z$. Since $s_c(\Delta-t^2)=1/2$, the diagonal entries of $P_*-Q_{s_c}+s_ct^2 I$ are $s_cT_0(1-z)$ and $s_cT_0(1+z)-1$. Its determinant is at least $s_cT_0(1-z)(2s_cT_0z-1)\ge0$. On $YY=-1$ the largest eigenvalue of $W$ is at most $2\sqrt{1-(4/5)\cos(2r)}<1$, sufficient.
+
+Otherwise take $H_s$. In the middle $2\sqrt{1+4/5}-2<.69$ supplies top-eigenvalue slack. On the other interior intervals $G$ is $2$-Lipschitz and $2h\le r^2/(8\sqrt{d_P})$. Thus throughout the windows the largest eigenvalue of $Q_s$ is at most $1-sr^2/8$. If $u=\sin(2\theta)\sin(2b)$ and $\sin(2b)\ge v_P$, then $u\ge r^2/(20\sqrt{d_P})$. When both eigenvalues contribute, the trace slack is
+\[
+ 2s(2-\sqrt{1+u}-\sqrt{1-u})\ge su^2/2
+\]
+by the even power series. In either case the added scalar is at least $sr^4/(3200d_P)$, larger than $s T_0h^2/6$. Averaging $Q_s$ proves the claim here.
+
+It remains to check $v_b=\sin(2b)<v_P$. In either sector write $z=\pm u$, $V=W/2$ restricted there and $w=1/2+2s(\sqrt{1+z}-1)$. Both positive branches are present since $|z|\le v_P\le\sqrt r/10$ and $s|z|\le4v_P$. Drop the scalar padding. The positive part is
+\[
+ \tfrac12(w I+f(z)V),\qquad f(z)=2s+(1/2-2s)(1+z)^{-1/2}.
+\]
+Here $V''=-V$, $\|V\|,\|V'\|\le\sqrt{1+v_b}$, $|z'|\le2v_b$, $|z''|\le4v_b$ (primes in $\theta$). On $|z|\le .032$ the first two derivatives in $z$ of each of $w,f$ have magnitude at most $2s$. Thus the second derivative in $\theta$ of the displayed matrix has norm at most $1/4+32s v_b$ by $|f-1/2|\le2s v_b$ and the product rule. Symmetric averaging costs at most $(1+128s v_P)h^2/24$. At $\theta=a$ the positive part dominates $Q_s(a,b)$.
+\end{proof}
+
+\section{Budget and a dual interpretation}
+Use the minimum number of equal cells of length at most $r$ on each portion between an end and the middle. Put
+\[
+ B(t)=\sum_P\frac{t(|P|+2h_P)}{2s_Ph_P},\qquad B_0=J/\sqrt{12}.
+\]
+Then
+\begin{equation}\label{lower}
+ \GG_{M,d}(\delta)\ge S(\delta-t^2),\qquad 0\le S\le\min\left(s_c,\frac{qt}{B(t)}\right).
+\end{equation}
+On the disjoint union of labelled padded intervals use density $S/(2qs_Ph_P)$, putting unused mass on a dummy label. Choose a uniform offset in $(0,1)$ and place $q$ centers at quantiles $(j+\mathrm{offset})/q$, $0\le j<q$. For angle $a$ accept only centers on its assigned copy within $h_P$. Their probability interval has length $S/(qs_P)\le1/q$. Half-open endpoints give at most one accepted center. The acceptance probability is $S/s_P$, with uniform conditional trial angle. Retain the sender qubit and send that index on acceptance. Otherwise send the last symbol and prepare matched constants on both sides. By Lemma~\ref{window} the averaged excess operator dominates $S(W-2I-t^2 I)$ in every cell, including blocks below score two. Fubini applies to bounded measurable integrands. A fixed offset attains at least the mean for each realization.
+
+We have $B(t)\le B_0+100r$. Off the ends the length coefficient equals
+$\sqrt{1+128s v_P}/(\sqrt{96}\,s^{3/2})$.
+Replacing the numerator by one costs at most $64v_P/\sqrt{96s}\le3r^2/d_P\le3r$ per unit length. Outside the middle cell the remaining coefficient is $(\max_PG+r^2/(4\sqrt{d_P}))^{3/2}/\sqrt{12}$. Use $|G'|\le2$, the derivative bound $2$ for the power on $[0,1]$ and $r^2/\sqrt{d_P}\le r$. On the middle cell the remaining coefficient is below one and on the ends the full coefficient is below one. Their total length is $4r$. The padding costs at most $(5+\pi/(2r))t/k$.
+
+For the first region of Theorem~\ref{main} take $t=\sqrt{\delta/3}$. Then $qt/B_0\le k$ and $S=qt/(B_0+100r)$ yields the leading lower bound with relative error $O(\delta^{1/4})$. For the second take
+\[
+ t_0=kB_0/q,\qquad r_0=(1000t_0)^{1/2},\qquad t=t_0(1+3000r_0).
+\]
+For $r_0\le10^{-4}$ one has $r\le2r_0$ and $qt/B(t)\ge s_c$ (use $B_0>.19$). Taking $S=s_c$ gives
+\begin{equation}\label{def}
+ k\delta-\GG_{M,d}(\delta)\le k t^2\frac{\Delta-\delta}{\Delta-t^2}.
+\end{equation}
+
+\paragraph{Geometric price.}
+An independent way to find the constant is the limiting allocation problem. A multiplier $S\le k$ uses acceptance $p(a)=2SG(a)$. With center intensity $\lambda(a)$ per radian and accepted fraction $p$, the least quadratic cost per unit input at curvature $1/8$ is
+\[
+ \lambda\int_{-p/(2\lambda)}^{p/(2\lambda)}u^2/8\,du=p^3/(96\lambda^2).
+\]
+Move accepted mass outside this interval to free space inside to prove minimality among densities bounded by $\lambda$. Its worst value is at least $S^3J^2/(12q^2)$ when $\int\lambda=q$, by taking square roots and integrating. The unique minimizing intensity almost everywhere is $qG^{3/2}/J$ for $S>0$. Equivalently $w=G^{3/2}/J$ is a dual witness. For $f=\lambda/(qw)$, $\int wf=1$ and the mean cost divided by the optimum is $\int wf^{-2}\ge1$. Since
+\[
+ f^{-2}-1+2(f-1)=(f-1)^2(2f+1)/f^2,
+\]
+a relative excess of at most $\epsilon$ implies $\int w|f-1|\le\sqrt{\epsilon/2}$ by Cauchy--Schwarz. This is stability of the allocation problem. It does not impose a deterministic density on every physical protocol. Maximizing $S\delta-S^3J^2/(12q^2)$ on $[0,k]$ gives $S=\min(k,2q\sqrt\delta/J)$ and exactly \eqref{cross}. A proof that general quantum instruments cannot do better follows next.
+

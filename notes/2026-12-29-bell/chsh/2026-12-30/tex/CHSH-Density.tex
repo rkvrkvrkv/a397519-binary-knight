@@ -1,0 +1,256 @@
+\newcommand{\shortname}{Density and cumulative mass}
+\newcommand{\longname}{An energy identity for the optimal covering\\[2pt] and the first cumulative mass correction}
+\input{style}
+\fancyhead[R]{\small\color{soft}For review \quad 30 December 2026}
+\begin{abstract}
+We upgrade local weak convergence of the optimal endpoint covering to convergence in total variation with an explicit power, using a second identity for the two endpoints of a tight row. The total singular mass is finite. We also obtain a two-term asymptotic for the cumulative saving of this same infinite optimizer in a dyadic mean. The latter uses both the sharp energy and the local packing result of Part XI. Two stationarity equations give signed second-order expansions for the covering, the packing and the price against smooth macroscopic tests.
+\end{abstract}
+
+\section{Statement}
+Use the scalar pair of Part XIV. Thus $\lambda=\lambda_\infty$ is the unique limiting covering, $\mu$ is any minimizing packing, $f(y)=k_0 y^{3/2}$ with $k_0=\sqrt{2/3}$, $R(Y)=\sqrt{6/Y}$ and
+\[
+  \lambda=g(y)\,dy+\lambda_s,\quad \lambda_s\perp dy,\qquad
+  D(Y)=\int_0^Y f(y)\,dy-\lambda([0,Y]).
+\]
+In this part $D$ denotes a cumulative saving, not an imbalance. Put $c_0=9k_0/10$. The total variation norm of a signed measure is the mass of its variation measure.
+\begin{thm}\label{dens15}
+As $T\to\infty$,
+\begin{align}
+ &\lambda_s([T,\infty))+
+ \int_T^\infty \big(\sqrt{g(y)}-\sqrt{f(y)}\big)^2\,dy=O(T^{-1/2}),\label{hell15}\\
+ &g(y)\ \ge\ (1/2-o(1)) f(y)\qquad\text{for a.e. } y\ge T .\label{floor15}
+\end{align}
+For every fixed $K>0$, writing $\Lambda_Y$ for the image of $\lambda/(2Y)$ by $y\mapsto(y-Y)/R(Y)$,
+\[
+      \|\Lambda_Y-dx\|_{\mathrm{TV}[-K,K]}=O_K(Y^{-3/4}).
+\]
+In addition, for each $1\le b<2$,
+\begin{equation}\label{mean15}
+   \lim_{T\to\infty}\frac1T\int_T^{2T}
+        \left|\sqrt Y\,\big(W-D(Y)\big)-c_0\right|^b\,dY=0 .
+\end{equation}
+\end{thm}
+The statement about $D$ concerns the actual restriction of one infinite measure. By contrast $W_L$ is obtained by reoptimizing the entire interval with a prescribed tail. The restriction need not meet that terminal condition. No pointwise asymptotic for $D$ is claimed.
+
+\section{An exact identity}
+Use $r=\sqrt p$, $v=Ap/6$, $l=A-r$, $u=A+r$ and $m(y)=\mu\{l<y<u\}$ as in Part XIV. Extend the radius from its closed graph to a $1$-Lipschitz function of the center, for example by linear interpolation across gaps. On the high tail the following facts follow from Parts IX and XIV:
+\begin{align}
+ &r\asymp A^{-1/2},\qquad v\to1\text{ uniformly on the support},\qquad
+   \int_{A>T}(v-1)^2\,d\mu=O(T^{-1/2}),\label{facts15}\\
+ &u_\#(r\mu)+l_\#(r\mu)=m(y)\,dy,\qquad m(y)\asymp y.\label{push15}
+\end{align}
+The energy bound in \eqref{facts15} uses only the order estimate and the lower bound on $E$ in Part IX. For the lower bound on $m$, the cap equals one on the ray and each active height there is at most $C/y$. The center marginal of $\mu$ is absolutely continuous, of density $O(A^{3/2})$.
+
+Write $s=r'(A)$ where defined. For $\mu$-almost every sufficiently large row,
+\begin{equation}\label{slopes15}
+  -1<s<1,\qquad
+  g(l)=\frac{2A}{r(1-s)}-2,\qquad
+  g(u)=\frac{2A}{r(1+s)}+2.
+\end{equation}
+Indeed, by \eqref{push15} both endpoints avoid any fixed null set, so that the ordinary derivatives of the cumulative mass and first moment there have values $g(y),yg(y)$, respectively. The Lipschitz radius is differentiable at almost every center and hence $\mu$-almost everywhere. Differentiate the two moment identities of Part XIV along the full-measure family of contact rows. It is enough to take any sequence of distinct such centers approaching the given one, since the functions in question are differentiable there. Isolated centers are negligible by absolute continuity. The equations are
+\[
+  (1+s)g(u)-(1-s)g(l)=4,\qquad
+  r\big((1+s)g(u)+(1-s)g(l)\big)=4A+4rs .
+\]
+They imply \eqref{slopes15} since $2A/r>4$ on the tail. They also imply \eqref{floor15}, by $2A/R(A)=f(A)$ and \eqref{push15} with $m>0$.
+
+Let $\phi$ be a real smooth function compactly supported sufficiently far to the right, and put $\chi=\phi^2$. The following identity is exact:
+\begin{align}
+ &\int \chi m\,d\lambda_s+
+ \int A\,\frac{[(1+s)\phi(l)-(1-s)\phi(u)]^2}{1-s^2}\,d\mu
+ \notag\\
+ &\quad=\int\left\{
+   \int_l^u\chi\,d\lambda
+   -A(\phi(l)+\phi(u))^2
+   -2r(\chi(u)-\chi(l))\right\}\,d\mu .\label{dir15}
+\end{align}
+Only rows meeting the support of $\phi$ need be included. Indeed Fubini gives $\int\chi m\,d\lambda$. For its absolutely continuous part use \eqref{push15} and then \eqref{slopes15}. Completing a square gives
+\[
+ \frac{2a^2}{1-s}+\frac{2b^2}{1+s}
+       =(a+b)^2+\frac{[(1+s)a-(1-s)b]^2}{1-s^2}
+\]
+with $a=\phi(l), b=\phi(u)$. This proves \eqref{dir15}. No differentiation of the singular part of the covering is used.
+
+\section{Mass and density control}
+Take $\phi(y)=\phi_0(y/T)$, where $\phi_0$ is smooth, one on $[1/2,3]$ and zero off $[1/4,4]$. The braces in \eqref{dir15} are $O(T^{-2})$ per row, with contributing centers comparable to $T$. To check this use the three moments of Part XIV to obtain
+\[
+   \int_l^u\chi\,d\lambda=4A\chi(A)+2r^2\chi'(A)+O(T^{-2}).
+\]
+The sum of the two values of $\phi$ differs from $2\phi(A)$ by $O(r^2/T^2)$ and $r|\chi(u)-\chi(l)|=O(r^2/T)$. The right side in \eqref{dir15} is consequently $O(T^{1/2})$. Positivity on the left gives
+\begin{equation}\label{dyad15}
+   \lambda_s([T,2T])=O(T^{-1/2}),\qquad
+   \int_{T\le A\le2T}\frac{s^2}{1-s^2}\,d\mu=O(T^{-1/2}).
+\end{equation}
+The same estimates hold on any fixed multiplicative enlargement.
+
+At either endpoint $y=l,u$ of a large row, \eqref{slopes15} gives
+\[
+ \frac{g(y)}{f(y)}
+   =\frac{1+O(|v-1|+A^{-3/2})}{1\pm s}.
+\]
+Putting the additive term $\pm2$ into the numerator is legitimate since $|1\pm s|\le2$. Thus
+\[
+ \left(\sqrt{g(y)/f(y)}-1\right)^2
+ \le C\left((v-1)^2+A^{-3}+\frac{s^2}{1-s^2}\right).
+\]
+For $|s|\le1/2$ this follows by smoothness, and outside it the last term controls the entire left side. Multiply by $m(y) f(y)$ and integrate over $[T,2T]$. By \eqref{push15} the resulting bound is $O(T)$ times the integral of the right side in $d\mu$ over $[T/2,3T]$, using $r f(y)=O(T)$. This is $O(T^{1/2})$ by \eqref{facts15} and \eqref{dyad15}. Divide by the lower bound on $m$ and sum the dyadic estimates to obtain \eqref{hell15}. In particular all singular mass is finite by local finiteness.
+
+On $I_Y=[Y-KR(Y),Y+KR(Y)]$ the masses of $f\,dy$ and of $\lambda$ are $O_K(Y)$ by Part IX. Cauchy applied to the difference of the densities, then \eqref{hell15}, gives
+\[
+     |\lambda-f\,dy|(I_Y)=O_K(Y^{1/4}).
+\]
+The rescaled reference has density $(1+xR(Y)/Y)^{3/2}=1+O_K(Y^{-3/2})$. This proves the total variation bound.
+
+\section{A typical moving window}
+In the remaining sections we use Part XI. In addition to its defect asymptotic we need
+\begin{align}
+  &\int_{A>T}(v-1)^2\,d\mu=o(T^{-1/2}),\label{rate15}\\
+  &R(Y)^2\int \varphi((A-Y)/R(Y))\,d\mu
+        \ \longrightarrow\ \tfrac34\int\varphi(x)\,dx
+        \quad(\varphi\in C_c(\R)).\label{muflat15}
+\end{align}
+Put $\epsilon=Y^{-3/2}$ and let $\xi_Y$ be the image of
+$(\lambda-f\,dy)/(2Y\epsilon)$ in the same coordinates as $\Lambda_Y$. Let $Y$ be uniform on $[T,2T]$. We claim that, for fixed $K\ge1$,
+\begin{equation}\label{cdf15}
+             \sup_{J\subset[-K,K]}|\xi_Y(J)|\ \to\ 0
+            \quad\text{in }L^b,\qquad 1\le b<2 ,
+\end{equation}
+where the supremum is over intervals, with either endpoint convention. This is a statement on moving windows, without a probability model on quantum states.
+
+Use $I_Y$ with radius multiplier $K+6$ throughout this paragraph. Define
+\[
+  H_Y=\lambda_s(I_Y)+\int_{I_Y}(\sqrt g-\sqrt f)^2,\qquad
+  Q_Y=\frac{R(Y)^2}{\epsilon^2}\int_{A\in I_Y}(v-1)^2\,d\mu .
+\]
+Each fixed point lies in the window with probability $O_K(T^{-3/2})$. Fubini, \eqref{hell15}, and \eqref{rate15} give
+\[
+          \mathbb E(Y^2H_Y)=O_K(1),\qquad \mathbb E Q_Y=o(1).
+\]
+On that window the densities with respect to the scaled variable $x$ of $\lambda/(2Y)$ and $f\,dy/(2Y)$ are denoted by $g_Y$ (absolutely continuous part) and $f_Y$. Their square-root difference has squared integral at most $H_Y/(2Y)$. Thus
+\[
+              \mathbb E\|\xi_Y\|_{\rm TV}^2=O_K(1)
+\]
+on the enlarged window. This uses Cauchy and a uniform bound on the rescaled masses, including the singular part. For example the squared variation before rescaling is at most twice the sum of the two masses times $H_Y$.
+
+It is enough to prove the interval discrepancy tends to zero on every deterministic sequence $Y\to\infty$ with $Y^2H_Y$ bounded and $Q_Y\to0$. Indeed Markov's inequality first discards a set of arbitrarily small probability, and the second moment bound then upgrades convergence in probability to the indicated exponents. On such a sequence the function
+\[
+                 j_Y=(\sqrt{g_Y}-\sqrt{f_Y})/\epsilon
+\]
+is bounded in $L^2$. The measure $\xi_Y$ is $2\sqrt{f_Y}j_Y\,dx$ plus an error tending to zero in total variation, since $\epsilon\int j_Y^2=O(\epsilon)$ and the scaled singular part has mass at most $H_Y/(2Y\epsilon)=O(\epsilon)$. Extract a subsequence so that $\xi_Y$ converges to $j\,dx$ against bounded measurable functions on the enlarged fixed window. Here one uses weak $L^2$ compactness of the main term. The convergence of interval integrals is uniform by the $L^2$ bound, which controls integrals over length $\eta$ by $O(\sqrt\eta)$, and the vanishing total variation error. The same holds for integrals against the coordinate over intervals.
+
+Fix any $x\in[-K-2,K+2]$. There are contact rows with $(A-Y)/R(Y)\to x$ and $v-1=o(\epsilon)$ along the subsequence. Indeed each fixed open neighborhood of $x$ receives positive limiting mass by \eqref{muflat15}, and the rescaled integral of $((v-1)/\epsilon)^2$ tends to zero there. Shrink the neighborhoods by a diagonal choice. Take rows with the exact open-interval moments of Part XIV. The two rescaled endpoints tend to $x-1,x+1$. Uniform Taylor estimates on these rows give
+\[
+ \int_l^u f=4A\sqrt v\,(1+O(A^{-3})),\qquad
+ \int_l^u(y-A)f(y)\,dy=(12/A)v^{3/2}(1+O(A^{-3})).
+\]
+For the latter use $(2/3)r^3 f'(A)$ for the leading term. The actual moments are $4A$ and $2p=12v/A$. Divide the differences by $2Y\epsilon$ and $2Y\epsilon R(Y)$ respectively. Passing to the limit gives
+\[
+      \int_{x-1}^{x+1} j=0,\qquad
+      \int_{x-1}^{x+1}(y-x)j(y)\,dy=0 .
+\]
+Differentiating a.e. yields $j(x+1)-j(x-1)=0$ and $j(x+1)+j(x-1)=0$. Consequently $j$ vanishes almost everywhere on $[-K,K]$. All subsequential limits give the same conclusion, proving \eqref{cdf15}.
+
+\section{Cumulative saving}
+Use $\Delta_0=f\,dy-\lambda$. By contact $\int K\,d\Delta_0=E$ on almost every row. Part XIV gives $F=1$ above $3.56$. Hence for $Y>3.56$,
+\begin{align*}
+ D(Y)-W
+   &=-\int_{A>Y}E\,d\mu\\
+   &\quad+\int\!\!\int
+   \big(\mathbf1_{y\le Y}-\mathbf1_{A\le Y}\big)K(A,p;y)\,d\Delta_0(y)\,d\mu .
+\end{align*}
+For the identity, insert $F$ into $D(Y)$ and use $\int_0^Y(1-F)\,d\Delta_0=\int_0^\infty(1-F)f$. Only rows crossing $Y$ enter the double integral. They have total mass $O(Y)$, and they and their label intervals fit in a window with a fixed sufficiently large $K$. Their truncated kernels have supremum and total variation $O(1/Y)$. Integrating against the primitive, or using the interval level sets of each truncated kernel, bounds the double integral by
+\[
+         O\left(Y^{-1/2}\sup_{J\subset[-K,K]}|\xi_Y(J)|\right).
+\]
+The remaining tail of $E$ is asymptotic to $c_0/\sqrt Y$ by Part XI. This proves \eqref{mean15}.
+
+\section{The first signed correction to the packing}
+The price error $v-1$ has a definite sign after averaging against smooth nonnegative tests at macroscopic scale. We obtain a smaller error scale for these tests than Cauchy applied to \eqref{rate15} would give. Write $m_0(y)=f(y)/16$, $n=(v-1)\mu$ projected onto $A$, and $\mu_A$ for the center marginal. In each formula below the test is $h_T(y)=h(y/T)$, where $h\in C^\infty_c(0,\infty)$ is fixed.
+\begin{thm}\label{signed15}
+For the limiting complementary pair one has
+\begin{align}
+ \int h_T\,d(\lambda-f\,dy)
+   &=-\frac9{20}\int h_T f y^{-3}\,dy+o(T^{-1/2}),\label{law15}\\
+ \int h_T\,dn
+   &=-\frac35\int h_T m_0 y^{-3}\,dy+o(T^{-1/2}),\label{price15}\\
+ \int h_T\,d(\mu_A-m_0\,dy)
+   &=-\frac3{10}\int h_T m_0 y^{-3}\,dy+o(T^{-1/2}).\label{pack15}
+\end{align}
+The last two conclusions hold for every minimizing packing. They also give the expansion of $\int h(A/T,v)\,d\mu$ for smooth tests, by taking the first Taylor polynomial in $v$ at one.
+\end{thm}
+\begin{proof}
+Integrate \eqref{mean15} by parts, using $W-D$ as the primitive of $\lambda-f\,dy$. The main term is the derivative of $c_0 y^{-1/2}$. The error is bounded by the $L^1$ estimate on finitely many dyadic intervals times the derivative bound on the test. This proves \eqref{law15}.
+
+Two stationarity equations give the packing corrections. We keep track of the error estimates for families of tests with common compact support in $(0,\infty)$ and a common bound on the first five derivatives and the function itself. Write $a=A$ inside the integrals and $b=h_T$. First integrate $F=1$ against $m_0 b$. Put $B=m_0 b$ temporarily. Integration over one row gives
+\[
+  \int_{-r}^r (r^2-z^2)B(a+z)\,dz
+    =\frac43r^3\left(B(a)+\frac{r^2}{10}B''(a)
+                    +O(r^4 T^{-5/2})\right).
+\]
+Here and below contributing rows have $a\asymp T$. Since $4R^3m_0/3=1$, the first term is $v^{3/2} b$. In the second one may replace $v$ by one with error $o(T^{-1/2})$ after integration, since $v\to1$ and the term is $O(T^{-3})$. Likewise the mass law on this latter term can be replaced by $m_0\,da$ to the same accuracy. Indeed for any smooth macro test the leading estimate from this very expansion gives $\int b\,d\mu_A=\int b m_0+o(T^{5/2})$ uniformly for bounded $C^2$ families. Use it for $T^3 R^2B''/m_0$. The Taylor remainder in $v^{3/2}$ after the linear term contributes $o(T^{-1/2})$ by \eqref{rate15}. Integrating by parts twice on $R^2/10=3/(5a)$ now gives
+\begin{equation}\label{rel15}
+ \int b\,d(\mu_A-m_0\,da)
+ =-\tfrac32\int b\,dn-\tfrac65\int b m_0 a^{-3}\,da+o(T^{-1/2}).
+\end{equation}
+
+The second equation uses $F'=0$ under $d\lambda$. For $\chi(a)=T H(a/T)$ with $H$ a smooth compact test as above, put $M_j=\int_l^u(y-a)^j\,d\lambda$. The identity and expansion are
+\begin{align}
+ 0&=\int\int_l^u (y-a)\chi(y)\,d\lambda(y)\,d\mu\notag\\
+  &=\int\left(\frac{12v}{a}\chi+8\chi'
+       +\frac{108}{5a^2}\chi''+\frac{24}{5a}\chi'''\right)d\mu
+        +o(T^{-1/2}).\label{vir15}
+\end{align}
+The first two moments are exact. For $M_4$ local weak convergence gives $(144/5+o(1))/a$ uniformly. For $M_3$ we need finer cancellation. By the Taylor expansion of $f$, its reference value is
+\[
+      (2/5)r^5 f'(a)(1+O(T^{-3}))=(216/5+o(1))/a^2 .
+\]
+The difference from $M_3$ is bounded by $C T^{-2}$ times the interval supremum in \eqref{cdf15} at $Y=a$, by integration against the primitive. Its average in $d\mu_A$ divided by $T^{5/2}$ is $o(T^{-2})$ by the density bound $O(T^{3/2})$. The Taylor remainder of $\chi$ uses $\int_l^u|y-a|^5\,d\lambda\le4ar^5$ and $\chi^{(4)}=O(T^{-3})$, sufficient even without cancellation. The first equality in \eqref{vir15} is valid by Fubini, since there are no boundary atoms on almost every row.
+
+Use \eqref{rel15} with $b=12\chi/a+8\chi'$. For the final two terms of \eqref{vir15} use the leading mass law. The zeroth order terms cancel since $8m_0'=12m_0/a$. The remaining terms against $m_0$ are
+\[
+ \int m_0\left(-\frac{72\chi}{5a^4}
+       -\frac{48\chi'}{5a^3}+\frac{108\chi''}{5a^2}
+       +\frac{24\chi'''}{5a}\right)da
+   =-\frac{72}{5}\int m_0\chi a^{-4}\,da .
+\]
+Hence, with $\tilde n=n+(3/5)m_0 a^{-3}\,da$, we have
+\begin{equation}\label{moment15}
+            \int(\chi'+\chi/(2a))\,d\tilde n=o(T^{-1/2}).
+\end{equation}
+All errors here are uniform on the indicated fixed compact sets with bounded $C^6$ norms of $H$.
+
+There is a possible homogeneous solution of this weak equation. To exclude it take
+\[
+ \chi(a)=a^{-1/2}\int_0^a s^{1/2}h(s/T)\,ds .
+\]
+This vanishes below a fixed multiple of $T$, and equals a constant times $T^{3/2}a^{-1/2}$ above a fixed multiple. Split it by a smooth dyadic partition of unity into functions supported at scales $U=2^j T$ for $j$ bounded below. On each scale the $C^6$ bound for the rescaled function $\chi(Ut)/U$ is $O((T/U)^{3/2})$. Therefore the errors in \eqref{moment15} sum to $o(T^{-1/2})$. Summation of the left sides is justified even absolutely, since $|\tilde n|([U,2U])=O(U)$ by Cauchy and \eqref{rate15}, while the derivatives and the divided functions are $O((T/U)^{3/2})$. This proves \eqref{price15}. Substitution into \eqref{rel15} gives \eqref{pack15}, and the last assertion uses \eqref{rate15}.
+\end{proof}
+These are signed expansions against fixed smooth tests. They do not prove that the local density of the packing has a pointwise expansion or that every individual row has price below $6/A$.
+
+\section{A mixed atomic and continuous lower certificate}
+Independently of the preceding asymptotic arguments, we improve the lower number in Part XII. We obtain
+\[
+  \boxed{\begin{gathered}
+   .9883162<W<.9984280,\qquad 7.70892<C_1<7.78781,\\
+   .580374<4W(kB_0)^{5/3}/B_0<.586313 .
+  \end{gathered}}
+\]
+The right sides are from Part XII. The conversions use Parts I and VII. In particular no remainder is inferred from the asymptotic formula of Part XI.
+
+Here are the exact data conventions and the proof for all centers. In \texttt{code/game15f.json}, divide each of the three integers in a row by $10^{11}$. They are a knot $y_i$, an atom mass at that knot and a uniform mass distributed on $[y_i,y_{i+1}]$. The last uniform mass is zero. There are 1,076 knots with 229 positive atoms and 1,062 positive interval masses. Beyond the last point $b=13.5$ use the same tail $f(y)(1-.45/y^3+2/y^6)$ and primitive as in Part XII. Its rational saving after subtracting the finite mass exceeds $.9883162$. Part IX, Section 6 covers all $A\ge b+1$ by the same tail argument.
+
+For the other centers repeat the selection proof of Part XII on 98,304 equal intervals through $b+1$. The search by bisection proposes only the central radius. Shrink and enlarge its rounded value by $10^{-8}$, and for the bounded portion round both integration endpoints inward and outward respectively at step $10^{-11}$. Use closed intervals. For the analytic tail apply the same inward and outward convention in $\sqrt{2y/3}$ at step $10^{-11}$. The resulting selections are nested submeasures. In addition to the earlier moment formulas, a uniform mass $t$ restricted to a segment $[x,x+h]$ contributes moments
+\[
+           t,\qquad t(x+h/2),\qquad t(x^2+xh+h^2/3),
+\]
+where $t$ is the mass after restriction, proportional to length. The two masses bracket $4A$ for every grid point, with the zero selection at zero. Mix to the required mass at each point, then interpolate the selected measures on each interval. All four cubic Bernstein coefficients of the cost are less than $8-5.03\cdot10^{-7}$. No further subdivisions are needed. This is verified in \texttt{check15f.py}, with exact rational arithmetic after the proposals. The bound implies feasibility on the continuum by the submeasure test in Part VIII. The conversion script is \texttt{convert15.py}.
+
+\paragraph{Related work.}
+The selection of the closest prescribed mass is classical. See F.~Chazal, D.~Cohen-Steiner and Q.~Mérigot, \href{https://doi.org/10.1007/s10208-011-9098-0}{\emph{Geometric Inference for Probability Measures}}, Found.\ Comput.\ Math.\ 11 (2011), 733--751, Proposition 3.3. On a bounded truncation containing the whole selected mass one may normalize the measure to use their distance-to-measure formulation. Here the mass prescribed at each center is $4A$, and one optimizes the covering itself subject to all the simultaneous inequalities.
+\paragraph{Limitations.}
+The energy identity and \eqref{hell15} do not use the mode analysis in Part XI. Formula \eqref{mean15} and Theorem~\ref{signed15} do use it, through \eqref{rate15}, \eqref{muflat15} and the tail constant. The argument does not prove a pointwise expansion or exclude a singular component of the optimal covering. Nor does the averaged formula justify substituting a particular cutoff in the asymptotic for purposes of numerical certification. The symbolic checks in \texttt{code/density15.py} do not verify the compactness or differentiability arguments. Prepared with ChatGPT under the research direction of Kirill Romashov for independent review.
+\end{document}
+
+
+
+

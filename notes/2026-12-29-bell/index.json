@@ -1,10 +1,10 @@
 {
   "author": "Kirill Romashov",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "status": "AI-assisted working papers for review",
   "exact_chsh_threshold_known_here": false,
-  "lower_open": "2.07261682935828",
-  "upper_open": "2.07266125466431",
+  "lower_open": "2.07263217770165",
+  "upper_open": "2.07266119708916",
   "metric": "squared fidelity",
   "resource": "single-copy local extraction without communication",
   "documents": [
@@ -340,6 +340,51 @@
       "source": "chsh/history/v7/paper.tex",
       "sha256": "ea52b3e8736329c0820be46457f165f55bc24337e9e4651c1634158d94aca611",
       "guide": "chsh/README.md"
+    },
+    {
+      "id": "CHSH-Two-Qutrits-20261230",
+      "title": "The exact CHSH threshold for singlet extraction from two qutrits without communication",
+      "pdf": "chsh/2026-12-30/CHSH-Two-Qutrits.pdf",
+      "pages": 9,
+      "source": "chsh/2026-12-30/tex/CHSH-Qutrit-Curve.tex",
+      "sha256": "808184aa3cf05d16ef0fb4262a743a5f3376c30f57d998cb8ee80d259b00d016",
+      "guide": "chsh/2026-12-30/README.md"
+    },
+    {
+      "id": "CHSH-One-Bit-20261230",
+      "title": "One forward bit suffices for optimal CHSH extraction with a qutrit receiver",
+      "pdf": "chsh/2026-12-30/CHSH-One-Bit.pdf",
+      "pages": 4,
+      "source": "chsh/2026-12-30/tex/CHSH-Qutrit.tex",
+      "sha256": "19de605e14e6a6bbc3d88779283fd42e32ab0192ac364917e11b3596ff929378",
+      "guide": "chsh/2026-12-30/README.md"
+    },
+    {
+      "id": "CHSH-Threshold-20261230",
+      "title": "The CHSH extraction threshold. Signed comparisons and new certificates",
+      "pdf": "chsh/2026-12-30/CHSH-Threshold.pdf",
+      "pages": 36,
+      "source": "chsh/2026-12-30/tex/CHSH-Threshold-K7F.tex",
+      "sha256": "9bf618a2399a3bd354c0e194e39c610fb136dfa998c81442a9a9919f45c79950",
+      "guide": "chsh/2026-12-30/README.md"
+    },
+    {
+      "id": "CHSH-One-Way-20261230",
+      "title": "One-way CHSH extraction. Communication and dimension",
+      "pdf": "chsh/2026-12-30/CHSH-One-Way.pdf",
+      "pages": 76,
+      "source": "chsh/2026-12-30/tex/CHSH-Communication.tex",
+      "sha256": "0aaada5ae145e50bef1eb8f8a1ee12002a42e3bc49dcbadc3df1293a92bbcd0b",
+      "guide": "chsh/2026-12-30/README.md"
+    },
+    {
+      "id": "CHSH-Endpoint-Game-20261230",
+      "title": "The endpoint game in one-way CHSH extraction. A proposed second coefficient",
+      "pdf": "chsh/2026-12-30/CHSH-Endpoint-Game.pdf",
+      "pages": 57,
+      "source": "chsh/2026-12-30/tex/CHSH-Coefficient.tex",
+      "sha256": "2cb9bb69d5d6706a456427ded99e18980aa1ff5b7ffe4405aba451a9cfc3db53",
+      "guide": "chsh/2026-12-30/README.md"
     }
   ]
 }

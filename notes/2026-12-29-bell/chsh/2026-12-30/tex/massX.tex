@@ -1,0 +1,156 @@
+\section{A smaller exact penalty at the initial end}
+\label{sec:initial}
+Write $t=2\sqrt2$, $L=\pi/2$, $z=\beta_*$. In this and the next section we work with the compact labelled-qubit problem. In particular a finite measure need not have finite support.
+\begin{thm}\label{penaltyX}
+There is a positive Borel law of mass at most $7400$ satisfying
+\[
+  zI-W(a,b)+\int (K_X(a,b)-I/2)\,d\mu(X)\succeq0
+                  \qquad(0\le a,b\le L).
+\]
+Its channel pairs can be taken jointly Borel in the draw and local label. Consequently $\mathcal F(z+h)\ge 1/2+h/7400$ for $0\le h\le t-z$.
+\end{thm}
+The previous existence proof in the project's v6 gave $10^8$. We retain its finite grid prices and amplification step. The new ingredients are a one-sided estimate for a single square root of the translation deficit and a random order of inspection of all labels, stopped at the first poorly conditioned response. The estimate concerns the initial slope only. The much steeper affine bound in the numerical enclosure has its intercept strictly to the right of $z$.
+
+\subsection{Finite preliminaries}
+We give the reduction in detail to state precisely the game to which the estimate applies. Use spin-averaged pullbacks $K_X$, so the local Bloch vectors of the input do not enter. This averaging is a mixture of two legal tests, by simultaneous spin reversal on inputs and outputs. In common coordinates we absorb the target orthogonal reflection on both ends of Bob's map. Then, on an input with transformed two-body matrix $C$,
+\[
+ 4\langle K_X-I/2\rangle=d\cdot d'+\langle M,M'C^{\mathsf T}\rangle_F-1.
+\]
+It suffices for generator comparisons to test $C\in SO(3)$. Indeed a scalar plus a real two-body correlation has a Bell eigenbasis up to local rotations by proper singular frames. Conversely a spin-averaged state is diagonal in such a basis in suitable local frames.
+
+Here is the amplification fact from v6, with a proof for completeness. Decompose each channel into extreme channels. This can be done at all labels simultaneously on a finite grid. In proper singular frames the linear part has singular values $a\ge b\ge ab$ with $0\le b\le a\le1$, and translation $d u$ along the third output direction of length $d=\sqrt{(1-a^2)(1-b^2)}$, by \cite{rsw}. In this paragraph $d$ is scalar. If $0<\max(1-d)<1-1/\sqrt2$ over both lists, increase each $a,b$ by a factor $e^s$ until equality. The maps stay admissible by the two Choi block inequalities. Write $M=A+P$ for the first two terms and the third in the singular decomposition. Thus $\dot A=A$, $\dot P=2P$, $\dot d=-r$ with
+\[
+ r=d\left(\frac{a^2}{1-a^2}+\frac{b^2}{1-b^2}\right),
+ \qquad dr=1-d^2-a^2b^2,\qquad r\ge2(1-d).
+\]
+For a Bell test put $x=(du,M), y=(d'u',M'C^{\mathsf T})$, absorbing $C^{\mathsf T}$ in the second right frame. Since $\|x\|^2-1=2a^2b^2$ grows at rate four, $\dot K\succeq4(K-I/2)$ follows if
+\begin{align*}
+ 2\|\Delta x\|^2-\langle\Delta x,\Delta\dot x\rangle
+ &=\|\Delta A\|_F^2+\langle\Delta P,\Delta A\rangle_F
+       +\Delta d\,\Delta(2d+r)\\
+ &\quad+[2dd'+(dr'+d'r)/2]|u-u'|^2\ge0 ,
+\end{align*}
+where $\Delta$ takes the difference of the two entries. On the convex domain $d\ge1/\sqrt2$,
+$\|\nabla d\|^2\le d^{-2}-1\le1$ by multiplication by $d^2$, and
+$\nabla(2d+r)=(a^2/(1-a^2)-b^2/(1-b^2))(-d_a,d_b)$ also has norm at most one. Convexity follows from concavity of the geometric mean of the two positive concave factors. Thus the third term costs at most $(\Delta a)^2+(\Delta b)^2$.
+
+Put $E=aa'+bb'-\langle A,A'\rangle$ and $P=ab\,u v^{\mathsf T}$ with $Av=0$, likewise for primes. Then $2E\ge (b/a')|A'v|^2$ if $a'>0$. Indeed in the two transition frames bound twice the product of matching entries by the sum of their squares. Each squared matrix is doubly stochastic. In the right-frame sum replace the zero of $(a,b,0)$ by $b$ without changing the sorted maximum against $(a',b',0)$. The increase is at least $(b/a')|A'v|^2$. Therefore $ab|A'v|\le a\sqrt{ba'}\sqrt{2E}\le\sqrt{2E}/2$ even in the zero case. Exchanging the entries gives the same bound. The mixed term costs at most $|u-u'|\sqrt{2E}$. The first term leaves $2E$ after the length cost and the last coefficient is at least $d+d'$, proving the claim. Integrate with factor $e^{-4s}$. This replaces a small generator by an amplified one with reduced weight, increasing the operator. When every $d=1$, the generator is nonpositive and can be dropped.
+
+On a common finite grid of $N$ labels containing $0,L/2,L$ maximize the score over spin-averaged positive input blocks of total trace one, overlap at most $1/2$ against every list, and every marginal probability at least $\eta>0$. Take $N\eta<1/100$. This is feasible by independent maximally mixed blocks. Its value $b_\eta\le z$ since the state can be realized by finite orthogonal flags. There is a finite positive sum of retained generators, with nonnegative marginal prices $r_i,r'_j$, satisfying
+\[
+ (\lambda-r_i-r'_j)I-W_{ij}+\int(K_X-I/2)\,d\mu\succeq0,\qquad
+ \lambda-\eta\sum_i(r_i+r'_i)=b_\eta .
+\]
+Indeed for $b>b_\eta$ the maximum of the violations of the constraints including score at least $b$ has strictly positive minimum on the trace-one cone slice. Finite-dimensional minimax on the convex hull of tests gives a combination uniformly positive. The coefficient of the score test is positive by feasibility of the other constraints. Normalize it to one and use the amplification just proved. Taking normalized traces bounds every $r_i+r'_j$ by $\lambda$ and $\lambda\le b/(1-2N\eta)$. Summing traces on diagonal pairs bounds total mass by $4N\lambda/(1-1/\sqrt2)$ because each retained pair has at least one translation of length at most $1/\sqrt2$. The retained normal-form set is compact, allowing $b\downarrow b_\eta$ and finite convex reduction. Pair the resulting inequality with an optimizer. Each draw is optimal, every occupied edge is a contact and each positive price has a tight marginal floor.
+
+We choose the input invariant at either commuting endpoint under conjugation fixing its used Pauli and negating the unused one. These local operations preserve score and feasibility. Thus at both endpoints the derivative of the conditional score with respect to the angle vanishes. We also take a law symmetric under exchange of parties, which preserves the priced inequalities (averaging the prices as well), and under simultaneous complex conjugation. Repeating the contact argument works for this same optimizer. Below $\eta$ is small enough that $\lambda<2.07266122$, by the upper bound proved separately. The grid is allowed to be arbitrarily fine.
+
+\subsection{Three translation tests and the energy at the roots}
+The following estimates adapt the central-atom argument reviewed in \cite{rom}. Use $N_0=1.51153<2(t-\lambda)$, $d_0=.290645>4(\lambda-2)$, $l=.81$, $c=1-1/\sqrt2$. Prices may be dropped in lower tests on the integrated gain. For a draw let $D,D'$ be the central translation vectors, $u=1-|D|$, $u'=1-|D'|$, $w=(1-u)(1-u')$. Let $e,e'$ be the two averages of the two endpoint translations on each side, $x^2=1-|e|^2$, and similarly for primes. Use the unnormalized integrals
+\[
+ A=\int u,\quad H=\int u(1-u),\quad s=A-N_0,\quad
+ X=\int x^2,\quad B=\int |e-e'|^2.
+\]
+For a translation of length $1-u$ the squared length of two orthogonal columns sums to at most $2u$, and $\|M\|_F^2\le2u+u^2$. For extremes this follows by $a^2+b^2\le2u$, $ab\le u$, and for mixtures by concavity of $u$ and of $\sqrt{2u+u^2}$ as a function of $u$. Also the root mean square of the endpoint main columns is at most $x$ by testing antipodal outputs.
+\begin{enumerate}
+\item On the ideal central pair, the gain in units $4K-2$ is at most $u^2+u'^2-|D-D'|^2/2$ by the arithmetic mean inequality. Thus $H+\int |D-D'|^2/4\le s$. In particular $s\ge0$ and $\int (1-w)=A+H+\int(u-u')^2/2\le A+2s$.
+\item On the four commuting corners average both marked signs giving score two. The main columns have a signed pairing bounded above by $xx'/\sqrt2$ by the two-by-two CHSH sign matrix norm. Therefore $cX+B/2\le d_0$.
+\item Test the two Alice endpoints with opposite central inputs along the two orthogonal bisectors $(X\pm Z)/\sqrt2$ in physical Pauli notation, matching the main signs and averaging both signs. The score is two, the translation term $e\cdot D'-1$, and the linear contribution at most $x\sqrt{u'}$. Hence
+\[
+ \int\left[\frac{(x-l\sqrt{u'})^2}{2l}+(1-u')-e\cdot D'\right]
+ \le E:=d_0+\frac{X}{2l}-(1-l/2)A
+ \le .003831-\frac B{4lc}-.595s .
+\]
+Also $A-d_0\le\sqrt{XA}$, so $X\ge(N_0-d_0)^2/N_0$ and $B<.004$.
+\end{enumerate}
+Consequently $\int wx^2\le2E$. For any opposite label with translation $v$, repeat the third test with the physical directions $(\cos b,\pm\sin b)$ in the measurement plane. The two directions are unit, the score is again two, and the linear term is bounded by $x\sqrt{1-|v|^2}$. The overlap deficit is nonnegative on this separable test in each draw. We may therefore insert $w$ in its upper estimate to get
+\begin{align*}
+ V_v:=\int w(1-e\cdot v)&\le d_0+2\sqrt{E V_v},\\
+ V_v&\le V=(\sqrt E+\sqrt{E+d_0})^2
+      \le(100E+10d_0)/9\le .3656-11B-6s .
+\end{align*}
+Here we used $2\sqrt{E(E+d_0)}\le9E+(E+d_0)/9$. The other side has the same bound.
+
+Choose $e_*$ the longer of $e,e'$, with deterministic tie breaking. For use below take a common unit vector $n$ whose mean within each draw is $w e_*$. It can be sampled by two antipodal choices. For \emph{each} fixed label on either side, with translation $v$,
+\begin{equation}\label{rootX}
+ \int \alpha_v:=\int(1-n\cdot v)
+ \le A+2s+(\sqrt{.3656}+\sqrt{.002})^2<1.955 .
+\end{equation}
+The integrals include the extra choice. Indeed $2(1-e\cdot v)=|e-v|^2+1-|e|^2+1-|v|^2$. Replacing the opposite mean by $e_*$ cannot increase the shortage of squared length. Use the triangle inequality in the weighted direct sum for the other terms, with squared displacement at most $B$.
+
+\subsection{A scalar estimate with one regular endpoint}
+Set $r=.215$. In a fixed draw, call an input vertex regular when the conditional expectation of $\alpha$ on the opposite end of the edge is at most $r$. Write $R_{ik}$ for the overlap regret of replacing the optimal response at label $i$ by the one at $k$ on the same side, keeping the opposite list fixed. For regular $i$ we claim
+\begin{equation}\label{regX}
+        |\sqrt{\alpha_i}-\sqrt{\alpha_k}|^2\le C R_{ik},
+                    \qquad C=4/(1-2r).
+\end{equation}
+Only the first index needs to be regular. In particular no regularity is assumed of a rare label being inspected.
+
+In coordinates with $n$ vertical, the linear part of four times the conditional payoff is $p\cdot d+\langle M,B_0\rangle_F$. Here $p$ is the mean opposite translation and $B_0$ the mean opposite linear map right-multiplied by the appropriate transposed correlation, a contraction. Use an \emph{unnormalized} Choi matrix $J$ with output first, input second, $\tr_{\rm out}J=I$. The payoff matrix is
+\[
+ G=\tfrac12\left(\sum_j p_j\sigma_j\otimes I+
+              \sum_{j,k}(B_0)_{jk}\sigma_j\otimes\sigma_k^{\mathsf T}\right).
+\]
+We have $p_3\ge1-r$, and $|(B_0)_{3\cdot}|\le r$ by testing antipodal outputs against $n$. If $u_0$ is the conditional mean of $1-|d'|$, then
+\[
+ |p_\perp|^2\le2(r-u_0),\qquad \|(B_0)_{\perp\cdot}\|_F^2\le2u_0.
+\]
+Use $|d'_\perp|^2\le2(|d'|-n\cdot d')$ and the earlier two-column bound on the transpose. Therefore
+$\|G_{21}\|\le\sqrt{(r-u_0)/2}+\sqrt{u_0}\le\sqrt{3r/2}$ in operator norm, using Frobenius norm on the Pauli part of this block.
+
+For a dual slack $I\otimes Y-G\succeq0$ attaining the optimum, $Y\succeq G_{11}$, so $D=Y-G_{22}\succeq(1-2r)I$. Existence follows by strict feasibility. Put $T=D^{-1}G_{21}$, a strict contraction since $\sqrt{3r/2}<1-2r$. Factor a test Choi matrix as $\binom{V}{W_0}\binom{V}{W_0}^{*}$, so $VV^*+W_0W_0^*=I$. The Schur complement shows four times its regret is at least $(1-2r)\|E_0\|_F^2$, $E_0=W_0-TV$. At an optimum $E_0=0$.
+
+To keep the scalar estimate sharp, solve $P+T^* P T=I$. Iteration of $P\mapsto I-T^*PT$ on $[0,I]$ is a contraction, so $0\preceq P\preceq I$. Put $a=\|W_0\|_F=\sqrt{1-n\cdot d}$, and $b$ the corresponding optimum value. Expanding $TV=W_0-E_0$ gives
+\[
+ a^2-\tr(PTT^*)=2\Re\tr(W_0^*P E_0)-\|P^{1/2}E_0\|_F^2 .
+\]
+Thus $\tr(PTT^*)=b^2$. With $h=\|P^{1/2}E_0\|_F$, Cauchy gives $(a-h)^2\le b^2\le(a+h)^2$, hence $|a-b|\le\|E_0\|_F$, proving \eqref{regX}.
+
+\subsection{Charging the first irregular vertex}
+The following argument is on each finite priced grid. All label probabilities are strictly positive. For the conditional score $w_i(a)$ with the angle at $i$ changed to $a$, test the priced inequality at $k$ on the conditional input at $i$ and use contact. This gives
+\[
+  0\le\int R_{ik}\le w_i(a_i)-w_i(a_k)+r_i-r_k .
+\]
+Since $|w_i''|\le t$ everywhere, adding the reverse comparison gives
+\[
+ 0\le\int (R_{ik}+R_{ki})\le (a_k-a_i)(\psi_k-\psi_i),
+       \qquad \psi_i=w_i'(a_i)+t a_i .
+\]
+In particular $\psi$ is nondecreasing. By endpoint invariance it has endpoints $0,tL$. In the strictly increasing coordinate $\xi_i=(a_i+\psi_i/t)/2\in[0,L]$,
+\begin{equation}\label{metricX}
+                   \int R_{ik}\le t|\xi_i-\xi_k|^2 .
+\end{equation}
+These coordinates and all conditional probabilities are fixed before inspecting a draw.
+
+Independently of the law, order the disjoint union of vertices by independent exponential clocks of rates equal to their marginal probabilities (total rate two). Include the first irregular vertex and then stop. If all vertices are regular retain the whole order. Write $Z$ for the largest $\alpha$ inspected. For each draw including $n$ we have
+\begin{equation}\label{lowerX}
+                         \mathbb E_{\rm order} Z\ge r/2 .
+\end{equation}
+Indeed, if all are regular, amplification ensured a vertex with $\alpha\ge1-1/\sqrt2$. Otherwise let $b>0$ be the mass of irregular vertices and $m(y)$ the mass with $\alpha>y$. The earliest vertex in the union of the two sets has probability at least $m(y)/(b+m(y))$ of lying in the second set, since independent exponential clocks select proportionally to their rates. This event implies $Z>y$. Moreover
+\[
+  \int_0^2\min(b,m(y))\,dy\ge rb.
+\]
+To see this take oriented edges with first vertex irregular, counting both directions in the full law. The second-vertex marginal is a submeasure of the vertex law of mass $b$, and integrates $\alpha$ to more than $rb$. At every level its tail is at most $\min(b,m(y))$. Integration of $m(y)/(b+m(y))\ge\min(b,m(y))/(2b)$ proves \eqref{lowerX}. This is where conditional, as opposed to independent, averaging enters.
+
+For each fixed order split the two coordinate intervals recursively in proportions
+\[
+                  (.230,.184,.172,.184,.230).
+\]
+Use half-open pieces with the final endpoint included. The representative of each nonempty cell is its earliest vertex. Each inspected vertex has a path of representatives from its root down to itself. Representatives on this path are no later than the vertex in the order. Every nonconstant step therefore starts at a regular vertex, even if the terminal one is irregular. The tree and all links are defined from the full order, independent of the list draw. On either side there are finitely many distinct angles, so all paths reach singleton cells.
+
+For a parent of length $l_0$, the sum of squared lengths of the links between its representative and those of the children is at most
+$J l_0^2$, $J=1+.770^2+.586^2+.414^2$. For a given parent point, sum the larger squared distances to each child's two ends, omitting the child containing that point. On each child the sum is convex. Checking the two ends of each of the five intervals gives the stated maximum. The sum of squared cell lengths at depth $j$ on both sides is bounded by $2L^2 q^j$, $q=2(.230)^2+2(.184)^2+(.172)^2$. By \eqref{regX} the increase of $\sqrt\alpha$ on an inspected path at depth $j$ is bounded by the square root of $C$ times the sum of regrets on all links at that depth, with the sum \emph{inside} the square root. Uninspected links enter only through nonnegative regrets. Equations \eqref{rootX}, \eqref{metricX} and the triangle inequality in $L^2$ of the law, the extra unit vector and the order yield
+\[
+ \sqrt{(r/2)\mu(\Omega)}
+ \ \le\ \|\sqrt Z\|_2
+ \ \le\ \sqrt{3.91}+\frac{\sqrt{2Ct L^2 J}}{1-\sqrt q}.
+\]
+As $J/(1-\sqrt q)^2<6.985$, the mass is less than $7400$. No inverse of a smallest label probability is involved.
+
+\subsection{Simultaneous extension and slope}
+Drop prices, send $\eta$ to zero on each grid and use compactness to obtain the unpriced inequality at $z$. Pad with matched pure preparations to mass $7400$. On increasing finite subsets of a countable dense set containing the three initial labels, extend the unused responses arbitrarily. Pass to a weak limit of laws on the compact countable product of channel sets. Each dense-pair inequality persists since its generators are continuous in those finitely many entries.
+
+For completeness extend one side at a time as in v6. The channel-valued fields on this law form a weakly compact metrizable convex subset of a separable $L^2$ space of Bloch coordinates. With opposite fields fixed, each inequality is weakly closed in the field and closed jointly with its requested angle. At each Alice angle feasibility against all dense Bob fields follows by weak subsequential limits of nearby dense Alice fields. Select a Borel solution by taking successive finite closed covers of decreasing diameters and retaining the first member meeting all previously retained sets and the fiber. For each history the test is closed by compact projection, giving a Borel limit. Keep the original fields at dense angles. Now all dense Bob fields work against all Alice angles. Repeat on Bob against that entire family, using the same closed-graph argument even for the uncountable intersection. The weak and norm Borel sets coincide by separability and weak closedness of balls. For each side choose the first member of a countable norm-dense set within $2^{-j}$ with fixed Borel representatives. These approximations are jointly Borel. At each angle successive $L^1$ distances are summable, so their pointwise limits with an admissible default preserve the field at that angle and hence preserve every pairwise integral. No simultaneous passage to weak limits of two varying factors is used.
+
+The pointwise inequality now implies the assertion of Theorem~\ref{penaltyX} by the block reduction in the numerical section. Averaging over the normalized law and the two spin choices suffices for a lower bound on the supremum of deterministic product payoffs. \hfill$\square$
+

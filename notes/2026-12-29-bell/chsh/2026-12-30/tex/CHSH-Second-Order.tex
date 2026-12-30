@@ -1,0 +1,386 @@
+\newcommand{\shortname}{Second-order cancellation}
+\newcommand{\longname}{No quadratic term in one-bit singlet\\[2pt] extraction from CHSH}
+\input{style}
+\begin{abstract}
+We refine the one-way crossover theorem of the companion manuscript. For a fixed number $M\ge2$ of forward symbols, in unrestricted sender dimension, we obtain the sharp leading term with absolute error $O_M(\delta^{7/3})$. In particular the coefficient at order $\delta^2$ vanishes. An adaptive sampling law with prescribed conditional mean removes the loss of partitioning. The converse uses second-order cancellation of a projective angle at unitary filters and a separate trace-preserving argument which rules out any net contribution from the last message on a near-optimal witness. The estimates are uniform through the alphabet transition.
+\end{abstract}
+
+\section{Statement and inputs}
+Use the one-copy deterministic model of \cite{main}. On a tensor product density operator with CHSH score at least $2+\delta$ and sender dimension at most $d$, maximize the squared overlap with a fixed maximally entangled two-qubit state after an Alice instrument with $M$ messages and a conditional Bob channel. The protocol may depend on the realization, all branches count, and there is no feedback or auxiliary entanglement. Take the infimum over realizations and subtract $1/2$ to obtain $\GG_{M,d}(\delta)$. Let
+\[
+ c=\pi/4,\quad T_0=2\sqrt2,\quad \Delta=T_0-2,\quad k=1/(2\Delta),\qquad q=M-1\ge1 ,
+\]
+\[
+ G(a)=2(\cos a+\sin a-1),\quad J=\int_0^{\pi/2}G(a)^{3/2}\,da,\quad
+ x_*=\frac{kJ}2,\quad D=\frac{k^3J^2}{12},\quad \delta_q=x_*^2/q^2 .
+\]
+\begin{thm}\label{high}
+As $u=\sqrt\delta\downarrow0$, $du\to\infty$, uniformly for $\delta\le\delta_q$,
+\[
+ \GG_{M,d}(\delta)=\frac{4q}{3J}\delta^{3/2}
+ \left[1+O\left(u^{5/3}+\frac1{(du)^2}\right)\right].
+\]
+For $q\to\infty$ and $d/q\to\infty$, uniformly for $\delta_q\le\delta<\Delta$,
+\[
+ k\delta-\GG_{M,d}(\delta)=\frac D{q^2}\left(1-\frac\delta\Delta\right)
+ \left[1+O\left(q^{-5/3}+\frac{q^2}{d^2}\right)\right].
+\]
+\end{thm}
+In particular for $d=\infty$ and one bit,
+\[
+ \boxed{\lim_{\delta\downarrow0}\frac{\GG_{2,\infty}(\delta)-4\delta^{3/2}/(3J)}{\delta^2}=0.}
+\]
+The bound does not assert a nonzero coefficient at order $7/3$. For fixed small sender dimension in the unsaturated regime the companion theorem instead gives a positive correction of order two to a linear term.
+
+We use the reflection reduction, normalized Choi construction, four-flag branch bound and global determinant inequality proved in \cite{main}. We recall their exact content as needed. All implicit constants are absolute. Choices of large constants below are made in the indicated order, independently of the vanishing parameters.
+
+\section{A window with prescribed mean}
+For the lower bound write $t>0$ for the small parameter, $r=R t^{2/3}$ for a fixed sufficiently large $R$, and $s_c=k/(1-t^2/\Delta)$. Let $B_0=J/\sqrt{12}$. We prove the existence of a constant $C$ such that
+\begin{equation}\label{goal}
+ \GG_{M,d}(\delta)\ge S(\delta-t^2)\quad
+ \text{if}\quad 0<S\le s_c,\quad S(B_0+C t^{5/3})\le qt .
+\end{equation}
+Use qubit angles $a,b$ with observables $\cos a X\pm\sin a Z$ and their counterparts at $b$. For $Q_s=I/2+s(W-2I)$ use $H_s=(Q_s)_++(1-\tr(Q_s)_+)I/4$ whenever the trace permits it. Sector $YY=eI$ has $W$ eigenvalues $\pm 2\sqrt{1+e v\sin(2a)}$ where $v=\sin(2b)$. Write $P_e$ for its positive projector when simple. Both $H_s$ and convex mixtures of the two $P_e$ are feasible Bob pullbacks by their Bell eigenbases. Only intervals with simple sector eigenvalues will require these individual projectors.
+
+\paragraph{The end intervals.}
+On $[0,r]$ and $[\pi/2-r,\pi/2]$ separately take $s=1/(8r)$. The effect
+\[
+ \sum_{e=\pm1} (1/2+e s\sin(2a)v)P_e(a,b)
+\]
+dominates $Q_s(a,b)$ by $\sqrt{1+y}\le1+y/2$. Indeed the weights are nonnegative, sum to one and dominate the two upper eigenvalues of $Q_s$. The projectors have uniformly bounded second derivatives in $a$ by the fixed sector gaps here. Interpolate the projectors on a uniform grid of step at most $c_0 t\sqrt s$ with a sufficiently small constant $c_0$. Ordinary linear interpolation costs at most $st^2$ in norm. At each node the two fixed prescriptions with weights $1/2\pm e v/2$ suffice by mixing with probabilities $1/2\pm s\sin(2a)$, using matching signs.
+
+There are $O_R(1)$ prescriptions since $r^{3/2}/t=R^{3/2}$. Reserve a disjoint probability interval of length $S/(qs)$ for each. Alice privately chooses one prescription by the interpolation and sign probabilities and accepts only its interval. The total end cost in units of $S/(qt)$ is $O_R(tr)=O_R(t^{5/3})$.
+
+\paragraph{Interior law.}
+For $\theta\in[r/2,\pi/2-r/2]$ put
+\[
+ D_t(\theta)=G(\theta)+t^2 L(\theta),\qquad
+ s(\theta)=1/(2D_t(\theta)).
+\]
+Choose a smooth $L$ equal to $-1$ on $|\theta-c|\le .04$, equal to a large constant $A$ on $|\theta-c|\ge .08$, and between these values elsewhere. Use a fixed smooth cutoff for this transition. For small $t$, $D_t\le\Delta-t^2$ everywhere and $D_t\asymp G$. Let the measure on the padded interval have density
+\[
+ f(\theta)=\frac{G(\theta)^{3/2}}{\sqrt{12}}
+             \left(1+\frac{B t^2}{G(\theta)^3}\right)
+\]
+with a fixed large $B$. Its mass is at most $B_0+O_B(t^2/\sqrt r)=B_0+O_B(t^{5/3})$ by comparability of $G$ to the distance from the ends.
+
+\begin{lem}\label{mean}
+Given any fixed $K>0$, choose $B$ sufficiently large depending on $K,A$, then $R$ sufficiently large. At each $a\in[r,\pi/2-r]$, writing $g=G(a)$, there is a subinterval of $f$-mass $p=t/s(a)$ with mean $a$, supported within $C_0t/\sqrt g$ of $a$, whose conditional variance obeys
+\[
+ V\le8s(a)t^2\left(1-Kt^2/g^3\right).
+\]
+Here $C_0$ can be chosen independently of $A,B,R$.
+\end{lem}
+\begin{proof}
+Use coordinate $y=\int_a^\theta f$, with inverse $X$. Since $t/g^{3/2}=O(R^{-3/2})$, $[-2p,2p]$ is available with $G(X(y))\asymp g$ and $|X-a|=O(t/\sqrt g)$. This follows by integrating the lower bound $f\gtrsim g^{3/2}$ within a small constant times $g$ of $a$. On this neighborhood $f\asymp g^{3/2}$, $|f'|\lesssim g^{1/2}$, $|f''|\lesssim g^{-1/2}$, with universal constants once $Bt^2/g^3$ is small enough. Thus $X'(0)=1/f(a)$, $|X''|\lesssim g^{-4}$ and $|X'''|\lesssim g^{-13/2}$.
+
+For $Y$ uniform on $[-p/2,p/2]$, translate by $z$ to get $\mathbb E X(z+Y)=a$. A unique $|z|\le p/2$ exists by monotonicity and depends measurably on $a$. Taylor expansion and the derivative lower bound give $|z|\lesssim p^2 g^{-5/2}$. Now
+\[
+ X(z+Y)-a=\frac{Y}{f(a)}+\frac z{f(a)}+\tfrac12 X''(0)Y^2+
+ O(p^3g^{-13/2}).
+\]
+The cross term of the linear term with the two even terms integrates to zero. Squaring gives $V\le p^2(1+C_1t^2/g^3)/(12f(a)^2)$ with universal $C_1$. The ratio of $p^2/(12 f(a)^2)$ to $8s(a)t^2$ equals
+\[
+ \frac{(D_t(a)/g)^3}{(1+Bt^2/g^3)^2}.
+\]
+This proves the assertion by choosing $B$ before $R$.
+\end{proof}
+
+\paragraph{The channel on the padded interval.}
+Use $H_{s(\theta)}(\theta,b)$ unless $v\ge4/5$ near $c$. For $v\ge4/5$ give weight $\chi(\theta)$ to the fixed top Bell projector $P_*$ at $(c,c)$ and $1-\chi$ to $H_{s(\theta)}$. Here $\chi$ is smooth, one for $|\theta-c|\le .09$ and zero for $|\theta-c|\ge .12$. Only evaluate $H_s$ when its weight is positive. We show that its indicated mixture $H$ satisfies
+\begin{equation}\label{meanbound}
+ \mathbb E H(\theta,b)\succeq Q_{s(a)}(a,b)-s(a)t^2 I
+\end{equation}
+under the conditional law of Lemma~\ref{mean}, uniformly in $a,b$.
+
+On $|a-c|\le .13$, $v\ge4/5$ one has
+\[
+ P_*\succeq Q_{s(a)}(a,b)+s(a)t^2 L(a) I.
+\]
+Indeed in the plus sector use the basis of $W(c,c)$ with $P_*$ first. Write $C_a=\cos(a-c)$, $C_b=\cos(b-c)$. The difference has diagonal entries $sT_0C_a(1-C_b)$ and $sT_0C_a(1+C_b)-1$ and off-diagonal magnitude $sT_0|\sin(a-c)\sin(b-c)|$, with $s=s(a)$. The determinant is nonnegative since $sT_0\cos(2(a-c))(1+C_b)\ge C_a$. On the minus sector $W$ has largest eigenvalue below one, giving the same conclusion for small $t$. This proves \eqref{meanbound} if $\chi=1$ throughout the window and $v\ge4/5$.
+
+For the other windows with $v\ge4/5$, the entire window lies outside $|\theta-c|\le .08$ for small $t$ (there is a point beyond $.09$). Thus $L=A$ and the sector gaps are bounded below. For $v<4/5$ the gaps are bounded below everywhere. On these windows write
+\[
+ U(\theta,b)=\sum_e w_e P_e,\qquad
+ w_e=\tfrac12+\frac{e v\sin(2\theta)}
+ {D_t(\theta)(\sqrt{1+e v\sin(2\theta)}+1)} .
+\]
+These are the signed upper eigenvalues of $Q_{s(\theta)}$. In particular $U\succeq Q_{s(\theta)}$ even at a kink. Where the positive-part construction is used, it dominates $U$ plus its scalar padding.
+
+We give details on the uniform constants. The quotient $\sin(2\theta)/G(\theta)=1+G(\theta)/4$ is smooth. The difference between $\sin(2\theta)/D_t(\theta)$ and this quotient has derivatives of orders $j\le2$ bounded by $C(1+A)t^2/G(\theta)^{1+j}$ by the product rule. Therefore $\|U''\|\le C_2$ with universal $C_2$ once $R$ is large depending on $A$. For $0\le v\le v_0$ with $v_0$ fixed sufficiently small, the weights differ from $1/2$ by $O(v)$ in the same twice differentiable norm. In each sector $P_e=(I+W/(2\sqrt{1+e v\sin(2\theta)}))/2$ in sector coordinates. At either endpoint of $b$, $U=I/4+W/8$ with second derivative of norm $1/4$. The difference from the nearer endpoint has second derivative $O(v)$ since $b$ is within $O(v)$ of it. Consequently $\|U''\|\le1/4+C_3 v$ in this collar.
+
+In the collar both weights are positive. Scalar padding is at least $c_1 g v^2$, since $2-\sqrt{1+x}-\sqrt{1-x}\ge x^2/4$ and $\sin(2\theta)\asymp g$. Thus $H_s$ is defined. Averaging $U$ about its exact mean argument costs at most $V/8+C_3vV/2$. After the padding, the cost is at most $V/8+C_4 V^2/g$. Since $V\lesssim t^2/g$, Lemma~\ref{mean} absorbs this for sufficiently large $K$.
+
+For $v\ge v_0$ and $L=A$, the padding is at least a universal positive constant times $A t^2/g$. When only one eigenvalue contributes this follows from $1-w_+\ge s(\theta) A t^2$. When both contribute use the collar's trace estimate $c_1 g v^2$, which suffices since $t^2/g^2\to0$. For $L\ne A$ and $v<4/5$ the top has a fixed gap from one in this central region, and the same lower bound holds eventually. For the mixture set $\chi=0$ if $v<4/5$. The reference $\chi P_*+(1-\chi)U$ has uniformly bounded second derivative. At $a$ it dominates $Q_{s(a)}(a,b)$ with extra margin $\chi(a)s(a) A t^2$ when the fixed projector participates in a transition. The averaged padding contributes at least $c_2(1-\chi(a)-o(1)) A t^2/g$ by the bounded derivative of $\chi$. Together the margins dominate the averaging cost $O(V)$ when $A$ is large. Choose first the fixed cutoffs and $A$, then $K,B$, then $R$ to make all derivative and variance estimates valid. This proves \eqref{meanbound}.
+
+\paragraph{Implementing the law.}
+Scale the density by $S/(qt)$ and add the end intervals described above on separate copies. Fill any unused probability by a dummy point. Place $q$ quantiles at $(i+\omega)/q$, $0\le i<q$, with a uniform offset $\omega$. The interval for each interior input has probability length $S/(qs(a))\le1/q$. Each end prescription has the same property. Thus at most one quantile is accepted, with half-open conventions, and its index specifies Bob's channel for the fixed offset. Alice retains the qubit on acceptance. Otherwise send the spare symbol and use matched preparations. The averaged gain operator is at least $S(W-2I-t^2I)$, by the acceptance probability $S/s(a)$ and \eqref{meanbound}, with the analogous end inequality. A fixed offset achieves at least the mean for every given realization. This proves \eqref{goal}.
+
+
+\section{An adjusted family of adverse states}
+
+Let $qu\le x_*$. Take $\eta=R u^{2/3}$ and $n$ equal cells on
+$A=[\eta,\pi/2-\eta]$ of width $l$, with $l=o(u)$. We may take
+$n=\lfloor d/2\rfloor$ at finite $d$ and $n\ge u^{-3}$ if uncapped.
+For a constant $H_0>0$ chosen below, use at the midpoints $a$ the weights
+\[
+  \frac{l f(a)}{J_n},\qquad f(a)=G(a)^{3/2}(1-H_0 u^2/G(a)^3),
+  \qquad J_n=l\sum_a f(a).
+\]
+Here and below the choices of constants in the converse are independent of those in the direct bound. Choose $R$ sufficiently large after $H_0$, so $f$ on $A$ is positive and comparable to $G^{3/2}$. The function increases then decreases. Integration and the midpoint estimate for a mesh yield
+\[
+ J_n=J+O(\eta^{5/2}+H_0u^2/\sqrt\eta+l^2)=J+O(u^{5/3}+l^2).
+\]
+Indeed $\int_A |f''|\lesssim \int_A(G^{-1/2}+H_0 u^2G^{-7/2})=O(1)$. For any continuous integrand whose derivative has bounded variation, the midpoint error is bounded by the squared mesh times that variation. Subtract the affine approximation at each midpoint with one of its one-sided derivatives, then sum the local variation bounds over cells.
+
+Use one Alice qubit per row and a common Bob qubit plus four common scalar flags. On a row of angle $a$, place mass $\nu=u^2/G(a)$ on the top Bell state at $b=c$. Place the rest equally on the four product flags. Alice's states there are the two eigenbases of $A_0,A_1$, and the scalar signs of $(B_0,B_1)$ are $(+,+),(-,-),(+,-),(-,+)$ in that order. The row score is exactly $2+u^2$ since the product scores are two and the top score is $2+G(a)$.
+
+\paragraph{Branch notation.}
+As in \cite{main}, optimize Bob's pure flag outputs first with the other maps fixed. For each symbol there are four common unit target vectors $w_j$ on Alice's output, with projectors $\Pi_j$. For the four inputs $\psi_j$ one can take the standard basis followed by its real rotation through $a$. For each Alice Kraus matrix $\sqrt p K$ of this symbol restricted to the row, normalize $\tr K^*K=2$. Its nonzero weights $p$, summed over all symbols and branches, total one on a row. Write $r=|\det K|$, $v_j=K\psi_j$, $z_j=\Pi_jv_j$ and $E^2=\sum\|v_j-z_j\|^2$. The gain per unit weight is bounded above by
+\[
+ U=\nu r/2-(1-\nu)E^2/8 .
+\]
+This uses the partial transpose trace norm on the central pair and the exact product loss. For a quadruple $v$ define
+\[
+ F(v)=(\sqrt{|[v_1,v_3][v_2,v_4]|},\sqrt{|[v_1,v_4][v_2,v_3]|}),\quad
+ [x,y]=\det(x,y).
+\]
+Let $\theta$ be the angle of $F(w)$ measured from the second coordinate, arbitrary in $\full$ if zero. Then $F(v)=r(\sin a,\cos a)$ and $F(z)$ is a nonnegative multiple of $F(w)$. The global determinant inequality of \cite{main} gives
+\[
+ r|\sin(a-\theta)|\le 2E,\qquad
+ U>0\ \Longrightarrow\ E\le 3u\sqrt{r/G(a)}.
+\]
+We call a normalized matrix positive if $U>0$ for the given symbol and row, whether or not the instrument uses it. Its symbol's area is defined as $l\sum_a f(a)\sup_K[U]_+$.
+
+\paragraph{Small determinants.}
+If every positive matrix of a symbol has $r<\lambda$ then the area is bounded by $C u^3\sqrt\lambda+C l u^2$ with absolute $C$. Indeed the weighted pointwise bound, by optimizing the quadratic in $r$ from the global estimate, is
+\[
+ C\min\left(u^2\lambda\sqrt{G(a)},\,\frac{u^4}{\sqrt{G(a)}\,|a-\theta|^2}\right).
+\]
+Write $d_0(a)$ for distance to the nearer endpoint, comparable to $G(a)$. For $|a-\theta|\le d_0(\theta)/2$ freeze $G$ at a comparable $d_0(\theta)$ and integrate the resulting minimum on the line. The integral is $O(u^3\sqrt\lambda)$ by splitting at $u/\sqrt{\lambda d_0(\theta)}$. If $d_0(\theta)=0$ this part is empty. Elsewhere $|a-\theta|\ge d_0(a)/3$. Integrate the bound with $d_0$ in place of $G$ and $d_0/3$ in the denominator, splitting at $(u^2/\lambda)^{1/3}$, with the same result. Each comparison on each half has interval superlevels and costs $O(lu^2)$ additionally on the mesh. Fix $\lambda$ small enough that the resulting area is at most $u^3/3$ for all sufficiently small $l/u$. Call these symbols weak and all others strong.
+
+\paragraph{Localization for a strong symbol.}
+Choose any positive anchor $K_0,a_0$ with $r_0\ge\lambda$. For any cross pair (indices from different bases) let $h_{ij}$ denote its input determinant modulus, either sine or cosine. Then
+\[
+ |[w_i,w_j]|\ge c_1\lambda h_{ij}(a_0).
+\]
+Indeed projection changes any cross determinant by at most $2\sqrt2 E$, and $E\le C u/\sqrt\eta=C\eta/R^{3/2}$ at every positive matrix. Enlarge $R$ so the error is small compared with $\lambda\sin\eta$. The projected norms are at most $\sqrt2$. Within each basis the target determinant is likewise at least $\lambda/4$ at the anchor. For any positive matrix choose an image of norm at least one per basis. Their projections have norms at least $1-E$, so for the corresponding $h_{ij}$ we have
+\[
+ r h_{ij}(a)\ge c_2\lambda h_{ij}(a_0).
+\]
+In particular $r\gtrsim_\lambda\eta$ and $|a-\theta|\lesssim_\lambda u/\eta=o(1)$, also for the anchor. For such nearby $a,a_0$, either $h_{ij}(a_0)$ is bounded below or both angles are near the same endpoint where $h_{ij}$ is comparable to $G$. Consequently
+\[
+ r\gtrsim_\lambda \min(1,G(a_0)/G(a)),\qquad
+ |a-\theta|\lesssim_\lambda u/\sqrt\eta.
+\]
+The latter follows by the global inequality. With $R$ large the distance is an arbitrarily small fraction of $\eta$, also for $a_0$. Thus $g=G(\theta)\asymp G(a)\asymp G(a_0)$, $r\ge r_{\min}>0$ and, writing
+\[
+ h=u/\sqrt g,\qquad z=h/g,
+\]
+we have $E+|a-\theta|\le C h$. Constants now may depend on fixed $\lambda$, independently of $H_0,R$ once $R$ exceeds the stated lower bounds. The quantity $z$ is uniformly small.
+
+Identify the input bases for $K,K_0$. Changing $a_0$ to $a$ moves each of the last two inputs by $O(h)$. Thus $Z=K_0^{-1}K$ satisfies $|[\psi_j,Z\psi_j]|\lesssim h$ at $a$ by expanding determinants about the common target lines. The first two inputs bound both off-diagonals of $Z$ by $O(h)$, and the third bounds its diagonal difference by $O(h/(\sin a\cos a))=O(z)$. Equal Frobenius norms give $\inf_{|\zeta|=1}\|K-\zeta K_0\|_F=O(z)$. For the singular values of $K$, $(\sigma_1-\sigma_2)^2=2(1-r)$. Their Lipschitz bound therefore yields
+\begin{equation}\label{variation}
+ |r-r_0|\le C(\sqrt{1-r_0}\,z+z^2).
+\end{equation}
+
+\section{Cancellation at the extremal filters}
+\begin{lem}\label{curv}
+With $m=\min(\sin a,\cos a)$, $r\ge r_{\min}$ and $E/m$ sufficiently small,
+\[
+ r|\sin(\theta-a)|\le E+C\sqrt{1-r}\, E^2/m+C E^3/m^2 .
+\]
+\end{lem}
+\begin{proof}
+Consider the real smooth function near the origin of $(\C^2)^4$
+\[
+ \Phi_K(e)=r\sin(\ang F(v+e)-a).
+\]
+Write its expansion as $\langle n_K,e\rangle+B_K(e,e)+O(\|e\|^3/m^2)$ with real inner product. By the normal derivative computation in \cite{main} the linear part is
+\[
+ \tfrac12\Re e^{-i\omega}
+ ([e_1,v_1]+[e_2,v_2]+[v_3,e_3]+[v_4,e_4]),\qquad
+ e^{i\omega}=\det K/r .
+\]
+Thus $\|n_K\|=1$. The quadratic form has norm $O(1/m)$ and varies Lipschitzly with $K$ at this same scale along the segment to its polar unitary $P$. To check the uniform estimates, put $e=m y$. Divide each perturbed cross determinant by $h_{ij}(a)$. Its value at zero is $\pm\det K$ and its first through third derivatives in $y$, also after one derivative in $K$, are $O(m/h_{ij}(a))$ for bounded $y$. Singular values on the polar segment stay bounded below. For $\|y\|$ sufficiently small all normalized moduli are therefore bounded above and away from zero. In either matching the geometric mean restores the factor $h_{ij}(a)$. Every derivative of $F$ of positive order through three in $y$, also with one $K$ derivative, is $O(m)$. The smooth angle expression on this neighborhood inherits these bounds, proving the Taylor estimates after rescaling.
+
+For $K=I$ the displacement $s n_I$ rotates the first basis by $-\arctan(s/2)$ and the second by $\arctan(s/2)$, with common dilation $\sqrt{1+s^2/4}$. Hence $\Phi_I(s n_I)=\sin(2\arctan(s/2))$ locally. In particular $B_I(n_I,n_I)=0$, also true for every unitary by left invariance. Since $\|K-P\|_F\lesssim\sqrt{1-r}$, the smooth linear formula and the Lipschitz estimate give
+\[
+ |B_K(n_K,n_K)|\lesssim \sqrt{1-r}/m .
+\]
+Take $e=z_{\rm proj}-v$ where $z_{\rm proj}=(z_j)_j$, and let $y_0$ be the length perpendicular to $n_K$. If $E>0$ the linear absolute value is at most $E-y_0^2/(2E)$. All other quadratic terms together cost at most $C E y_0/m$, absorbed using this negative term and $O(E^3/m^2)$. The projected pair is nonzero by the same neighborhood bounds. This proves the claim, including $E=0$ directly.
+\end{proof}
+
+\paragraph{Integrating the positive part.}
+At every positive matrix $m\asymp g$ and $E\lesssim h$. Lemma~\ref{curv}, \eqref{variation} and the singular value estimate imply
+\[
+ E^2\ge r_0^2(a-\theta)^2-C h^2(\sqrt{1-r_0}\,z+z^2).
+\]
+Indeed $|\sqrt{1-r}-\sqrt{1-r_0}|=O(z)$ and the sine replacement costs $O(h^4)$. On writing $y=(a-\theta)/h$, we obtain
+\[
+ \frac{G(a)^{3/2}[U]_+}{u^2\sqrt g}
+ \le\left[\frac{r_0}2 (G(a)/g)^{1/2}
+ -\frac{r_0^2}8 y^2(G(a)/g)^{3/2}
+ +C(\sqrt{1-r_0}\,z+z^2)\right]_+ .
+\]
+The factor $1-\nu$ costs $O(h^2)$ in this expression. Extend the nonnegative majorant to a symmetric fixed interval $|y|\le C_0$ large enough to contain all positive matrices and both roots $\pm 2/\sqrt{r_0}$. Increase $R$ so $G$ is comparable to $g$ on this whole interval. The expansion $G(a)/g=1+G'(\theta)zy+O(z^2)$ gives an odd first variation of the polynomial part. Its integral on the positive interval of the original parabola vanishes. The error from moving the sign boundary is $O(z^2)$ since the two roots are uniformly simple and the perturbation there is $O(z)$ on a set of length $O(z)$. More explicitly, outside the set where the unperturbed absolute value is $\le Cz$ the sign stays fixed. The additive error can be taken out using the Lipschitz property of the positive part.
+
+The majorant inside the positive part is uniformly bounded in $C^2$ in $y$ and is strictly concave there for small $z$, by differentiating $G(\theta+hy)/g$. Choose $C_0$ beyond the roots by a fixed margin. The clipped function extended by zero therefore has derivative of uniformly bounded variation, including the two jumps. On the full translated lattice of step $l/h$, its integral incurs error $O((l/h)^2)$ by the preceding midpoint estimate. Extending the positive sum beyond $A$ only increases it. Multiplying by $u^2\sqrt g\,h$ gives an area with the unmodified weight at most
+\[
+ u^3\left(\tfrac43\sqrt{r_0}+C\sqrt{1-r_0}\,z+C z^2\right)+O(l^2u).
+\]
+Absorb the mixed term by part of $\tfrac43(1-\sqrt{r_0})$ and a multiple of $z^2$. On the actual support the weight adjustment is a factor at most $1-c H_0 z^2$. Choosing $H_0$ large and then $R$ large as required, we deduce a bound for every strong symbol, with some constants $c_3,C_3>0$,
+\begin{equation}\label{area}
+ \text{area}\le P-c_3 u^3(1-r_0),\qquad
+ P=\tfrac43 u^3+C_3 l^2 u .
+\end{equation}
+One can take $c_3$ small so the constant part inside the parentheses after absorbing the mixed term stays bounded below by one. This justifies the choice of $H_0$ uniformly.
+
+
+\section{Removing one symbol using trace preservation}
+We prove a total gain bound $qP/J_n$, with no additional scalar row. Work with the unnormalized measure $\mu$ of masses $lf(a)$. Suppose for a contradiction that some optimal protocol has unnormalized gain $>qP$. Since $M=q+1$, the total of all area deficits from $P$ is less than $P$. There can be at most one weak symbol. A strong symbol is called close if it admits a positive anchor with $r_0\ge .98$. By \eqref{area} at most a bounded number of strong symbols fail to be close.
+
+\paragraph{Rows where almost every symbol is costly.}
+Let $I=[.1,\pi/2-.1]$ with length coordinate $dL=\sqrt G\,da$. Fix $\alpha=.001$. Consider all strong symbols and also any weak symbol for which all cross determinants of target unit vectors have modulus at least $\alpha$. For a sufficiently small fixed $\epsilon>0$, every matrix on $I$ for such a symbol with
+\[
+ U\ge-\epsilon u^2
+\]
+must be within ordinary distance $O(u)$ of $\theta$. To see this, $E=O(u)$ on $I$. For the separated weak case choose one image of norm at least one per basis and compare the corresponding cross determinant after projection. This bounds $r$ below. For a strong symbol at least three input images have norms bounded below by a uniform constant, since every two inputs form a uniformly conditioned basis on $I$ and $\|K\|_F=\sqrt2$. Two of these three belong to the same basis. Their target determinant has modulus at least $\lambda/4$ by the anchor estimate, so $r$ is again bounded below. Apply the global inequality in both cases.
+
+For a close symbol the anchor is now in a fixed compact subinterval of $(0,\pi/2)$ since $\theta$ is there and its distance to the anchor tends to zero. The same comparison of two matrices used for \eqref{variation} gives $r\ge .98-O(u)$, even for the slightly negative matrix. Lemma~\ref{curv} gives $r|a-\theta|\le E+O(u^2)$ and
+\[
+ E^2\le 4\nu r+O(\epsilon u^2+u^4).
+\]
+Thus $|L(a)-L(\theta)|\le (2/\sqrt{.98}+O(\epsilon)+o(1))u<2.1u$.
+
+Remove for each close symbol this interval of radius $2.1u$ in the length coordinate. For every other symbol under consideration remove the ordinary $O(u)$ interval just proved sufficient. The remaining set $I_*$ has $\mu(I_*)\ge c_4>0$ uniformly. Indeed,
+\[
+ \int_I\sqrt{G(a)}\,da\ \ge\ \frac{4-\pi-.02}{\sqrt\Delta}>.91,
+ \qquad 4.2x_*<.874 .
+\]
+The first estimate uses $G(a)\le2d_0(a)$ on the deleted ends of $\full$ and $\int G=4-\pi$. For the second one may use the certified integral in \cite{main}. The total removed length within $I$ is at most $4.2Mu+O(u)\le 4.2x_*+O(u)$. Mesh errors are $O(Ml)=o(1)$, and $f$ is bounded below on $I$. All considered symbols lose at least $\epsilon u^2$ per unit weight on $I_*$. If this exhausts the alphabet, the loss there alone exceeds $P$ for small $u$, contradicting the area budget.
+
+\paragraph{The exceptional symbol.}
+There is therefore exactly one weak symbol, and it has a target cross determinant below $\alpha$. Write $\tau(a)$ for the total weight of the other symbols on a row. Their total positive gain is at most $qP$. The weak symbol has area at most $u^3/3$. Consequently
+\[
+ \epsilon u^2\int_{I_*}\tau\,d\mu\le u^3/3.
+\]
+For any fixed small $\tau_0>0$ there is a subset $I_0$ of $I_*$ of mass at least $c_4/2$ with $\tau\le\tau_0$.
+
+Let $V$ be the Stinespring contraction of the exceptional Alice subchannel on a row. Put
+\[
+ L_f=\sum_j\|((I-\Pi_j)\otimes I)V\psi_j\|^2,\qquad
+ \rho=\max_{i,j}|[w_i,w_j]|
+\]
+for this symbol. The scalar $\rho$ is common to all rows. We claim $\rho^2\lesssim L_f$ on $I_0$. To verify it, assume $L_f$ small, the other case being immediate. We have $V^*V\ge(1-2\tau)I$ by trace preservation. For the cross pair with $|[w_i,w_j]|<\alpha$, write
+\[
+ V\psi_i=w_i\otimes g_i+O(\sqrt{L_f}),\qquad
+ V\psi_j=w_j\otimes g_j+O(\sqrt{L_f}).
+\]
+The squared environment norms are between $1-2\tau-L_f$ and one and
+\[
+ |\langle g_i,g_j\rangle|\le
+ \frac{\cos(.1)+2\tau+2\sqrt{L_f}+L_f}{\sqrt{1-\alpha^2}} .
+\]
+Since $\cos(.1)<\sqrt{1-\alpha^2}$ their Gram matrix has smallest eigenvalue bounded below for sufficiently small $\tau_0,L_f$. A third input, the orthogonal mate of $\psi_i$, is a linear combination of the pair with both coefficients bounded and bounded away from zero on $I$. Project the combination perpendicular to its prescribed target line. The Gram bound forces both $w_i,w_j$ to be within $O(\sqrt{L_f})$ in sine distance of that line. The fourth input is also a bounded combination and its image has norm bounded below, so its target has the same property. This proves the claim. In particular
+\begin{equation}\label{integralc}
+ \int L_f\,d\mu\ge c_5\rho^2 .
+\end{equation}
+
+Fix Alice's first target line for this symbol and its matched Bob line, so the target state is $(\ket{00}+\ket{11})/\sqrt2$ in these bases. Let $b_0$ be the probability that Bob's conditional channel on $I_2/2$ misses this line on Bob's side. It is the same on every row. On the subnormalized central output of the exceptional symbol let $A_1,B_1,P_{11}$ denote respectively the probabilities of missing Alice's line, Bob's line and both. The first input basis bounds $A_1\lesssim L_f+\rho^2$ by the triangle inequality. Moreover
+\[
+ P_{11}\le4 A_1 b_0,\qquad B_1\ge(1-2\tau)b_0 .
+\]
+Indeed the input Bell projector is bounded above by $4(I_2/2)\otimes(I_2/2)$, and Bob's marginal before his channel dominates $(1-2\tau)I_2/2$. By positivity of the $00,11$ minor the central excess over half the trace is at most
+\[
+ -B_1/2+P_{11}/2+\sqrt{P_{11}}
+ \ \le\ -B_1/2+C\sqrt{b_0}(\sqrt{L_f}+\rho).
+\]
+The exact product loss is $(1-\nu)L_f/8$. We have
+$\int\nu\,d\mu=O(u^2)$, $\int\nu^2\,d\mu=O(u^4)$ since $G^{-1/2}$ is integrable with bounded midpoint sums on $A$, and $\int\nu B_1\,d\mu\gtrsim u^2b_0$ by $I_0$. Multiply the central bound by $\nu$, subtract the product loss, integrate, and absorb the $\sqrt{L_f}$ term by half the loss. By \eqref{integralc} the total gain of this symbol is at most
+\[
+ C u^4 b_0+C u^2\rho\sqrt{b_0}-c_6\rho^2-c_7 u^2 b_0\le0
+\]
+for small $u$. This contradicts the assumed excess over $qP$.
+
+\section{Conclusion of the asymptotic proof}
+The converse just proved yields
+\[
+ \GG_{M,d}(\delta)\le\frac{qP}{J_n}
+ \le\frac{4qu^3}{3J}\left(1+O(u^{5/3}+(l/u)^2)\right).
+\]
+For the lower bound in the first region insert $t=u/\sqrt3$ and $S=qt/(B_0+C t^{5/3})$ into \eqref{goal}. This is allowed since $qt/B_0\le k$. In the second region take $t_0=kB_0/q$ and $t=t_0(1+L_0 t_0^{5/3})$ with $L_0$ sufficiently large. Then $s_c(B_0+C t^{5/3})\le qt$ since $s_c=k(1+O(t^2))$. Taking $S=s_c$ gives
+\[
+ k\delta-\GG_{M,d}(\delta)\le k t^2\frac{\Delta-\delta}{\Delta-t^2}.
+\]
+In the opposite direction use the first-region witness at $\delta_q$, reserving one extra Alice qubit by taking $n=\lfloor d/2\rfloor-1$ if necessary. Mix in an ideal pair sharing the central Bob qubit so that the old component has weight $(\Delta-\delta)/(\Delta-\delta_q)$. Even with the component revealed, the gain on the old component is at most
+$(2/3)k\delta_q(1+O(q^{-5/3}+(q/d)^2))$.
+The new component gives at most $1/2$. The lower bound on the deficit follows from $k\delta_q/3=D/q^2$ and $\delta_q=O(q^{-2})$. This proves Theorem~\ref{high}.
+
+The characteristic scale $u^{2/3}$ in the proof is where a window of width $u/\sqrt{G(a)}$ becomes comparable to the distance to the endpoint. Its discarded mass is of order $u^{5/3}$. Both the end strategy and the converse discard information there. Identifying a genuine next nonzero coefficient requires further analysis.
+
+
+
+\section{Structure of near maximizers on the adverse family}
+Let $\varepsilon=u^{5/3}+(l/u)^2$ and $qu\le x_*$. Take the preceding adverse states with $q\varepsilon\to0$, for instance $l\le u^2$. The measure and the estimates in this section are specific to those states. Write $L(a)=\int_0^a\sqrt{G(v)}\,dv$.
+
+\begin{prop}\label{pack}
+Suppose a protocol is within $O(q\varepsilon u^3)$ of optimal gain. After optimizing Bob's flag preparations to be pure there is exactly one weak symbol. Its total gain is nonpositive. For the other $q$ symbols, all positive matrices are close to unitary in the following sense. Choose any one positive anchor with $r_i\ge\lambda$ per strong symbol, and set $g_i=G(\theta_i)$. Then
+\[
+ \sum_{i=1}^q \left(1-r_i+u^2/g_i^3\right)=O(q\varepsilon).
+\]
+Every positive normalized matrix of every strong symbol has distance $O(\sqrt{q\varepsilon})$ to the unitary group. The centers obey
+\[
+ |L(\theta_i)-L(\theta_j)|\ge(4-O(\sqrt{q\varepsilon}))u,\qquad i\ne j.
+\]
+\end{prop}
+\begin{proof}
+In the proof of \eqref{area} increase $H_0$ by a fixed factor before choosing $R$. This leaves a further subtraction of $c u^3 z^2$ in that estimate, since on the support the adjusted weight is at most $1-c' H_0 z^2$ times the original. More precisely, keep the nonnegative majorant in the positive-part display before \eqref{area}, multiply by $u^2\sqrt g(1-c'H_0z^2)$ and set it to zero outside $|y|\le C_0$, with $C_0$ chosen beyond all roots by a fixed margin. Call it $B_i(a)$. Its full mesh integral satisfies the strengthened estimate, even on extending the mesh past the truncation.
+
+By the direct theorem the unnormalized gain is at least $qP-O(q\varepsilon u^3)$. This allows an extra $o(u^3)$ in the area deficit budget. The weak-symbol count, the uniform bound on the number of symbols that are not close, and the argument on $I_*$ all remain valid with this error. In the inequality for $\int_{I_*}\tau\,d\mu$ the right side increases by just $o(u^3)$. Thus the exceptional symbol is still necessary and has nonpositive total gain. Sum the strengthened area estimates over the $q$ remaining symbols. This proves the claimed sum. The distance estimate follows from the singular value comparison leading to \eqref{variation}.
+
+For each pair the total bound can be reduced by $l\sum_{a\in A}\min(B_i(a),B_j(a))$, since the actual sum of strong contributions is bounded pointwise by the largest majorant by trace preservation. Each such reduction must therefore be $O(q\varepsilon u^3)$. Put $s_*=\sqrt{q\varepsilon}$. We have $z_i=u/g_i^{3/2}=O(s_*)$ so each $g_i\gg \eta$ in the sense $g_i/\eta\to\infty$ and all fixed multiples of the corresponding windows are eventually inside $A$. Within $|L(a)-L(\theta_i)|\le 3u$,
+\[
+ \frac{B_i(a)}{u^2\sqrt{g_i}}
+  =\left[\frac12-\frac18\left(\frac{L(a)-L(\theta_i)}{u}\right)^2\right]_+
+  +O(s_*).
+\]
+Indeed $(L(a)-L(\theta_i))/u=y+O(z_i)$ on this scale by Taylor expansion and $G(a)/g_i=1+O(z_i)$. Inverting is valid since $G$ is comparable throughout a fixed multiple of this window. If two centers have length distance $(4-\gamma)u$ with $\gamma>0$, then $g_i,g_j$ are comparable. Within length distance $\gamma u/4$ of their midpoint each bracket is at least $c\gamma$. For $\gamma$ larger than a sufficiently large multiple of $s_*$ the mesh sum of the minimum is at least $c'\gamma^2 u^3$, since $l/u\le s_*$ and the ordinary interval has length comparable to $\gamma u/\sqrt{g_i}$. This forces $\gamma=O(s_*)$ as claimed.
+\end{proof}
+
+\paragraph{Attainability to leading order.}
+Conversely choose any $q$ centers in a fixed compact subinterval of $(0,\pi/2)$ at length distances at least $4u$. Use their disjoint intervals $|L(a)-L(\theta_i)|<2u$ for deterministic routing, with matched preparations elsewhere. Retain the central pair, using the common Bell alignment. Bob's four preparations for symbol $i$ are matched to Alice's rays at $\theta_i$ in the original Pauli frames. The input bases rotate oppositely by $(a-\theta_i)/2$ on the real state circle. Thus the exact row gain on its interval is
+\[
+ \nu/2-(1-\nu)\sin^2((a-\theta_i)/2)/2.
+\]
+After multiplying by $f$ and scaling by $u^2\sqrt{g_i}$ this is $1/2-y^2/8+O(u)$ uniformly, with $y=(a-\theta_i)\sqrt{g_i}/u$. The endpoints are at $\pm2+O(u)$. Riemann summation gives $(4/3+o(1))u^3$ per interval in the unnormalized sum. Such packings exist even at $qu=x_*$ since the length of $I$ exceeds $4x_*$. This freedom precludes uniqueness of the macroscopic center distribution at leading order on these states.
+
+\section{Improved finite guarantees}
+Independently of the asymptotic proof, apply the integer test in the finite-guarantee section of \cite{main} with $48$ bins, $N=320$, $L=10^{11}$. The four replacement tables are in the supplement directory \texttt{finite320}. For every sender dimension the resulting lower lines are
+\[
+ \GG_{q+1,d}(\delta)\ge
+ \max\{0,q[S(\delta-2\sqrt2/N^2)-D_0]/L\}.
+\]
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$q$ & $S$ & $D_0$ & $L$ times span & $\F_{q+1,d}(2.01)$ exceeds\\
+\midrule
+1 & 27589887298 & 89571138 & 99558489942 & 0.50185565664\\
+2 & 27589887298 & 89899666 & 45591648870 & 0.50370474273\\
+3 & 20150000000 & 49466593 & 33333333325 & 0.50454430509\\
+4 & 15105000000 & 30001870 & 24999999992 & 0.50482523637\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact check covers $4\cdot 2\cdot321^2=824\,328$ sector inequalities besides normalization, span and channel feasibility. The proof in \cite{main} applies verbatim because the number of bins does not enter the interpolation estimate. The arithmetic certificate concerns lower bounds only. In particular it does not measure the implicit absolute constant of Theorem~\ref{high}.
+
+\paragraph{Scope.}
+This supplement uses the conventions, literature discussion and auxiliary lemmas of the companion manuscript. It supersedes its remainder estimates and finite table. The proof of the cancellation is analytical and has not been formalized. Kirill Romashov directed the project. OpenAI ChatGPT developed these arguments, performed the computations and prepared the text. Independent review is pending.
+
+\begin{thebibliography}{1}
+\bibitem{main} K. Romashov, \emph{The communication crossover in single-copy singlet extraction from CHSH}, working manuscript, 29 December 2026, \texttt{CHSH-Communication.pdf}.
+\end{thebibliography}
+\end{document}
+
+

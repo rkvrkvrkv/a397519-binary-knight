@@ -1,0 +1,73 @@
+\newcommand{\shortname}{The endpoint game}
+\newcommand{\longname}{The second asymptotic coefficient in\\[3pt] one-way CHSH extraction}
+\input{style}
+\newcommand{\ddm}{\,d\mu}
+\begin{abstract}
+\textbf{Provisional identification.} The passages in Sections 3--4 are submitted for particular scrutiny. Numerical certificates for the variational value do not establish this identification.
+
+We propose a two-term expansion for deterministic single-copy singlet extraction from CHSH with a forward message and no dimension bound. The second coefficient is specified by a limit of finite-window linear programs for a two-parameter family of filters. A vanishing classical component in the converse forces orthogonality of paired receiver outputs. Diagonal imbalance of the sender filter survives. The matching construction realizes its entire local payoff by contraction and conditional preparation. We join dual packings to a smooth reference measure by transporting the row centers and radii before averaging, with integrated error tending to zero. This avoids assuming uniqueness of a saturated covering. No closed form for the coefficient is claimed.
+\end{abstract}
+
+\section{Expansion and game}
+We use the precise model of Part I \cite{first}. Alice sends one of $q+1$ classical symbols to Bob during extraction on a single premeasurement copy. The instrument is trace preserving when summed over all outcomes, Bob's maps are channels, and there is no entangled assistance. Write $\GG(\delta)$ for the infimum over tensor product realizations scoring at least $2+\delta$ of the optimized squared overlap minus $1/2$. Sender dimension is unrestricted, $q\ge1$. Use
+\[
+ G(a)=2(\cos a+\sin a-1),\ J=\int_0^{\pi/2}G(a)^{3/2}\,da,\ B_0=J/\sqrt{12},\ C_*=\frac4{3J},
+\]
+\[
+ \Delta=2\sqrt2-2,\quad k=1/(2\Delta),\quad x_*=kJ/2,\quad D_*=k^3J^2/12,\quad \delta_q=x_*^2/q^2 .
+\]
+Here $p$ denotes a squared radius in the rescaled problem. A label is $(P,D)$, $P\ge0$, $0\le D\le P$. A row is $(A,p)$, $A,p\ge0$. Define
+\begin{align}
+ w&=\sqrt{1-\tau^2},\qquad d_\tau=(A-wP)^2+(\tau P+D)^2,\quad -1\le\tau\le1,\label{dt}\\
+ H(A,p;P,D)&=\max_\tau \frac{[wp-d_\tau]_+}{1+|\tau|},\qquad 
+ K(A,p;z)&=[p-(A-z)^2]_+.\label{hk}
+\end{align}
+Thus $H(A,p;P,0)=K(A,p;P)$ by expanding the square. Set
+\[
+ f(z)=\sqrt{2/3}\,z^{3/2},\qquad R(A)=\sqrt{6/A},\qquad m(A)=f(A)/16=\frac{3}{4R(A)^3}.
+\]
+There is no numerical maximization hidden in $H$. For fixed $|\tau|$ take $\tau\le0$, and put $z=\sqrt{(1+\tau)/(1-\tau)}$. Then
+\begin{equation}\label{simple7}
+ H=\max_{0\le z\le1}\left[(p+2AP)z-\tfrac12(A^2+(P+D)^2)z^2-\tfrac12(A^2+(P-D)^2)\right]_+ .
+\end{equation}
+This follows by direct expansion. The maximum is at the vertex clipped to one, or at one if the quadratic coefficient vanishes.
+
+For $L\ge10$ seek a nonnegative measure $\lambda$ on labels with $P\le L$. All scalar labels $P=z>L,D=0$ are additionally supplied at density $f$. Require
+\begin{equation}\label{primal}
+ \int H(A,p;P,D)\,d\lambda+\int_L^\infty K(A,p;z) f(z)\,dz\ \ge\ 4Ap-8
+ \qquad(0\le A\le2L,\ p\ge0).
+\end{equation}
+Let $W_L=\int_0^L f-\min\|\lambda\|$. Rows beyond $2L$ need only the supplied scalar law. Indeed the mass $4A$ nearest to $A$ in that law has cost at most eight for $A>2L$ by Part VI, Lemma 2. Unused mass is allowed.
+
+\begin{thm}\label{main7}
+The nondecreasing savings $W_L$ converge to a finite $W$. Uniformly for $\delta\downarrow0$, $q^2\delta\le x_*^2$,
+\[
+ \boxed{\quad \GG(\delta)=qC_*\delta^{3/2}
+ \left(1+\frac{2W}{3^{5/6}B_0}\delta^{5/6}+o(\delta^{5/6})\right).\quad}
+\]
+Uniformly for $q\to\infty$ and $\delta_q\le\delta<\Delta$,
+\[
+ k\delta-\GG(\delta)=\frac{D_*}{q^2}(1-\delta/\Delta)
+ \left(1-\frac{4W}{B_0}(kB_0/q)^{5/3}+o(q^{-5/3})\right).
+\]
+In particular $2W C_*/(3^{5/6}B_0)>6.6057$. The variational description does not supply a decimal evaluation of $W$.
+\end{thm}
+
+Monotonicity follows by filling the added interval with the supplied scalar law. A feasible scalar choice follows from Part VI by restricting its density to $[0,L]$. This gives $W\ge W_0$ of that paper. We prove boundedness using the direct estimate and the converse bound of Part II. In all estimates the auxiliary constants are fixed before the small physical parameter tends to zero.
+
+\paragraph{Finite-window duality.}
+The right side after subtracting the supplied term in \eqref{primal} is nonpositive for all sufficiently large $p$ uniformly for $A\le2L$, since for large $p$ an interval of length comparable to $\sqrt p$ lies above $L$ and gives order $p^{9/4}$. It is also negative near $p=0$. Continuity and weak compactness on the compact label triangle give a minimum. Equivalently $\int_0^L f-W_L$ is the supremum of
+\begin{equation}\label{dual}
+ V_L(\mu)=\int\left(4Ap-8-\int_L^\infty K(A,p;z) f(z)\,dz\right)\ddm(A,p)
+\end{equation}
+over finite positive atomic measures with $\int H\ddm\le1$ at every label with $P\le L$. Indeed any strictly smaller mass budget fails already for a finite set of constraints by compactness. Separation of the compact convex image of that budget in the finite set of evaluations from the upper orthant based at the required values gives nonnegative weights. Normalize by the largest weighted label payoff, which is positive by feasibility whenever separation is strict. We need only positive summands in \eqref{dual}, hence $Ap>2$.
+
+For fixed $L$ one may approximate both values by finite LPs. Each nonnegative demand has a positive label payoff. Otherwise $A>L$ with $A-L\ge\sqrt p$ and all the kernel is supplied. Its integral is then strictly above $4Ap-8$ by strict convexity and the tangent bound used in Section 3. Compactness supplies a strictly feasible perturbation of arbitrarily small extra mass. Uniform continuity then permits discretization in the label, row and $\tau$ variables. No convergence rate is implicit in this assertion.
+
+\input{g7direct}
+\input{g7join}
+\input{g7witness}
+\input{g7upper}
+\input{g7finish}
+
+

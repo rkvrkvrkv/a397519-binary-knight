@@ -1,0 +1,375 @@
+\newcommand{\shortname}{Finite-density correction}
+\newcommand{\longname}{The sharp large-dimension correction\\[2pt] to one-way CHSH extraction}
+\input{style}
+\begin{abstract}
+We compute the first correction at the high-density end of the joint limit of Part IV, in iterated limits. We do not assume convergence for every fixed density. Two jumps of the same size occur at opposite ends of each truncated parabola. Retaining this constraint, together with a spectral inequality for all limiting translation measures, gives a sharp estimate. A lattice with an integer number of locally overlapping rows gives the reverse inequality even for nonunitary filters. We also enlarge the region of exact finite-density formulas by a displacement argument for unit intervals.
+\end{abstract}
+
+\section{Results and conventions}
+We use the one-copy model and the notation of Parts I and IV \cite{first,fourth}. Alice's dimension is bounded by $d$, Bob's is unrestricted, and $M$ classical symbols are allowed from Alice to Bob. The optimized gain is the best deterministic overlap with a fixed maximally entangled two-qubit state minus $1/2$, minimized in the sense of infimum over states and measurements with CHSH score at least $2+\delta$. The protocols include arbitrary instruments but no preshared entanglement or postselection. Write
+\[
+ u=\sqrt{\delta},\qquad q=M-1\ge1,\qquad n=\lfloor d/2\rfloor,\qquad
+ nu\to\lambda>0,\quad qu\to x\ge0 .
+\]
+These limits are taken as $u\downarrow0$. For fixed $\lambda,x$ take the lower and upper limits over all such sequences of the normalized gain $\GG_{M,d}(u^2)/(qu^3)$ for $x\le x_*$, or $\GG_{M,d}(u^2)/u^2$ for $x\ge x_*$. At the common endpoint either normalization can be used with the corresponding formula. Put
+\[
+ \begin{aligned}
+ &G(a)=2(\sin a+\cos a-1),\quad \Delta=2\sqrt2-2,\quad k=1/(2\Delta),\\
+ &J=\int_0^{\pi/2}G^{3/2}\,da,\quad L=\int_0^{\pi/2}G^{5/6}\,da,\quad
+ C_*=\frac4{3J},\quad x_*=\frac{kJ}{2},\quad D=\frac{k^3J^2}{12}.
+ \end{aligned}
+\]
+\begin{thm}\label{high}
+Let $Z=L^3/(384J)=0.00305502787\ldots$. For fixed $x$, as $\lambda\to\infty$ the lower and upper limits just defined both have the expansion
+\[
+ \boxed{\begin{aligned}
+ C_*\left(1+\frac{3Z}{\lambda^2}\right)+o(\lambda^{-2})
+    &\quad(0\le x\le x_*),\\
+ k-\frac{D}{x^2}+\frac{Z}{\Delta\lambda^2}+o(\lambda^{-2})
+    &\quad(x\ge x_*).
+ \end{aligned}}
+\]
+The agreement at $x_*$ follows from $3x_*C_*=1/\Delta$. In particular the first line applies to one bit.
+\end{thm}
+The order of limits matters. The theorem alone gives no coefficient for the next power of $\delta$ in unrestricted dimension, and does not apply to a general diagonal sequence $\lambda=\lambda(u)\to\infty$ at the indicated precision.
+
+\begin{thm}\label{extension}
+Let $a_0$ be the unique root in $(.0577,.0578)$ of
+\[
+ P(z)=1216z^4-2224z^3+1212z^2-184z+7 .
+\]
+Both conclusions of Theorem 1 in Part IV hold for $a_0\Delta\le\gamma<\Delta$. In particular the complete dependence on $x$ is determined through
+\[
+ \lambda(a_0\Delta)=.38612764904\ldots
+\]
+with one-bit coefficient $2.0563957761\ldots$ at that endpoint. This is a sufficient range.
+\end{thm}
+
+\section{A finite inequality for parabolas}
+Suppose $y_i$ lie in an interval of length $l$, $a_i>0$, $0\le p_i\le1$, and
+\begin{equation}\label{cap}
+ F(t)=\sum_i[p_i-a_i(t-y_i)^2]_+\le1\qquad(t\in\mathbb R).
+\end{equation}
+All sums in this finite problem are over a finite list, with coincident sites allowed. We seek an estimate of the form
+\begin{equation}\label{local}
+ \sum_i(p_i-\alpha)_+\le C_\alpha+
+ B(\alpha)(l^2\textstyle\sum_i a_i/2)^{1/3}.
+\end{equation}
+The constant $C_\alpha$ is independent of the list and the length. It suffices to show
+\begin{equation}\label{price}
+ \sum_i(p_i-\alpha-\tau a_i)\le l+C_\alpha,\qquad
+ \tau=2B(\alpha)^3/27 .
+\end{equation}
+Indeed, restrict to $p_i>\alpha$, replace positions by $c y_i$ and coefficients by $a_i/c^2$, and minimize over $c>0$. At zero length take a limit. For $\alpha=0$, $\tau=1/12$ works. Write $R_i=\sqrt{p_i/a_i}$ and truncate the $i$th term at distance one from $y_i$. Its integral is
+\begin{equation}\label{identity}
+ p_i-a_i/12+a_i e(R_i),\quad
+ e(R)=\begin{cases}(R-1/2)^2(4R/3+1/3)&R\le1,\\
+ R^2-7/12&R>1 .
+ \end{cases}
+\end{equation}
+The truncated sum $F^\#$ is at most one on an interval of length $l+2$ and zero outside. Thus we may always use $B_0=(9/8)^{1/3}$.
+
+\subsection{Unit intervals and the first exact range}
+We show that $B(\alpha)=1-\alpha$ works for $a_0\le\alpha\le1$. It suffices to prove this at $\alpha=a_0$ by $(p-\alpha)_+\le(1-\alpha)(p-a_0)_+/(1-a_0)$ for $p\le1$. The root is isolated by opposite endpoint signs and strict negativity of $P'$ there. Use $\tau=2(1-\alpha)^3/27$. Drop all nonpositive terms in \eqref{price}. If the weighted variance
+\[
+ h=\frac{(y_i-y_j)^2}{1/a_i+1/a_j}
+\]
+is at most $\alpha$, merge the sites at their weighted mean with curvature coefficient $a_i+a_j$ and height $p_i+p_j-h$. This is the sum of the untruncated parabolas. Its positive part is bounded by the sum of their positive parts. The left side of \eqref{price} increases by $\alpha-h$ and the new term is positive. Repeat until no merge is possible. Each remaining $a_i<1/\tau$, so gaps exceed $\sqrt{2\alpha\tau}>.08$.
+
+For the resulting ordered list of $N$ sites choose numbers $t_i$ solving
+\[
+ t_i=y_i+\frac{\alpha}{2}\sum_j\operatorname{clip}(t_i-t_j,-1,1).
+\]
+To see existence minimize $\sum_i(t_i-y_i)^2/2-(\alpha/2)\sum_{i<j}H(t_i-t_j)$ where $H(0)=0$ and $H'$ is the clipped identity. The expression is coercive. Rearrangement gives an ordered minimizer, and the critical equations show the new gaps are at least the old ones. Uniqueness is unnecessary.
+
+Draw intervals $I_i=[t_i-1/2,t_i+1/2]$. Between the ordered endpoints let $Y$ be the cell average of
+\[
+ Y_0(t)=t-\frac{\alpha}{2}\sum_j\big(
+ \mathbf 1_{t>t_j-1/2}+\mathbf 1_{t>t_j+1/2}-1\big).
+\]
+Each $I_i$ has mean $\int_{I_i}Y=y_i$ by the critical equations. With $g_1,\ldots,g_m$ the successive cell lengths inside $I_i$, including zeros for tied interior endpoints, $\sum g_j=1$. At most one endpoint of each other interval is strictly inside, so $m\le25<2/\alpha$ by the spacing bound. On this interval $Y$ equals the cell midpoint minus $\alpha/2$ times the cell index, up to translation. Hence
+\[
+ 12\int_{I_i}(Y-y_i)^2=1-D_m(g),\qquad
+ D_m(g)=\sum g_j^3+6\alpha\sum_{j<k}g_jg_k(k-j)(1-\alpha(k-j)/2).
+\]
+Indeed replacing $t$ by its cell mean loses $\sum g_j^3/12$ in variance. The covariance of $t$ with the cell index equals half the sum of $v(1-v)$ over interior endpoints at relative position $v$. That sum is $\sum_{j<k}g_jg_k(k-j)$.
+
+\begin{lem}\label{simplex}
+For $\alpha=a_0$ and $1\le m\le25$, $D_m\ge 1-8(1-\alpha)^3/9$ on the probability simplex.
+\end{lem}
+\begin{proof}
+Take a global minimizer over the stated simplices with smallest support. Its positive masses may be put at consecutive indices. Indeed view the indices on a circle of perimeter $2/\alpha$. The kernel $d(1-\alpha d/2)$ is symmetric under replacing arc length by complementary arc length. With the cyclically ordered positive masses fixed, the objective is concave in the consecutive arc lengths, each at least one, of fixed sum. A minimum occurs with every arc but one equal to one. This includes the case of formerly missing indices. Thus take a minimizer positive on a full consecutive list.
+
+The second variation on a zero-sum vector $v$, divided by six, is
+\[
+ \sum g_j v_j^2+\alpha\sum_{j,k}v_jv_k |j-k|(1-\alpha |j-k|/2).
+\]
+With five or more entries take $v=(1,1,0,-1,-1,0,\ldots)$. This gives at most $1-20\alpha+36\alpha^2<0$, a contradiction. The remaining minimizer can be taken symmetric. The Hessian is affine in $g$, and is positive semidefinite on the tangent space at the minimizer and its reflection. It is therefore so throughout the segment between them, and the midpoint is also minimizing.
+
+One mass gives one. Two symmetric masses give $1/4+3\alpha/2-3\alpha^2/4$, strictly above the claim. With $(t,1-2t,t)$ the derivative is $-18(t-(1-\alpha)/3)(t-(1-\alpha))$. The minimum gives the claimed value. For $(t,1/2-t,1/2-t,t)$ the coefficient of $t^2$ is $3-12\alpha>0$. Subtracting the claimed value from the unrestricted quadratic minimum gives $P(\alpha)/(144(4\alpha-1))=0$.
+\end{proof}
+Consequently each variance is at most $\tau$. Integrating the pointwise cap at the trial position $Y(t)$ over the union of the unit intervals gives
+\[
+ \sum_i(p_i-\tau a_i)\le
+ \int \sum_{i:t\in I_i}(p_i-a_i(Y(t)-y_i)^2)\,dt
+ \le 1+t_N-t_1\le 1+l+\alpha N.
+\]
+This proves \eqref{local} with $C_\alpha\le1$ in the claimed range, including the empty case directly. In the proof of Part IV take $a_i=W_i/(8C)$ and $p_i$ in \eqref{cap} equal to the capped prices divided by $C$. The additive constant changes the summed error by at most $O(C/\sqrt u)$, already allowed there. The remainder of that proof is unchanged. This proves Theorem~\ref{extension}.
+
+\section{Rigidity of the limiting convolution}
+
+The small-price calculation requires an inequality for every limiting distribution of the centers. The kernel is
+\[
+ K(t)=[1/4-t^2]_+,\qquad \int K=1/6 .
+\]
+The use of Fourier support for translation tilings is classical. See Kolountzakis and Lev \cite{kl} for the setting with discrete translation sets. Here the unknown can be a general positive measure. We need an inequality coupling two translates of its local mass.
+
+Consider a nonnegative locally finite measure $\rho$ on the whole line satisfying
+\begin{equation}\label{tiling}
+ K*\rho=1/6.
+\end{equation}
+Its mass on any unit interval is bounded by an absolute constant, by covering with intervals on which a translate of $K$ is bounded below. Write $a(t)=\rho([t-1/2,t+1/2])$. Distributionally,
+\[
+ K''=-2\mathbf 1_{(-1/2,1/2)}+\delta_{-1/2}+\delta_{1/2}.
+\]
+Thus the sum of the two translates of $\rho$ is $2a(t)\,dt$. In particular $\rho$ has bounded density, $a$ is continuous, and $a\ge 2/3$ by \eqref{tiling}. Write $a_\pm(t)=a(t\pm1/2)$.
+
+\begin{lem}[Paired endpoints]\label{pair}
+Uniformly over all such measures,
+\[
+ \liminf_{T\to\infty}\ \frac1{2T}\int_{-T}^T
+ \left(\frac{a_+^{-2}+a_-^{-2}}{2}\right)^{1/3}\,d\rho\ \ge 1 .
+\]
+The constant measure of density one gives equality.
+\end{lem}
+\begin{proof}
+Use Fourier transform with phase $e^{-i\omega t}$. We give the spectral details to handle limiting measures that were not assumed periodic. The transform of $K$ away from zero is
+\[
+ \widehat K(\omega)=4(\sin z-z\cos z)/\omega^3,\qquad z=\omega/2 .
+\]
+It extends to $1/6$ at zero. The nonzero real roots are simple and occur at $\omega=\pm2z_j$, where $\tan z_j=z_j$ and
+$j\pi+\pi/3<z_j<j\pi+\pi/2$ for $j=1,2,\ldots$. Denote this symmetric set by $\Omega$. The sum of two elements of $\Omega$ cannot belong to $\Omega$. For a nonzero sum of half-frequencies, the tangent addition formula would force the product of those half-frequencies to vanish. A pole cannot be a root.
+
+As a tempered distribution $\rho$ therefore has the expansion
+\begin{equation}\label{spec}
+ \rho=dt+\sum_{\omega\in\Omega} c_\omega e^{i\omega t}\,dt .
+\end{equation}
+More explicitly, \eqref{tiling} implies that its transform is supported at zero and the indicated roots. On a small frequency interval about a root it is annihilated by $\omega-\omega_0$ after division by a nonvanishing smooth function. Thus only a point mass can occur there, as is also seen by subtracting a test function's value at the root and dividing the difference by $\omega-\omega_0$. The constant term follows at zero. These statements first identify the transform on smooth compactly supported tests. To bound the coefficients take a Schwartz function $\chi$ with transform supported near zero and $\widehat\chi(0)=1$. For any fixed frequency $\xi$ under consideration, choose its support small enough to isolate $\xi$ from all other spectral points. Convolving $e^{-i\xi t}d\rho$ with $\chi$ gives the constant $c_\xi$, where $c_0=1$ and coefficients off the support are zero. Integration on $[-T,T]$ and the uniform unit-interval mass bound give
+\begin{equation}\label{means}
+ (2T)^{-1}\int_{-T}^T e^{-i\xi t}\,d\rho=c_\xi+O_\xi(1/T).
+\end{equation}
+Indeed translating the integration interval by $h$ changes the integral by at most $C(1+|h|)$, integrable against $|\chi(h)|$. In particular $|c_\xi|\le1$. The sum in \eqref{spec} now converges on Schwartz tests by the growth of the frequencies, proving the distributional identity.
+
+The exponentials at distinct members of $\Omega$ are orthonormal in this limiting mean under $\rho$, by \eqref{means} and the absence of nonzero root differences in $\Omega$. Projecting the constant function on any finite sublist gives $\sum_{\Omega}|c_\omega|^2\le1$. Equivalently, expand the mean square of its difference from the finite projection and use nonnegativity. The unit box multiplier is $\sin z/z=\cos z$ at a root. Consequently
+\[
+ a(t)=1+\sum_{\omega\in\Omega} c_\omega\cos z\, e^{i\omega t}.
+\]
+This series converges absolutely with a tail bound uniform in $\rho$, by Cauchy--Schwarz and $\cos^2 z=(1+z^2)^{-1}$. The equality holds everywhere by continuity. Set $s=(a_++a_-)/2,\ d'=(a_+-a_-)/2$. We have
+\[
+ |s-1|\le\Big(\sum_{\Omega}\cos^4 z\Big)^{1/2}<1/10,
+\]
+because the sum is at most $2\pi^{-4}((3/4)^4+(3/4)^3/3)$. In the mean under $\rho$,
+\[
+ \langle s\rangle=1+v,\quad \langle(d')^2\rangle=v-w,\qquad
+ v=\sum_{\Omega}|c_\omega|^2\cos^2 z,\qquad
+ w=\sum_{\Omega}|c_\omega|^2\cos^4 z\le .06v .
+\]
+For $s$ the multiplier is $\cos^2 z$. For $d'$ it is $i\sin z\cos z$ and orthogonality applies. All these mean estimates are uniform by truncating the series first and using \eqref{means} on the finite list.
+
+Finally for $t=(d'/s)^2<1$, $(1+t)/(1-t)^2\ge(1+t)^3$. Thus
+\[
+ \left(\frac{a_+^{-2}+a_-^{-2}}{2}\right)^{1/3}
+ \ge s^{-2/3}+(d')^2s^{-8/3}
+ \ge 1-\tfrac23(s-1)+(1.1)^{-8/3}(d')^2 .
+\]
+Taking means gives at least $1+(.94(1.1)^{-8/3}-2/3)v\ge1$. This proves the uniform claim.
+\end{proof}
+
+\section{The sharp estimate at small price}
+Let $K_0=3/4^{1/3}$. For each $0<\epsilon<K_0$ and all sufficiently small fixed $\alpha>0$, we claim \eqref{price} with
+\begin{equation}\label{tau}
+ \tau=\big(1-(K_0-\epsilon)\alpha^{2/3}\big)/12 .
+\end{equation}
+The allowed additive constant can depend on $\alpha$ and $\epsilon$. We need no uniform control of that constant.
+
+Suppose otherwise. There are $\alpha\downarrow0$ and, for each such price, arbitrarily large positive excesses of the left side of \eqref{price} over $l$. Discard nonpositive individual terms. Then $R_i\ge\sqrt\tau>1/4$. On every unit interval $\sum a_i$ over centers there is bounded absolutely by \eqref{cap}, using a fixed number of subintervals of length $1/8$ and evaluating at their midpoints. In particular $l$ can be taken so large that $l\alpha^{2/3}\to\infty$. Translate the sites into $[0,l]$. With $B^\#=1-F^\#$ on $[-1,l+1]$, \eqref{identity} gives
+\begin{equation}\label{budget}
+ \int B^\#+\alpha N+\sum_i a_i e(R_i)
+ \le 2+\frac{(K_0-\epsilon)\alpha^{2/3}}{12}\sum_i a_i .
+\end{equation}
+Here $N$ counts the remaining sites. We have $\sum a_i/l\to6$. In fact the right side is $o(l)$ and the truncated integral per unit weight is $1/6$ at $R_i=1/2$. Its deviation from $1/6$ is bounded by $C(\sqrt{e(R_i)}+e(R_i))$ on the whole half-line, so Cauchy--Schwarz proves the assertion.
+
+Fix a large $T>4$ to be specified. After translating by a point of $[0,l]$ one can arrange that on $[-T,T]$
+\begin{equation}\label{bad}
+ \int_{-T}^T B+\alpha\,\#\{i:|y_i|\le T\}
+ \le 2T\alpha^{2/3}(K_0/2-\epsilon/3),\qquad B=1-F,
+\end{equation}
+and that on every fixed larger window both $\int B^\#$ and the local sum of $a_i e(R_i)$ tend to zero. To justify this selection, sample a center uniformly at distance at least $r$ from the boundary where $r\to\infty$, $r/l\to0$, $r\alpha^{2/3}\to0$. The mean of the left side of \eqref{bad} divided by $2T\alpha^{2/3}$ is at most $(K_0-\epsilon)/2+o(1)$ by \eqref{budget} and $0\le B\le B^\#$. On the window of radius $r$ the expected unscaled errors just stated tend to zero. By Markov's inequality we can impose vanishing errors on that window on a set of relative measure tending to one. The bound \eqref{bad} must then hold somewhere on that set. We use translated notation from now on.
+
+\paragraph{Local limit.}
+Pass to a vaguely convergent subsequence of $\sum a_i\delta_{y_i}$ with limit $\mu$ on the line, using the local mass bounds. On every bounded set of sites the weighted deviation from radius $1/2$ vanishes, by the error estimate above. Thus $K*\mu=1$ from the local convergence of the truncated sum to one. In detail the truncated kernels differ uniformly from $K$ by at most $C(\sqrt{e(R_i)}+e(R_i))$ before multiplication by $a_i$, and only centers at distance at most one enter. The translates of $K$ on a compact window are equicontinuous, so the resulting convergence is uniform. In particular $0\le B\le B^\#\to0$ locally uniformly. Write $\mu=6\rho$, with $\rho$ satisfying \eqref{tiling}.
+
+The active curvature coefficient
+\[
+ A_j(t)=\sum_{|t-y_i|<R_i}a_i
+\]
+for list $j$ converges locally uniformly to $A(t)=6a(t)$. To handle distant centers, at any fixed $t$ split the active sites farther than $r$ into those on the left and on the right. Evaluation at $t\pm r/2$ on the corresponding side and \eqref{cap} give a total weight at most $8/(3r^2)$. This bound is uniform. Among sites in a fixed bounded enlargement, those with $|R_i-1/2|>\eta$ have vanishing weight for fixed $\eta>0$. The other indicators are bracketed by intervals with radii $1/2\pm\eta$. The limiting measure has bounded density by Section 3, hence interval masses converge uniformly on compact ranges of endpoints by finite grids and monotonicity. Let $r$ increase and $\eta$ decrease. This proves the assertion, including at ties.
+
+\paragraph{An estimate using both jumps of each parabola.}
+On each open cell cut out by the endpoints $y_i\pm R_i$, $B''=2A_j$, and at either endpoint $B'$ jumps down by $2a_iR_i$. Coincident jumps add. The one-sided derivatives of $B$ tend to zero uniformly on $[-T,T]$. Indeed on the enlarged interval there is a uniform quadratic upper tangent bound
+\[
+ B(t+h)\le B(t)+h B'(t)+C h^2
+\]
+for both one-sided slopes, by integrating the curvature and the downward jumps. Nonnegativity and local uniform convergence imply the assertion by testing both signs of small fixed $h$.
+
+Choose a smooth function $U>A$ uniformly close to $A$ on an enlarged interval. For large $j$, the quadratic bound for short steps at $t$ holds with $U(t)$ in place of $C$, by continuity and the strict margin. Substitution of $h=-B'(t)/(2U(t))$ gives $B(t)\ge B'(t)^2/(4U(t))$. Take a smooth cutoff $0\le\chi\le1$ supported in $(-T,T)$ and equal to one on $[-T+1,T-1]$. On the open cells $(B'^3)'=6A_j B'^2$. Integration by parts on the cells yields
+\begin{align*}
+ \int_{-T}^T B&\ge\int_{\rm cells}\frac{\chi}{24U^2}(B'^3)'\\
+ &\ge\sum_{i,\pm}\frac{\chi(y_i\pm R_i)(2a_iR_i)^3}{96U(y_i\pm R_i)^2}
+ -o(1)\int_{-T}^T B .
+\end{align*}
+Terms outside the cutoff are zero. A drop $b$ in a real number decreases its cube by at least $b^3/4$, even if the drop crosses zero. The cube of a sum of nonnegative drops dominates the sum of their cubes. The smooth derivative term is bounded by $C_{U,\chi}\sup|B'|\int B'^2$, giving the stated error.
+
+Retain only centers in $[-T+2,T-2]$ whose radii are within $\eta<1/4$ of $1/2$. Both jumps are retained. For these centers the coefficient of $a_i^3$ is
+\[
+ c_i=\frac{(2R_i)^3}{96}\left(U(y_i-R_i)^{-2}+U(y_i+R_i)^{-2}\right).
+\]
+Since $\alpha+c_i a_i^3\ge 3\alpha^{2/3}c_i^{1/3}a_i/2^{2/3}$, the lower limit of the left side of \eqref{bad} divided by $\alpha^{2/3}$ is at least
+\[
+ \frac{K_0}{2}\int_{-T+2}^{T-2}
+ \left(\frac{a_-^{-2}+a_+^{-2}}2\right)^{1/3}\,d\rho .
+\]
+Here first take $j\to\infty$ at fixed cutoff and $U$, then $\eta\downarrow0$ and $U\to A$ uniformly. The discarded mass of exceptional radii on the fixed window tends to zero, the limiting interval endpoints are null and the error in the integrated bound is $o(\alpha^{2/3})$ by \eqref{bad}. The constant uses $A=6a$, $d\mu=6d\rho$ and $(48\cdot36)^{1/3}=12$. Choose $T$ sufficiently large using the uniform estimate in Lemma~\ref{pair}. This contradicts \eqref{bad} and proves \eqref{tau}. Thus in \eqref{local} we can take
+\begin{equation}\label{sharp}
+ B(\alpha)=B_0(1-(K_0-\epsilon)\alpha^{2/3})^{1/3}
+\end{equation}
+for small enough positive prices.
+
+\section{Returning to the quantum lower bound}
+We explain how to use \eqref{local} without any implicit uniformity in its additive constant. Fix $\lambda,x$ first. As in Part IV, use a small slack $\epsilon'>0$ in the quantum trial estimates and fix a price $\gamma>0$. The linear program in Part IV gives $0\le C=O(u^3)$, row prices $D_i\ge0$ with $R=\sum D_i$, and a gain at least $qC+R$. The capped row profits $t_i=p_i-D_i$ are in $[0,C]$, where now $p_i$ denotes the row profit in Part IV. For $G_i\ge\gamma$ there are displaced centers within $O(u)$ of the original angles, satisfying
+\[
+ \sum [t_i-W_i(y-y_i)^2/8]_+\le C,\quad
+ \sum W_i\le1+\epsilon'(1+nu),\quad
+ \sum G_i p_i\ge(1-\epsilon')u^2/2 .
+\]
+The first sum is over eligible rows and the last over all retained rows. The role of the shift is to allow a completely unknown first variation on each row. This reduction applies to arbitrary realizations. It does not impose a flag form on their states.
+
+If $C>0$, partition the angle interval into finitely many cells. Use in each cell an upper bound $g$ of $G_i$ there, allowing a fixed small enlargement for displacements. Apply \eqref{local} with normalized heights $t_i/C$, curvature coefficients $W_i/(8C)$ and $\alpha=\gamma/g$ for $g>\gamma$. Multiply by $g C$. Cells with $g\le\gamma$ and ineligible rows need only $G_i t_i\le\gamma C$. Since $\sum_i D_i G_i\le\Delta R$, H\"older's inequality gives
+\[
+ \sum_i G_i p_i\le\gamma n C+\Delta R+O_{\rm partition}(C)
+ + (C^2/16)^{1/3}\left(\sum_{g>\gamma} l[g B(\gamma/g)]^{3/2}\right)^{2/3}
+ \left(\sum W_i\right)^{1/3}.
+\]
+The case $C=0$ follows directly from the prices. First let $u\downarrow0$, then refine the partitions and shrink the enlargement. For fixed $\gamma$ the function here has at most finitely many jumps since we take \eqref{sharp} below a fixed cutoff and $B_0$ elsewhere. Limiting upper sums give
+\[
+ b_\gamma(H)=\gamma\lambda H+
+ (H^2/16)^{1/3}\left(\int_{G>\gamma}[G B(\gamma/G)]^{3/2}\,da\right)^{2/3},
+\qquad H=C/u^3.
+\]
+The use of $H$ here denotes the limiting scaled price. This argument works simultaneously for the countable family of rational $\gamma>0$ only if the dual prices can be chosen in common. To ensure that, first use a single eligibility threshold $\sigma$ below all prices in any finite test family and the corresponding trial construction. Drop the additional ineligible rows for each test separately. The same dual prices then work. After sending $\epsilon'$ to zero, compactness of the bounded scaled prices and a diagonal subsequence over expanding finite test families give a single limiting $H$. Equivalently, use the finite intersection property on this compact interval, with the same upper bound on the limiting gain. The integrals are continuous in $\gamma>0$ by dominated convergence at almost every angle, so the resulting inequalities hold for all positive $\gamma$ and by a limit at zero.
+
+For $x>0$, a limiting normalized gain $V$ therefore satisfies
+\[
+ V\ge xH+\Delta^{-1}[1/2-b_\gamma(H)]_+ .
+\]
+For $x=0$, a limiting normalized gain satisfies $V\ge H$ and $b_\gamma(H)\ge1/2$ since $R/u^2\to0$. As in Part IV one may pass to near-minimizing realizations with bounded normalized gains. No state compactness across dimensions is used.
+
+At price zero $b_0(H)=b(H)=\tfrac12(H/C_*)^{2/3}$. As $\gamma\downarrow0$, uniformly for bounded $H$ in the integral term,
+\begin{equation}\label{loweropt}
+ b_\gamma(H)= b(H)+\gamma\lambda H-
+ b(H)\frac{(K_0-\epsilon)L}{3J}\gamma^{2/3}+o(\gamma^{2/3}).
+\end{equation}
+Indeed after division by $\gamma^{2/3}$ the loss of the integrand is bounded by a constant times $G^{5/6}$, with pointwise limit from the square root in \eqref{sharp}. This also covers the discarded endpoints. For $H$ in a compact subinterval of $(0,\infty)$ take
+\[
+ \gamma=\left(\frac{2b(H)(K_0-\epsilon)L}{9J\lambda H}\right)^3 .
+\]
+Then \eqref{loweropt} gives
+\[
+ b_\gamma(H)=b(H)-Z_\epsilon/\lambda^2+o(\lambda^{-2}),\qquad
+ Z_\epsilon=\frac{(K_0-\epsilon)^3 L^3}{2592J}.
+\]
+The correction is independent of $H$ since $b(H)^3/H^2=9J^2/128$. We have $Z_\epsilon\uparrow Z$. Restriction to a compact positive range costs nothing for nearly minimal values in the large $\lambda$ limit. At $x=0$ use the price-zero constraint and the upper bound below. At fixed $x>0$ use $V\ge xH$ and the strict gap of the unlimited-dimension optimum from $k$, which excludes $H$ close to zero. The matching construction below supplies bounded values converging to the unlimited optimum.
+
+For $x=0$ invert $b(H)\ge1/2+Z_\epsilon/\lambda^2+o(\lambda^{-2})$. For $x>0$ minimize
+\[
+ xH+\Delta^{-1}[1/2+Z_\epsilon/\lambda^2-b(H)]_+
+\]
+and add the uniform $o(\lambda^{-2})$ error. For $x<x_*$ the minimum is at the kink for large $\lambda$, at $H=C_*(1+3Z_\epsilon/\lambda^2+O(\lambda^{-4}))$. For $x\ge x_*$ the stationary point $H=C_*(x_*/x)^3$ is admissible and yields $k-D/x^2+Z_\epsilon/(\Delta\lambda^2)$. At $0<x\le x_*$ divide the result by $x$ for the first normalization. Sending $\epsilon$ to zero proves the lower half of Theorem~\ref{high}.
+
+\section{Matching arrays of overlapping rows}
+We use the instrument analysis of Part IV, with new local arrays. At every integer $m\ge1$ put
+\[
+ p_m=\frac3{2m+1},\qquad h_m=\frac{6}{m(m+1)(2m+1)}
+   =\frac{8p_m^3}{9(1-p_m^2/9)} .
+\]
+For any $0\le r\le1$ and real $y$,
+\begin{equation}\label{lattice}
+ \sum_{j\in\mathbb Z}[p_m r-2h_m r^2(j-y)^2]_+\le1 .
+\end{equation}
+In fact with $j$ now denoting the number of positive sites, the minimum square dispersion of distinct integers gives the upper bound
+\[
+ j p_m r-h_m j(j^2-1) r^2/6 .
+\]
+At $r=1$ the difference of this expression from one is
+$-(j-m)(j-m-1)(j+2m+1)/(m(m+1)(2m+1))$, nonpositive at integer $j$. For an interior maximum one needs $j\ge j_0=\sqrt{1+3p_m/h_m}$. The maximum $3p_m^2 j/(2h_m(j^2-1))$ decreases for real $j>1$. At $j_0$ it equals $p_m j_0/2\le1$, since $j_0^2=1+3m(m+1)/2$. For a multiplier $Q\ge1$ on $p_m$ the bound becomes $Q^2$ by substituting $r/Q$. This detail matters for nonunitary filters.
+
+Choose a positive $H$ in a fixed compact subinterval, and let $f=G^{3/2}/J$. Put $\lambda'=\lambda-C_1$ with $C_1$ a sufficiently large fixed constant. For large $\lambda$ choose the integer $m=m(a)$ nearest to
+\[
+ \frac{3\lambda' H J}{2 b(H)L}G(a)^{1/3}-\frac12
+\]
+with minimum one and arbitrary choice at ties. Set
+\[
+ \rho_*(a)=\left(\frac{f(a)}{16H h_{m(a)}}\right)^{1/3}.
+\]
+For each fixed $\lambda$ there are finitely many interfaces. The identities
+\[
+ H p_m\rho_*=\frac{b(H)}{J}\sqrt G\,(1-p_m^2/9)^{1/3},\qquad
+ \rho_*=\frac{\lambda'}L G^{5/6}+O(\sqrt G)
+\]
+follow from the expressions for $h_m$ and the bounded rounding error in $1/p_m$. Thus $C_1$ can be chosen to keep $\int\rho_*<\lambda$ with room to spare. The half-score coefficient of the regular rows is
+\begin{align}
+ b_{\rm arr}&=H\int G p_m\rho_*\,da
+ =b(H)\int f(1-p_m^2/9)^{1/3}\,da \nonumber\\
+ &= b(H)-\frac{b(H)^3 L^3}{27 H^2 J^3\lambda^2}
+       +o(\lambda^{-2})= b(H)-\frac Z{\lambda^2}+o(\lambda^{-2}).
+ \label{arr}
+\end{align}
+Indeed $\lambda p_m\sim b(H)L/(H J G^{1/3})$ at every interior angle as $\lambda\to\infty$ and $\lambda^2 p_m^2 f\le C G^{5/6}$. The same expansion holds along converging choices of $H>0$. In particular no derivative of a rounded integer is taken.
+
+\paragraph{Realizing the array.}
+For clarity fix $\lambda$ first. Restrict to finitely many disjoint compact intervals away from the endpoints and from every interface, with positive gaps between them. Delete arbitrarily short neighborhoods to do this. Normalize the retained density $f$ by its integral $c$ on this set, and multiply $\rho_*$ there by $c^{-1/3}$. Then $f/c=16H h_m(\rho_*c^{-1/3})^3$ and the total row density remains strictly below $\lambda$ for sufficiently small deletions. The regular half-score coefficient tends to \eqref{arr} as the deletions vanish.
+
+On each retained interval use equal-mass bins of the adjusted row density, with the number of bins its integral divided by $u$, rounded down. Take the midpoint quantiles and let $w_i$ be the integrals of the adjusted $f$ over these bins. With $\widehat\rho=\rho_* c^{-1/3}$ the spacings are $(1+o(1))u/\widehat\rho$ and the masses are $(1+o(1))16H h_m u\widehat\rho^2$ uniformly there. As in Part IV take the common central qubit and four product flags on Bob's side. Row $i$ has Bell probability $\nu_i=2H p_m u^3/w_i$ and the rest equally on the four matching flags. These probabilities are of order $u^2$ for the fixed deletions. The score excess from the rows before global rescaling is $a_*=2H u^3\sum G_i p_{m_i}$, with $a_*/(2u^2)$ tending to the regular half-score coefficient. There is room for the extra scalar of mass $u$ and one ideal qubit since the row density is strictly below $\lambda$.
+
+For a fixed symbol, the bound in Part IV for a normalized Kraus matrix $K$ on the corresponding qubit with $r=|\det K|$ is
+\[
+ Q\nu_i r/2-(1-Q\nu_i)E_i^2/8 ,
+\]
+where $E_i$ is the four-line projection error and $Q\ge1$ is a common multiplier if used. That proof bounds the weighted sum of positive suprema by $o(u^3)$ if all positive determinants tend to zero. It uses only an interior compact set, masses $O(u)$, spacing at least $c' u$ and probabilities comparable to $u^2$, all valid here at fixed deletions. Otherwise a positive determinant bounded below anchors the symbol. All its positive sites lie within $O(u)$ of a common angle, and their determinants have a common positive subsequential limit $r$. In particular they come from only one retained interval for sufficiently small $u$. By the local determinant estimate of Part II, the weighted site bounds divided by $H u^3$ have upper limits
+\[
+ [Q_*p_m r-2h_m r^2(j-y)^2]_+
+\]
+in the rescaled lattice coordinate, with $Q_*$ the limiting multiplier. This follows by inserting the mass and spacing above and $E_i\ge|\det K|\,|a_i-\theta|-O(u^2)$. Thus \eqref{lattice} gives at most $H u^3(Q_*^2+o(1))$ per symbol uniformly. Uniformity follows by the same subsequence alternative for any sequence of symbols. The scalar forces at least one symbol of contribution $o(u^3)$ when $qu\to0$, exactly as in Part IV since the sum of all possible positive contributions is $O(Mu^3)=o(u)$ in this case. For $x>0$ the difference between $M$ and $q$ is negligible after normalization.
+
+For $x\le x_*$ use $H=C_*(1+3Z/\lambda^2)$ and multiply all Bell probabilities by $Q=\max(1,u^2/((1-u)a_*))$. After taking $u\to0$ and shrinking the deletions, $Q_*=1+o(\lambda^{-2})$ by \eqref{arr}. Hence the normalized upper bound is $H+o(\lambda^{-2})$. For $x>x_*$ take $H=C_*(x_*/x)^3$, $Q=1$ and include separately labelled ideal mass $[u^2-(1-u)a_*]_+/(\Delta-a_*)$, reducing the mass of the ordinary rows accordingly. This gives
+\[
+ xH+[1/2-b_{\rm arr}]_+/\Delta
+ = k-D/x^2+Z/(\Delta\lambda^2)+o(\lambda^{-2}).
+\]
+The ideal term bounds the gain even if the corresponding label is revealed to both parties. All deletions and local compactness constants were fixed until after the first limit. This proves Theorem~\ref{high}.
+
+\paragraph{Evaluation.}
+The file \texttt{code/pressure.py} evaluates the integrals at $s=1/2,3/2,5/6$ by the substitution in Part IV. For completeness, with $z=\Delta-\gamma$ the series for $\int(G-\gamma)_+^s$ has prefactor $2z^{s+1/2}/2^{1/4}$, first term $\sqrt\pi\,\Gamma(1+s)/(2\Gamma(s+3/2))$ and successive ratio $z(i+1/2)^2/(4\sqrt2(i+1)(i+s+3/2))$. This follows by binomial expansion and beta integration. Bound the positive tail geometrically with ratio $z/(4\sqrt2)$. The program checks exact polynomial identities separately from interval arithmetic for the displayed decimals.
+
+\paragraph{Scope.}
+The paired-jump estimate is needed to obtain the constant, rather than only the order, in the large-density expansion. The matching arrays use successively more simultaneous positive rows as density grows. We have not proved that these arrays solve the full problem at intermediate finite densities. The expansion says nothing about uniqueness of quantum strategies. All arguments concern the model with a forward message.
+
+Kirill Romashov initiated and directed this research. OpenAI ChatGPT developed the arguments and prepared this manuscript. This working draft requires independent review.
+\begin{thebibliography}{3}
+\bibitem{first} K. Romashov, \emph{The communication crossover in single-copy singlet extraction from CHSH}, Part I.
+\bibitem{second} K. Romashov, \emph{No quadratic term in one-bit singlet extraction from CHSH}, Part II.
+\bibitem{fourth} K. Romashov, \emph{The first finite-density regime of one-way CHSH extraction}, Part IV.
+\bibitem{kl} M. N. Kolountzakis and N. Lev, \emph{Tiling by translates of a function. Results and open problems}, Discrete Analysis 2021:12, \href{https://arxiv.org/abs/2009.09410}{arXiv:2009.09410}.
+\end{thebibliography}
+\end{document}
+

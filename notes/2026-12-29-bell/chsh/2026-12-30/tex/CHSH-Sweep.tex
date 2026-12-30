@@ -1,0 +1,78 @@
+\newcommand{\shortname}{Finite certificates on longer windows}
+\newcommand{\longname}{A sharper enclosure for the second coefficient\\[2pt] by interpolation in both programs}
+\input{style}
+\fancyhead[R]{\small\color{soft}For review \quad 30 December 2026}
+\begin{abstract}
+We extend the two certificates of Parts VIII and IX. The proof uses a cubic interpolation adapted to the locations of the missing covering tests. The packing certificate uses a sweep with local curvature bounds and a separate argument for unbounded imbalances. Only the integer and rational verification matters to the proof. In particular no asymptotic truncation constant is used.
+\end{abstract}
+\section{Result and lower certificate}
+We use the endpoint optimization of Part VII in precisely the convention of Part IX. The programs are in \texttt{code/twelve}. We obtain
+\begin{thm}
+The endpoint value, the absolute second coefficient of the single-bit formula and the relative coefficient of the large-alphabet deficit in Part VII satisfy
+\begin{align*}
+ .9878067&< W <.9984280,\\
+ 7.70495&< C_1 <7.78781,\\
+ .580075&< 4W(k B_0)^{5/3}/B_0 <.586313 .
+\end{align*}
+\end{thm}
+The last two conversions use Part VII and the rigorous bounds on $J$ from Part I. The estimates on $W$ require neither the physical reduction nor the extrapolation in Part XI.
+
+Use the 1,862 scalar atoms in \texttt{game\_lower.json}. Divide both coordinates by $10^{10}$ to obtain the position and mass. Above $b=8.64$ use the same tail as Part IX, Section 6, namely
+$f(y)(1-.45/y^3+2/y^6)$. The exact saving is $k_0(2 b^{5/2}/5+.9/\sqrt b-(4/7)b^{-7/2})$ minus the atom mass, where $k_0=\sqrt{2/3}$. Its lower bound is checked in \texttt{prcheck.py}. The argument in that section for $A\ge b+1$ uses only lower bounds on $b$ and still applies.
+
+Through $b+1$, select from the proposed law a submeasure of mass $4A$ and cost at most eight, as in Part VIII. Start with 49,152 equal intervals. At each endpoint use a proposed radius, rounded to the grid of step $10^{-10}$. Shrink and enlarge it by $10^{-7}$. In the continuous part round the two limits inward and outward respectively in the coordinate $s=\sqrt{2y/3}$, at the same grid step. Check that the inner and outer masses bracket $4A$. The affine combination giving exactly that mass has rational moments by the primitives of Part IX. At $A=0$ take the zero measure. Write $M(A),S(A)$ for its first and second moments. With affine interpolation in $A$ the measures remain submeasures of the original law. The cost
+\[
+               C(A)=S(A)-2A M(A)+4A^3
+\]
+is cubic on the interval. Use its two endpoint values and the two inner Bernstein coefficients $C(l)+(r-l)C'(l)/3$, $C(r)-(r-l)C'(r)/3$. If the maximum is at least eight, split at the midpoint and make a fresh selection there. The run required 49,307 leaves through depth six. Its smallest slack was larger than $8.90\cdot10^{-9}$. This proves all covering constraints by the selection argument of Part VIII. Fixed-mesh searches had missed several tests, including one at $A=4.3669482421875$ for a rejected law.
+
+\section{The packing and the scalar sweep}
+In \texttt{game\_upper.json} take 78,547 rows. Divide the first two integers by $10^{10}$ to get $A$ and $\sqrt p$, and the third by $10^{15}$ for mass. Beyond $B=30.25$ supply $p=6/A$, with the density from Part VIII,
+\[
+ \frac{k_0}{16} A^{3/2}(1-1.2/A^3-1.25/A^6).
+\]
+Its cost after cancellation with the reference is given by the upper bound formula
+\[
+ W\le k_0\left(\frac25 B^{5/2}+\frac{12}{5\sqrt B}+\frac{5}{14 B^{7/2}}\right)
+                   -\sum_i m_i(4A_i p_i-8).
+\]
+This follows from the same smooth-cutoff comparison as in Part VIII once the caps are verified. The program \texttt{newscalar.py} checks the value and the following facts on the atoms:
+\[
+ 1.4\le A_i<B,\quad 0<p_i\le3.3,\quad 2<A_i p_i\le6.6,\quad
+                       A_i+\sqrt{p_i}<30.6945 .
+\]
+For the entire law the first marginal has cumulative discrepancy
+\[
+         -.15\le\mu([0,a])-\frac{k_0}{40}a^{5/2}\le .25 .
+\]
+Check immediately before and after each atom by integer square roots and at the far end of the decreasing tail, subtracting its entire discount. The interval excess is therefore at most $.40$.
+
+For scalar labels through $P_*=30.6945$ use 613,891 positions $i/20000$ including both ends. At a row's left entrance to the grid add its three coefficients of $p-(A-P)^2$, weighted by its mass. Remove them at the first grid point to the right of its interval. For the continuous part the lower integration endpoint is $B$ whenever a row contributes, since $P_*<B+\sqrt{6/B}$. Its upper endpoint is the unique root $A\ge B$ of $A-P=\sqrt{6/A}$, bounded by 49. Use the same primitive as in Part VIII, rounding the square root of the upper endpoint down at step $10^{-12}$. The leftover length is at most $14\cdot10^{-12}$ and the integrand below three. There is no tail contribution through $B-1/2$.
+
+On each closed grid interval sum the masses of atoms whose parabolas can be active anywhere on it. If the right endpoint is above $B-1/2$, include also the full reference mass between $B$ and $B+1$, beyond which all rows are inactive there. If this local sum is $m$, the height plus $mP^2$ is convex on that interval, since each nonzero clipped summand becomes convex after adding its own weighted square. Hence the interpolation error from above is bounded by $m/(4\cdot20000^2)$. The worst local mass is below $16.165$. The cap has slack above $4.90\cdot10^{-9}$ after this allowance. Beyond the grid only the continuous law can contribute. It is a restriction of the already certified continuous scalar packing in Part VIII.
+
+\section{Non-scalar labels}
+Here $0\le D\le P$, $\theta^2=P^2-D^2$ and $b'=P+D$. Use Part VIII's vertex bound
+\[
+     H\le H_{\rm rel}=\frac{[p^2+4APp-(A^2-\theta^2)^2]_+}{2(A^2+(b')^2)}
+\]
+and its derivative identity on active rows, integrated at fixed $P$. For $P\le18$ no row with $A\ge20$ contributes since $(400-324)^2>26.4\cdot18+11$. For speed group the remaining atoms by the integer parts of $55A$ and $55p$. For each of 1,144 groups take outward ranges of $A^2,p^2,Ap$ at scale $10^{10}$ and sum the exact masses. These enclosures only enlarge the range for a given group, so the interval test of Part VIII applies directly. The quantity $p^2+4APp$ is below $23^2$ throughout this test. The program \texttt{newder.py} certifies two boxes by the elementary sign, 2,296 by the derivative and 3,642 by height, to depth 19.
+
+For $P\ge18$ put $d=D/P$, $V=26.4P+11$. For $d\ge.4$, integration of the vertex bound against $k_0 A^{3/2}/16$ and then comparison of its interval superlevels by the discrepancy estimate give
+\[
+       1.14\left(\frac V{24\cdot1.4P}\right)^{3/2}
+                   +\frac{.40V}{2(1.4P)^2}<1
+\]
+as an upper bound on the height. This uses exactly the reference integral calculation in Part VIII, with the larger numerator. Both terms are decreasing and the check at 18 is rational after squaring.
+
+For $d\le.4$ keep $\theta$ fixed along the path from the scalar cap. Along the path $P\ge16$. On the active set $.86P\le A\le1.05P$ by $|A^2-\theta^2|\le\sqrt V$. The length of that possible interval of $A$ is at most $\sqrt V/(.86P)\le6.2/\sqrt P$. Consequently
+\[
+  \int_{\rm active}p\,d\mu\le
+   \frac{6.6}{.86}\left(\frac{.40}{P}+
+           \frac{k_0(1.05)^{3/2}6.2}{16}\right)<3.
+\]
+At the free vertex the derivative in $\log b'$ is at most $d p-3d H$, since $2(1+d)^2/((1.05)^2+(1+d)^2)>3d$. For the last inequality the left side divided by $d$ is decreasing on $(0,.4]$. At a clipped vertex the derivative $2D(A-2P)$ satisfies the same bound since $H\le p\le6.6/(.86P)$. The integrated height cannot increase through one by the absolute continuity argument in Part VIII. This proves the claimed upper bound and completes the proof.
+
+\paragraph{Reproducibility and attribution.}
+Run \texttt{prcheck.py}, \texttt{newscalar.py}, \texttt{newder.py} and \texttt{convert.py} with assertions enabled in the indicated directory. A floating-point solver was used to discover measures only. The final measures are the integer lists. The scripts do not need a linear optimizer to prove the inequalities. Kirill Romashov initiated and directed this research. OpenAI ChatGPT developed these mathematical arguments, programs and text. This is a working draft for independent review.
+\end{document}

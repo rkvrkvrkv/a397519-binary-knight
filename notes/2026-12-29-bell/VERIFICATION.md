@@ -1,3 +1,9 @@
+# CHSH checks of 30 December 2026
+
+[Reproduction commands and scope](chsh/2026-12-30/README.md) · [Comparison](chsh/2026-12-30/CHANGES.md)
+
+The full and checkpoint drivers passed on the revision inputs. The two-qutrit extension uses a dyadic test and an interval cross-check. The one-bit proof now avoids the finite filter cover. Endpoint feasibility checks do not certify the limiting reduction. All checks are internal.
+
 # What was checked on 29 December 2026
 
 All statements are proposed research results. A pass refers to the listed computations and the premises encoded by their authors. A wrong reduction, a missing hypothesis or a coding error can survive a pass. These are internal AI-assisted audits. No external referee or proof assistant is said to have verified the whole argument.

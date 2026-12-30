@@ -1,0 +1,211 @@
+\newcommand{\shortname}{Eliminating filter imbalance}
+\newcommand{\longname}{Scalar labels suffice for the second coefficient\\[2pt] of one-way CHSH extraction}
+\input{style}
+\fancyhead[R]{\small\color{soft}For review \quad 30 December 2026}
+\begin{abstract}
+We remove the shape parameter of the endpoint game, including on compact sets. A contact argument for a scalar covering confines its active rows to a scale-invariant region. On this region every scalar packing has slack at every unbalanced label. The comparison uses a short geometric argument near the singular boundaries and a finite collection of rational probability inequalities elsewhere. In particular there is no need to evaluate the asymptotic coefficient by searching over genuinely two-parameter labels. This statement concerns the limiting game and does not impose a restriction on physical instruments.
+\end{abstract}
+
+\section{Statement and strategy}
+Use the functions $U=4Ap-8$, $f(y)=\sqrt{2/3}\,y^{3/2}$ and
+\begin{align*}
+ K(A,p;y)&=[p-(A-y)^2]_+,\\
+ H(A,p;P,D)&=\max_{0\le z\le1}\Big[(p+2AP)z
+     -\tfrac12(A^2+(P+D)^2)z^2-\tfrac12(A^2+(P-D)^2)\Big]_+ .
+\end{align*}
+The rows $(A,p)$ are nonnegative. The labels satisfy $0\le D\le P$. A scalar label has $D=0$, so $H=K$ with $y=P$. In Parts VII and IX a covering is a positive label measure $\lambda$ with $\int H\,d\lambda\ge U$ on every row. At cutoff $L\ge10$ the part above $L$ must be the scalar density $f$. Write $W_L$ for $\int_0^L f$ minus the minimum remaining mass and $W=\lim W_L$. Write $W_L^s,W^s$ for the same definitions restricted to scalar labels. The inequality $W_L^s\le W_L$ and monotonicity ensure the scalar limit exists. A scalar packing is a nonnegative locally finite measure $\mu$ on rows with $Ap\ge2$ and $F(y)=\int K(A,p;y)\,d\mu\le1$ for every $y\ge0$. This inequality extends to negative $y$ by comparison at zero. Put $G(P,D)=\int H\,d\mu$.
+
+\begin{thm}\label{scalar13}
+We have $W^s=W$. In the scalar problem one can choose an optimal packing supported on
+\begin{equation}\label{tube13}
+             2\le Ap\le12,\qquad p^2\le8A .
+\end{equation}
+Every scalar packing supported there satisfies $G(P,D)<1$ whenever $D>0$. For any sequence of full coverings with the prescribed tails and savings tending to $W$, the mass on each compact subset of $\{0<D\le P\}$ tends to zero.
+\end{thm}
+The theorem does not assert equality at every finite $L$. It allows a useful scalar problem involving just the nearest mass $4A$ to each test location $A$, for which the integral of the squared distance must be at most eight. Indeed for any scalar law with the prescribed tail, the cost of the nearest $4A$ equals
+$\sup_{p\ge0}(4Ap-\int K\,d\lambda)$ by cutting at that mass quantile and taking the required fraction on its boundary. Thus the original two-term formula of Part VII can use this one-dimensional problem. Parts VIII, IX and XII already used scalar coverings to bound $W$ from below. This observation alone would not have implied the theorem.
+
+\section{A contact argument}
+Take optimal finite scalar coverings and scalar duals as in Part IX, Section 2, restricting all labels to the scalar axis. The existence and separation proofs there apply verbatim, since the finite list of tests needed for the dual mass bound can itself be chosen scalar. In detail the dual value is the integral of
+$B_L=U-\int_L^\infty K f$ against the row measure, with caps on $0\le y\le L$. One retains only positive $B_L$. Its nonnegative locus on $A\le2L$ is compact since the supplied tail dominates for large $p$. Each point of that locus has some positive scalar test on $[0,L]$. Otherwise $A-\sqrt p\ge L$ and the strict tangent inequality of Part IX gives $B_L<0$. Compactness bounds the mass by finitely many caps and weak limits attain the dual value. The row constraints for $A>2L$ are automatic by the same prescribed tail estimate used in Part VII.
+
+Fix a row in the support of an optimal dual. By contact, the scalar covering satisfies $\int K\,d\lambda=U$. Both $A,p$ are positive. As a function of $(A,p)$ the difference has a minimum at the row. Thus there is a submeasure of $\lambda$ equal to its restriction to $|y-A|<\sqrt p$ plus fractions of the two boundary atoms, with
+\[
+           \int 1=4A,\qquad \int (y-A)=2p,\qquad\int (y-A)^2=8 .
+\]
+For the first two equations take directional derivatives. Differentiation on the open interval gives the vectors $(2(y-A),1)$, and each boundary atom contributes the positive part of its directional linear form. The support function of the sum of these vectors integrated on the open interval and the two boundary segments therefore dominates the linear form $(4p,4A)$. Separation in the plane gives the fractions simultaneously. Differentiation under the integral is justified by bounded slopes on a compact neighborhood and local finiteness. The last equation follows from contact, as boundary atoms have zero payoff. Cauchy gives $p^2\le8A$.
+
+Put $c=1/(1+1/\sqrt2)$ and test the scalar covering at the two centers $A\pm(1-c)\sqrt p$, both with squared radius $c^2p$. If the left center is negative, its required lower bound is negative and holds automatically. Both positive sets lie in the original open interval. The sum of the two kernels divided by $c^2p$ is at most one everywhere, since on their overlap it is $2-2(1-c)^2/c^2-2(y-A)^2/(c^2p)$. Consequently
+\[
+             8A-\frac{16}{c^2p}\le4A,\qquad Ap\le4/c^2<12 .
+\]
+This proves \eqref{tube13}, including on the support by closure.
+
+The bounds imply $A\ge 2^{-1/3}$ and $p\le12/A$. The scalar caps, via a finite list of positive tests on each compact part of this region, control the mass locally uniformly as $L\to\infty$. A vague limit $\mu$ is a scalar packing on \eqref{tube13}. For each bounded $y$ only bounded rows contribute. The defect identity of Part IX is simply
+\[
+ W_L^s=\int_0^L(1-F_L)f+\int E\,d\mu_L,\qquad E=\int_0^\infty Kf-U\ge0 .
+\]
+By exhaustion the total defect $\mathcal D(\mu)$ is at most $W^s$. Once $G\le1$ is proved, any full finite-window covering $\lambda$ with saving $w$ satisfies
+\[
+ \int_{P\le L}(1-G)\,d\lambda
+ \le\int_0^L(1-F)f+\int E\,d\mu-w\le W^s-w .
+\]
+Indeed $\int_{P\le L}H\,d\lambda\ge B_L$ on all rows, and $\int B_L\,d\mu=\int_0^L Ff-\int E\,d\mu$ is well defined. Taking $w=W_L$ gives $W\le W^s$. The argument of Part IX shows the defect must then equal $W$. Also $G$ is continuous on compact sets by localization on \eqref{tube13}, so strictness off the axis gives the last assertion of Theorem~\ref{scalar13}. It remains to prove the strict cap comparison.
+
+\section{A small imbalance and one elementary comparison}
+Fix $P>0$, $0<D\le P$. Use the dimensionless quantities
+\[
+ d=D/P,\quad t=\sqrt{1-d^2},\quad r=\sqrt{2/P^3},\quad
+ a=A/P,\quad Q=p/P^2,\quad v=Q/r^2 .
+\]
+In these coordinates $1\le av\le6$ and $r^2v^2\le4a$. Let $B=1+d$, $J=a^2+B^2$ and $w=Q-(a-1)^2$. Completing the square gives, with $h=H/P^2$,
+\begin{align}
+ h &= \left[w-d^2+\frac{[(2+d)d-w]_+^2}{2J}\right]_+ ,\label{vertex13}\\
+ h &\le\frac{[Q^2+4aQ-(a^2-t^2)^2]_+}{2J} .\label{free13}
+\end{align}
+The first identity uses the vertex clipped to one. The second drops the vertex constraint. Also $h\le Q$.
+
+\paragraph{Small $r,d$.}
+Suppose both are at most $.08$. Move from a scalar label along the path with $Pt=\sqrt{P^2-D^2}$ fixed and $P+D$ increasing. In the following bounds the coordinates refer to the current point. We have $d\le.08$, $t>.996$ and $r<.081$ along the path, by the change factor at most $(1-.08^2)^{-3/4}$. For an active row \eqref{free13} gives
+\[
+          |a^2-t^2|<r\sqrt{24+4a}.
+\]
+Thus $.72<a<1.21$ by substitution at the two ends and monotonicity outside. Set $x=(a-t)/r$. Then $1/1.21<v<6/.72$ and
+\[
+       x^2/v < (4a+r^2v)/(a+t)^2 <1.03,\qquad |x|<3 .
+\]
+Here $4a/(a+t)^2\le1/t$. Test the six scalar labels $P(t+r z)$ with $z=\pm.5,\pm1.5,\pm2.5$. The nearest one gives at least $(1-1.21/4)p$, so $\int_{\rm active}p\,d\mu\le6/(1-1.21/4)<8.61$.
+
+On active rows differentiate with respect to $\log(P+D)$ at fixed $Pt$. At a free vertex the derivative of $H$ is
+\[
+ \frac{2ApD-2(P+D)^2H}{A^2+(P+D)^2}
+ \le d p-9d H ,
+\]
+using $2B^2/(a^2+B^2)>.8>9d$. At a clipped vertex it is $2D(A-2P)$ and obeys the same bound since $h\le Q<.055$. The function is locally Lipschitz on this path and only a compact set of rows contributes. Integration gives $G'\le d(8.61-9G)$ almost everywhere, since off the active set the derivative vanishes almost everywhere. Starting at $G\le1$ this gives $G<1$ at every positive $d$.
+
+\paragraph{Large $r$.}
+For $r\ge.56$ compare to $[w]_+$ alone. For $a\ge1$ formula \eqref{vertex13} at $w=0$ gives zero with a strictly negative expression before the outer positive part. On increasing $w$, $h$ grows with slope at most one. For $a<1$, put $x=1-a$. We have
+\[
+ a\left[x^2+d(2+d-\sqrt{2J})\right]
+ \le \frac4{27}+\frac{\max_{[0,1]} x(1-x)(4-2x)}{3+2\sqrt2}
+ <.56^2 .
+\]
+Indeed rationalize the difference, use $(2+d)^2-2J=4x-2x^2-d^2$, and maximize $d/(2+d+\sqrt2(1+d))$ at one. The numerator maximum is $4/(3\sqrt3)$. Since $aQ\ge r^2$, \eqref{vertex13} now gives strict comparison on every active row. Integrating gives the desired strict cap unless there are no active rows, in which case $G=0$.
+
+\section{Two scalar tests for intermediate parameters}
+We now assume $.08\le r\le.56$ and $0<d\le r$.
+Put weight $cd$ at $P-D$ and $1-cd$ at $P$. The constant $c$ depends only on the indicated range of $r$.
+\[
+\begin{array}{c|rrrrrrrrr}
+\text{lower end}&.08&.12&.17&.22&.27&.315&.35&.40&.46\\
+\text{upper end}&.12&.17&.22&.27&.315&.35&.40&.46&.56\\
+c&.93&.88&.82&.76&.69&.66&.63&.54&.40
+\end{array}
+\]
+We prove that on active rows $h$ is strictly less than
+\begin{equation}\label{two13}
+ (1-cd)[w]_++cd[w+d(2x-d)]_+,\qquad x=1-a .
+\end{equation}
+All auxiliary inequalities below are rational box tests. We give their derivation and the verification details.
+
+\paragraph{Left side $0\le x<1$.}
+If $w\ge0$, both terms in \eqref{two13} are on their linear pieces. Indeed when $2x<d$ we have $Q\ge d^2$ and $d^2-x^2\ge d^2-2dx$. Put $W_0=\max(0,r^2/(1-x)-x^2)$ and $Y=\min(2+d,W_0/d)$. By \eqref{vertex13} it suffices to check
+\begin{equation}\label{left13}
+        2x-x^2-d^2/2-c(2x-d)J
+             < Y(2+d-Y/2).
+\end{equation}
+Indeed $w\ge W_0$ here. If $w<0$ occurs, $x\ge r\ge d$ and $W_0=0$. At $w=-d(2x-d)$ the payoff vanishes since
+\[
+           xJ-d(1+x)^2=x(1-x)^2+(x-d)(1-dx)\ge0 .
+\]
+It is nondecreasing and convex as a function of $w$ by the original maximization. On the interval up to zero compare by convexity with the line in \eqref{two13}, using \eqref{left13} at zero for strictness. If the payoff at zero is zero the whole interval is inactive.
+
+\paragraph{Right side $a=1+y$, $y\ge0$.}
+Only $w>0$ matters as in the large-$r$ argument. Set $Y=\min(w/d,d+2y)$. It is enough that
+\[
+       1-cY-\frac{[2+d-Y]_+^2}{2J}>0 .
+\]
+Indeed the penalty relative to $w$ on the right of \eqref{two13} is $cd^2Y$ and $w/d\ge Y$. Let $y_0\ge0$ solve $(y_0+d)^2(1+y_0)=6r^2$. If $y>y_0$, the bound $Q\le6r^2/(1+y)$ gives $w/d\le d+2y_0$. The displayed expression is increasing in $y$ for fixed $Y$ in the weak sense. It is concave in $Y$ and strictly positive at zero. Thus we need only
+\begin{equation}\label{right13}
+          (1-c(d+2y))J>2[1-y]_+^2,\qquad
+          (d+2y)>0,\quad (y+d)^2(1+y)\le6r^2 .
+\end{equation}
+This includes $y_0$ and all $0\le y\le y_0$. It suffices to consider $y\le1.5$.
+
+\paragraph{Exact check of the two inequalities.}
+In \texttt{code/scalar13/sidecheck.py} start with the above $r$ bands, $0\le d\le r_{\max}$ and $[0,1]$ or $[0,1.5]$ for $x$ or $y$. Intersect the coordinate bounds using $d\le r$. Bound the left side of \eqref{left13} above using monotonicity of $2x-x^2$ and interval multiplication. For a lower bound on $Y$ use the lower endpoint of $2+d$ and a lower bound on $W_0$ divided by the upper endpoint of $d$. Evaluate the increasing function $Y(2+d-Y/2)$ at those lower bounds. If $W_0$ already exceeds or equals $d(2+d)$ throughout, use $1+c(2x-d)>0$ directly. On the right discard boxes missing the crossing condition. Either use the direct interval inequality, requiring a positive first factor, or, for $y\le1$, use
+\[
+   J-2(1-y)^2=(6-y)y+(2+d)d
+\]
+and check $cJ<\min(3-y/2,2+d)$. Bisect the widest unresolved coordinate, taking the last in a tie. The rational check visits 7,192 nodes to maximum depth 26. This proves \eqref{two13} and strictness after integration.
+
+\section{The remaining comparisons}
+We now have $d\ge.08$, $r\le d$, $0<r\le.56$. Use $x=(a-t)/r$ and the scalar tests at locations $P(t+r z)$, divided by $P^2r^2$. We wish to dominate $h/r^2$ by a sum of $[v-(x-z)^2]_+$ with nonnegative weights of total mass less than one. Negative locations can always be replaced by zero. From \eqref{free13},
+\begin{equation}\label{box13}
+ \frac h{r^2}\le\frac{[r^2v^2+4av-x^2(a+t)^2]_+}{2(a^2+B^2)} .
+\end{equation}
+On the active set $|a^2-t^2|<r\sqrt{24+4a}$ implies $a<2.1$, by checking at $2.1$ and comparing growth, and $|x|(a+t)<5.7$. Thus $|x|t<5.7$ and $r x^2<5.7$.
+
+\paragraph{An unbounded corner.}
+Put $u_0=\sqrt{t^2+5r}$. If $u_0\le.05$, first $a^2<t^2+5.7r$ gives $a<.06$, then $a<u_0$ and $a^2\ge\max(0,t^2-5r)$. Hence the range of $x$ has length at most $10/u_0$ by subtracting squares. We have
+\[
+   H/p\le\frac{2r\sqrt{u_0}+4u_0}{2(1+\sqrt{1-u_0^2})^2}
+       \le .51 u_0
+\]
+by $v^2 r^2\le4a$. Integrate the scalar caps over the possible interval of $x$ extended on both sides by $1/\sqrt{u_0}$ in the $z$ coordinate. For every active row this integrates at least $4p/(3\sqrt{u_0})$ by $v\ge1/u_0$. Therefore
+\[
+ G\le.51u_0\cdot\tfrac34(10/\sqrt{u_0}+2)<1 .
+\]
+
+\paragraph{Finite laws for all other parameters.}
+The integer file \texttt{laws.json} gives a partition of the rectangle $[0,.56]\times[0,1]$ in $(r,t)$. In each record the first four integers divided by $10^9$ give the lower and upper ends of the two intervals in order. A record ending there is excluded by $d\ge\max(.08,r)$ or $u_0\le.05$. A longer record gives an $x$ step divided by $10^5$, a positive integer $N$, and the pairs of offsets and masses with denominators $10^5$ and $10^9$ respectively. All lists have total mass at most $.992056657$. We specify the check in enough detail to reproduce it without an optimizer.
+
+Write the two intervals as $[R,S]$, $[T,U_0]$. For each of the $2N$ equal intervals $I=[l,u]$ about the origin, the full grid covering all possible $x$ by the bounds above, put $m=\min_I|x|$. Enclose
+\[
+ a\in[\alpha,\beta]=
+ [T+\min(lR,lS),U_0+\max(uR,uS)]\cap[0,2.1].
+\]
+Raise the lower endpoint using $a\ge(R^2/4)^{1/3}$ and $a\ge T^2/6$, strengthened to $T^2/4$ if $T\le.6$. The former follows from $av\ge1$. For the others use $T^2\le a^2+11.4a^{3/2}$ by $r\le2a^{3/2}$, substituting the proposed lower bounds to rule out any smaller value. Discard empty intervals and those with $m(\alpha+T)\ge5.7$. We have
+\[
+             \frac1\beta\le v\le\min(6/\alpha,2\sqrt\beta/R),
+\]
+where the second upper bound is omitted for $R=0$.
+
+Use $b=1+\max(.08,R,\sqrt{1-U_0^2})$ as a lower bound for $B$. Set $J_0=\alpha^2+b^2$ and
+\begin{align*}
+ k&=\max_{\alpha\le y\le\beta}\frac{2y}{y^2+b^2},&
+ e&=m^2\min_{y=\alpha,\beta}\frac{(y+T)^2}{2(y^2+b^2)},\\
+ c_0&=\frac{2\beta}{J_0},&
+ h_0&=\frac{S^2}{2J_0},&
+ M_0&=\frac{24+4\beta-(\alpha+T)^2m^2}{2J_0}.
+\end{align*}
+For the maximum clip $b$ to the interval. The minimum in $e$ suffices since the ratio has no interior minimum. On active rows \eqref{box13} gives the upper bound
+\begin{equation}\label{program13}
+        \min\{M_0,\ kv+\min(h_0 v^2,c_0)-e\}.
+\end{equation}
+First decrease $B$ to $b$ in the full positive quotient, and then bound each summand, using $r^2v^2\le4a$. This order matters for the negative term.
+
+The sum of scalar payoffs is bounded below by
+\[
+        \sum_j w_j[v-\max(|z_j-l|,|z_j-u|)^2]_+ .
+\]
+To compare with \eqref{program13} it suffices to test the two ends of the $v$ interval, all the knots of this sum and the nonnegative switches of the upper expression. Indeed on every resulting open interval the upper expression minus the lower one is convex. The switch candidates solve $h_0v^2=c_0$, $kv+h_0v^2=M_0+e$ and $kv+c_0=M_0+e$. Both expressions are nondecreasing. To enclose a switch use the upper expression at the right of its bracket and the lower expression at the left. The bracket endpoints also satisfy the required inequality by monotonicity. The program rounds outward with denominator $10^{18}$ before forming these tests and obtains the bracket of width $10^{-18}$ for each switch by integer arithmetic. The test only needs the rounded inequalities. The original switches need not be close to the new ones.
+
+In \texttt{code/scalar13/verify.py} the partition is checked by accumulating the signed ends of the intervals in $t$ at every change in $r$. There are 257 boxes, of which 221 use laws. There are 243,484 intervals in $x$, of which 120,972 require the final comparison with a total of 1,479,406 evaluations. The program uses standard Python integers and no optimization software. A second verifier, \texttt{alternate.py}, uses rational clipping. On a segment where the lower sum is $w v-b_1$, intersect the segment with the two half-lines where that expression is no larger than $M_0$ and $kv+c_0-e$. On the remaining closed interval it suffices to compare with $kv+h_0v^2-e$ at both ends by convexity. This avoids computing the switches of the quadratic. It checks the partition with the two axes interchanged. This completes the strict cap comparison and the proof of Theorem~\ref{scalar13}. \hfill$\square$
+
+\section{Why the contact restriction matters}
+The comparison fails for arbitrary scalar packings, even if $Ap\ge2$ and $p^2\le8A$ are retained. For a rational example put $S=20^{24}$, $P=5S$ and $D=4S$. For $j=0,\ldots,12$ take
+\[
+    x=20^{-j},\qquad A=3S+x,\quad p=.81 x^2,\quad \text{mass }1/p .
+\]
+Then $Ap\ge2$ and $p^2\le8A$. The open scalar intervals with endpoints $3S+.1x$ and $3S+1.9x$ are pairwise disjoint, so every scalar cap holds. On the other hand $p+2AP<A^2+(P+D)^2$ gives the free vertex. After dividing numerator and denominator of $H/p$ by $S^2x^2$ the ratio is
+\[
+   \frac{12.6+4.2(x/S)-.3439(x/S)^2}
+        {1.62((3+x/S)^2+81)}>\frac{2}{25}.
+\]
+Thus $G(5S,4S)>26/25$. This is a finite-defect example too, if one appends the certified reference packing of Part VIII sufficiently far to the right, with disjoint scalar support and the indicated density discount of order $A^{-3}$. Its tail defect is integrable by the estimates of Part IX. Only the finite rows are needed for the counterexample.
+
+\paragraph{Limitations and attribution.}
+The scale restrictions on the rows came from contact of a scalar minimizer. This proof does not compare the two payoff families for arbitrary row measures. In particular it would be incorrect to replace the maximization defining $H$ by its value at $z=1$ pointwise. The proof of the connection to physical extraction is in Part VII and requires separate review. Kirill Romashov initiated and directed this research. OpenAI ChatGPT developed the proof, code and text. This is a working draft.
+\end{document}
+

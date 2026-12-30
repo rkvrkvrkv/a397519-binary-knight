@@ -1,0 +1,123 @@
+\section{Stopping at one endpoint and a stronger spectral gap}
+\label{sec:layer}
+We improve two bounds just proved. The proof of the first estimate replaces the tree summation in Section 6. The proof of the second uses a continuously changing channel followed by a Fourier estimate for the spatial weights. The exact numerical interval in Section 4 is unchanged.
+\begin{thm}\label{layer}
+The supporting measure in Theorem~\ref{penaltyX} may be chosen of mass at most $3388$. Thus
+\[
+          \mathcal F(z+h)\ge\tfrac12+h/3388\qquad (0\le h\le t-z).
+\]
+On every threshold optimizer the full correlation operator of Theorem~\ref{transportX} satisfies
+\[
+                 \boxed{\quad \|\mathcal C\|\le1-.0010918 .\quad}
+\]
+The bound includes mixed entries between the measurement plane and the normal.
+\end{thm}
+
+\subsection{A common orientation and the last edge of a path}
+Work first in the finite problem of Section 6. Choose the shared random unit vector $n$ with mean $w(e+e')/2$ in each draw. For a fixed translation $v$ on the side opposite $e$ we have
+\[
+ \int w(e-e')\cdot v \ \le\  \sqrt{2BV}+B/2.
+\]
+Indeed subtract $e$ inside the scalar product. The term reinserted is $\int w|e-e'|^2/2$ by exchange symmetry, the rest uses Cauchy. By the bounds on $V$ and $\int(1-w)$ this gives on either side
+\begin{align}
+ \int(1-n\cdot v)
+ &\le N_0+3s+V+\sqrt{BV/2}+B/4 \notag\\
+ &\le N_0+.3656+.3656/86 < a_0,\qquad a_0=1.8814. \label{anchor11}
+\end{align}
+The last step maximizes $-10.75B+\sqrt{.3656 B/2}$. The same estimate holds in the limiting symmetric law by the three direct tests.
+
+Fix the order in Section 6, independent of all draws. For a set $I$ of vertices on one side write $i$ for its first vertex, $l,r'$ for the distances from $\xi_i$ to the leftmost and rightmost points of the set. We use $r'$ to distinguish this length from $r=.215$. Put $h_i=\sqrt{\alpha_i}$. Write $M_I$ for the largest positive excess over $h_i$ among the inspected vertices of $I$, zero if none were inspected. We claim
+\begin{equation}\label{tree11}
+             \int M_I^2\le3Ct\{l^2+(r')^2\},
+             \qquad C=4/(1-2r).
+\end{equation}
+The integrals include the extra choice of $n$. We prove this by induction on the number of vertices. For a singleton the assertion holds. On each side of the first point, with available length $d$, group the other vertices by distances in
+$(2D/3,D]$, $D=d(2/3)^j$, $j\ge0$. Each nonempty child $J$ has diameter at most $D/3$. Let $k$ be its first point. If it is inspected, $i$ was regular. When $k$ is irregular it is the very last point inspected and $M_J=0$. Otherwise both points are regular. With $U=|h_k-h_i|$ it follows by \eqref{regX} that
+\[
+ \int_{\text{inspected }k}
+       (1+\mathbf1_{k\text{ regular}}) U^2
+       \le C\int(R_{ik}+R_{ki})\le CtD^2 .
+\]
+This uses both directions of the same conditional regret inequality. On regular visits $(U+M_J)^2\le2U^2+2M_J^2$. On the last irregular visit only $U^2$ is needed. The square of the maximum is bounded by the sum of the squares over children. Thus a child costs at most $CtD^2+6Ct(D/3)^2$ by induction. Summing the geometric series gives $3Ct d^2$ on the chosen side. This proves \eqref{tree11}.
+
+Apply \eqref{tree11} on the two full sides. The two roots need only \eqref{anchor11}. The stopped lower estimate \eqref{lowerX} and the triangle inequality now give
+\[
+     \mu(\Omega)\le\frac2r\left(\sqrt{2a_0}+
+                        \sqrt{6Ct(\pi/2)^2}\right)^2<3388 .
+\]
+The simultaneous extension argument in Section 6 applies unchanged. No regularity of an uninspected point was used.
+
+\subsection{A weighted cut using a continuous path of channels}
+Let $f u,g v$ be a pair of unit $L^2$ vector fields as in Section 7, with nonnegative lengths $f,g$. All expectations in the rest of the proof use the input trace law. Put
+\[
+  H=\tfrac12\mathbb E(f-g)^2,\quad B=\mathbb E|f^2-g^2|\le\sqrt{8H},
+ \qquad \epsilon=H+\mathbb E[f g(1-c_0)] .
+\]
+Here $B$ has a new meaning. Write $w_0$ for the actual conditional CHSH score on an edge. Contact with the symmetric supporting measure and optimality in almost every draw give the following inequality for every measurable subset $S$ of the disjoint union:
+\[
+    0\le\mathbb E[\mathbf1_{\rm touching\ }(w_0-z)]
+                  +\tfrac{a_0}{4}\Pr(\text{crossing}).
+\]
+The indicator means that at least one endpoint belongs to $S$. To check the sign, replace both lists on $S$ by matched pure preparations using the vector in \eqref{anchor11}. The new gain on internal edges vanishes. The crossing gain integrated over the supporting law is at least $-a_0/4$. The old integrated gain on each edge is $w_0-z$. The total new gain cannot exceed the old one. Taking common superlevels of $f^2,g^2$ and integrating their threshold gives
+\begin{equation}\label{touch11}
+ (z-2)(1+B/2)\le\mathbb E[\max(f^2,g^2)(w_0-2)]+a_0 B/4 .
+\end{equation}
+
+Use the oriented frames of Section 7 and its perpendicular conformal coefficient $\omega$. For $s>0$ define
+\[
+   \theta_s(f)=\tfrac\pi2\min(1,f^2/s^2).
+\]
+Fix a common first output axis and a unit perpendicular direction. At $f<s$ measure along $u$ and prepare pure states with output vectors
+$\pm\sin\theta_s(f)$ times the first axis plus $\cos\theta_s(f)$ times the perpendicular direction. At $f\ge s$ take a rotation sending $u$ to the first axis, with arbitrary local phase on the remaining plane. Use the same rule with $g,v$ on Bob's side. These are valid qubit channels in common coordinates. At the join one can first take complete dephasing in the first axis, then increase the transverse transmission at fixed longitudinal component. Only the two stated branches are used in the test. On a spin-averaged input, the longitudinal and translation terms together give
+\[
+ \cos(\theta_s(f)-\theta_s(g))-(1-c_0)\sin\theta_s(f)\sin\theta_s(g).
+\]
+All mixed transverse-longitudinal terms disappear because the output directions are orthogonal. The transverse product is present only on the common plateau $f,g\ge s$. Optimality and the phase choice therefore give, for arbitrary local disk fields $F_1,F_2$,
+\begin{align*}
+ 2\left|\mathbb E[\mathbf1_{f,g\ge s}\omega F_1 F_2]\right|
+ &\le\mathbb E[1-\cos(\theta_s(f)-\theta_s(g))]\\
+ &\quad+\mathbb E[(1-c_0)\sin\theta_s(f)\sin\theta_s(g)] .
+\end{align*}
+Use $2s\,ds$ to integrate in $s$. In the corresponding Hilbert norm the path $f\mapsto\theta_s(f)$ is $\pi$-Lipschitz. Indeed the derivative $\pi f s^{-2}\mathbf1_{s>f}$ has squared norm $\pi^2$ at each positive $f$. Integrate the derivative and use continuity at zero. Also $\int\sin^2\theta_s(f)\,2s\,ds\le(1+\pi^2/4)f^2$ by splitting at $s=f$. It follows that
+\begin{equation}\label{phase11}
+ 2\left|\mathbb E[\min(f^2,g^2)\omega F_1 F_2]\right|
+     \le\pi^2 H+(1+\pi^2/4)(\epsilon-H).
+\end{equation}
+This bound allows arbitrary extra phases depending on the local length.
+
+\subsection{Moving the transverse estimate from the minimum to the maximum}
+For $D=9/2$ put $h=\log(9/7)$. On $0\le u\le h$ use
+\[
+        \Phi(u)=e^{2u}-D(e^u-1)^2 .
+\]
+Reflect evenly and extend with period $2h$. On the initial interval this function is increasing and concave, with derivative zero at $h$ and maximum $9/7$. For all $u\ge0$,
+\[
+           0\le e^{2u}-\Phi(u)\le D(e^u-1)^2 .
+\]
+For the lower comparison on $\Phi$ after the first maximum, the nonperiodic expression decreases. On $[h,2h]$ the reflected value is at least this expression since
+$e^{h+v}-e^h\ge e^h-e^{h-v}$ and the expression is quadratic in $e^u$ with vertex at $e^h$. Beyond $2h$ the nonperiodic expression is at most one.
+
+All nonconstant cosine coefficients are nonpositive. Indeed integrate by parts once, then use nonnegativity and monotone decrease of $\Phi'$ on $[0,h]$ to compare consecutive half waves of the sine. They are $O(n^{-2})$ by a second integration by parts. The sum of absolute complex Fourier coefficients is therefore
+\[
+ \Gamma=\frac{2}{h}\int_0^h\Phi(u)\,du-1<1.36880 .
+\]
+Put $G=\min(f^2,g^2)\Phi(\log(f/g))$, zero when $fg=0$. Then
+\[
+   0\le\max(f^2,g^2)-G\le D(f-g)^2,\qquad G\le(9/7)fg .
+\]
+The Fourier factors are local phases of the lengths. Using \eqref{phase11} termwise, with the factorization of Section 7 for the perpendicular CHSH directions, bounds the conformal contribution weighted by $G$ above by
+\[
+        \frac{t\gamma\Gamma}{2}
+        \{\pi^2H+(1+\pi^2/4)(\epsilon-H)\}.
+\]
+The remaining terms of $w_0-2$ are bounded above by $(2+t/2)(1-c_0)$ pointwise by the nonperpendicular and anticonformal estimates in Section 7. Use $w_0-2\le t-2$ on the difference of the two weights. With $l=.072631<z-2$, \eqref{touch11} now implies
+\[
+ l\le(a_0/4-l/2)\sqrt{8H}+29.370 H+13(\epsilon-H)
+ \le(a_0/4-l/2)\sqrt{8\epsilon}+29.370\epsilon .
+\]
+In fact the two coefficients before rounding up are bounded respectively by
+\[
+   \pi^2 t\gamma\Gamma/2+2D(t-2),\qquad
+   (1+\pi^2/4)t\gamma\Gamma/2+(9/7)(2+t/2).
+\]
+At $\epsilon=.0010918$ the final right side is below $.07263017$. The strict contradiction gives the claimed operator norm. The elementary constants, including the logarithm and $\pi$ bounds, are checked by rational inequalities in \texttt{code/plane/layer.py}. This completes Theorem~\ref{layer}. \hfill$\square$

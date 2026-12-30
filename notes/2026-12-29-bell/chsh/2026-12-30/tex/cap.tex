@@ -1,0 +1,65 @@
+\section{Sender dimension and the order of the correction}
+\begin{thm}\label{smallcap}
+Let $2\le d<\infty$ and $n=\lfloor d/2\rfloor$. For $M\ge\lceil d/2\rceil$ the full line holds. For $2\le M<\lceil d/2\rceil$ and $n\sqrt\delta\to0$,
+\begin{equation}\label{small}
+ \frac{\GG_{M,d}(\delta)}{k\delta\,q/n}-1\asymp\min\{n^2\delta,1-q/n\}.
+\end{equation}
+The comparison constants are positive and absolute, uniformly over both parities. In particular for fixed such $d,M$ the next correction to the linear gain has order $\delta^2$ and is positive.
+\end{thm}
+
+\paragraph{Exact row prices.}
+If all sender blocks are qubits, send the index. If scalars occur, one additional symbol serves all scalars, whose scores are at most two. This needs at most $\lceil d/2\rceil$ symbols. Below this cost let $m_i$ denote a row's weighted score excess, i.e.\ its weight times the conditional excess over two. Keep only qubit rows with $m_i>0$, summing to at least $\delta$. Their exact-angle guarantees are $s_i m_i$ for $s_i=1/(2G(a_i))$, by the positive-part construction. Endpoints cannot have positive $m_i$. Use the $q$ largest guarantees and a fallback. In particular we get $k\delta q/n$. More generally we get $S\delta$ for $S\le k$ and $\sum S/s_i\le q$, by fractional selection (the sum of the $q$ largest dominates every such weighted sum).
+
+\begin{lem}[Grouping]
+For $|a-c|,|\theta-c|\le .1$ a channel depending on $\theta,b$ alone has pullback at least $Q_k(a,b)-C_1(a-\theta)^2 I$ for an absolute constant $C_1$.
+\end{lem}
+\begin{proof}
+Use $P_*$ when $\sin(2b)\ge4/5$, by the middle argument of Lemma~\ref{window} at $t=0$. Otherwise use $H_k(\theta,b)$. At a fixed positive distance from $b=0,\pi/2$ the trace slack is uniformly positive by the two-eigenvalue sum and the top gap. The linear error in $Q_k$ is absorbed by that slack and a multiple of $(a-\theta)^2$.
+
+Near either end write $v=\sin(2b)$ and use the two $YY$ sectors. Both positive branches are present, the padding is at least $c_1v^2$ for some $c_1>0$, and the negative eigenvalue in each sector stays below a negative constant $-c_2$. In the eigenbasis at $\theta$, the positive diagonal entry of $\partial_\theta Q_k$ is $O(v)$, by differentiation of the simple eigenvalue in this sector. The other entries are bounded. For a unit test vector with negative coordinate of modulus $u$ the margin in $H_k-Q_k$ at $\theta$ is at least $c_1v^2+c_2u^2$, and the linear error is at most $C_2|a-\theta|(v+u)$. Complete squares and use the uniform second derivative bound.
+\end{proof}
+
+\paragraph{Lower correction.}
+Pad the list by zero-weight rows at $c$ to length $n$. Fix a sufficiently small absolute $\epsilon>0$ and let $h=\epsilon n\sqrt\delta\le .1$. If at least $n/4$ angles have $|a_i-c|\ge h$, then $\sum 1/s_i\le(n/k)(1-h^2/(4\Delta))$, by the cosine gap. The fractional selection bound capped at $k$ proves the required lower estimate in this case.
+
+Otherwise more than $3n/4$ rows are inside. Partition the interval of length $2h$ into $\lfloor n/2\rfloor$ equal bins of length at most $6\epsilon\sqrt\delta$. Pair disjoint rows within each bin. Leaving at most one unpaired per bin gives $p\ge n/8$ disjoint pairs. Merge the $j=\min(p,n-q)$ lightest pairs, with total state mass at most $j/p\le8j/n$. On each merged pair use one trial angle in the bin and the grouping lemma. On singletons keep the original price. The $n-j$ groups have sum of guarantees at least $k\delta-288C_1\epsilon^2\delta j/n\ge k\delta(1-j/(2n))$. An unprofitable group can be discarded. The $q$ best give at least a fraction $q/(n-j)$ of this sum. The relative improvement is at least $j/(2n)$. This proves the claimed lower bound, including $n=2$.
+
+\paragraph{Lattice for the upper correction.}
+Use the four flags as before with $n$ equal-weight qubit rows, the midpoints of $[c-h,c+h]$, now $h=L_0 n\sqrt\delta$ for a sufficiently large absolute $L_0$. Take the same central conditional probability $\nu=\delta/((1-\xi)\overline G)$ on each row, where $\overline G$ is the arithmetic mean. Use $\xi=1/2$ and the scalar if $d$ is odd, $\xi=0$ otherwise. We can assume $h<.1$, so $\nu\asymp\delta$ and $\overline G=\Delta-O(n^2\delta)$. The spacing $l=2h/n$ is arbitrarily large relative to $\sqrt\nu$ by the choice of $L_0$. In the next estimates sum qubit-row gains before multiplying by $(1-\xi)/n$.
+
+Fix $\alpha=.001$. Call a message regular if all four cross determinants of its unit target rays have modulus at least $\alpha$. On a regular message a normalized branch with $E\le\alpha/16$ has $r_K$ bounded below by a positive constant depending only on $\alpha$. Indeed choose one image of norm at least one per basis, and use $(1-E)^2\alpha-2\sqrt2 E$ as in Proposition~\ref{explicit}. By Lemma~\ref{global} a branch at distance at least $l/2$ from the message angle therefore has $E\ge c_3 l$ for some $c_3>0$, also true for larger $E$. Hence for any fixed $K_1$ we can first choose $L_0$ large enough and then $n\sqrt\delta$ small enough so that
+\[
+ U\le-K_1\nu\qquad\text{off the nearest row of each regular message}.
+\]
+Ties cause no problem. Thus each regular message gives at most $\nu/2$ summed over rows. The normalization weights of its branches on any row sum to at most one.
+
+For an irregular message let $d_f<\alpha$ be a cross determinant. In a positive branch
+\[
+ r_K/2\le2d_f+2\sqrt2 E,\qquad E^2\le 8\nu r_K ,
+\]
+so $r_K\le8d_f+256\nu$. The nearest row therefore contributes less than $\nu/16$ for small enough $\nu$. For all others sum the global roof $\pi^2\nu^2/|a-\theta|^2$ to get $O(\nu^2/l^2)$, using $\sum_{j\ge1}(j-1/2)^{-2}<\infty$. Increase $L_0$ so the whole message contributes at most $\nu/8$. Thus two or more irregular messages already imply a total at most $q\nu/2$.
+
+For odd $d$ choose the message with the smallest positive-flag determinant $d_f=|[u_1,u_3]|$. The scalar costs at least $\xi d_f^2/8$. The two displayed branch bounds for that pair hold even if $d_f\ge\alpha$. After weighting all rows the chosen message gains at most $O(\nu d_f+\nu^2)$. Subtracting the scalar cost leaves $O(\nu^2)$. The other $q$ messages suffice for the desired bound.
+
+\begin{lem}[Nearly constant outputs]\label{smallpure}
+On a near-central row suppose a single irregular message carries probability $1-\tau$ on the maximally mixed input. Write $V$ for its Stinespring contraction and
+\[
+ L_f=\sum_{j=1}^4\|((I-\Pi_j)\otimes I)V\psi_j\|^2 .
+\]
+When $\tau$ and $L_f$ are sufficiently small, the excess on the conditional central pair, before multiplying by $\nu$ but including the message probability, is at most $C_3 L_f$ for any Bob channel, with absolute $C_3$.
+\end{lem}
+\begin{proof}
+Here $\tr(I-V^*V)=2\tau$, so $V^*V\ge(1-2\tau)I$. Choose the cross pair with $|[u_i,u_j]|<\alpha$. Its inputs have inner product of modulus between $.6$ and $.8$ for $|a-c|\le .1$. Write $V\psi_i=u_i\otimes g_i+O(\sqrt{L_f})$ and likewise for $j$. Their environment vectors have norms tending uniformly to one as $\tau,L_f\to0$. Their inner product has modulus bounded by $(.8+2\tau+2\sqrt{L_f}+L_f)/\sqrt{1-\alpha^2}$, hence their smallest Gram eigenvalue stays bounded below. A third input, the orthogonal mate of $\psi_i$, is a linear combination of the pair with both coefficients bounded away from zero and infinity. Its image is within $\sqrt{L_f}$ of the corresponding output line tensored with the environment. Project the combination perpendicular to that line and use the Gram lower bound. Both $u_i,u_j$ have perpendicular components $O(\sqrt{L_f})$. As the input basis is well conditioned, the probability $A$ of missing this line on the unnormalized central output is $O(L_f)$.
+
+Choose Bob's matched line so the target is $(|00\rangle+|11\rangle)/\sqrt2$ in these coordinates. For the unnormalized two-qubit output let $B$ be the probability of missing Bob's line and $P_{11}$ the probability of missing both. Bob's marginal before his channel dominates $(1-2\tau)I/2$ by the maximally entangled input. Since the input projector is at most $4(I/2)\otimes(I/2)$, positivity yields $P_{11}\le4AB/(1-2\tau)$. The excess over half the trace is at most
+\[
+ -B/2+P_{11}/2+\sqrt{P_{11}}\le C_4 A
+\]
+by positivity of the $00,11$ minor and completing the square in $\sqrt B$.
+\end{proof}
+
+\paragraph{Even dimensions.}
+Here $M<n$. If all messages are regular, at least one row is nearest to none and loses at least $K_1\nu$ after summing branch weights. This absorbs one message. In the remaining case exactly one message is irregular. At most $q$ rows are nearest to any regular message, and each such row gives at most $\nu/2$ across all messages together. On each other row let $\tau$ be the total probability of the regular messages. Their loss is at least $K_1\nu\tau$. A positive total would force $\tau\le1/(2K_1)$ and $(1-\nu)L_f/8\le\nu/2$ by the trivial central bound. Choose $K_1$ sufficiently large and $\nu$ sufficiently small for Lemma~\ref{smallpure}. Then the irregular message itself gives at most $\nu C_3L_f-(1-\nu)L_f/8\le0$, a contradiction.
+
+In either parity the total weighted gain is bounded by $q\delta/(2n\overline G)+O(\delta^2)$, giving relative excess $O(n^2\delta)$. When $q/n\ge1/2$ use also the full-line bound for relative excess at most $2(1-q/n)$. This completes the proof of Theorem~\ref{smallcap}.
+

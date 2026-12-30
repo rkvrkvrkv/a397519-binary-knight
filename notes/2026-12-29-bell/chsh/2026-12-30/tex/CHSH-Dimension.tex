@@ -1,0 +1,286 @@
+\newcommand{\shortname}{Fixed sender dimension}
+\newcommand{\longname}{The quadratic coefficient for a fixed sender\\[3pt] dimension in one-way CHSH extraction}
+\input{style}
+\begin{abstract}
+For every fixed finite sender dimension and finite unsaturated forward alphabet we give a variational formula for the first correction to the linear CHSH extraction guarantee. It is a finite minimization over positive masses and gaps on a line. No channel variables occur. The problem reduces to a finite family of convex programs, with a semicircle law for the limiting value. The constraint for using the entire alphabet is a matching condition in even dimension. A weighted variance inequality at the minimizing configuration and a trace-preserving capacity bound exclude gains from general nonunitary filters. This paper uses the operational model and elementary reductions of the companion manuscript. It concerns a different order of limits from the dimension-free expansion.
+\end{abstract}
+
+\section{Formula}
+Use the one-copy deterministic model of \cite{main}. Fix $d<\infty$ and $2\le M<\lceil d/2\rceil$. For a state and binary observables with CHSH score at least $2+\delta$ and Alice dimension at most $d$, maximize the squared overlap with a fixed maximally entangled two-qubit state after an Alice instrument with $M$ symbols and a conditional Bob channel. Subtract $1/2$ and take the infimum over these realizations to obtain $\GG_{M,d}(\delta)$. The instrument can depend on the realization. All outcomes count. Only the symbol is sent, with no feedback or ancillary entanglement. Set
+\[
+ c=\pi/4,\quad G(a)=2(\cos a+\sin a-1),\quad
+ \Delta=G(c),\quad k=1/(2\Delta),
+\]
+\[
+ n=\lfloor d/2\rfloor,\quad q=M-1,\quad e=k/n.
+\]
+
+For positive weights $w_1,\ldots,w_n$ summing to one and $x_1<\cdots<x_n$ centered by $\sum_i x_i=0$ put
+\[
+ C_i=\frac{(x_{i+1}-x_i)^2}{1/w_i+1/w_{i+1}}\quad(1\le i<n).
+\]
+Require $C_i\ge1$. In even dimension also require
+\begin{equation}\label{match}
+ \sum_{i\in H} C_i\ge r+1,\qquad
+ r=n-M,\quad |H|=r,\quad H\subset\{1,\ldots,n-1\}
+ \text{ with no consecutive indices}.
+\end{equation}
+This constraint is vacuous for $2r>n$. Write $V_{d,M}$ for the minimum of $\sum_i x_i^2$ under these conditions.
+
+\begin{thm}\label{exact}
+For each fixed $d,M$ as above,
+\[
+ \boxed{\GG_{M,d}(\delta)=q e\delta+
+ \frac{8\sqrt2\,q e^2}{n\Delta} V_{d,M}\delta^2+o_{d,M}(\delta^2).}
+\]
+\end{thm}
+The coefficient is positive. For $M\ge\lceil d/2\rceil$ the gain is exactly $k\delta$ by sending the qubit block index with one reserved symbol when scalar blocks occur \cite{main}. The bound does not give a remainder uniform in growing $d$.
+
+For $d=5,M=2$ one has $V_{5,2}=2$ by $1/w_1+1/w_2\ge4$. Hence
+\[
+ \GG_{2,5}(\delta)=\tfrac k2\delta+
+ \frac{2\sqrt2 k^2}{\Delta}\delta^2+o(\delta^2).
+\]
+Whenever $d=2n$, $M=n-1\ge2$, condition \eqref{match} simply doubles the minimum relative to $2n+1$ at the same $M$, since every squared gap must be doubled. For example $V_{7,2}=6+4\sqrt2$ and $V_{6,2}=12+8\sqrt2$. Indeed the unconstrained-by-matching three-point problem is symmetric and convex in the masses at unit prices, as proved below. With weights $(w,1-2w,w)$ the objective is $2(1/w+1/(1-2w))$ minimized at $w=1/(2+\sqrt2)$.
+
+\section{Why the spacing constraints are necessary}
+We review the ingredients from \cite{main}. Replacing binary contractions by reflections can only raise the score at fixed state. The pairs reduce to qubit blocks of angles $a,b\in[0,\pi/2]$, with observables $\cos a X\pm\sin a Z$ and likewise for Bob. Scalar blocks are included at the endpoints. Alice has at most $n$ nontrivial qubit blocks. Denote the block CHSH operator by $W(a,b)$. At a known interior $a$, on retaining Alice's qubit, Bob can achieve a pullback dominating
+\[
+ Q_s(a,b)=I/2+s(W(a,b)-2I),\qquad s=1/(2G(a)).
+\]
+Indeed the positive part of $Q_s$ has trace at most one by the eigenvalues $\pm2\sqrt{1\pm\sin(2a)\sin(2b)}$ of $W$. Pad it to trace one by a scalar to obtain $H_s$. Its maximally entangled eigenbasis gives normalized identity marginals and hence a valid Bob channel by Choi correspondence. Measurable blockwise adjoints implement the prescription even for continuous Bob angles.
+
+Consider any sequence with optimal gain at most $qe\delta+O(\delta^2)$ as $\delta\downarrow0$. This restriction is sufficient for the lower bound. Let $m_i$ denote the probability of Alice block $i$ times its conditional score excess over two. Keep all positive $m_i$ and put $p_i=m_i/(2G(a_i))$. No scalar can have positive excess. The $q$ largest of these prices, padded by zeros to a list of length $n$, can be collected with the spare symbol for fallback. They sum to at most $qe\delta+O(\delta^2)$ while $\sum p_i\ge k\delta$. Since $q<n$, every $p_i=e\delta+O(\delta^2)$. Indeed averaging over all $q$-subsets gives the lower bound on their mean and there are only finitely many subsets. Compare two subsets differing by one index.
+
+Thus all $n$ blocks occur and $m_i=\delta/n+O(\delta^2)$ because $\sum_i(p_i-km_i)=O(\delta^2)$ with nonnegative terms. This also gives $a_i-c=O(\sqrt\delta)$. The actual best gain on each block times its mass, with a separate Bob response, can exceed $p_i$ by only $O(\delta^2)$, by the same subset comparison. In particular any known-angle strategy guaranteeing $k m_i$ has slack at most $O(\delta^2)$ over that guarantee.
+
+Pass to a subsequence so that, in increasing angle order,
+\[
+ a_i=c+\sqrt{8e\delta}\,x_i(\delta),\qquad x_i(\delta)\to x_i,
+ \qquad \Pr(i)\to w_i.
+\]
+We do not center these limiting positions yet. A trial angle $\theta=c+\sqrt{8e\delta}\,y$ shared by several blocks has the following sharp grouping property for any fixed $y$.
+\begin{lem}\label{group}
+A single Bob response depending only on $\theta,b$ and retaining Alice's qubit gives on each of the above blocks, including its mass, gain at least
+\[
+ e\delta\left(1-w_i(x_i-y)^2\right)+o(\delta).
+\]
+\end{lem}
+\begin{proof}
+Put $v=\sin(2b)$. For $v\ge4/5$ take the fixed top projector of $W(c,c)$ as in the middle interval argument of \cite{main}. This dominates $Q_k(a,b)$ for every nearby $a$ and has no trial-angle error. For $v<4/5$ take $H_k(\theta,b)$. First set $\theta=a_i$. The known-angle slack, integrated on this entire block, is $O(\delta^2)$ as above. On $v_0\le v<4/5$, with $v_0>0$ small and fixed, the scalar padding is uniformly positive by the top gap and strict inequality for the sum of the two top eigenvalues. Hence this region has weighted mass $O(\delta^2)$, so an arbitrary change of effect there costs only $O(\delta^2)$.
+
+On $0\le v<v_0$ both upper branches are positive. Denote by $P_-$ the sum of the two negative spectral projectors of $W(a_i,b)$. The margin $H_k(a_i,b)-Q_k(a_i,b)$ dominates $c_1(v^2I+P_-)$ for a uniform $c_1>0$. This follows from the trace gap using $2-\sqrt{1+s}-\sqrt{1-s}\ge s^2/4$ at $s=v\sin(2a_i)$, and the negative branches are uniformly separated. Thus the integrated $v^2$ and negative population are $O(\delta^2)$ on this region.
+
+The effect preserves the two $YY$ sectors. In each sector the upper diagonal of $\partial_a H_k(a_i,b)$ in the eigenbasis of $W(a_i,b)$ is $O(v)$ by differentiation of the eigenvalues and padding. All entries are bounded. Hence the integrated first derivative has expectation $O(\delta)$, by Cauchy--Schwarz for the off-diagonal entries and the preceding estimates. The second derivative in the trial angle has norm at most $1/4+C v$ throughout the neighborhood. At either endpoint of $b$ one has $H_k=I/4+W/8$ and $\partial_a^2 W=-W$. Smoothness with uniform derivatives in each sector proves the claim by comparison to that endpoint. Taylor's inequality now costs at most
+\[
+ O(\delta)|\theta-a_i|+\big(\Pr(i)/8+O(\delta)\big)(\theta-a_i)^2+O(\delta^2).
+\]
+Use $k m_i=e\delta+O(\delta^2)$ to finish.
+\end{proof}
+
+Group two blocks with this trial angle, retaining $q-1$ singleton prices and using the fallback elsewhere. There are enough remaining blocks since $q<n$. The best pair grouping must pay at least one unit of squared error in the normalization of Lemma~\ref{group}. Thus for every distinct pair
+\[
+ \min_y\left(w_i(x_i-y)^2+w_j(x_j-y)^2\right)\ge1.
+\]
+This excludes zero masses and gives the consecutive constraints. In even dimension all $2n$ dimensions are exhausted, so one may also assign every block to one of $M$ groups without fallback. For every $M$-group partition the sum of the within-group weighted variances must be at least $n-q=r+1$. Taking $r$ disjoint adjacent pairs and the remaining singletons gives \eqref{match}. In odd dimension $\sum w_i$ may be below one. Scaling the masses up to sum to one preserves the consecutive inequalities. Centering the positions decreases their sum of squares.
+
+Finally $\delta\le\sum_i 2G(a_i)p_i$, so the maximum price is at least $\delta/(2\sum_iG(a_i))$. For the sum of the $q$ largest prices we need the sharper consequence
+\[
+ \sum_{\text{top }q}p_i\ \ge\ \frac qn\sum_i p_i
+ \ \ge\ qe\delta+\frac{8\sqrt2\, q e^2}{n\Delta}\delta^2\sum_i x_i^2+o(\delta^2).
+\]
+Indeed expand $G(a_i)=\Delta-8\sqrt2 e\delta x_i^2+o(\delta)$ and use $p_i=e\delta+O(\delta^2)$. The uncentered sum is at least $V_{d,M}$. This proves the lower half of Theorem~\ref{exact}.
+
+
+\section{Geometry of the minimizing configuration}
+For a nonempty index set $S$ write $V(S)=\min_y\sum_{i\in S}w_i(x_i-y)^2$. We establish that the simple spacing conditions, at a minimizer, control much more than pairs.
+
+\begin{lem}\label{geometry}
+A minimizing configuration exists. In every such configuration,
+\[
+ V(S)\ge1 \ (|S|=2),\qquad V(S)>3\ (|S|=3),\qquad
+ V(S)>|S|^2/4\ (|S|\ge4).
+\]
+In even dimension every partition into at most $M$ groups has total variance at least $n-M+1$.
+\end{lem}
+\begin{proof}
+For centered points the objective is $n^{-1}\sum_{i<j}(x_j-x_i)^2$, strictly increasing in every gap. A minimizing sequence has bounded gaps and hence masses bounded away from zero by the pair constraints. Compactness gives attainment. Each $C_i\le2$ at a minimum since any excess over two can be removed without violating \eqref{match}. For fixed prices $C_i$ the gaps are
+\[
+ h_i=x_{i+1}-x_i=\sqrt{C_i}\sqrt{1/w_i+1/w_{i+1}}.
+\]
+They are convex as Euclidean norms of positive convex component functions, so the objective is convex in the masses. Write $T_i=-\sum_{j\le i}x_j$, with $T_0=T_n=0$. This sequence is strictly concave and positive inside. The objective derivative in $h_i$ is $2T_i$. Stationarity in $w$ at fixed prices gives a common $A>0$ with
+\begin{equation}\label{stat}
+ A w_i^{3/2}=\sum_{j:\,|j-i|=1}
+ \frac{T_{\min(i,j)}\sqrt{C_{\min(i,j)}}}{\sqrt{1+w_i/w_j}} .
+\end{equation}
+
+Let $R$ be the maximal ratio of neighboring weights, in either direction. If $w_j=R w_i$ at neighbors, divide their equations, lower bounding the denominator by the term from their shared edge. The shared numerator has relative factor $1/\sqrt R$. The other edge incident on $j$, if any, has $T$ at most twice as large by concavity, price ratio at most two and denominator at least $\sqrt{1+1/R}$. Thus
+\[
+ R^{3/2}\le1/\sqrt R+2\sqrt2,\qquad R<5/2 .
+\]
+More generally, for $i<j$ compare both edges of $j$ to the right edge of $i$. Concavity gives $T_k/T_i\le k/i$ for $k\ge i$. The same argument by reflection covers $j<i$, yielding
+\[
+ (w_j/w_i)^{3/2}\le \sqrt7(2|j-i|+1).
+\]
+Here the coefficient uses $2(1+R)<7$ before taking the square root.
+
+For $d'=j-i>0$, summing the gap bounds from $i$ to $j$ and applying the triangle inequality to the vectors $(1/\sqrt{w_l},1/\sqrt{w_{l+1}})$ gives
+\[
+ x_j-x_i \ge A_{d'}\sqrt{1/w_i+1/w_j},\qquad
+ A_d=1+\sum_{b=1}^{d-1}(\sqrt7(2b+1))^{-1/3}.
+\]
+Indeed each component sum is bounded below using the mass at its own outer endpoint. The increment at $b$ exceeds $1/(2\sqrt b)$ since $3\sqrt7<8$. Hence $A_2^2>2+1/4$ and $A_d^2>d+1/4$ for $d\ge2$ by induction.
+
+For $m=|S|$ the weighted variance is
+\[
+ V(S)=\frac{\sum_{i<j\in S} w_i w_j(x_j-x_i)^2}{\sum_{i\in S}w_i}
+ \ \ge\ \min_{i\in S}\sum_{j\in S\setminus\{i\}} A_{|i-j|}^2 .
+\]
+For $m\ge4$ the sum of integer distances is at least $\lfloor m^2/4\rfloor$ and there is at least one distance of two or more. This proves the claimed bound. Pairs are immediate. For three nonconsecutive indices each index has a distance at least two, so the bound is strictly greater than three.
+
+For a consecutive triple divide the two outer masses by the middle mass to get $x,y$. Both exceed $2/5$. In \eqref{stat} each of the middle terms is at most the respective outer right-hand side times $\sqrt x$ or $\sqrt y$. Hence $x^2+y^2\ge1$. In particular $8xy>1+x+y$, since the larger is at least $1/\sqrt2$. Substituting the two minimal gaps at these masses in the variance formula gives
+\[
+ V(S)\ge 2+\frac{2(xy+\sqrt{xy(1+x)(1+y)})}{1+x+y}>3.
+\]
+The last comparison follows by squaring if $1+x+y-2xy>0$ and is immediate otherwise.
+
+For a partition into fewer than $M$ nonempty groups the bound follows from $V(S)\ge |S|-1$. For $M$ groups one group of size at least three suffices by the strict bounds just proved. A nonconsecutive pair costs more than two units. In the remaining case only singletons and consecutive pairs occur, and \eqref{match} gives exactly the required bound.
+\end{proof}
+
+\section{Adverse states and trace preservation}
+Fix a minimizing configuration, and temporarily dilate all its positions by a factor $1+\sigma>1$. Denote the dilated points by $X_i$. Use the four-flag witness of \cite{main} with
+\[
+ a_i=c+\sqrt{8e\delta}\,X_i,\quad
+ W_i=(1-\xi)w_i,\quad
+ p_*=\frac{\delta}{2\sum_i G(a_i)},\quad
+ \nu_i=\frac{2p_*}{W_i}.
+\]
+Here $\xi=0$ in even dimension and $\xi=\sqrt\delta$ in odd dimension. The row mass is $W_i$, with conditional mass $\nu_i$ on the top Bell pair at Bob angle $c$, the rest equally divided among four flags. These products give Alice the two eigenbases of her observables and Bob signs $(+,+),(-,-),(+,-),(-,+)$ in corresponding order. Odd dimension uses the remaining mass on the scalar Alice input answering $+$ twice and the two positive flags with equal weights. The products all score two and the full score is $2+\delta$.
+
+We prove the optimal gain on these states is at most $q p_*$ for all sufficiently small $\delta$ at fixed $\sigma$. Suppose otherwise along a sequence. Optimize Bob's flag preparations to be pure. For every symbol they determine four target unit vectors $u_j$ on Alice's output with projectors $\Pi_j$, common to the rows. Pass to convergent subsequences for these data. A symbol is separated if every limiting cross determinant between the two bases is nonzero. Call the other symbols singular, referring only to these limiting targets.
+
+Use at most four Kraus matrices for each Alice restriction to a row and symbol. Write each nonzero matrix as $\sqrt p K$ with $\tr K^*K=2$. Weights $p$ sum to one on a row. At zero weight choose arbitrary normalized matrices. Pass to further subsequences for all weights and matrices. Put $r_K=|\det K|$ and $E^2=\sum_j\|(I-\Pi_j)K\psi_j\|^2$ for the four Alice inputs $\psi_j$. Recall from \cite{main} that the conditional gain per unit weight is bounded by
+\[
+ U_i=\nu_i r_K/2-(1-\nu_i)E^2/8.
+\]
+Thus every branch with limiting weight positive has $E=O(\sqrt\delta)$ since total central gain is $O(\delta)$ and all product losses have the same sign. The same estimate holds for every branch with $U_i>0$.
+
+\paragraph{Limit of one separated symbol.}
+For a separated symbol any normalized matrix with $E=O(\sqrt\delta)$ has determinant bounded away from zero. Choose an image of norm at least one per basis and pass to their projected cross determinant. All such limiting matrices agree up to phase in the input coordinates where the first basis is standard and the second is its real rotation by $a_i$. Indeed they are invertible and send three distinct limiting rays to the same three prescribed lines, so the relative map fixes three rays and is scalar. The normalization fixes its modulus. These input coordinates can be chosen the same for all the symbols on a row.
+
+For any symbol with such a matrix let $r_j$ denote its limiting determinant modulus, using $j$ now as a symbol index. Let $\theta_j$ be the common matching angle of the targets defined in \cite{main}, by the vector of the two geometric means of absolute cross determinants. The global and local angle bounds there give, at all branches under consideration of this separated symbol,
+\[
+ |a_i-\theta_j|=O(\sqrt\delta),\qquad
+ E\ge r_K |a_i-\theta_j|-O(\delta).
+\]
+Indeed the input angles stay in a compact interior interval and $r_K$ stays bounded below. Take a subsequential limit $y_j$ of $(\theta_j-c)/\sqrt{8e\delta}$. In units of $e\delta$ the row-weighted gain per unit branch weight has upper limit at most
+\begin{equation}\label{pay}
+ R_{ij}=r_j-r_j^2w_i(X_i-y_j)^2 .
+\end{equation}
+For a singular symbol every positive branch has $r_K\to0$, by comparing the vanishing cross determinant with the corresponding input determinant bounded below. It contributes at most $o(\delta)$ in total.
+
+For a separated symbol let $S$ consist of the positive $R_{ij}$. Then
+\[
+ \sum_i[R_{ij}]_+\le |S|r_j-r_j^2(1+\sigma)^2V(S)\le1
+\]
+when $S$ is nonempty. For $|S|\ge2$ the last inequality is strict by Lemma~\ref{geometry} and maximization of the quadratic. Equality requires a singleton, $r_j=1$ and $y_j=X_i$ on it. A symbol with no nonvanishing limiting weights can be ignored in a leading-order upper estimate, since every positive branch is bounded above by a constant times $\delta$ before its weight.
+
+
+\paragraph{All symbols separated.}
+This case is impossible in odd dimension, since the scalar loss is at least a constant times $\xi$ by the two separated positive targets. In even dimension call a symbol active if some weight has a nonzero limit. If at most $q$ are active, attaining at least $q$ leading units requires equality at every active symbol. Each then has just one centered row with unit determinant, and on every other row \eqref{pay} is strictly negative by the dilated pair spacing. Since $q<n$, some row incurs a strict loss, contradicting attainment.
+
+We may therefore suppose all $M$ are active. For the common limiting normalized matrix of symbol $j$ write
+\[
+ K_j^*K_j=I+b_j\cdot\boldsymbol{\sigma},\qquad
+ |b_j|=\sqrt{1-r_j^2},
+\]
+with $\boldsymbol{\sigma}$ the Pauli triple. If $p_{ij}$ is the limiting total weight of that symbol on row $i$, trace preservation gives
+\[
+ \sum_j p_{ij}=1,\qquad \sum_j p_{ij}b_j=0.
+\]
+If all $b_j=0$, assign each row to a nearest $y_j$ to upper bound the weighted average of \eqref{pay}. This gives at most $n-(1+\sigma)^2(n-M+1)<q$ by the partition part of Lemma~\ref{geometry}. One nonzero $b_j$ is impossible by activity. If at least two are nonzero, number them so $B_1=|b_1|\ge B_2=|b_2|$ are largest. On every row,
+\[
+ p_{i1}\le\frac{B_2}{B_1+B_2},\qquad
+ p_{i2}\le\frac{B_1}{B_1+B_2}.
+\]
+Indeed each weighted vector must be canceled by the others. The two capacities sum to one. Each of the two positive-part sums is strictly below one since $r_j<1$, so their combined contribution is strictly below one. The other $M-2$ symbols give at most $M-2$, again a contradiction. This step uses the matrix constraint beyond scalar normalization.
+
+\paragraph{One singular symbol.}
+There cannot be two, by the leading upper bounds. If there is one, all $q$ separated symbols must achieve equality at leading order. Thus each has determinant limit one and is centered on a single row. On every other row $U_i\le-c_0\delta$ for a fixed $c_0>0$ for all its branches eventually. To verify uniformity, a contrary subsequence with $U_i/\delta$ approaching zero or higher would have $E=O(\sqrt\delta)$, the same limiting matrix up to phase and the strictly negative bound \eqref{pay}. Each separated symbol therefore contributes at most $p_*$ exactly, by the trivial central bound on its one row. On a row $i_0$ with no center the total separated weight tends to zero, since otherwise the leading total would be strictly below $q$. Such a row exists as $q<n$.
+
+We give the last-symbol argument to control the smaller order terms. Let $V_i$ be the Stinespring contraction of the singular Alice subchannel on a row, and put
+\[
+ L_i=\sum_{j=1}^4\|((I-\Pi_j)\otimes I)V_i\psi_j\|^2,\qquad
+ \rho=\max_{j,l}|[u_j,u_l]|
+\]
+for its target vectors. Here $[u,v]$ is the determinant. On $i_0$, $V_{i_0}^*V_{i_0}\succeq(1-o(1))I$. Also $L_{i_0}=O(\delta)$ by the total product loss. We have $\rho^2\le C L_{i_0}$. Indeed take the cross pair with limiting parallel targets. Its inputs have inner product modulus tending to $1/\sqrt2$. Write the images as target vectors tensored with environment vectors, up to errors of norm $\sqrt{L_{i_0}}$. The two environment vectors have norms tending to one and inner product modulus tending to $1/\sqrt2$. Their Gram matrix is uniformly positive. A third input is a linear combination of these two with both coefficients bounded and bounded below in modulus. Projecting the combination perpendicular to the third target and using the Gram lower bound puts both targets within $O(\sqrt{L_{i_0}})$ of that line in sine distance. The fourth input is a bounded combination too and its image has norm tending to one, proving the claim.
+
+Use the first target and its paired Bob line as output zero axes. Let $b$ be the probability Bob's conditional channel misses his zero line on $I/2$. For the subnormalized central output write $A_i,B_i,P_i$ for the probabilities of missing Alice's zero, Bob's zero, and both. Then
+\[
+ A_i\lesssim L_i+\rho^2,\qquad P_i\le4 A_i b,\qquad B_{i_0}\ge (1-o(1))b.
+\]
+Use the first input basis for $A_i$, domination of the Bell input by $4(I/2)\otimes(I/2)$ for $P_i$, and the marginal lower bound for $B_{i_0}$. The excess over half the trace is at most $-B_i/2+P_i/2+\sqrt{P_i}$ by positivity. Multiply by $W_i\nu_i=2p_*$, subtract $W_i(1-\nu_i)L_i/8$ and sum. Since $W_i$ stay positive and $n$ is fixed, the result is at most
+\[
+ -c_1\delta b+C\delta\sqrt b\sqrt{\sum_i L_i}-c_2\sum_i L_i\le0
+\]
+for small $\delta$. Any scalar contribution is also nonpositive. This proves the claimed upper bound $qp_*$, contradicting the assumed sequence.
+
+Expanding $p_*$ gives the upper coefficient of Theorem~\ref{exact} times $(1+\sigma)^2$. Take the upper limit in $\delta$ first, then let $\sigma$ decrease to zero. This completes the proof.
+
+\section{Reduction to convex programs and a semicircle limit}
+The price problem can be evaluated without a continuous nonconvex search. For odd dimension or vacuous \eqref{match} take all $C_i=1$. Otherwise enumerate the subsets $U\subset\{1,\ldots,n\}$ with $|U|<r$. For each use
+\begin{equation}\label{blockers}
+ C_i=1+\frac{\mathbf 1_{\{i,i+1\}\cap U=\varnothing}}{r-|U|}.
+\end{equation}
+Minimize over the masses at these fixed prices by convex optimization as in Lemma~\ref{geometry}. Take the smallest of the resulting values.
+
+\begin{prop}
+This prescription gives exactly $V_{d,M}$.
+\end{prop}
+\begin{proof}
+Every such choice satisfies \eqref{match}, since at most $|U|$ matching edges meet $U$. Conversely write $z_i=C_i-1\ge0$. The minimum cost of a path matching of size $r$ with costs $z_i$ is at least one. Its linear relaxation has an integral optimum by the integral minimum-cost flow theorem, sending $r$ units from odd to even vertices with unit vertex capacities. Equivalently, split into source to odd, odd to adjacent even and even to sink arcs. The path edges themselves need no further capacities. Dualizing the edge formulation with vertex capacities one and cardinality $r$ gives $t$ real and $y_i\ge0$ such that
+\[
+ rt-\sum_i y_i\ge1,\qquad z_i\ge t-y_i-y_{i+1}.
+\]
+Thus $t>0$ and we may truncate $y_i$ at $t$. For a uniform random number in the unit interval select odd vertices on initial intervals of length $y_i/t$ and even vertices on terminal intervals of that length, using the same random number. For the resulting set $U$ the probability of missing both endpoints of edge $i$ is $[1-(y_i+y_{i+1})/t]_+$. Hence $z_i$ dominates $t$ times that probability. Also $t\,\mathbb E(r-|U|)_+\ge1$. Restrict the law to $|U|<r$ and reweight it proportionally to $t(r-|U|)$. Its mean excess in \eqref{blockers} is at most $z_i$ coordinatewise.
+
+At fixed masses the centered objective is increasing and concave in the prices. Indeed the pair expansion of squared distances is a nonnegative combination of linear terms and geometric means of two prices. Jensen's inequality shows that at least one of the enumerated choices costs no more. Minimizing also over masses proves the proposition.
+\end{proof}
+
+\begin{cor}\label{semicircle}
+Along any sequence of admissible $d,M$ with $n\to\infty$ put $B=1$ for odd $d$ and $B=1+1/(n-M)$ for even $d$. Then
+\[
+ \frac{V_{d,M}}{n^4}=\frac{3B}{2\pi^2}+o(1).
+\]
+This is a limit of the coefficients after the fixed-dimension expansion.
+\end{cor}
+\begin{proof}
+A nonnegative density $f$ of mass $m$ on the line with $\int f^3\le1/(2b)$ has second moment at least $3bm^4/(2\pi^2)$. For mass one take the semicircle $f_R(x)=2\sqrt{(R^2-x^2)_+}/(\pi R^2)$ with $R^2=6b/\pi^2$. Direct integration gives $\int f_R^3=3/(\pi^2R^2)$ and second moment $R^2/4$. For an appropriate positive $\lambda$, $f_R$ minimizes $(x^2-R^2)y+\lambda y^3$ pointwise over $y\ge0$, proving the inequality by integration. For mass $m>0$ rescale the radius by $m^{3/2}$ and multiply the normalized mass by $m$.
+
+Put density $1/h_i$ on each gap of price at least $b$, zero elsewhere. Its mass is the number of such gaps. Its second moment is at most $\sum x_i^2$ by convexity of the square and trapezoidal averaging. Its cubic integral is at most $1/(2b)$ since
+\[
+ 1/h_i^2=\frac{w_iw_{i+1}}{C_i(w_i+w_{i+1})}\le\frac{w_i+w_{i+1}}{4b}.
+\]
+Use all gaps at $b=1$ whenever $B\to1$. For bounded even $r$ use the minimizing choice in \eqref{blockers}, where all but at most $2(r-1)$ gaps have price at least $B$. Subsequence selection proves the full lower assertion.
+
+For the upper bound take unit prices first. On a compact interval take a continuous positive probability density $f$ bounded below with $\int f^3<1/2$. Let $Y_i$ be its midpoint quantiles at $(i-1/2)/n$. Use positions $n^{3/2}Y_i$ translated to zero mean and masses proportional to $f(Y_i)^2$. Uniform continuity gives, uniformly in $i$,
+\[
+ h_i=(1+o(1))\sqrt n/f(Y_i),\quad
+ w_i=(1+o(1))f(Y_i)^2/(n\int f^3),\quad
+ C_i=(1+o(1))/(2\int f^3)>1 .
+\]
+The scaled objective tends to the variance of $f$. Approximate the unit-cost semicircle by restricting to smaller concentric intervals, normalizing and dilating by factors tending to one so that the strict cubic bound holds. In even dimension multiply all positions by $\sqrt B$, preserving all required constraints. This yields the matching upper bound.
+\end{proof}
+
+\section{Evaluation and scope}
+The minimum is a finite problem with rational semialgebraic constraints, using positive weights and squared differences. The optimal value is algebraic by real quantifier elimination. The equations \eqref{stat} are necessary conditions only. The proof does not depend on solving them numerically. As $n$ varies the formula distinguishes parity in the range $n\le 2M$ and gives identical normalized prices for both parities when $n>2M$. For fixed $n$ all admissible odd-dimensional cases use the same geometric minimum. No exchange of the fixed-dimension limit with a diverging dimension is justified here.
+
+Kirill Romashov initiated and directed this research. OpenAI ChatGPT developed the arguments and prepared the text. This is a working manuscript. The coefficient, including the matching criterion and the limiting channel argument, requires independent review.
+
+\begin{thebibliography}{1}
+\bibitem{main} K. Romashov, \emph{The communication crossover in single-copy singlet extraction from CHSH}, working manuscript, 29 December 2026, \texttt{CHSH-Communication.pdf}.
+\end{thebibliography}
+\end{document}
+
+
+

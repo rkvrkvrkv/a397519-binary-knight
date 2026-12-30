@@ -1,0 +1,294 @@
+\newcommand{\shortname}{The sharp window correction}
+\newcommand{\longname}{The exact cost of truncating the endpoint game\\[3pt] and rigidity of the two optimal measures}
+\input{style}
+\fancyhead[R]{\small\color{soft}For review \quad 30 December 2026}
+\newcommand{\Kv}{\mathcal K}
+\newcommand{\Dg}{\mathcal D}
+\newcommand{\der}{\partial}
+\begin{abstract}
+We propose the asymptotic formula $W-W_L\sim(9/10)\sqrt{2/3}\,L^{-1/2}$ for the finite windows of the endpoint game. A direct transition between an optimal packing and a constant profile can cost as much as the correction itself. We continue the oscillatory part in a coordinate in which the free radius is one. The amplitude satisfies a first-order transport equation. A finite-range right inverse for a pair of convolutions removes the remaining mismatch while preserving positivity. A consequence is a unique microscopic limit also for the packing measure. This result is about the variational problem in Part VII. Its proof is independent of the identification with quantum protocols.
+\end{abstract}
+
+\section{The coefficient lost at a finite window}
+Use the problem and notation of Part IX. In particular $f(A)=k_0A^{3/2}$ with $k_0=\sqrt{2/3}$, $R(A)=\sqrt{6/A}$, $K(A,p;z)=[p-(A-z)^2]_+$, $U=4Ap-8$ and
+\[
+  E(A,p)=\int_0^\infty K(A,p;z) f(z)\,dz-U(A,p).
+\]
+The remaining label tests are those of Part VII, (1)--(2). Let $F_\mu(z)=\int K(A,p;z)\,d\mu$. The packing problem minimizes
+\[
+ \Dg(\mu)=\int_0^\infty (1-F_\mu)f+\int E\,d\mu
+\]
+subject to all the label caps. The minimum is $W$. Its finite version, with the scalar reference covering supplied beyond $L$, has value $W_L$. In the finite defect formula integrate the first term only through $L$. The second term still uses all rows. We use the optimizers of Part IX, retaining only rows with positive dual objective in finite windows. As proved there, their supports satisfy $A\ge1/C$, $2\le Ap\le C$ with one $C$.
+
+\begin{thm}\label{main11}
+For the stated programs,
+\[
+ \boxed{\quad W=W_L+\frac{9}{10}\sqrt{\frac{2}{3L}}+o(L^{-1/2}).\quad}
+\]
+For every full minimizing packing with the support bound just stated, put $v=Ap/6$. Then
+\begin{align}
+ \int_L^\infty (1-F_\mu)f+\int_{A>L}(v-1)^2\,d\mu&=o(L^{-1/2}),\label{small11}\\
+ \int_{A>L}E\,d\mu&\sim \tfrac9{10} k_0 L^{-1/2} .\label{energy11}
+\end{align}
+For every continuous compactly supported $\varphi$ on $\R\times[0,\infty)$,
+\[
+ R(Y)^2\int\varphi\left(\frac{A-Y}{R(Y)},v\right)\,d\mu
+    \longrightarrow \frac34\int_\R\varphi(z,1)\,dz\qquad (Y\to\infty).
+\]
+\end{thm}
+The corresponding covering limit is in Part IX. A solution of the limiting scalar convolution equation alone need not be constant. The conclusion for the packing requires control at the next order.
+
+\section{Variables, energy and a preliminary estimate}
+Use the increasing coordinate and its inverse
+\[
+ x=X(A)=\frac{2A^{3/2}}{3\sqrt6},\qquad A=a(x),\qquad a'(x)=R(a(x)).
+\]
+Write $T=X(L)$, $y=X(z)$ and $d\nu=R(A)^2\,d\mu$, pushed to $(x,v)$. A scalar cap in the new variables reads
+\[
+ F(y)=\int\Kv_v(x,y)\,d\nu,\qquad
+ \Kv_v(x,y)=\left[v-\left(\frac{a(x)-a(y)}{a'(x)}\right)^2\right]_+ .
+\]
+In this part $F$ uses the new argument unless subscripted by $\mu$. The scalar slack is integrated against $2a(y)\,dy$. The energy is integrated against $(a(x)/6)d\nu$. On $x\asymp T$ the kernel is supported at bounded $|s|=|x-y|$ and
+\begin{equation}\label{kernel11}
+ d(x,s)^2:=\left(\frac{a(x)-a(x-s)}{a'(x)}\right)^2
+    =s^2+\frac{s^3}{3x}+O(T^{-2}).
+\end{equation}
+All fixed derivatives on bounded $s$ have the corresponding differentiated Taylor estimates. In particular $x$ derivatives with $s$ held fixed gain a power of $T^{-1}$. These identities follow from the binomial series.
+
+A second binomial expansion on the support in question gives, uniformly at large $A$,
+\begin{equation}\label{cost11}
+ E(A,p)=8(\sqrt v-1)^2(2\sqrt v+1)+
+           \frac{36}{5A^3}v^{5/2}+O(A^{-6}).
+\end{equation}
+Indeed the zeroth order integral is $16v^{3/2}$. The normalized weight $3(1-s^2)/4$ on $[-1,1]$ has second moment $1/5$, so the relative next term is $(3/8)(1/5)(6v/A^3)$. The first term in \eqref{cost11} controls $(v-1)^2$. We call the part $36/(5A^3)$ the reference contribution per row. With the constant marginal $(3/4)dx$, it gives the density
+\[
+             dB=\tfrac9{20} f(A) A^{-3}\,dA.
+\]
+Write $B(I)$ for its integral over positions with $x\in I$. Thus $B((T,\infty))=(9/10)k_0 L^{-1/2}$. Errors $o(T^{-1/3})$ are precisely $o(L^{-1/2})$.
+
+\paragraph{Bounds in the interior.}
+For a finite minimizing packing denote the transformed measure by $\nu_T$. On any closed interval of $x/T$ in $(0,1)$ its mass on unit intervals is bounded, using the scalar caps and $v\ge1/3$. Its first marginal on the macroscopic scale satisfies
+\begin{equation}\label{weak11}
+         T^{-1}\int h(x/T)\,d\nu_T\ \longrightarrow\ 
+                            \tfrac34\int h(t)\,dt
+\end{equation}
+for compactly supported continuous $h$ there. This follows by integrating the scalar height against $h(y/T)$ and dividing by $T$. The defect is bounded, so the normalized slack and mean absolute deviation of $v$ from one tend to zero. Replacing $\Kv_v$ by $k(s)=(1-s^2)_+$ now costs $o(1)$ and $\int k=4/3$. This also proves \eqref{weak11} for the full minimizer on every compact subinterval of $(0,\infty)$. In particular the energy on any fixed interior macroscopic interval $I/T$ is at least $B(I)+o(T^{-1/3})$ by \eqref{cost11}. Endpoints of such intervals are continuity sets.
+
+We need a preliminary stronger estimate on one fixed strip, which may be chosen at small positive $x/T$. There exist $0<t_1<t_2<1$ on whose strip
+\begin{equation}\label{strip11}
+ \int_{t_1T}^{t_2T}(1-F(y))\,dy+
+        \int_{t_1T<x<t_2T}(v-1)^2\,d\nu_T=O(1/T).
+\end{equation}
+Indeed in Part IX, Section 4, the estimate before dropping $Q$ reads $W\le W_L-Q/2+O(L^{-1/2})$. Since $W_L\le W$, it implies $Q=O(L^{-1/2})$. Take a fixed strip strictly inside the region where the cutoff $b$ in that estimate equals one and $A<3L/4$. The scalar and row weights there are comparable to $T^{2/3}$. For a full minimizing packing the same argument uses the tail estimate of Part IX, or its proof by restriction to $A\le2L$. In that case \eqref{strip11} holds on every compact subinterval of $(0,\infty)$.
+
+
+\section{Oscillations on a long strip}
+We give details of compactness at both scales. Select a nonnegative $C^\infty$ probability density $\kappa$ supported in $[-3,3]$ and strictly positive on $[-2,2]$. It may have arbitrarily small second moment. On an interior substrip of \eqref{strip11} let $g_T$ be the convolution of the first marginal with $\kappa$. There are constants depending on $\kappa$ such that
+\[
+           0<c_\kappa\le g_T\le C_\kappa .
+\]
+For the lower bound, $F$ tends uniformly to one on the substrip by \eqref{strip11} and a uniform Lipschitz bound from local mass. The difference between $F$ and $k$ convolved with the marginal is $O(T^{-1/2})$ uniformly by local Cauchy and \eqref{kernel11}. This gives a positive lower bound on the marginal mass within distance one. In addition, the same difference has ordinary $L^2(dx)$ norm $O(T^{-1/2})$ on the substrip. Indeed its square at $y$ is bounded by $C/T^2$ plus $C$ times the squared deviations integrated over a bounded neighborhood. Also $\|1-F\|_2=O(T^{-1/2})$ since $0\le F\le1$.
+
+Let $\zeta$ be a smooth cutoff supported inside this substrip in the variable $t=x/T$, equal to one on a smaller open interval $J$. Define $h_T=\zeta(x/T)(g_T-3/4)$ on the line. In every fixed nonnegative integer Sobolev order $s$,
+\begin{equation}\label{four11}
+     \|h_T\|_{H^s}=O_s(\sqrt T),\qquad
+     \|k*h_T\|_{H^s}=O_s(1/\sqrt T).
+\end{equation}
+The derivatives can be placed on $\kappa$ before cutoff. The commutator with $\zeta$ and all fixed derivatives thereof are bounded by $C_s/T$ on a strip of length $O(T)$, by the mean value theorem applied to the cutoff and bounded derivatives of $g_T$.
+
+\begin{lem}\label{waves11}
+Along a subsequence there are complex functions $c_j$ on $J$, indexed by the nonzero real roots $\omega_j$ of $\tan\omega=\omega$, with conjugate symmetry and
+\[
+        \sum_j(1+|\omega_j|)^r\|c_j\|_{H^1(J)}<\infty
+        \qquad(r\ge0).
+\]
+On every compact subinterval of $J$, for each fixed $r\in\mathbb N_0$,
+\begin{equation}\label{profiles11}
+      g_T^{(r)}(x)=\tfrac34\mathbf1_{r=0}
+       +\sum_j (i\omega_j)^r c_j(x/T)e^{i\omega_j x}+o(1)
+\end{equation}
+uniformly. The derivatives on the right in this formula are only fast derivatives.
+\end{lem}
+\begin{proof}
+With Fourier exponent $-i\omega x$ the multiplier is $4(\sin\omega-\omega\cos\omega)/\omega^3$, with value $4/3$ at zero. Partition the frequency line into the nearest-root intervals, adding zero as a central site. On a noncentral interval
+\[
+ |\widehat k(\omega)|\ge c(1+|\omega_j|)^{-2}|\omega-\omega_j|.
+\]
+For example, write the numerator as $\sqrt{1+\omega^2}\sin(\omega-\arctan\omega)$ and compare the distance to the nearest multiple of $\pi$. The derivative of the phase is bounded below away from zero outside a fixed neighborhood of zero. The finitely many remaining bounded intervals follow by simplicity. On the central interval the multiplier is bounded away from zero.
+
+Let $h_{jT}$ be the Fourier restriction to an interval, inverted on the line. For noncentral intervals put $c_{jT}(t)=e^{-i\omega_jTt}h_{jT}(Tt)$. By Plancherel and \eqref{four11},
+\[
+    \sum_{j}(1+|\omega_j|)^{2r}\|c_{jT}\|_{H^1(\R)}^2\le C_r.
+\]
+Indeed the values use $T^{-1}\|h_{jT}\|_2^2$, and the derivative uses $T\|(\der_x-i\omega_j)h_{jT}\|_2^2$, controlled with two extra derivatives on the convolution. The central portion tends to zero uniformly with each fixed derivative. Weak compactness and the one-dimensional $H^1$ estimate give uniform subsequential convergence of each amplitude on compact sets. The tails are uniformly summable with every fixed power by Cauchy and the linear growth of the frequencies. To pass to a fast derivative, the difference between $(i\omega)^r$ and $(i\omega_j)^r$ within the band has the additional factor $|\omega-\omega_j|$. Its inverse transform is uniformly $O_r(T^{-1/2})$ after summing, by the same weighted bounds, bounded band lengths and Cauchy. This proves \eqref{profiles11}.
+\end{proof}
+
+Fix $t_0\in J$ and set $Z(x)=\sum_j c_j(t_0)e^{i\omega_j x}$. Then $3/4+Z\ge c_\kappa$ on the whole line. Indeed approximate by a finite sum. For every fixed accuracy there are approximate recurrences of its phases in every interval of sufficiently large length. This follows by covering the compact closure of the one-parameter subgroup in the finite torus by finitely many translates of a neighborhood of the identity, with translating points from the subgroup. Thus any phase reached at a fixed point is approximated at $x=t_0T+O(1)$, with the constant allowed to depend on the accuracy. Apply \eqref{profiles11} and then remove the finite truncation.
+
+On $t\ge t_0$ continue the frozen profile by
+\begin{equation}\label{cont11}
+       G_T(x)=\tfrac34+(t_0/t)^{1/3} Z(x),\qquad t=x/T .
+\end{equation}
+Its lower bound is $\min(3/4,c_\kappa)$. On a right neighborhood of width $\Delta$ in $t$, each of finitely many fixed $x$ derivatives of $G_T-g_T$ is bounded by
+\[
+             \epsilon(\Delta)\sqrt\Delta+o_T(1),\qquad
+                       \epsilon(\Delta)\to0 .
+\]
+Indeed the oscillation of each amplitude is at most $\sqrt\Delta$ times the local $L^2$ norm of its derivative. Use summability and absolute continuity of the integral. The change in the power envelope is $O(\Delta)$. The same bounds hold with a fixed-width enlargement in $x$ of the comparison region, using the smooth formula just to its left.
+
+\paragraph{Why the continuation is inexpensive.}
+For a smooth envelope $b(x/T)$, the scalar height at $y$ of a component $b(x/T)e^{i\omega_j x}$ at $v=1$ is, by \eqref{kernel11},
+\[
+ e^{i\omega_j y}\left(
+   \frac{b'(y/T)}{T}\int s k(s)e^{i\omega_j s}\,ds
+ -\frac{b(y/T)}{3y}\int_{-1}^1 s^3 e^{i\omega_j s}\,ds\right)
+                 +O(T^{-2}).
+\]
+The two integrals are negatives of one another, since $\int_{-1}^1s e^{i\omega_j s}ds=0$ at the roots. Thus the first variation vanishes precisely for $b'+b/(3t)=0$ when the mode is present. The constant component has zero first variation by symmetry. It follows that the height for \eqref{cont11} is $1+O(T^{-2})$ on fixed compact strips, also after any fixed number of derivatives of the error. To see the derivative statement directly, integrate in $s$ between the two smooth roots of $d(y+s,s)^2=1$. Both are within $O(1/T)$ of $\pm1$, and the integrand vanishes at the moving limits. Taylor expansion in $1/T$ gives the same error with fixed derivatives and polynomial dependence on frequency, summable by Lemma~\ref{waves11}. We will turn the envelope off smoothly between $t=M$ and $2M$, using a fixed smooth step of $t/M$, for a large fixed $M$. On that strip the height error with all needed derivatives is at most
+\[
+        C_\kappa' M^{-4/3}/T+O_M(T^{-2}).
+\]
+Here and below constants on the oscillatory part can depend on the limiting profile. They are fixed before $M$ is increased.
+
+
+\section{A local inverse and admissible corrections}
+Let $j(s)=\mathbf1_{[-1,1]}(s)$. For smooth $r$ define
+\begin{align}
+  {\cal A}r(x)&=(r''(x-1)+r''(x+1))/8,\notag\\
+  {\cal B}r(x)&=(r(x-1)+r(x+1)+r'(x-1)-r'(x+1))/4 .\label{right11}
+\end{align}
+Then
+\begin{equation}\label{identity11}
+                  k*{\cal A}r+j*{\cal B}r=r.
+\end{equation}
+Indeed the multipliers of the two operators are $-\omega^2\cos\omega/4$ and $(\cos\omega+\omega\sin\omega)/2$. Using the multiplier of $k$ above and $2\sin\omega/\omega$ for $j$ gives $\cos^2\omega+\sin^2\omega$. This calculation is also an identity of compactly supported distributions, so no decay condition on $r$ is required.
+
+Here is a precise way of using the inverse. Suppose a part of the row measure in the new coordinates has smooth density $w(x)$ at $v=1$. Change this portion to
+\begin{equation}\label{vary11}
+          \text{density } w+\alpha,\qquad v=1+\gamma/w
+\end{equation}
+where both changes vanish near zeros of $w$. The scalar height changes by $k*\alpha+j*\gamma$ to first order, with a controlled local error. We record details to justify the use of this linear inverse near a vanishing density.
+
+On a fixed bounded neighborhood of a tested point in a fixed macroscopic strip suppose $w$ is comparable to $w_0>0$, with derivatives through order ten bounded by $Cw_0$. Write $\lambda$ for an upper bound on the $C^m$ norms of $\alpha/w_0,\gamma/w_0$, $m\le 8$. For sufficiently small $\lambda$, in orders $0\le i\le m-2$ the error after the displayed linearization has derivatives bounded by
+\begin{equation}\label{lin11}
+           C w_0(\lambda/T+\lambda^2).
+\end{equation}
+When $w$ is bounded below the same estimate holds with $w_0=1$. For a further change of size $\lambda'$ in these units the error relative to its own linearization is bounded by $Cw_0\lambda'(T^{-1}+\lambda+\lambda')$ in the same orders. Indeed use $s=x-y$ and write $d(y+s,s)^2=s^2+T^{-1}q_T(y,s)$ with uniformly bounded smooth $q_T$. Interpolate the perturbations by a scalar parameter. The two endpoints of integration are simple roots near $\pm1$ with $s$ derivative bounded away from zero. The endpoints and their derivatives through the required orders are bounded by implicit differentiation. In the first variation the endpoints contribute zero. In the second variation the endpoint contributions consist of the products of the two price perturbations times the density divided by the absolute $s$ derivative at the root. The remaining terms are the products of density and price variations integrated on the moving interval. The mixed variation with $T^{-1}q_T$ obeys the same estimate. Differentiating $i$ times in $y$ therefore gives the stated bounds, since division by $w/w_0$ costs a bounded factor. The neighborhood can be enlarged by a fixed constant for all these operations.
+
+\paragraph{Correction on a strip.}
+Suppose the height has excess $r$ over a target, with both signs of excess allowed. On a region where $w\gtrsim 1$ and $\|r\|_{C^{10}}=O(T^{-1})$, take $(\alpha,\gamma)=-({\cal A}r,{\cal B}r)$ and do the same once more on the residual. In the second step add the new $\alpha,\gamma$ to the old ones in \eqref{vary11}, keeping the original denominator $w$. By \eqref{lin11}, the residual is $O(T^{-2})$ in $C^6$ after the first step and $O(T^{-3})$ in $C^2$ after the second. These estimates are local on successively enlarged neighborhoods. In particular if the initial error there has size $D/T+O(T^{-2})$ in the stated orders, each final change is bounded by $C D/T+O(T^{-2})$. The constant in front of $D$ only uses \eqref{right11}.
+
+We will also use this procedure where a new component is introduced by a smooth step $b(t)$, with $b=0$ through $t_0$ and $b=1$ after $t_0+\Delta$. Choose $b(t)=b_0((t-t_0)/\Delta)$ with $b_0(u)=u^{24}$ near $0+$ and strictly positive for $u>0$, smooth except for the harmless finite differentiability at zero. Put $u=(t-t_0)/\Delta$, $h=\min(1,\max(0,u))$, and let $w=bG_T$. On the transition with $h\ge T^{-1/8}$ the local scale is $w_0=h^{24}$. All required derivative bounds on $w/w_0$ and its reciprocal hold on any fixed enlarged neighborhood there, since $(T\Delta h)^{-1}=o(1)$ for fixed $\Delta$.
+
+The error we use has the following local bound, in derivatives through order ten on these neighborhoods:
+\begin{equation}\label{error11}
+          C D\,h^{23}/T+O_\Delta(h^{22}/T^2).
+\end{equation}
+Below $2T^{-1/8}$ it suffices to have the bound $O_\Delta(T^{-1}(h+T^{-1})^{23})$. Multiply the initial error by a smooth cutoff between $T^{-1/8}$ and $2T^{-1/8}$ in $u$ before applying the inverse. The omitted error is $o(T^{-2})$ uniformly, and the derivatives of the cutoff in $x$ are bounded. Apply the second correction to the nonlinear residual of the retained first correction, which is supported within fixed distance of that correction. All changes vanish for $u<\tfrac12 T^{-1/8}$ for large $T$. The first step has relative size $O_\Delta(T^{-1}h^{-1})$, the second $O_\Delta(T^{-2}h^{-2})$, and the remaining nonlinear error is $O_\Delta(T^{-3}h^{21})$, by \eqref{lin11}. Thus the target is reached within $o(T^{-2})$ uniformly and the new density stays nonnegative. For the energy, the change in the squared-deviation integral of this component per $dx$ is bounded by
+\begin{equation}\label{payment11}
+    (w+\alpha)(\gamma/w)^2\ \le\
+                C_\kappa'' D^2 h^{22}/T^2+O_\Delta(T^{-4}h^{20}).
+\end{equation}
+The leading constant is independent of $\Delta$ for $T$ sufficiently large. It uses just the lower bound on $G_T$, the fixed shape of $b_0$, the leading constant in \eqref{error11}, and the shifts in \eqref{right11}. On omitted portions all changes are zero.
+
+
+\section{Joining the profiles}
+Take an arbitrary sequence $T\to\infty$ and a small $\eta>0$. Choose $\kappa$ as above with second moment at most $\eta^2$. The next estimates use the original finite minimizer in the interior strip of \eqref{strip11}. There is room for several successive strict substrips, fixed independently of $\eta$.
+
+\paragraph{Turning on the smoothing.}
+Use a smooth step $\chi(t)$ from zero to one in the left portion of the strip, before the interval on which we use Lemma~\ref{waves11}. For $s$ distributed according to $\kappa$ make the change
+\begin{equation}\label{transport11}
+       x'=\phi(x)=x+s\chi(x/T),\quad v'=\phi'(x)^2v,\quad
+                       d\nu'=\phi'(x)^{-2}d\nu_T
+\end{equation}
+and average. Denote the result by $\bar\nu$ and its scalar height by $\bar F$. Only the part up to the end of the joining strip will be retained. Where $\chi=1$ the first marginal is exactly $g_T$. The scalar height for a single transport at $\phi(y)$ differs from $F(y)$ by at most $C|s|/T^2$ in the affected strip. Indeed $\phi''=O(|s|/T^2)$ and
+\[
+  \frac{d(\phi(x),\phi(x)-\phi(y))}{\phi'(x)}
+       =d(x,x-y)+O(|s|/T^2)
+\]
+for bounded $|x-y|$ by \eqref{kernel11} and its derivative estimates. The positive part is Lipschitz and the local mass bounded. The inverses are increasing. Hence $\bar F\le1+C\eta/T^2$ there. The weighted slack of the transported portion is bounded above by the original weighted slack on the portion enlarged by a fixed distance, plus $C\eta T^{-1/3}+o(T^{-1/3})$. To verify this change the variable back separately for each $s$. Both the weight ratio and the Jacobian are $1+O(1/T)$ in the strip, whose original weighted slack is $O(T^{-1/3})$. One may keep any weight in $[0,1]$ in this upper bound by retaining the nonnegative original slack without that weight. Below the strip there is no change.
+
+The same upper comparison holds for the energy of the retained transported portion. Indeed, the change in the first term of \eqref{cost11} is at most
+\[
+         C(|v-1|\,|s|/T+s^2/T^2)
+\]
+by Taylor's theorem on a compact positive $v$ interval. In the strip $\int |v-1|\,d\nu_T=O(1)$ by \eqref{strip11}. The macroscopic weight ratios again differ by $O(1/T)$ and the reference term changes by $O(T^{-3})$ per row in the integrand before its $T^{2/3}$ weight. This gives the stated error with a constant independent of the chosen smoothing density. The construction permits $v'$ just below $1/3$ before removal of any unprofitable rows. Throughout it is bounded away from zero.
+
+\paragraph{The scalar excess in the transition.}
+Pass to the subsequence of Lemma~\ref{waves11}, choose $t_0$ well inside $J$ and then $\Delta>0$ small. The tentative continuation is
+\begin{equation}\label{mix11}
+    (1-b(x/T))\,d\bar\nu+b(x/T)G_T(x)\,dx\,\delta_1(dv).
+\end{equation}
+Here $G_T$ includes the final cutoff of its oscillatory part on $[M,2M]$. Use as target scalar height
+\[
+              (1-b(y/T))\bar F(y)+b(y/T)
+\]
+with only the second term needed after the transition. Denote the difference of the actual height and the target by $r$. In the transition it is $b(y/T)$ times the excess of the continued profile over one, plus
+\begin{equation}\label{comm11}
+ \int (b(x/T)-b(y/T))\Kv_v(x,y)\,
+         \big(G_T(x)\,dx\,\delta_1(dv)-d\bar\nu\big).
+\end{equation}
+Where needed use the smooth continuation of the formula for $G_T$ immediately to the left of the transition. We check \eqref{error11} with $D=o_{\Delta\to0}(\Delta^{-1/2})$ after $T$ tends to infinity.
+
+On this strip $\bar\nu$ has a density in $x$ with values in measures of $v$, namely $\int\kappa(x-z)d\nu_T(z,dv)$. Each fixed $x$ derivative of this density has bounded total variation in $v$, with first absolute moment about $1$ bounded by $C_\kappa T^{-1/2}$ by \eqref{strip11}. Thus replacing $v$ by one in the kernel of \eqref{comm11} costs $O_{\kappa,\Delta}(T^{-3/2}h^{23})$ in each of the first ten derivatives when $h\ge T^{-1/8}$. Here is a justification for differentiating a kernel with moving endpoints. Integrate in $s=x-y$ first against each translated density $\kappa(y+s-z)$ before integrating in $(z,v)$. The two roots of $d(y+s,s)^2=v$ are smooth with bounded fixed derivatives in $(y,v)$ uniformly on the compact positive range of $v$. Differentiate the integral with these limits, then apply the mean value theorem in $v$. Only $|z-y|\le C$ occurs. The factor involving $b$, including its fixed derivatives in $s,y$ through the required orders, is $O(h^{23}/(T\Delta))$ on the bounded neighborhood, since $T\Delta h\to\infty$. Derivatives landing on $\kappa$ have fixed bounds. This proves the claimed replacement. The remaining integrand uses $G_T-g_T$, whose required derivatives are bounded by $\epsilon(\Delta)\sqrt\Delta+o_T(1)$. By \eqref{cont11} the excess of the continued profile alone costs $O(T^{-2})$ before multiplication by $b$. This proves \eqref{error11}, with $D\le C\epsilon(\Delta)/\sqrt\Delta+o_T(1)$ for fixed $\Delta$. At smaller $h$ the crude estimate in Section 4 follows directly by bounded densities and the power of $b$. All estimates include a fixed neighborhood across either endpoint.
+
+\paragraph{Restoring the cap.}
+Use Section 4 on the second component in \eqref{mix11}. Cut off the error at the left as described there and at the right by a smooth step from one to zero between $5M/2$ and $3M$ in $t$. In that final region $G_T=3/4$ and the uncorrected excess is $O(x^{-2})$ with the required derivatives. Correct the retained part twice. The nonlinear residual is $o(T^{-2})$ uniformly on the fixed strips for fixed parameters. Up to the far cutoff the only other positive excess is bounded by $C\eta/T^2$ where the transported input is present. In the far cutoff and beyond it the height is at most $1+C/x^2+o(T^{-2})$ on the cutoff, and $1+C/x^2$ farther out, with absolute $C$ from the constant profile.
+
+To make these scalar bounds exact, divide the mass by one plus each applicable positive error bound on the region of contributing rows, enlarging the strips by a fixed distance. The $o(T^{-2})$ errors may be taken nonnegative and uniform on the finite union of strips through $3M+1$. For the final infinite allowance use $C'/x^2$ on the corresponding rows, since the support has bounded range. Taking the largest required divisor at overlaps suffices. The resulting additional integrated slack is bounded by
+\[
+      C\eta T^{-1/3}+O(M^{-1/3}T^{-1/3})+o(T^{-1/3}).
+\]
+Indeed the scalar weight is $2a(y)$, the height is bounded, and the final integral uses $x^{2/3}x^{-2}$. The factor $C\eta/T^2$ applies only in the first fixed strip. Decreasing row masses cannot increase their nonnegative energy.
+
+\paragraph{All other caps.}
+The resulting positive measure is a full packing for all sufficiently large $T$. To verify this suppose a sequence of violated labels exists. Bounded labels see only unchanged rows on a bounded interval and are feasible. Otherwise take $P\to\infty$. Local mass in the $x$ variable is uniformly bounded on unit intervals, and $A$ is bounded below with $v$ in a fixed positive compact interval. Thus the small-$w$ shell estimate in Part VII, Lemma 2, Step 2 excludes $D/P\to1$. For a limit of $D/P$ strictly between zero and one, use the argument of Part IX, Section 3, at $\theta=\sqrt{P^2-D^2}$. The energy is bounded, so any local limit is supported at $v=1$. The exact scalar cap gives $k*\nu_\infty\le1$, sufficient for the interval bound $\nu_\infty([-a,a])\le3(a+1)/2$ on translates and the strict comparison there. For $D/P\to0$, keep $\theta$ fixed along the comparison from zero imbalance. The derivative estimate in the same section uses only these support and local mass bounds. Specifically it gives $dH/d\log(P+D)\le d\,p-C_1 d H$ on active rows, where $d=D/P$ and $C_1$ can exceed twice the uniform bound on the integral of $p$ on active rows. The height cannot cross one upwards. This completes the verification. If any row has $Ap<2$, remove it. Its contribution to $\Dg$ before removal, accounting also for its scalar height, is $-U>0$. The removal can only improve the comparison.
+
+
+\section{Comparison to the intrinsic energy}
+We track the leading terms in the constructed packing. The original slack and energy are used through $t_0+\Delta$, allowing a fixed enlargement in $x$ for transport. The comparison in Section 5 costs $C\eta T^{-1/3}+o(T^{-1/3})$. The new component from $t_0$ onward has reference contribution at most
+\[
+            B((t_0T,\infty))+o(T^{-1/3}).
+\]
+Indeed use \eqref{cost11} on the new part. Its density before the small corrections has weak macroscopic limit $3b/4$ by summability of the nonzero frequencies and integration against smooth tests. The changes in density and $v$ are uniformly $o(1)$ on the affected strips, and there is only the constant reference farther out before discounts. The remainder integrates to $O(T^{-7/3})$. Its excess from the first term of \eqref{cost11} is controlled on the joining strip by \eqref{payment11}, giving
+\[
+        C_\kappa'''\Delta D^2 T^{-1/3}+o(T^{-1/3}).
+\]
+On each fixed intervening strip away from the initial and final transitions the changes cost $O_M(T^{-2})$ per unit of density in the variables $\alpha,\gamma$, so that their squared cost is negligible. On the final transition the changes have size $O(M^{-4/3}/T)+O_M(T^{-2})$. With weight $O((MT)^{2/3})$ over length $O(MT)$ they cost at most $C_\kappa''' M^{-1}T^{-1/3}+o(T^{-1/3})$. In this bound the leading constant can depend on the fixed profile. The finitely many fixed-width enlargements of regions change no leading term.
+
+On the other hand, the energy discarded from the original solution on
+$[(t_0+2\Delta)T,(1-\Delta)T]$ is at least the reference contribution there up to $o(T^{-1/3})$, by \eqref{weak11}. Its discarded slack is nonnegative. Subtracting and using full feasibility gives
+\[
+ \limsup T^{1/3}\big[ W-W_L-B((T,\infty))\big]
+  \le C\eta+C\Delta+C_\kappa''' \epsilon(\Delta)^2+
+                          C_\kappa'''/M+C M^{-1/3}
+\]
+on the extracted sequence. In particular no penalty of constant order is charged on the initial strip for merely suppressing oscillations. First take a sequence realizing the original upper limit, finite by Part IX. For fixed $\eta$ extract the profiles. Take $\Delta$ arbitrarily small and $M$ arbitrarily large with these profiles fixed, then take $\eta\downarrow0$. This gives the desired upper bound.
+
+For the converse take a full minimizing packing with the support bound. In the finite comparison retain only rows with $A\le L+1$. If $A>L+1$ they have zero scalar payoff on $[0,L]$ for large $L$. The defect formulas, or the finite dual inequality after dropping unprofitable rows, give
+\begin{equation}\label{lower11}
+ W-W_L\ge \int_L^\infty(1-F_\mu)f +\int_{A>L+1}E\,d\mu .
+\end{equation}
+Apply \eqref{cost11} and \eqref{weak11} first on fixed subintervals of $1<x/T<\infty$ and exhaust. This gives the matching lower bound from the reference term alone. More explicitly the integral of the second term of \eqref{cost11} on $A>L$ is $B((T,\infty))+o(T^{-1/3})$ by the local mass bound, summing the integrable estimate $O(x^{-4/3})$ beyond any fixed multiple of $T$. Moving $L$ to $L+1$ has a negligible effect on that term. The first term dominates a positive constant times $(v-1)^2$. Equality of the leading terms in \eqref{lower11}, also used with $L-1$ in place of $L$, proves \eqref{small11} and \eqref{energy11}.
+
+\section{Disappearance of the packing oscillations}
+Now take the full minimizing packing, denoting its transformed version simply by $\nu$. For each compact subinterval of $0<x/T<\infty$, \eqref{strip11} now holds with $o(1/T)$ in place of $O(1/T)$. Apply Lemma~\ref{waves11} on an exhaustion of these intervals, using a fixed compact smoothing density as before and a common subsequence. We prove that every limiting amplitude is zero.
+
+Fix a nonzero root $\omega$. Consider the complex measures on $(0,\infty)$ defined by
+\[
+         \int h(t)\,d\sigma_T(t)
+             =T^{-1}\int h(x/T)e^{-i\omega x}\,d\nu .
+\]
+Every subsequential vague limit has a density $c$ of modulus at most $3/4$ by \eqref{weak11}. For a smooth compactly supported test $\zeta$ in $(0,\infty)$ integrate $F(y)e^{-i\omega y}\zeta(y/T)$ in $dy$. The result is $o(1)$ by the improved slack bound and integration by parts on the constant height. Inside the row integral replace $v$ by one. This costs $o(1)$ since $\int |v-1|d\nu=o(1)$ on each such enlarged strip by Cauchy. Use $s=x-y$ and expand as in Section 3, now with the slowly varying test at $x-s$. The main term vanishes by $\widehat k(\omega)=0$. The integral of the second-order error is $O(T^{-1})$. The first-order term gives
+\[
+   \left(\int s k(s)e^{i\omega s}\,ds\right)
+          \int\left(-\zeta'(t)+\frac{\zeta(t)}{3t}\right)d\sigma_T(t)=o(1).
+\]
+The sign of the first derivative is reversed relative to the continuation calculation, because the slow function is on the tested coordinate. The coefficient is nonzero by simplicity. Hence $c'+c/(3t)=0$ on the whole open half-line in distributions. Its solutions are $C t^{-1/3}$. Boundedness with the same bound on all compact subintervals forces $C=0$.
+
+For the smoothed marginal the corresponding weak amplitude is multiplied by $\widehat\kappa(\omega)$, as follows directly by shifting the test. On the other hand \eqref{profiles11} gives exactly $c_j(t)$ for that weak amplitude at $\omega_j$, by integrating against the conjugate exponential and using summability. Thus all $c_j$ vanish. Every subsequence gives the same locally uniform limit $g_T=3/4+o(1)$ on interior strips. This works for an approximate identity of such smooth kernels. The local mass bound lets one remove the smoothing against any compactly supported continuous test on the microscopic line, by uniform continuity. The price coordinate concentrates at $v=1$ by \eqref{small11}. Finally $x-X(Y)=(A-Y)/R(Y)+o(1)$ and $R(A)^2/R(Y)^2\to1$ uniformly on bounded microscopic windows. This proves the last assertion of Theorem~\ref{main11}.
+
+\paragraph{Limitations and attribution.}
+The leading window correction is not a finite-window error bar. The subsequence argument has no explicit modulus. We have neither computed the next correction in the physical CHSH expansion nor proved the absence of imbalanced labels at bounded $P$. The points deserving particular scrutiny are the order of the four parameters in Section 6, positivity near the onset of the new density, and the moment cancellation in Section 7. Kirill Romashov initiated and directed this research. OpenAI ChatGPT developed these mathematical arguments and prepared the text. This is a working draft for independent review.
+\end{document}
+

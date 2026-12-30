@@ -1,0 +1,316 @@
+\newcommand{\shortname}{Joint scaling at every positive density}
+\newcommand{\longname}{The joint dimension and alphabet limit\\[3pt] in one-way CHSH extraction}
+\input{style}
+\fancyhead[R]{\small\color{soft}For review \quad 30 December 2026}
+\begin{abstract}
+Let $u$ be the square root of the excess of the CHSH score over two. When the number of sender qubit blocks times $u$ tends to any finite positive constant and the number of available symbols minus one times $u$ tends to any finite nonnegative constant, we prove convergence of the normalized one-way extraction gain. The limiting function admits two-sided approximations by finite programs. This includes the previously unresolved intermediate densities and the same small-alphabet coefficient for a fixed bit and a subcritical growing alphabet. The proof uses local quantum problems, a rotation and interpolation argument controlling the receiver dimension, and four common flags to control reuse of a symbol in distant cells. For fixed scaling parameters a receiver dimension of order $\eta^{-1/2}$ suffices to approximate the limiting worst case within $\eta$. The method does not evaluate the intermediate function in elementary terms.
+\end{abstract}
+
+\section{Statement}
+Use the one-copy model of Part I. A signal is sent from Alice to Bob only during extraction. The score constraint is at least $2+u^2$. The fidelity is overlap with the target projector and the gain subtracts $1/2$. Let $\GG_{M,d}(u^2)$ be the infimum of the optimized gain with sender dimension at most $d$, unrestricted receiver dimension and an alphabet of $M$ symbols. The sender's operations sum to a trace-preserving map, the receiver uses a channel conditional on the symbol, and there is no entangled assistance. Put
+\[
+ n=\lfloor d/2\rfloor,\quad q=M-1\ge1,\qquad
+ \Delta=2\sqrt2-2,\quad k=1/(2\Delta).
+\]
+\begin{thm}\label{cells}
+For every $\lambda\in(0,\infty)$ and $x\in[0,\infty)$ there is a number $V(\lambda,x)$ such that
+\[
+ \boxed{\quad
+ \frac{\GG_{M,d}(u^2)}{q u^3}\ \longrightarrow\ V(\lambda,x)
+ \qquad(u\downarrow0,\quad nu\to\lambda,\quad qu\to x).\quad}
+\]
+The function is continuous on this domain. At real algebraic parameters it is computable to any positive rational tolerance. In particular at $x=0$ the limit is independent of whether $q$ is fixed or grows. If $x\ge\lambda$ then $V(\lambda,x)=k/x$.
+\end{thm}
+The approximation below is deliberately large. It uses no premise on how many measurement angles or channel types a putative optimizer uses, and no diagonal-channel hypothesis. It replaces the lower and upper limits of Part V by genuine limits, without resolving which local arrays minimize them.
+
+\paragraph{Strategy.}
+Group angles in intervals of length $Lu$ in a rational angular coordinate, where $L$ is a large fixed integer. A cell can use any prescribed number of success symbols plus a common fallback. Different cells can always be given disjoint success alphabets. In the converse direction we build inputs on which reuse across cells contributes arbitrarily little. Two difficulties are the number of sender rows in a cell and the absence of a receiver dimension bound. The first is handled by moving very dense intervals to an ideal component. The second requires an approximation with error proportional to the score deficit on almost classical products.
+
+\section{Reductions and bounds for arbitrary inputs}
+Write $y=\tan(a/2)\in[0,1]$ for Alice's canonical half-angle $a\in[0,\pi/2]$. Thus $1\le da/dy\le2$. Put $G(a)=2(\cos a+\sin a-1)$. We may take a finite ensemble of labelled qubit pairs, locally maximally mixed conditional on each label pair, with at most $n$ nontrivial sender rows and arbitrary finite receiver labels. For a lower bound this reduction can lose $o(u^2)$ in score and cannot increase optimized gain. Indeed choose reflections by the sign rule of Part I, decompose both pairs into canonical blocks, and keep only the local labels and qubits. On Bob's side a finite interval partition to accuracy $u^4$ in angle costs $O(u^4)$ in score by operator norm. The adjoints realizing this reduction are the blockwise unital lifts of Part I. Spin averaging on each pair of qubits preserves correlations and the optimized value cannot increase. This is the common average of the identity and simultaneous local spin reversal. A protocol on the reversed state corresponds to a legal protocol on the old state by conjugating the Kraus operators with the spin flips at both ends, choosing target axes with spin-invariant projector. Scalar blocks can first be embedded into commuting qubits. All commuting sender rows and nonpositive excess rows can simply be routed to matched preparation in lower tests. The retained positive excesses thus sum to at least $u^2-O(u^4)$. Nothing is renormalized after this deletion.
+
+For one retained row $i$ let $w_i$ be its probability and $m_i$ its weighted score excess. For an edge with conditional state $\rho$ and largest eigenvalue $b$, put $\theta=(2b-1)_+$. The state is diagonal in a maximally entangled basis in suitable local frames and can be written
+\[
+                \rho=\theta T+(1-\theta)\rho_s
+\]
+with $T$ a maximally entangled projector and $\rho_s$ separable. Indeed if all four probabilities are at most $1/2$ they are a convex combination of permutations of $(1/2,1/2,0,0)$, each a separable mixture of matched basis products after local rotations. Removing the displayed top weight reduces the other case to this one. Denote the weighted sum of $\theta$ in row $i$ by $t_i$. Then
+\begin{equation}\label{budgets}
+     m_i\le G(a_i)t_i,\qquad
+     \sum_{\text{edges of }i}\text{weight}\,(1-\theta)
+          (2-\tr W\rho_s)\le \Delta t_i .
+\end{equation}
+This follows from the separable score bound two, the maximum $2+G(a_i)$, and positivity of $m_i$. With a private symbol for this row, Alice can retain the qubit and Bob can match the top line on every edge, attaining conditional gain $b-1/2$. On edges with $b<1/2$ the score is at most $4b$ since the trace of the positive part of $W$ is at most four. The aggregate negative part of this chosen gain is therefore at most $\Delta t_i/4$. Thus the row can return at least $t_i/4$. Summing on the best $\min(n,q)$ rows, any input of optimized gain $F$ satisfies
+\[
+             \sum_i t_i \le 4 F\max(1,n/q).
+\]
+
+\paragraph{Four flags.}
+We repeatedly add to a row a small mass of four equally weighted product states on which the score is two. On Alice these are the two eigenbases of her observables, in order, and Bob's scalar signs are $(+,+),(-,-),(+,-),(-,+)$. Use the same four Bob labels for all these additions. For any one symbol optimize its four outputs to pure states with the other operations fixed. Write $\Pi_j$ for their matched pure lines on Alice. As in Parts I--II, on a Kraus branch $\sqrt l K$ with $\tr K^*K=2$ put
+\[
+ r=|\det K|,\qquad E^2=\sum_{j=1}^4\|(I-\Pi_j)K\psi_j\|^2
+\]
+for the four sender inputs $\psi_j$. The following facts will be used with no asymptotic loss:
+\begin{equation}\label{flags}
+  r|\sin(a_i-\vartheta)|\le2 E,\qquad
+  \text{branch gain}\ \le\ l\,(t_i r/2-w_{\rm flag}E^2/8).
+\end{equation}
+Here $\vartheta$ is common to the symbol. This is the global determinant estimate of Part I, recalled in Part II, with $w_{\rm flag}$ the added mass on the row. The second inequality follows by ignoring all other separable losses and bounding the gain on $T$ by the negative part of the partial transpose of the filtered pure state, of trace $lr/2$. The flag loss itself follows from the product overlap. Branch gain always subtracts half the actual probability, including for trace-decreasing maps.
+
+\paragraph{A crude effective bound.}
+Choose a rational $0<c<\min(1/4,\lambda/2)$ and set $B=10^6/c$. The normalized infima in the theorem are eventually below $B$. For example, take $\lfloor c/u\rfloor$ equally weighted midpoint rows in $a\in[.5,.9]$, with Bell probability $u^2/G(a)$ at Bob angle $\pi/4$ on a top line, and the rest four common flags. Here $G>1/2$. Conditional on a row, \eqref{flags} bounds each positive branch per unit $l$ by
+\[
+ u^2 r-\frac{r^2(a-\vartheta)^2}{200}
+ \le \min\{u^2,50 u^4/(a-\vartheta)^2\}.
+\]
+The spacing is at least $u$. Summing over shells of width $u$ costs at most $500u^2$ before multiplication by the common row weight at most $2u/c$. Use $\sum l=1$ on a row across the whole instrument and $M\le2q$. This proves the claimed loose bound. Hence in computing a lower limit we may assume $F\le B q u^3$, with room for arbitrarily close approximants.
+
+\section{Reduction to cells of bounded population}
+Fix algebraic $\lambda,x$ for now. Choose integers $\Lambda>\lambda+1$, $X>x+1$ and $T>4B\max(\Lambda,X)$. Thus eventually the sums of $w_i$, $m_i/u^2$, $t_i/u^2$ are at most $1,T,T$ respectively. Fix a small rational $\epsilon\in(0,1/100)$. We give the order of choices to avoid a dependence of an earlier cutoff on a later one.
+
+\paragraph{A short group.}
+First discard rows with $G(a_i)<\epsilon/T$, of total excess at most $\epsilon u^2$. On the remaining fixed compact interior, any group in a $y$-interval of length $\eta u$ can return at least
+\begin{equation}\label{short}
+                   (k-\epsilon/T)\sum m_i-10(\eta u)^2\sum w_i
+\end{equation}
+with at most two success symbols, for small $u$. Indeed use the two ends of the group as trial angles, with Bob's padded positive part from Part IV using the constant $s=k-\epsilon/T>1/2$. This is $Q_++(1-\tr Q_+)I/4$ for $Q=I/2+s(W-2I)$. The trace bound and channel realization are those of Part I. At $v=\sin(2b)=0$ the trial is $I/4+W/8$. The second angle derivative has norm at most one throughout a small collar of $v=0$ by compactness, since the retained spectral subspace is separated from its complement there and the positive part is smooth. Off the collar there is uniform positive padding since $s<k$ and the angles remain interior. There the operator still dominates the original $Q$ after any displacement of size $2\eta u$ for small $u$. On the collar integrate the first variation at each row and choose the end giving the favorable sign of this row's integrated derivative. The angle displacement is at most $2\eta u$. The Taylor remainder and the original domination give \eqref{short}. The sign can depend on the input row but Bob needs only the indicated endpoint.
+
+Partition $[0,1]$ in $y$ into slots of length $u$, the last possibly shorter. Fix a positive rational $\eta$ with $10\eta^2<\epsilon$. Call a slot dense if any of its counts of rows, mass divided by $u$, or sum of $t_i/u^3$ exceeds an integer $K$. There are at most $(\Lambda+1+T)/(Ku)$ dense slots. Splitting each into $\lceil1/\eta\rceil$ equal parts and applying \eqref{short}, they can return altogether
+\[
+             (k h-2\epsilon)u^2,\qquad
+                  h=\sum_{\rm dense}m_i/u^2
+\]
+as a lower guarantee, at a cost of at most $D_K/u$ symbols, $D_K=2\lceil1/\eta\rceil(\Lambda+1+T)/K$. Use zero gain instead on an unfavorable group. Choose $K$ so that $BD_K<\epsilon$ and also $D_K<\epsilon x/2$ if $x>0$. For $x>0$ these groups consume at most $\epsilon q$ symbols eventually. For $x=0$ their entire score can be discarded. Indeed the best $q$ of those disjoint assignments can be made with the spare symbol elsewhere, so
+\[
+             k h\le2\epsilon+B\max(qu,D_K)<4\epsilon
+\]
+eventually. In this case set $h=0$ from now on.
+
+On each remaining row add four common flags of total mass $\xi u$, with rational $0<\xi<\epsilon/\Lambda$, leaving the old input unscaled. This cannot increase any achievable partial gain, since the added pairs are separable. The common flags are on Bob, with no change in sender row count. The total additional mass is at most $\epsilon$. In each slot the row count, mass divided by $u$, and $\sum t_i/u^3$ are now bounded by $2K$. The flags are kept separate from all preexisting labels on Bob.
+
+\paragraph{Isolation of a symbol.}
+For use in the reverse construction consider any array of such slots with these bounds relaxed to $4K$ and flag mass at least $\xi u/2$ per row. It is enough here that the nonflag part be a mixture of pure product pairs and maximally entangled pairs of total entangled weight at most $4K u^3$ in each slot. The common flag part is kept out of this decomposition. After optimizing the common outputs to be pure, \eqref{flags} bounds each positive branch per unit $l$ by
+\[
+              2Ku^3 r-c_0 u r^2 |y-y_\vartheta|^2,
+   \qquad c_0=\xi/200,\quad y_\vartheta=\tan(\vartheta/2).
+\]
+Here one can use $\sin d\ge 2d/\pi$ for $0\le d\le\pi/2$ and $\pi^2<10$. For $r<\kappa$ this gives
+\[
+      u^3\min(2K\kappa,K^2/(c_0 j^2))
+       \quad\text{if } ju\le|y-y_\vartheta|<(j+1)u .
+\]
+In each such shell there are at most $32K$ rows even with subarrays separated by gaps of at least $2u$, since a length-$u$ half-open interval meets at most two adjacent populated slots per subarray. At zero use the first bound. As $\sum l\le1$ per row, the total small-determinant gain per symbol is bounded by
+\[
+  32Ku^3\left[(J+1)2K\kappa+K^2/(c_0 J)\right].
+\]
+First choose the integer $J$ large, then rational $\kappa>0$ small, to bound this by $\epsilon u^3$. For $r\ge\kappa$ positivity requires distance at most $u\sqrt{2K/(c_0\kappa)}$. Fix an integer $D>2+2\sqrt{2K/(c_0\kappa)}$. When populated cells are separated by gaps $D u$, each symbol can then have positive large-determinant branches in at most one cell. This uses only the four common flags, irrespective of how Bob acts on other labels.
+
+\paragraph{Profiles.}
+Choose an integer $L>D/\epsilon$ and group $L$ consecutive slots into one cell. Ignore any incomplete last cell, after the dense slots have already been treated. This loses at most $2KL u^3$ in excess. The cell now has at most $2KL$ sender rows. In a single cell, let $P_j$ be the best partial gain divided by $u^3$ with $j$ symbols. Partial means Alice's completely positive maps sum to a trace-nonincreasing operation on each row. Every such partial strategy can be completed using one common fallback symbol by preparing matched outputs on the unused effect. The gain on a branch always subtracts half its trace before normalization. Bob's maps remain trace preserving. On any union of disjoint cells, gains for distinct groups of success symbols add, even if Bob's original nonflag labels are shared, since a success symbol can designate its own cell. Put $P_0=0$. Fix an integer $J_0>4KL/\epsilon$. By the entangled weight bound $P_j\le2KL$ for every $j$ even under the relaxed bounds. In an upper estimate, cells using more than $J_0$ symbols can therefore be charged at most $\epsilon$ per symbol in these units. Only the finite profile $(P_1,\ldots,P_{J_0})$ will be needed. For $x=0$ we will use $P_j\le jP_1$, by dropping all but one outcome in turn.
+
+
+\section{Compressing the receiver}
+A cell can be treated separately in a lower bound with disjoint success alphabets. In particular Bob may use a rotation depending on the cell before processing the qubit for any such symbol. The following reduction bounds the number of columns without preserving every profile entry. We need the inequality in only one direction.
+
+\begin{lem}\label{sample}
+Let $N=\lceil\sqrt{10^7 T/\epsilon}\rceil$. Retaining the four artificial flags, each cell can be replaced by one at the same sender positions, with at most $2N+1$ nonflag qubit labels on Bob, using the same fixed list of angles in all cells. Each partial gain on the new cell is available on the old cell with the same symbol budget. Mass and the total weight of maximally entangled components in a specified decomposition are unchanged on each row. Over all retained cells the loss of score is at most $\epsilon u^2$ for all sufficiently small $u$.
+\end{lem}
+\begin{proof}
+For each nonflag column put $b$ equal to Bob's canonical angle. We treat $0\le b\le\pi/4$. The other half follows by exchanging the two Alice observables, interchanging Bob's two axes and using $\pi/2-b$. The fixed grid in the first half consists of
+\[
+             b_j=\arctan(j^2/N^2),\qquad 0\le j\le N .
+\]
+Use its reflection in the other half. All sines and cosines are algebraic. A deterministic change to the nearer endpoint for every column, without any further operation, need not have the required accuracy.
+
+Let $a_0$ be one angle in the cell and $C=\cos(2a_0)$. For a product in row $i$ let $A,B$ be the two sender expectations, $z,x$ the two receiver components used in the CHSH expression and
+\[
+ d_0=2-2(\cos b\,z A+\sin b\,x B),\qquad
+ s=\sin b,\quad S_i=\sin(2a_i),\quad C_i=\cos(2a_i).
+\]
+Write $l=(z,x)$, $m=(\cos b\,A,\sin b\,B)$. We will use
+\begin{align}
+ d_0&=|l-m|^2+1-|l|^2+1-|m|^2,\nonumber\\
+ |x|&\le s+\sqrt{d_0},\quad
+ 1-A^2\le2d_0,\quad S_i^2 s^2\le2d_0,\label{miss}\\
+ |B-CA|&\le S_i\sqrt{2d_0}+4Lu.\nonumber
+\end{align}
+Indeed $1-|m|^2\ge s^2(2-A^2-B^2)\ge s^2(1-|C_i|)$ by the sum of two direction projectors. For the last line resolve the second direction along and perpendicular to the first, using $|C-C_i|\le4Lu$. On the retained compact interval $S_i$ is bounded below by a positive constant depending on $\epsilon,T$.
+
+Rotate Bob's two axes to use the first component
+\[
+       z'=(\cos b\,z+C\sin b\,x)/R(b),\qquad
+       R(t)=(1-(1-C^2)\sin^2 t)^{1/2}
+\]
+and its positively oriented orthogonal mate $x'$. Keep $z',x'$ fixed and reconstruct at a new angle $t$ by the inverse rotation for $t$. This is a unitary change of qubit state, common for the whole column within this cell. The new product score as a function of $t$ is
+\begin{equation}\label{rotate}
+  F(t)=2\left[A R(t) z'+(B-CA)
+    \left(\frac{C\sin^2 t}{R(t)} z'
+               +\frac{\sin t\cos t}{R(t)} x'\right)\right].
+\end{equation}
+
+For $b<b_1$ use $t=0$. The possible decrease from the first term is at most $2s^2 d_0$ since $1-R(b)\le s^2$ and $Az'<0$ implies $d_0\ge1$ by $|B-CA|\le2$ and $s\le N^{-2}$. The second term at $b$ has magnitude at most
+\[
+      2s(s+\sqrt{d_0})(S_i\sqrt{2d_0}+4Lu)
+           \le (8s+O_{\epsilon,T}(Lu))d_0
+\]
+by \eqref{miss}. Thus the loss is at most $12 d_0/N^2$ for small $u$, also valid at $s=0$.
+
+For $b\ge b_1$ interpolate to its two bracketing grid points, with probabilities giving mean $s^2$ in the variable $w=\sin^2 t$. The choice of variable matters. For $C=0$, $A=z=1$, $b=(b_1+b_2)/2$, equal interpolation in $t$ loses a fraction tending to $9/25$ of the original product deficit as $N\to\infty$, by $2-2\cos t\sim t^2$. For $0<w\le1/2$, using primes for $w$ derivatives and writing $h=1/R$, we have
+\[
+ |R''|\le 1-C^2,\qquad
+ |(Cwh)''|\le6,\qquad
+ |(\sqrt{w(1-w)}h)''|\le 6w^{-3/2}.
+\]
+Indeed $R=\sqrt{1-(1-C^2)w}$, and $h,h',h''$ are bounded by $\sqrt2,\sqrt2,3\sqrt2$. For $g=\sqrt{w(1-w)}$, $|g'|\le w^{-1/2}$ and $|g''|=1/(4g^3)\le w^{-3/2}$. Now $1-C^2\le2S_i^2$ for small $u$. Also $4Lu\le d_0$ uniformly here by \eqref{miss} and $s\ge\sin b_1$. Consequently
+\[
+       |B-CA|\le\min(3d_0/s,4\sqrt{d_0}),\qquad
+       |x'|\le \sqrt{d_0}+s|B-CA|/R(b)\le5\sqrt{d_0}.
+\]
+The second inequality uses the projection of $l-m$ on the rotated second axis. On $[b_j,b_{j+1}]$ with $j\ge1$ the ratio of the two sines is at most four, so $\sqrt w\ge s/4$. Thus \eqref{rotate} as a function of $w$ has second derivative bounded in absolute value by
+\[
+   2(4+18+6\cdot64\cdot20)d_0/s^3<16000 d_0/s^3.
+\]
+The squared angle spacing is at most $9j^2/N^4\le 13s/N^2$. The squared spacing in $w$ is at most $25s^2$ times that bound, since the sum of endpoint sines is at most $5s$. Taylor's inequality at the mean bounds the loss by $3\cdot10^6 d_0/N^2$. This estimate explains the quadratic mesh at an endpoint.
+
+The same interpolation on any maximally entangled component loses at most $3\cdot10^6/N^2$. In fact \eqref{rotate} holds in operator form with products of expectation coordinates replaced by tensor products, so its second derivative in $w$ has norm at most $2(1+2(6+6\cdot64))/s^3$. For $b<b_1$, the same formula and $|1-R|\le s^2$ give loss at most $10/N^2$. In all cases the rotation and probabilities depend only on $b$ and the cell, not on the unknown row or the component of its decomposition.
+
+Apply these random unitaries with a new classical grid label, erase the original column index and combine equal new labels. This is a receiver channel, with the old artificial flags kept separate. The score loss on each row is at most
+\[
+       3\cdot10^6(1+\Delta)t_i/N^2
+\]
+by \eqref{budgets}. Summation proves the assertion. Composing with this preprocessing proves the claim on partial gains. No profile of a joint protocol across several cells is required here.
+\end{proof}
+
+\section{A finite approximation}
+For the fixed choices just made, take one cell $[s,s+Lu)$ in the $y$ coordinate. The following instructions define a finite list of types. Use at most $2KL$ sender rows, each in its specified slot, with $G(a)\ge\epsilon/T$, and the fixed grid of $2N+1$ nonflag receiver qubit columns in Lemma~\ref{sample}, allowing zero weights. Impose the relaxed slot bounds $4K$ on count, mass in units $u$ and maximally entangled weight in units $u^3$. Keep the four artificial flags of total mass exactly $\xi u$ on each row. Require the remaining pairs to be mixtures of pure products and maximally entangled projectors with the indicated entangled weight. The product and entangled parts can each be represented by at most 16 terms per pair by affine dimension. Require the signed excess of the cell divided by $u^3$ to have magnitude at most $10KL$. These conditions hold for the compressed cells. Indeed before compression the excess is nonnegative, the loss on a row is at most $t_i$, and after compression the excess cannot exceed $\Delta t_i$ on that row.
+
+Record the row count $r_t$ exactly. Round down the mass in units $u$, the signed excess in units $u^3$ and the profile entries to multiples of $\epsilon$, denoted by
+\[
+                w_t,\quad g_t,\quad p_{tj}\quad (1\le j\le J_0).
+\]
+A type $t$ consists of these entries and the count. One may omit empty cells. For any proposed type, occurrence at $(s,u)$ with $s\ge0$, $u>0$, $s+Lu\le1$ is a semialgebraic condition. In particular use $\sin a=2y/(1+y^2)$ and $\cos a=(1-y^2)/(1+y^2)$ and describe the flag eigenstates by their projectors. For the profile, both a feasible partial strategy attaining the lower edge and absence of one attaining the upper edge are polynomial tests with quantifiers. Attainment holds in these finite dimensions. These tests use all Choi matrices of legal maps, including complex and nonunital ones.
+
+Eliminate quantifiers and in each nonzero polynomial in $(s,u)$ take the coefficient of the lowest power of $u$ with a nonzero polynomial coefficient in $s$. Cut $[0,1]$ at every real zero in that interval of all such coefficients, as well as at both ends. On compact subintervals of each complementary open interval $I$, for all sufficiently small $u$, exactly the same list of types $\mathcal T_I$ occurs at \emph{every} base point. Indeed each leading sign is uniform there. This is the only stabilization needed. We do not pass to limits of channel optimizers.
+
+Use variables $f_{It}\ge0$ for $t\in\mathcal T_I$ and a variable $h\in[0,T]$, with $h=0$ required for $x=0$. The constraints are
+\begin{equation}\label{freq}
+\begin{split}
+ \sum_t f_{It}&\le |I|/L\quad\text{for each } I,\qquad
+ \sum_{I,t} r_t f_{It}\le\lambda ,\\
+ \sum_{I,t} w_t f_{It}&\le1+3\epsilon,\qquad
+ \sum_{I,t} g_t f_{It}+h\ge 1-20\epsilon .
+\end{split}
+\end{equation}
+The interpretation of $f$ is the limiting number of cells times $u$. For $x>0$ define
+\[
+ \mathcal P_x(f)=\max\left\{
+  \sum_{I,t,j} z_{Itj}p_{tj}:\ z_{Itj}\ge0,\quad
+  \sum_j z_{Itj}\le f_{It},\quad \sum_{I,t,j} j z_{Itj}\le x\right\},
+\]
+where $j=1,\ldots,J_0$. Minimize over \eqref{freq} the following objective:
+\begin{equation}\label{v}
+ V_\epsilon=\min_{f,h}
+ \begin{cases}
+  \big(\mathcal P_x(f)+kh\big)/x,& x>0,\\
+  \max\{p_{t1}:f_{It}>0\},&x=0 .
+ \end{cases}
+\end{equation}
+At $x=0$ the support cannot be empty. At $x>0$ the objective is continuous by the finite allocation problem (truncating each group in proportion to any capacity loss suffices). At zero it is lower semicontinuous. Thus a minimum exists once feasibility is proved. All these finite quantities are computable for algebraic inputs by the decision and elimination theorem for real closed fields. The constants controlling the approximation are effective, even though we do not need to compute how small $u$ must be for each sign to stabilize.
+
+\section{Proof of convergence}
+Write $V_-$ and $V_+$ for the lower and upper limits over all sequences in Theorem~\ref{cells}. We will show
+\begin{align}
+ V_-&\ge
+ \begin{cases}
+ (1-2\epsilon)V_\epsilon-(2+X)\epsilon/x,&x>0,\\
+ V_\epsilon-\epsilon,&x=0,
+ \end{cases}\label{bottom}\\
+ V_+&\le(1+50\epsilon)^3(V_\epsilon+6\epsilon).\label{top}
+\end{align}
+
+\paragraph{Lower estimate.}
+Take a sequence approaching the lower limit, with input gain within $o(qu^3)$ of its infimum. Perform the reductions, adding the artificial flags and then compressing each remaining cell. Pass to a subsequence on which the bounded cell frequencies and $h$ converge. Cells with base at a cut point can be ignored. For a neighborhood of total length $\rho$ of the finitely many cuts, the number times $u$ is at most $\rho/L+o(1)$. Since all recorded quantities are bounded, by taking $\rho\downarrow0$ we see that any type with positive limiting frequency in $I$ belongs to $\mathcal T_I$.
+
+The capacity and count constraints in \eqref{freq} follow from the grid and the dimension. The added mass is at most $\epsilon$, and compression preserves mass. The score constraint uses initial loss $o(1)$ in units $u^2$, losses of at most $\epsilon$ from small $G$, $4\epsilon/k$ from dense slots if discarded, $o(1)$ from an incomplete cell, and at most $\epsilon+\epsilon/L$ from compression and rounding. Thus \eqref{freq} holds. The score of a compressed cell need not be positive.
+
+For $x>0$, take an optimal allocation $z$ and assign
+$\lfloor(1-2\epsilon)z_{Itj}/u\rfloor$ cells $j$ distinct symbols apiece. All assignments eventually fit in the available cells, even on a binding positive capacity, and leave the required symbols for the dense slots since $qu\to x$. Use one common fallback everywhere else. The original cells with added flags support at least $p_{tj}$ per assigned cell in units $u^3$. Erasing the artificial flags on the old inputs cannot hurt them. Strategies on disjoint sender rows with disjoint success symbols compose even if those inputs had shared receiver columns. Thus the optimized gain divided by $u^2$ has lower limit at least
+\[
+ (1-2\epsilon)\mathcal P_x(f)+kh-2\epsilon-X\epsilon .
+\]
+This gives \eqref{bottom}. At $x=0$ pick a type of positive limiting frequency with maximal first entry. There are eventually more than $q$ such cells, so use one symbol in each of $q$ cells. This proves the other case.
+
+\paragraph{Reverse construction.}
+Take a minimizer of \eqref{v} and any target sequence. Use local scale $v=(1+50\epsilon)u$, replication factor $R=1-4\epsilon$ and weight factor $S=1-6\epsilon$. For each positive $f_{It}$ realize
+$\lfloor R f_{It}/v\rfloor$ cells of type $t$ at scale $v$ within $I$, leaving gaps of length $Dv$ between cells, also across interval boundaries. This fits inside fixed compact subintervals of $I$, since $R(1+D/L)<1-2\epsilon$. Uniform occurrence at every base point there justifies realizing all these types at once. Use disjoint sender labels but share both the four receiver flags and the entire grid of receiver qubits across cells. This is possible because only the sender needs to distinguish the cells in the prepared mixture. Each cell has its specified local data. Shared outputs can only constrain joint strategies.
+
+Add one ideal pair with weight $Rh v^2/\Delta$ if $h>0$ and a scalar sender row of weight $v$ with the two positive common flags equally likely and Alice answering $+1$ twice. This last row has score two. Multiply all these weights, including those of the cells, by $S$. The cell mass before scaling is at most $R(1+4\epsilon)$, since each downward rounding costs at most $\epsilon$ per unit frequency. Thus for small $u$ the total fits. Use separate new labels to fill the rest by a product of score two. The qubit rows used are at most $R\lambda/v+1$, leaving room also for the scalar rows in dimension $d$. Rounding cell counts costs $o(v^2)$ in score excess, including for negative cells. The resulting excess is at least
+\[
+       SR(1-20\epsilon)v^2-o(v^2)>u^2 .
+\]
+Indeed $(1-6e)(1-4e)(1-20e)(1+50e)^2>1$ for $0<e<1/100$, for instance by concavity of the logarithm and checking the endpoints.
+
+Consider an optimal instrument on this input. We can dephase all the labels and optimize the common flag outputs to pure states. Work before the common multiplier $S$, which can be dropped in upper bounds on nonnegative contributions. The ideal component contributes at most $Rkhv^2$, the extra product and scalar rows at most zero. In the cells, omit each nonpositive branch. Small-determinant branches together contribute at most $\epsilon M v^3$. Each symbol with a remaining branch belongs to only one cell by the isolation estimate. If a cell receives $j$ such symbols, the branches retained define a partial strategy there. For $1\le j\le J_0$ their total contribution is at most $(p_{tj}+\epsilon)v^3$. Larger $j$ costs at most $\epsilon j v^3$ instead. This reasoning does not require the restriction of the original instrument to be trace preserving after discarding its branches.
+
+
+For $x>0$ the optimal gain on this construction divided by $v^2$ is thus at most
+\[
+  \mathcal P_{Mv}(R f)+Rkh+2\epsilon Mv
+       \le (1+50\epsilon)\mathcal P_x(f)+kh+2\epsilon Mv+o(1).
+\]
+Indeed the realized counts times $v$ give a feasible allocation on the left. Dividing by $1+50\epsilon$ reduces the limiting symbol budget to $x$ and does not increase cell usage. As $Mv\to(1+50\epsilon)x$, this implies \eqref{top}.
+
+At $x=0$ there is no ideal component. The total positive branch contribution is $O(Mv^3)$, by the estimates just proved, with constants allowed to depend on the fixed parameters. Since the optimum is nonnegative, the loss on the scalar row is at most that much. For each symbol let $d_m$ be the absolute determinant of unit vectors on the two positive matched output lines. The largest eigenvalue of their average projector is $(1+\sqrt{1-d_m^2})/2$. On the scalar row Alice's output may depend on the symbol but cannot depend on the flag. Her loss per unit mass conditional on the symbol is at least $d_m^2/8$. Thus some symbol used on this row has $d_m^2=O(Mv^2)=o(1)$.
+
+That symbol has no positive branch with $r\ge\kappa$ in the cells. Indeed positivity implies $E=O(v)$, while the two positive input lines after $K$ have absolute determinant $r\sin a$, uniformly bounded below for such a branch since $G(a)\ge\epsilon/T$. Projecting them to the two outputs changes the determinant by $O(v)$ and gives a determinant at most $2d_m$. This contradiction leaves at most $q$ large-branch symbols. Using $P_j\le jP_1$ on every realized cell, the total gain is at most
+\[
+       v^3\big[q(V_\epsilon+\epsilon)+\epsilon M\big].
+\]
+Since $M\le2q$, this proves \eqref{top} also at zero. In particular discarding one symbol was essential even though the scalar row uses vanishing weight.
+
+\paragraph{Conclusion.}
+The a priori bound $V_-\le B$ and \eqref{bottom} bound $V_\epsilon$ uniformly for small $\epsilon$ at fixed $\lambda,x$. Equations \eqref{bottom}--\eqref{top} give convergence and an algorithm for approximating the limit: halve rational $\epsilon$ until the computed enclosing interval has the desired length. For nonalgebraic $\lambda,x$ the very same argument proves convergence with real parameters, with no algorithmic assertion. Continuity follows by a diagonal sequence. If $(\lambda_l,x_l)\to(\lambda,x)$, for each $l$ realize the normalized infimum to within $1/l$ of the corresponding limit at some $0<u_l<1/l$, with both scaled counts within $1/l$ of their prescribed values. The theorem at $(\lambda,x)$ applies. The saturation for $x\ge\lambda$ follows from the best $\min(q,n)$ individual rows using slope $k$, and the ideal plus product upper bound in Part I. This proves Theorem~\ref{cells}.
+
+\section{Diminishing returns}
+\begin{cor}
+For every $\lambda>0$, set $H_\lambda(x)=xV(\lambda,x)$ for $x\ge0$. This is an increasing (nonstrict sense) concave function, strictly increasing up to $\lambda$, equal to $k$ thereafter, with $H_\lambda'(0+)=V(\lambda,0)$. Thus the one-bit coefficient is the marginal value in the full joint limit.
+\end{cor}
+\begin{proof}
+On any compact positive $x$ interval, choose the same constants in the finite approximation, using the lower endpoint in $D_K<\epsilon x/2$ and the upper endpoint in the choice of $X$. The feasible region \eqref{freq} and all types are then independent of $x$. For each $f$, $\mathcal P_x(f)$ is nondecreasing and concave in the symbol budget, by mixing feasible allocations. A pointwise infimum of concave functions is concave. Hence $x V_\epsilon$ is nondecreasing and concave there. Pass to the limit and use continuity at zero. For $x$ just below $\lambda$ the second formula of Part IV applies, with $x=X_\gamma$ for $\gamma$ sufficiently close to $\Delta$. It gives
+\[
+       k-H_\lambda(x)=
+       \frac{\lambda H_\gamma}{3\Delta}\frac{J(\gamma)}{I(\gamma)}>0.
+\]
+Thus a constant interval below $\lambda$ would violate concavity and saturation. The derivative at zero follows by continuity of $V$.
+\end{proof}
+\begin{cor}[Trading dimension for communication]
+If $0<\lambda_1<\lambda_2$ and $t=\lambda_2/\lambda_1$, then
+\[
+ H_{\lambda_2}(x)\le H_{\lambda_1}(x)\le H_{\lambda_2}(tx),\qquad
+ V(\lambda_2,x)\le V(\lambda_1,x)\le t V(\lambda_2,x).
+\]
+In particular $H$ is locally Lipschitz in both parameters even at $x=0$.
+\end{cor}
+\begin{proof}
+The first inequality is monotonicity in dimension. For the second start at $\lambda_2,tx$ and scale the input weight by $1/t^2$, filling the rest with a product of score two on new labels. This costs bounded extra dimension. With new scale $u/t$ the desired parameters are $\lambda_1,x$. The gain cannot exceed $1/t^2$ times the original gain, since the product cannot make a positive contribution. Divide by $(u/t)^2$ and pass to the limit. Use concavity in the symbol budget and continuity at zero to obtain the inequalities for $V$. The slopes in $x$ are bounded by $V(\lambda,0)$, locally bounded away from $\lambda=0$, and the dimension variation by $(t-1)k$.
+\end{proof}
+
+\paragraph{Finite linear programs.}
+In fact \eqref{v} at $x>0$ needs only an enumeration of linear programs once the types are known. By the dual of the allocation problem,
+\[
+ \mathcal P_x(f)=\min_{z\ge0}\left\{xz+
+        \sum_{I,t}f_{It}\max_{0\le j\le J_0}(p_{tj}-jz)\right\},
+       \qquad p_{t0}=0.
+\]
+It suffices to take zero and the nonnegative pairwise intersection prices within each type. The objective at each such price is linear in $f,h$. At zero budget test the possible thresholds on $p_{t1}$ in increasing order for feasibility. These finite linear programs do not remove the earlier quantifier elimination step.
+\begin{cor}[Receiver dimension]
+Fix $\lambda,x$. For every sufficiently small $\eta>0$ the limit superior of the normalized infima with an additional receiver dimension cap of $O_{\lambda,x}(\eta^{-1/2})$ is at most $V(\lambda,x)+\eta$. The lower limit is at least $V(\lambda,x)$. Thus any receiver cap tending to infinity, however slowly, gives the same limit.
+\end{cor}
+\begin{proof}
+The construction uses at most $2(2N+1)+4+2+1=4N+9$ receiver dimensions, counting also the ideal pair and the product filler. The scalar sender row uses the same flags. By \eqref{bottom} and $V_-\le B$, the right side of \eqref{top} exceeds the limit by at most $O_{\lambda,x}(\epsilon)$. Take $\epsilon$ a sufficiently small fixed multiple of $\eta$. The reverse inequality is monotonicity of the infimum under a cap. No dependence of $K,L$ or the number of types occurs in $N$.
+\end{proof}
+\paragraph{Limitations.}
+Neither a small program nor an elementary evaluation of the intermediate function follows. The receiver dimension bound has a large numerical prefactor. The finite programs involve no additional limiting quantum assumption, but their solution by quantifier elimination may be prohibitively expensive. The convergence proof alone gives no uniform rate in the physical excess.
+
+\end{document}
+
+

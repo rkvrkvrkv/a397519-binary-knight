@@ -1,5 +1,9 @@
 # CHSH extraction on one copy
 
+The [30 December CHSH revision](2026-12-30/) gives the open interval (2.07263217770165, 2.07266119708916) for the unrestricted threshold and a right slope bound of 1/131. Separate papers cover two qutrits without communication and a qutrit receiver with a forward bit. The endpoint identification in Part VII is provisional.
+
+## Release of 29 December 2026
+
 Kirill Romashov · 29 December 2026 · Open working papers for independent review
 
 **No communication.** [The 38-page paper](CHSH-Threshold-v9.1.pdf) contains the enclosure, the whole-curve consequence on p. 2, the reduction on p. 3, and the complete English lower proof in Appendix L. The unknown quantity is the highest score at which optimal local extraction can still be as bad as preparing a product. In the notation below the working result is

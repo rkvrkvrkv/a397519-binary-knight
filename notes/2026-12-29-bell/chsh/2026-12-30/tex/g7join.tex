@@ -1,0 +1,125 @@
+\section{Joining a dual packing to the reference tail}
+The main technical issue is that an abrupt junction at $A=L$ can cost order $L$ in the objective. We prove a gluing statement with absolute error tending to zero. Write $U(A,p)=4Ap-8$. A reference tail has $p=R(A)^2$ and density $m(A)$, so $U m=f$.
+\begin{lem}\label{join}
+For every $\eta>0$ there is a positive locally finite row measure $\gamma$ with
+\begin{align}
+ &2<Ap\le C,\quad p\le C,\quad A\ge 1/C,\qquad
+ \int H(A,p;P,D)\,d\gamma<1\quad\text{for every finite label},\label{cap7}\\
+ &\gamma=(1-O(A^{-3}))\,m(A)\,dA\,\delta_{R(A)^2}(dp)\quad\text{for all sufficiently large $A$},\label{tail7}\\
+ &\lim_{T\to\infty}\left(\int_0^T f-\int_{A\le T} U\,d\gamma\right)\le W+\eta .\label{cost7}
+\end{align}
+The tail factor in \eqref{tail7} can be taken between zero and one and the constant $C$ may depend on $\eta$.
+\end{lem}
+\begin{proof}
+We divide the argument into five steps.
+\paragraph{1. Defect and truncation.}
+Choose an atomic dual in \eqref{dual} within $1/L$ of the optimum. Write $F(z)=\int K(A,p;z)\ddm$. We have
+\begin{equation}\label{def7}
+ \int_0^L f-V_L(\mu)
+ =\int_0^L (1-F)f+\int E(A,p)\ddm,\qquad
+ E=\int_0^\infty K(A,p;z) f(z)\,dz-U(A,p).
+\end{equation}
+Both terms on the right are nonnegative. By convexity of $z_+^{3/2}$,
+\[
+ E\ge (4/3) f(A)p^{3/2}-4Ap+8
+ =8(y-1)^2(2y+1),\qquad y=\sqrt{Ap/6}.
+\]
+Also $\int K f\ge c p^{9/4}$, by using $z-A$ between $\sqrt p/4$ and $\sqrt p/2$. Consequently dropping rows with $Ap>C$ or $p>C$ costs $o_C(1)$ in the objective uniformly in $L$, since $U/E$ tends uniformly to zero on the dropped set with $Ap>2$. For the second condition use the first bound if $Ap>\sqrt C$ and the second otherwise. Keep the notation $\mu,F$ after dropping rows. The right side in \eqref{def7} remains bounded independently of $L$. We take $C$ large first, then $L$ large, with all further constants allowed to depend on $C$.
+
+We may restrict the retained rows to $A\le 3L/4$ for the construction, keeping the preceding full measure in computations until a cutoff is inserted. For $1\ll a\le 3L/4$ each interval of length $a^{-1/2}$ near $a$ has mass $O(a)$, by the scalar cap at its midpoint and $p>2/A$. On bounded portions mass is bounded by the same argument with a sufficiently fine fixed partition. In $[L/10,3L/4]$ put
+\[
+ r=L^{-1/2},\quad e=r/L,\quad N=L^{5/2},\qquad \rho(A,p)=|p/R(A)^2-1|.
+\]
+There $p\asymp r^2$, and the following bounds follow from the preceding observations, \eqref{def7} and the Cauchy--Schwarz inequality.
+\begin{equation}\label{local7}
+ \int\ddm=O(N),\quad \int\rho^2\ddm=O(1),\quad \int\rho\ddm=O(\sqrt N),\quad
+ \int(1-F)f=O(1).
+\end{equation}
+These four estimates refer to the displayed strip, with the last one integrated in $z$.
+
+\paragraph{2. Label geometry.}
+Put $d=D/P$ when $P>0$, $d=0$ at zero, $\sigma=\sqrt{1-d^2}$ and $\theta=P\sigma$. Directly from \eqref{dt},
+\begin{equation}\label{det7}
+ w|A-\theta|\le3\sqrt{d_\tau}.
+\end{equation}
+Indeed $P|w-\sigma|(w+\sigma)\le2P|\tau+d|$. For measures obeying the local interval bound above, supported on $2<Ap\le C$, $p\le C$, $A\ge1/C$, the integrated contribution from $w\le b$ tends uniformly to zero with $b$. Here one takes the pointwise supremum restricted to these actions. Its kernel is at most
+\[
+ \min\{Cb/A,\, C'/(A^2|A-\theta|^2)\}.
+\]
+For $|A-\theta|\le\theta/2$ and $\theta$ large, sum the decreasing majorant on intervals of length $\theta^{-1/2}$ using mass $O(\theta)$, giving $O(\sum_{j\ge0}\min(b,(1+j)^{-2}))=O(\sqrt b)$. On the rest $|A-\theta|\ge A/3$, so a dyadic shell at size $a\gtrsim1$ contributes $O(\min(ba^{3/2},a^{-3/2}))$, with the same bound after summation. Bounded $A$ costs $O(b)$. These statements apply to all measures used below, including bounded perturbations of row positions by $O(A^{-1/2})$ and comparable changes of $p$ with a fixed positive lower bound on $Ap$. The lower bound is used only for the initial mass estimate.
+
+It follows that for $P$ large and $d$ sufficiently close to one the cap holds with a fixed margin. For positive terms $|\tau+d|P\le\sqrt p\le\sqrt C$, so $w$ is uniformly small. This applies also to the measures after gluing, whose interval bounds have constants independent of $L$. For $d\le d_1<1$ fixed and $P$ large, every positive term has $w$ bounded below, $A\asymp P$ and $|A-\theta|\lesssim P^{-1/2}$ by \eqref{det7}. Conversely if $P$ is bounded all positive terms have bounded $A$ by \eqref{dt}. On labels with $\theta\asymp L$ and $d\le d_1$, uniformly for the possible rows,
+\begin{equation}\label{profile}
+ H(A,p;P,D)=\frac{\sigma}{1+d}[p-\sigma(A-\theta)^2]_++O(e r^2).
+\end{equation}
+To verify this put $y=P(\tau+d)=O(r)$. Then $wP=\theta+(d/\sigma)y+O(r e)$. Minimize $(A-\theta-dy/\sigma)^2+y^2$ in $y$, giving $\sigma^2(A-\theta)^2$. The remaining factors change by $O(e)$ and the minimizer is admissible. Both profiles vanish outside a fixed enlarged neighborhood. Formulas with $L$ replaced by $\theta$ hold on the entire large-angle tail.
+
+For the reference measure alone this gives $\int H m\le1+O(\theta^{-3})$ at large $\theta$, where $p=R^2$. Here is the refinement from first order to second order. For scalar kernels centered at $\theta$, perturbing the squared horizontal coefficient from one to $\alpha$ in a fixed neighborhood of one gives
+\[
+ \int [R(A)^2-\alpha(A-\theta)^2]_+ m(A)\,dA
+ =\alpha^{-1/2}+O(\theta^{-3}),
+\]
+where the reference starts at any fixed positive lower cutoff. Rescale $A-\theta=R(\theta)y$. The first variation of both smooth factors is odd, and each of the two simple roots costs only a second-order error. For small $d$, the minimum of $d_\tau$ over the circle is bounded below by
+\[
+ (\sqrt{A^2+D^2}-P)^2\ \ge\ (1-C_1 d^2)(A-\theta)^2,
+\]
+by the mean value theorem on this neighborhood. If $d\le C_2\theta^{-3/2}$ this proves the estimate directly. For larger $d$ with $C_2$ sufficiently large, $|\tau|\ge d/2$ on positive terms. The factor $(1+d/2)^{-1}$ absorbs the $O(d^2)$ change for small $d$. For $d$ bounded away from zero and one, \eqref{profile} integrates to $\sqrt{\sigma}/(1+d)+O(\theta^{-3/2})$, strictly below one.
+
+\paragraph{3. Transport before averaging.}
+There is a distinction between the label size $P$ and its center $\theta$. To keep the original cap available, let $L_{\rm orig}$ denote the original window length and in Steps 3--5 use the shorter scale $L=\sqrt{1-d_1^2}\,L_{\rm orig}/2$ for all cutoffs, $r,e,N$ and strips. Estimates \eqref{local7} apply unchanged on this shorter scale. In particular every compared original label with $\theta\le 3L/5$, $d\le d_1$ has $P\le L_{\rm orig}$. The original scalar cap and objective still extend to $L_{\rm orig}$.
+Choose smooth functions $0\le\chi,\psi\le1$ of $A/L$ with $\chi$ zero through $1/6$ and one from $1/4$, and $\psi$ one through $1/3$ and zero from $1/2$. Write $\psi_L(A)=\psi(A/L)$. Transport the rows with $A\le 3L/4$ by
+\begin{equation}\label{trans7}
+ \phi(A)=A+s\chi(A/L)R(A),\qquad (A',p')=(\phi(A),\phi'(A)^2 p),
+ \qquad d\mu'=\phi'(A)^{-2}d\mu
+\end{equation}
+where the last expression specifies the transported mass. Average the resulting measures over $s$ with density $\kappa(s)=3[1-s^2]_+/4$, and call the average $\bar\mu$. The maps are increasing for large $L$, have $\phi'=1+O(e)$ and $\phi''=O(r/L^2)$ on the strip and are the identity below it.
+
+In the affected region up through $\theta\le 3L/5$, the transformed packings still have height at most $1+O(e^2)$ for $d\le d_1$, provided the original label is in the cap domain. To check this for a transformed label with center $\phi(\theta)$ compare to the original label with center $\theta$ and the same $d$. Write $P'=\phi(\theta)/\sigma$, $D'=dP'$. For a positive transformed action $\tau'$ choose $\tau$ by
+\[
+ P'(\tau'+d)=\phi'(A)P(\tau+d).
+\]
+Both actions are within $O(e)$ of $-d$ and differ by $O(e^2)$. The function
+\[
+ B_d(x)=(\sqrt{1-(-d+x)^2}-\sigma)/x
+\]
+extended at zero is uniformly Lipschitz there. Hence the first component $A'-w'P'$ differs from $\phi'(A)(A-wP)$ by $O(r e^2)$, using Taylor's theorem for $\phi(A)-\phi(\theta)$ and the Lipschitz estimate. The second component in \eqref{dt} scales exactly. Thus the transformed payoff divided by $\phi'(A)^2$ is at most the old one plus $O(r^2 e^2)$. Only $O(r)$ worth of nearby positions contribute, of total mass $O(L)$, which proves the bound. Below the affected region no comparison is needed. The same proof allows either side of the zero cutoff of $\chi$.
+
+\paragraph{4. Local flattening and the cost of the cutoff.}
+In $[3L/10, 11L/20]$ the first-coordinate marginal of $\bar\mu$ has density $g$ with
+\begin{equation}\label{flat7}
+ \int |g-m|\,dA=O(1+\sqrt N+eN),\qquad
+ \int \rho(A,p)\,d\bar\mu=O(\sqrt N+eN).
+\end{equation}
+For the second estimate use \eqref{trans7} and \eqref{local7}. For the first, the actual averaging kernel, apart from a multiplicative $1+O(e)$, is
+\[
+ \frac1{R(A)}\kappa\left(\frac{z-A}{R(A)}\right)
+ = m(A) K(A,R(A)^2;z).
+\]
+Replacing $m(A)$ by $m(z)$ costs $O(eN)$ in integrated absolute value. Replacing the nominal squared radius by $p$ costs $O(\int\rho\ddm)$ there, since the positive part is Lipschitz and the support length is $O(r)$. The resulting density is $m(z)F(z)$, and the last bound of \eqref{local7} finishes the proof. The strip stays away from all transport cutoffs and from the truncation at $3L/4$.
+
+Form the tentative measure
+\[
+ \gamma_0=\psi_L(A)\bar\mu+(1-\psi_L(A))m(A)\,dA\,\delta_{R(A)^2}(dp).
+\]
+For $d\le d_1$ near the switching region use the convex combination of the two caps evaluated with the common weight $\psi_L(\theta)$. The error is a commutator with kernel $(\psi_L(A)-\psi_L(\theta))H$ integrated against the difference of the two measures. On a cell $I$ of length $r$ containing $\theta$ it is bounded in absolute value by
+\begin{equation}\label{comm7}
+ C e r^2\left(\int_{I^+}|g-m|\,dA+\int_{A\in I^+}\rho\,d\bar\mu\right)=:b_I ,
+\end{equation}
+where $I^+$ is enlarged by a fixed multiple of $r$ on both sides. Indeed the weight difference is $O(e)$ and $H$ is 1-Lipschitz in $p$ and $O(r^2)$ there. First replace $p$ by $R(A)^2$ and then compare the marginals. The cells may be taken disjoint before enlargement, and the enlargements have bounded overlap. The height is at most $1+C e^2+b_I$. Whenever these errors could occur, discount all contributing mass in $I^+$ by dividing by $1+C e^2+b_I$. For overlapping discounts use the largest divisor, which suffices by positivity. Apply the $C e^2$ discount throughout the affected strip as needed, and the corresponding $C A^{-3}$ tail discount where only the reference remains. The cost in objective on the strip is at most
+\[
+ O(e^2 N)+O(L\textstyle\sum_I b_I)
+ =O(e^2 N+e\sqrt N+e)=o(1)
+\]
+by \eqref{flat7}. The reference tail past the strip costs $O(L^{-1/2})$. Cells below the switching region which are wholly unaffected already have the original cap. Large labels with $d>d_1$ have the uniform margin in Step 2. Bounded labels see only unchanged finite positions. Consequently all caps hold. Remove any transported rows with $A'p'\le 2$. This decreases cap use and cannot decrease the objective $U$. The estimates of Step 5 refer to the law before this removal. A final arbitrarily small discount with positive relative size $\epsilon(1+A)^{-3}$ gives strict caps and \eqref{tail7}. The integral cost of this last discount is $O_C(\epsilon)$ by the local mass bounds.
+
+\paragraph{5. Objective.}
+The transport changes $\int\psi_L U\ddm$ by $O(e^2 N)$ after averaging. Indeed expand $\psi_L(\phi(A))(4\phi(A)p-8/\phi'(A)^2)$ in $s$ and use the even distribution and $Ap\le C$. Outside the strip there is no change on the support of the weighted objective. Also
+\begin{equation}\label{assign7}
+ \int(1-\psi_L(A))U\ddm
+ \le \int_0^{L_{\rm orig}}(1-\psi_L(z)) f(z)\,dz+
+      \int\!\!\int_{z>L_{\rm orig}} K(A,p;z) f(z)\,dz\ddm +O(e^2N).
+\end{equation}
+Start with $U\le\int K f$, and move the smooth cutoff from $A$ to $z$. In the switching strip the first derivative cancels by evenness of $K$ on a symmetric interval, with the first variation of $f$ costing another $O(e)$. The second-order cost per row is $O(e^2)$ by bounded $Ap$. Off that strip the cutoff is constant on the kernel support for sufficiently large $L$, except within $O(r)$ of its edges where the same estimate applies. Use $F\le1$ up to $L_{\rm orig}$. This proves \eqref{assign7} with the full retained measure before truncation. Subtracting it from the retained dual objective proves \eqref{cost7}, since $U m=f$ on the added reference component. Choose $C$ large, then $L$ large, then the strict discount small. This proves the lemma.
+\end{proof}
+
+

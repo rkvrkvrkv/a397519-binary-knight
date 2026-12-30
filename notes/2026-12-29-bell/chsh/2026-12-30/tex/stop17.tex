@@ -1,0 +1,49 @@
+\section{Separate stopping rules and the initial tangent}
+\label{sec:stop17}
+\begin{thm}\label{th:mass17}
+In the notation of Theorem~\ref{penaltyX} a supporting law exists of total mass at most $238$. In particular
+\[
+             \mathcal F'_+(z)\ \ge\ 1/238 .
+\]
+\end{thm}
+Three changes matter here. A transpose argument in input dimension two removes a norm restriction in the local regret lemma. The inspection of one party can continue after that of the other party has stopped. Finally we localize the estimate both in the law and in the label interval.
+
+\subsection{The local inequality up to the half-space boundary}
+In \eqref{regX} one may use \emph{any} $0<r<1/2$ with the same $C=4/(1-2r)$. Indeed keep the notation there. The bound $D\succeq(1-2r)I$ remains true. A maximizing Choi factor has $W_0=TV$ by the Schur complement. Thus there exists $0\preceq X\preceq I$ satisfying
+\[
+                 X+TXT^*=I,\qquad X=VV^* .
+\]
+There also exists $0\preceq P\preceq I$ with $P+T^*PT=I$. To see this, write the traceless part of the two-by-two matrix $T$ in the Pauli basis. By a real rotation place the real and imaginary parts of the coefficient vector simultaneously in the $XZ$ plane. Such a rotation is implemented by a unitary change of basis. In that basis $T$ is symmetric. Entrywise conjugation now takes the equation for $X$ into the one for $P=\overline X$. Transform back. The proof with $E_0$ in Section~\ref{sec:initial} applies verbatim. It needs no inverse of $X$ or $P$.
+
+For example the graph equation admits $T=\left(\begin{smallmatrix}.8&.8\\0&0\end{smallmatrix}\right)$ with $X=\operatorname{diag}(9/41,1)$, although $\|T\|>1$. The argument is dimension sensitive. In dimension three take $Te_1=(4/5)e_2$, $Te_2=(6/5)e_3$, $Te_3=0$. One may use $X=\operatorname{diag}(1,9/25,301/625)$, while the reversed equation forces $P_{33}=1$ and $P_{22}=-11/25$. This is an obstruction to the matrix implication in higher dimension, not a higher-dimensional counterexample to the CHSH statement.
+
+\subsection{Two clocks and two maxima}
+Set $r=1-1/\sqrt2$. For a fixed draw and unit vector $n$ run the exponential order \emph{on each side separately}, through the first irregular vertex on that side inclusive. Write $Z_A,Z_B$ for the maxima of $\alpha$ inspected on the respective sides, $b_A,b_B$ for the total marginal probabilities of their irregular vertices. Then
+\begin{equation}\label{twoclock17}
+               \mathbb E_{\rm order}(Z_A+Z_B)\ge r.
+\end{equation}
+If both exceptional masses vanish this follows from amplification. Suppose $b_B>0$. Opposite the irregular vertices of Bob is an Alice submeasure of mass $b_B$ whose integral of $\alpha$ exceeds $rb_B$. If $m_A(y)$ is the mass on Alice's side with $\alpha>y$, its tail is at most $\min(m_A(y),b_B)$. Looking at the first arrival from the union of this level set and Alice's irregular set gives
+\[
+ \Pr(Z_A>y)\ge \frac{m_A(y)}{b_A+m_A(y)}
+   \ge\frac{\min(m_A(y),b_B)}{b_A+b_B}
+\]
+with a zero numerator interpreted as zero. Consequently $\mathbb E Z_A\ge rb_B/(b_A+b_B)$. The reverse estimate, trivial when $b_A=0$, proves \eqref{twoclock17}. Only the marginal order on each side is used.
+
+\subsection{Localization of the energy}
+In the finite problem of Section~\ref{sec:initial} split the law into the two submeasures of densities $1-w$ and $w$. The first has mass at most $N_0+3s<1.532$, since $0\le E\le .003831-.595s$. In the second use an extra unit vector with mean $(e+e')/2$ conditional on the draw. This time the weight $w$ is already in the measure. For each fixed label with translation $v$,
+\begin{equation}\label{w17}
+ \int w\,\mathbb E_n(1-n\cdot v)
+ \le V+\sqrt{BV/2}+B/4
+ \le .3656+.3656/86 < .3699.
+\end{equation}
+This is precisely the weighted part of \eqref{anchor11}. The regret bound integrated over this submeasure still holds by nonnegativity, with no division by its mass. The regularity definition uses the original conditional input at the vertex for each draw.
+
+On each side partition the fixed $\xi$ interval into $k$ equal pieces. For each nonempty piece take as root its first vertex in the order of its side, whether inspected or not. For a fixed pair of orders these are fixed labels, so the sum of their squared root values $h_i^2$ costs at most $2k\cdot.3699$ by \eqref{w17}. Estimate the squared excess of the inspected values over their own root in each piece by \eqref{tree11} with the new $r$. The proof there uses only the prefix property on that side. The sum of the two squared distances from a root to the ends is at most $(L/k)^2$. Hence the sum of all expected squared excesses costs at most $6Ct L^2/k$. On each side $\sqrt Z$ is bounded by the maximum root plus the maximum positive excess. Apply the triangle inequality in the direct sum of two $L^2$ spaces, integrating also in the orders. By \eqref{twoclock17},
+\[
+ r\int w\,d\mu\le
+ \left(\sqrt{2k\cdot.3699}+\sqrt{6CtL^2/k}\right)^2 .
+\]
+With $k=23$, adding the mass of the first submeasure gives less than $237.756$. Passing to the full label set as in Section~\ref{sec:initial} proves Theorem~\ref{th:mass17}. The right derivative exists by convexity, obtained by attaching common orthogonal flags to a mixture of states. The arithmetic is checked in \texttt{code/plane/stop.py}.
+
+This argument bounds the normalization of a countably additive measure. Its number of atoms is a different question. In particular we make no assertion that the extremizers for this lower slope bound are the same as those of the numerical upper certificate.
+

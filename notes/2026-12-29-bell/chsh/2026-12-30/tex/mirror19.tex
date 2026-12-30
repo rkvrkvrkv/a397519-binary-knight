@@ -1,0 +1,94 @@
+\section{Reflection, the spent part of the deficit and a shorter metric}
+\label{sec:mirror19}
+\begin{thm}\label{th:mirror19}
+In Theorem~\ref{penaltyX} a law of mass at most $131$ suffices. In particular
+\[
+           \mathcal F(z+h)\ge\tfrac12+h/131,\qquad 0\le h\le t-z .
+\]
+\end{thm}
+The estimate is on the tangent at the actual threshold. It makes no shift in the numerical enclosure. We give the changes from Sections 6, 8 and 9 in detail.
+
+\subsection{Paired tests}
+Take finite label grids closed under reflection about $L/2$. Impose the corresponding symmetries on the priced law in addition to exchange. In the $X,Z$ plane, interchanging Bob's two axes and sending $b$ to $L-b$ is compensated by negating Alice's second axis, by the displayed formula for $W$ in Section 4. Extend each orthogonal change to a proper rotation by the sign on the normal. It acts on the input of the channel and preserves its translation. This is a symmetry of the family of priced inequalities, permuting the prices. Use also its exchanged counterpart. Averaging over the finite group preserves feasibility, retained draws and the objective. Against the same optimal input every retained draw remains optimal by the contact argument in Section 6. The symmetries used for spin averaging and simultaneous conjugation are compatible with these signed permutations.
+
+Use all the notation of the three tests of Section 6, in particular $w=(1-u)(1-u')$, and put $j=1-w$. Thus $\int j\le1.532$. Let $m_1,m_2$ be the two main output columns of Alice's endpoint channels. Write $q=(m_1+m_2)/2$, $q'=(m_1-m_2)/2$. Then $|q|^2+|q'|^2\le x^2$. At label $b$ write Bob's channel as $(v_b,M_b)$. Use the separable test of score two from Section 6. On the two Alice endpoints the opposite directions are $(\cos b,\pm\sin b)$, with the sign matching the endpoint. The loss in units of four times the overlap is
+\[
+ 1-e\cdot v_b -\cos b\ q\cdot M_b X-\sin b\ q'\cdot M_b Z .
+\]
+Here $X,Z$ denote unit axes. The integrated loss is at most $d_0$ by the priced inequality. Average this test with its version at $L-b$. Set $d=(|v_b|+|v_{L-b}|)/2$ on the draw. Cauchy applied to the four column terms bounds the averaged linear contribution by
+\[
+ \tfrac12\sqrt{|q|^2+|q'|^2}\,
+  \sqrt{\sum_{a=b,L-b}(|M_a X|^2+|M_a Z|^2)}
+ \le x\sqrt{1-d},
+\]
+counting both copies at the midpoint. This uses the two-column estimate. For a single unpaired angle one cannot cancel the directional weights in this manner.
+
+On the part of density $j$ the averaged loss is at least
+\[
+ H(x)=\min_{0\le d\le1}\{1-\sqrt{1-x^2}\,d-x\sqrt{1-d}\}
+  =\begin{cases}
+ 1-(4-3x^2)/(4\sqrt{1-x^2})&x^2\le4/5,\\
+ 1-x&x^2\ge4/5 .
+ \end{cases}
+\]
+On the complementary part put $V_b=\int w(1-e\cdot v_b)$ and $X_w=\int wx^2$. By the imposed symmetry $V_{L-b}=V_b$, since the endpoint translations and the lengths of central translations are unchanged. Also $\int w(1-d)\le V_b$. Hence
+\begin{equation}\label{pair19}
+         V_b\le d_0-\int j H(x)+\sqrt{X_w V_b}.
+\end{equation}
+
+\subsection{Accounting for the two portions only once}
+Use the uniform lower envelope with $l=.81$,
+\begin{equation}\label{envelope19}
+ H(x)\ge .131-.06(x^2-l^2)-3.4\,Q(x),\qquad
+                  Q(x)=\min((x-l)^2,.051).
+\end{equation}
+For $Q=.051$ the right side is negative. Otherwise put $p=1-.131+.06(x^2-l^2)+3.4(x-l)^2$. The discriminant of $p-x$ is negative. For $x^2\le4/5$ one also needs $16(1-x^2)p^2-(4-3x^2)^2\ge0$. Every degree-six Bernstein coefficient on each of 512 equal pieces of $[0,.895]$ exceeds $.00297$. The rational test is in \texttt{code/plane/mirror19.py}.
+
+For $v=u'$ one has
+\[
+ v(x-l)^2-(x-l\sqrt v)^2
+ \le l^2 v\frac{1-\sqrt v}{1+\sqrt v}\le l^2 v(1-v)
+\]
+by completing the square. Since $j\ge v$ and $\int(j-v)=H+\int(u-u')^2/2\le 2s-H$ (here $H$ without argument is the integral of Section 6), we obtain
+\[
+ \int j Q(x)\le \int(x-l\sqrt{u'})^2+(l^2+.051)s .
+\]
+At the same time $(1-u')-e\cdot D'\ge (1-u')x^2/2\ge wx^2/2$. The third test therefore gives
+\[
+  \int(x-l\sqrt{u'})^2\le 2l(E-X_w/2),\qquad
+       E+1.05 B+.595s\le .003831 .
+\]
+In particular the resource $X_w/2$ used by the last term of \eqref{pair19} has already been deducted. Since $\int j(x^2-l^2)\le d_0/c-l^2 N_0<.0008$ and $\int j\ge N_0$, the preceding estimates give
+\[
+ d_0-\int j H(x)\le D_0+5.51\left(.003831-X_w/2-1.05 B\right),
+ \quad D_0=d_0-.131 N_0+.06\cdot.0008 .
+\]
+Indeed $3.4\cdot2l=5.508$ and $3.4(l^2+.051)<5.51\cdot.595$.
+
+As in \eqref{w17} choose a common unit vector of conditional mean $(e+e')/2$ in the law with density $w$. The integral of $1-n\cdot v_b$ there is at most $P=V_b+\sqrt{BV_b/2}+B/4$. Using \eqref{pair19} and $V_b\le P$, complete squares separately in $\sqrt{X_w}$ and $\sqrt B$ to get, with $\gamma=5.51$,
+\[
+ P\le D_0+.003831\gamma+
+       \frac P{2\gamma}+\frac P{8(1.05\gamma-.25)} .
+\]
+It follows that $P<.1284$. This bound holds at every label on either side.
+
+\subsection{The metric and the stopping level}
+In Section 6 one may use the common envelope $t(a)=2(\cos a+\sin a)$ on $|w_i''(a)|$. Indeed $w_i''=-w_i$, and each of the two Pauli terms on Alice's side of $W$ is paired with an opposite observable of norm one, with coefficients $2\cos a,2\sin a$. The same holds for Bob. Replacing the quadratic Taylor bound by integration along the interval now gives
+\[
+  \int(R_{ik}+R_{ki})\le (a_k-a_i)(\psi_k-\psi_i),
+  \qquad \psi_i=w_i'(a_i)+\int_0^{a_i}t(a)\,da .
+\]
+For $a_i<a_k$ the two integral remainder weights sum to $a_k-a_i$. The endpoints of $\psi$ are zero and four. Consequently $\xi_i=(a_i+L\psi_i/4)/2$ has the previous range and the new constant in the squared metric bound is $4/L$.
+
+Set $r=1/3$. The separate stopping argument \eqref{twoclock17} applies unchanged whenever either irregular mass is positive. If both vanish, the two full maxima have sum at least $1/3$ as well. In fact one maximum $a$ is at least $1-1/\sqrt2$ by amplification. If $b$ is the opposite maximum, replace a response realizing $a$ by preparation of $n$. In the Euclidean direct sum of translation and matrix coordinates, the squared distance to this preparation is at most $2a+2a^2$, by the Frobenius estimate in Section 6 and $1-|d|\le a$. The opposite conditional coefficient differs from $(n,0)$ by norm at most $\sqrt{2b+2b^2}$, by convexity and contraction of each correlation matrix. Optimality and Cauchy therefore imply
+\[
+          a\le\sqrt{(2a+2a^2)(2b+2b^2)} .
+\]
+For $a\ge .292$ this forces $a+b>1/3$. This step uses optimality of the draws including at rare labels.
+
+Finally use $k=42$ equal pieces on each side in the new coordinate, the one-sided regret constant $C=12$ of Section 9 and the same tree estimate. The mass is bounded by
+\[
+       1.532+3\left(\sqrt{2k\cdot.1284}
+                  +\sqrt{6\cdot12\cdot4L/k}\right)^2<130.873 .
+\]
+This passes to the limit along symmetric grids by Section 6. The bound controls total mass only. It gives no finite cardinality and does not determine the sign of the curvature test. \hfill$\square$

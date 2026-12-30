@@ -1,0 +1,99 @@
+\section{Exact onset and negative curvature for two qutrits}
+\label{curveq}
+Here we derive the optimal curve on a nonzero interval. The result concerns the same dimension restriction as Theorem~\ref{mainq}. Write $\mathcal B(G)$ for the maximum CHSH score among two-qutrit realizations with overlap at most $1/2+G$. Write $\mathcal F_{33}(\beta)$ for the minimum optimal overlap at score at least $\beta$.
+
+\begin{thm}\label{curveqt}
+For $.732\le r\le .758$ there is exactly one $Y(r)\in(2.02050,2.02080)$ solving $C(r,Y(r))=0$. Define $L(r)=2(Y(r)-2r)$. Then for $0\le G\le 1/500$,
+\begin{equation}\label{envq}
+       \boxed{\quad\mathcal B(G)=
+                \max_{.732\le r\le r_*}\bigl(Y(r)+L(r)G\bigr).\quad}
+\end{equation}
+The maximizer $r_G$ is unique and solves
+\[
+           Y'(r_G)=\frac{4G}{1+2G}.
+\]
+It decreases strictly with $G$. On this interval $\mathcal B$ is strictly increasing, real analytic and strictly convex. The inverse gives $\mathcal F_{33}(\mathcal B(G))=1/2+G$. With $L_*=L(r_*)$ the right derivatives at the threshold are
+\begin{align}
+ \mathcal F_{33,+}'(y_*)&=1/L_* = .98950994142046\ldots,\\
+ \mathcal F_{33,+}''(y_*)&=-\frac{16 C_y}{C_{rr}L_*^3}
+                                =-45.89124964\ldots .\label{derq}
+\end{align}
+The displayed decimals approximate the exact expressions. The derivatives of $C$ in \eqref{derq} are evaluated at the root.
+\end{thm}
+
+\paragraph{Uniform interval facts.}
+The rational checks below show on $[.732,.758]$ that $C$ has opposite strict signs on the two indicated $y$ boundaries and $C_y>0$ between them. The implicit root is real analytic with
+\[
+           -.5<Y''(r)<-.20,\qquad Y(r_*)=y_*,\quad Y'(r_*)=0 .
+\]
+On that root arc all angle and support conditions used in Sections 2--4 at the contact remain valid with the following relaxed bounds:
+\begin{equation}\label{relaxq}
+ b_0>0,\quad M-1-q>.26,\quad 0<H-h<.06,\quad H/h<1.07,
+ \qquad \frac{q}{2(1+2U+V)}>.006 .
+\end{equation}
+In particular the proof of the two lower supports is unchanged. For the unbalanced case in Section 4 use $\min d_i\le.07 D$ and
+$.26(1-2\sqrt{.07\cdot.93})/2>.06$. In the other case replace $1/20$ by $.07$. This only requires $H/h\le1.07$.
+
+\paragraph{Saturating a line with the central measurements fixed.}
+For each $r$ in this interval take the five components in Section 3 with $y=Y(r)$, and keep the two equal measurement angles. The notation $q,a_0,M$ refers to those components before the following modification. Reduce the unnormalized mass of the singlet from $q$ to $q-\tau$ for $0\le\tau\le q$. Leave the other four unnormalized masses fixed. Then
+\begin{equation}\label{mixq}
+ G=\frac{\tau}{2(1+q+2U+V-\tau)},\qquad
+             \tr W\rho=Y(r)+L(r)G .
+\end{equation}
+Indeed, for the chosen unitary actions the omitted mass had overlap zero. Each retained component still attains its eigenvalue bound. To see optimality against all channels, let $C_0$ denote the original matrix \eqref{cq}. For the modified central input the unnormalized matrix is $C_0+\tau I_3$. With its new normalization, the analogue of \eqref{gainq} bounds twice the unnormalized central gain, when positive, by
+\[
+       E u_1^\top(C_0+\tau I_3)u_2
+                    \le E u_1^\top C_0 u_2 +\tau\le S+\tau .
+\]
+The second inequality uses the quadratic bound for the \emph{original} matrix. It holds for arbitrary axes and radii as in \eqref{dineq}. A nonpositive central gain already suffices. This proves \eqref{mixq}. The last bound of \eqref{relaxq} gives the whole required interval, even for the same measurements. No mixing between experiments with extra flags is invoked.
+
+\paragraph{Excluding remote settings.}
+For $.732\le r\le r_*$ the operator argument of Section 2 applies with $y=Y(r)$ because $C=0$. For $r\ge r_*$ it applies at $y=y_*$ and $2(y_*-2r)\le L_*$. In either case if $w\le y$ the score is already at most $y$. For $r\le a=.732$ let $s=.00798$ and put
+\[
+             y_{\rm out}(r)=Y(a)+s(r-a).
+\]
+We have $2.020609321969734<Y(a)<2.020609321969735$ and $Y'(a)>s$. To prove the exterior comparison put $H=\theta+2\alpha+\omega-\chi_0$. On $[0,a]$, $y_{\rm out}>2$ and the derivative of $H(r,y_{\rm out}(r))$ is strictly negative. The function $H$ itself vanishes at $a$ by the contact identity, so the angle budget holds to the left. The same operator argument therefore applies. Since
+\[
+ (1+2G)s-4G>0\quad(0\le G\le 1/500),
+\]
+the upper bound $y_{\rm out}+2(y_{\rm out}-2r)G$ is at most the value at $a$. This includes the negative scalar sign by Section 2. Thus no exterior choice improves the maximum. Equation \eqref{mixq} proves attainability without additional labels.
+
+\paragraph{Differentiation.}
+The second derivative of the maximized expression with respect to $r$ is $(1+2G)Y''(r)<0$. At $.732$ its first derivative is positive by $Y'(.732)>.00798>8/1004$ and at $r_*$ it is $-4G$. Hence there is precisely one maximizing point and it lies in the interior for $G>0$. The implicit equation extends analytically through $G=0$. Differentiating gives
+\[
+  \mathcal B'=L(r_G)>0,\qquad
+  \mathcal B''=-\frac{16}{(1+2G)^3Y''(r_G)}>0 .
+\]
+At the stationary root $Y''=-C_{rr}/C_y$. The inverse function rule now gives \eqref{derq}. Strict increase gives the asserted relation with the minimum at score at least $\beta$, by compactness or directly by \eqref{mixq}. This proves the theorem.
+
+\paragraph{Checking the arc.}
+Run \texttt{code/trio/curve3.py}. It imports the interval arithmetic and the root proof in \texttt{b3.py}. Its original far-interval test concerns the shorter range $G\le1/2000$. Use the near-arc and root tests there, followed by the exterior check below. For a near cell $R$ use the enclosing interval $Y_0=[2.02050,2.02080]$. Check $C_y(R,Y_0)>0$ and the strict boundary signs. At a fixed argument $z$, bound $C(R,z)$ by
+\[
+        C(m_R,z)+(R-m_R) C_r(R,z)
+\]
+where $m_R$ is the cell midpoint. Contract to
+$2.0207-C(R,2.0207)/C_y(R,Y_0)$ by the mean value theorem. On that enclosure use $Y'=-C_r/C_y$. Evaluate the second derivative of $C$ along a straight line of velocity $(1,Y')$ and divide by $-C_y$ to bound $Y''$. Finally evaluate the strict sign and support tests of Section 5 with \eqref{relaxq}. Bisect upon any unresolved test. The depth limit is 24. The certified derivative intervals at the threshold are
+\[
+ .9895099414204<\mathcal F_{33,+}'<.9895099414206,\qquad
+ -45.89124965<\mathcal F_{33,+}''<-45.89124963 .
+\]
+
+\paragraph{Checking the extension.}
+Run \texttt{checks/angle.py} with assertions enabled. It uses integer intervals with endpoints on $2^{-240}\mathbb Z$ and outward rounding. To reproduce the derivative test put $t=1-r$, $u=y-2$, $v=t(1+r)$, $b=2t+u$, $c=u(4+u)$, $d=b^2+c$, $n=c-r(2t^2+u(1+r^2))$. Differentiation gives
+\[
+ \sqrt v H_r=\frac{2n}{(1+v)b\sqrt d}+
+ \frac{2\sqrt c+\sqrt{2u(1+r)}}{b}-\frac{(2-r)(1+r)}{1+v},
+\quad H_y=\frac{2\sqrt v}{b\sqrt d}+\frac{4\sqrt v}{b\sqrt c}+
+          \frac{\sqrt{2t/u}}b.
+\]
+At $a$ bracket $Y$ by testing the signs of $\sin H$ at the two decimals above, using positive square roots for all individual sines. Here $\theta$ is acute and $0<2\alpha+\omega<\pi/2<\chi_0$, so no wrap is possible. Check $-H_r/H_y>s$ there. Holding the full bracket in the intercept, bisect $[0,a]$ until $H_r+sH_y<0$ on each cell (20 leaves). An alternative test in \texttt{checks/exterior.py} verifies $b^3 C$ by direct intervals, derivatives and mean values up to the terminal zero. Both tests give
+\begingroup\small
+\[
+ .73205523778507<r_{1/500}<.73205523778508,\quad
+ 2.0228357596939<\mathcal B(1/500)<2.0228357596942.
+\]
+\endgroup
+For the last enclosure, bracket the stationary point by opposite signs of $H_r+4G H_y/(1+2G)$ on the root curve. Use monotonicity of $Y$ there to enclose the objective over that bracket.
+
+\paragraph{Meaning of the sign.}
+For fixed critical measurement angles there is an exactly linear segment. Reoptimizing the angles bends the overlap curve downward. Direct sums of arbitrary strategies generally break the dimension constraint. The dimension-free curve is convex by that direct-sum construction, so the negative second derivative above cannot be transferred to it. In particular this argument settles neither the curvature of an unrestricted dual objective nor finite support in the unrestricted problem.

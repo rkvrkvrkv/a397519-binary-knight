@@ -1,0 +1,788 @@
+\clearpage\begingroup\providecommand{\tightlist}{}\setlength{\emergencystretch}{3em}
+
+
+\section*{Appendix L. The four-row lower certificate for CHSH
+extraction}
+
+This appendix adapts the proof in v9.1 to a new witness, new mode allocations and changed knot data. Notation here is local.
+
+\subsection*{Statement and proof
+dependencies}
+
+There is a bipartite input of local dimensions 22 and 22 whose maximum
+overlap with the target maximally entangled pair under deterministic
+local channels is exactly \(1/2\), and whose CHSH score satisfies
+
+\begin{align*}
+\beta_{\rm ex}&>2.07263217770165363194,\\
+\beta_{\rm ex}&<2.07263217770165363195.
+\end{align*}
+
+Consequently \(\beta_*\ge\beta_{\rm ex}\). The proof uses no assumption
+about a tangent at the ideal score, optimal channels for other inputs,
+or finiteness of the support of a threshold optimizer.
+
+The block pattern, two orders, small-parameter regimes, signed trace
+bound and scalar relaxation build on the project's v4 Section 2 and its
+audit. The transverse estimate with the full center-plane difference and
+an initial last-column estimate come from v6 Section 8. This
+construction also uses the primary columns, a coupled random frame and a signed comparison, different large-contrast references for the normal and secondary columns,
+and a contrast-dependent pair of prices on opposite signs of a displacement. All necessary estimates
+for the present witness are given below. The numerical part uses the
+knot table in the code/B directory, file ``witness.json'', and the revised
+integer verifier in the same directory. Separate checks are described in
+Section 9.
+
+\subsection*{1. Input and notation}
+
+Use the order \(X,Z,Y\) for Pauli axes, with \(e_0,e_1\) the first two
+coordinate vectors and \(e_Y\) the last one. Write
+
+\[
+R=1/\sqrt2,\quad c=1-R,\quad H_{jk}=(-1)^{jk},\quad
+L=RH,\quad O=L\oplus1.
+\]
+
+The target \(T\) has zero marginal Bloch vectors and correlation matrix
+\(O\). Each party has four scalar flags \((k,\epsilon)\), a center qubit
+and eight row qubits \((i,j)\), for \(i=1,2,3,4\) and \(j=0,1\). On setting
+\(j\) the flag outputs \(\epsilon H_{kj}\). The two qubit observables at
+angle \(a\) are \(\cos a\,X\pm\sin a\,Z\). At the center take
+\(a=\pi/4\). For row \(i\) use \(a_i\) on bit zero and \(\pi/2-a_i\) on
+bit one.
+
+Divide every numerical entry of the following table by \(10^{12}\).
+
+The entries for \(p,b\) are respectively \(621102460269,89712087485\).
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(i\)&\(m_i\)&\(r_i\)&\(\tan(w_i/2)\)&\(\tan(a_i/2)\)&\(n_i\)\\
+\midrule
+1 & 60510518283 & 125631044444 & 85293758915 & 106995074089 & 64340945835\\
+2 & 17814742537 & 99367331810 & 191997359377 & 217586558902 & 0\\
+3 & 9415614060 & 109546547502 & 233761021991 & 256689360022 & 0\\
+4 & 10162891718 & 119463349803 & 291224555998 & 308360041050 & 0\\
+\bottomrule\end{tabular}\end{center}
+
+Put \(m=m_1\), \(n=n_1\), \(g=mn\), \(M=\sum_i m_i\), \(E=\sum_i m_i r_i\),
+and \(q=1-p-E-M-g\). Divide all masses below by \(1+b\). All
+independently sampled bits and signs are uniform. Place unlike types in
+both orders with equal probability. A bar on a bit denotes the
+complementary bit.
+
+\begin{itemize}
+\tightlist
+\item
+  Mass \(b\) on the two centers, state \(T\).
+\item
+  Mass \(p\) on flags \((k,\epsilon),(j,\epsilon H_{kj})\).
+\item
+  Mass \(q\) on flag \((k,\epsilon)\) and a center qubit with Bloch
+  vector \(\epsilon Oe_k\).
+\item
+  Mass \(m_i\) on that flag and a row qubit \((i,j)\) of Bloch vector
+  \(\epsilon(H_{kj}\cos w_i\,e_j+H_{k\bar j}\sin w_i\,e_{\bar j})\).
+\item
+  Mass \(m_i r_i\) on the center and row qubit \((i,j)\), state \(T\).
+\item
+  Mass \(g\) on the two row qubits \((1,j),(1,k)\) with zero marginal
+  Bloch vectors and correlations
+  \(H_{jk}e_je_k^{\mathsf T}-H_{\bar j\bar k}e_{\bar j}e_{\bar k}^{\mathsf T}-e_Ye_Y^{\mathsf T}\).
+\end{itemize}
+
+The last four correlation matrices are orthogonal with determinant
+\(-1\), hence represent Bell states. The score is
+
+\[
+\beta_{\rm ex}=\frac2{1+b}\left[\sqrt2\,b+p+q+
+\sum_i m_i\{\cos(a_i-w_i)+r_i(\cos a_i+\sin a_i)+n_i\cos(2a_i)\}\right].
+\]
+
+Direct contraction of the four measurement pairs on the 101 components
+verifies this score. It remains to bound the maximum extraction overlap.
+Restrictions of a channel to the individual input blocks are channels,
+and conversely any list of such channels can be realized after local
+pinching. The payoff is separately affine, so it suffices to bound
+extreme channels. For these the qubit normal form of Ruskai, Szarek and
+Werner (arXiv quant-ph/0101003) gives the linear part
+\(\operatorname{diag}(\sigma,\tau,\sigma\tau)\) in suitable oriented
+input and output axes, with \(1\ge\sigma\ge\tau\ge0\). The translation
+has length \(\sqrt{(1-\sigma^2)(1-\tau^2)}\). The linear part is a mean
+of proper rotations, since in the two singular frames the diagonal is
+obtained by taking two independent signs with means \(\sigma,\tau\) and
+their product as the third sign. A flag can output any vector in the
+unit ball.
+
+\subsection*{2. Two orders}
+
+Bound \(G=(1+b)(4F-2)\) where \(F\) is the overlap after the chosen
+channels. For a two-column array use the half Frobenius inner product
+and its induced norm. Use the ordinary Euclidean norm for vectors and
+the full Frobenius norm for three-column matrices. In order \(A\) use
+Alice's center and rows and Bob's flags. In order \(B\) interchange
+parties. Average over orders. Denote the current center channel by
+\((d_c,M_c)\), and set
+
+\[
+U=u^2=1-|d_c|,\qquad
+\delta=2U+U^2-\|M_c\|_F^2\ge0.
+\]
+
+Indeed \(\sigma^2+\tau^2\le2(1-\sqrt{(1-\sigma^2)(1-\tau^2)})\) and
+\(\sigma\tau\le U\). The sum of squares of any two center columns is at
+most \(2U\).
+
+Write the two flag outputs for bit \(k\) as \(b_k\pm v_k\). Set
+\(V=(v_0,v_1)\), \(x=\|V\|\), \(G_x=\sqrt{1-x^2}\) and \(J=OVL/x\). For
+\(x=0\) take any \(J\) of norm one. The unit-ball constraints imply
+\(|(b_0+b_1)/2|\le G_x\). Write \(P=OM_{\rm opp}O\) for the opposite
+center in the current coordinates. For the linear part \(N_j\) of a row
+channel write
+
+\[
+S_j=N_je_j,\quad T_j=N_je_{\bar j},\quad Y_j=N_je_Y.
+\]
+
+Store \(S_j\) in slot \(j\) of \(S\) and \(T_j\) in slot \(\bar j\) of
+\(T'\). For each such channel set
+
+\[
+t=\max(\tau,|T_j|),\qquad s=\sqrt{\sigma^2+\tau^2-t^2},\qquad
+L_s=s^2-|S_j|^2,\quad L_t=t^2-|T_j|^2 .
+\]
+
+Then \(s,t\le\sigma\), \(s\ge |S_j|\) by the two-column singular-value
+bound, and \(st\ge\sigma\tau\). The translation length is at most
+\(\sqrt{(1-s^2)(1-t^2)}\). Also \(|Y_j|^2=(\sigma\tau)^2+L_s+L_t\). With
+\(C_i=R\cos w_i\), \(D_i=R\sin w_i\) the following bounds apply.
+
+\textbf{Flags and qubits.} The flag-center term is at most
+\(q[(1-U)G_x-1+x\langle J,M_c\rangle]\), using the two planar columns of
+\(M_c\). The flag-row term for row \(i\) is at most
+
+\[
+m_i\left[G_x\mathbb E_j\sqrt{(1-s^2)(1-t^2)}-1+
+x\langle J,C_i S+D_iT'\rangle\right].
+\]
+
+The center-row term is at most
+\(m_i r_i\mathbb E_j[\langle N_j,P\rangle_F-U_{\rm opp}]\) by bounding
+the product of translations by \(|d_{\rm opp}|\).
+
+\textbf{Center pair and flag pairs.} Their sum is bounded by the order
+average of \(2bU^2-pcx^2\) less
+
+\[
+\frac p2\{R(\Delta x)^2+(\Delta G_x)^2+R x_Ax_B\|\Delta J\|^2\}
++\frac b2\{\|\Delta M_c\|_F^2+\delta_A+\delta_B\}.
+\]
+
+In a difference use common frames. On side \(B\) transform two-column
+arrays by \(O(\cdot)L\), vectors by \(O\) and full matrices by
+\(O(\cdot)O\). The symbol \(\Delta\) is the full difference \(A-B\). The
+formulas follow by averaging the signs and using
+\(2\langle u,v\rangle=|u|^2+|v|^2-|u-v|^2\). In particular the contrast
+term of the flag pair is \(pRx_Ax_B\langle J_A,J_B\rangle\) in the
+common frame.
+
+\textbf{Joint first-row term.} Its upper bound in the common frame is
+
+\[
+-g\,\mathbb E_{i,j}[cs^2+(1+R)t^2+(1+R)L_s+cL_t]
++\frac g2\{R\|\Delta T'\|^2+\mathbb E_{j,k}|Y_{Aj}-Y_{Bk}|^2\}. \tag{L1}
+\]
+
+Here \(i\) indexes the order, while \(j,k\) are bits. The linear part
+per unit mass is
+\(R\langle S_A,S_B\rangle-R\langle T'_A,T'_B\rangle-\mathbb E_{j,k}Y_{Aj}\cdot Y_{Bk}\).
+Add the dot product of mean translations and subtract one. Bound the
+primary columns and translations by mean squares and expand the two
+negative products exactly. For example, the translation square equals
+\(1-s^2-t^2+(\sigma\tau)^2\), which cancels the last-column
+singular-value term.
+
+\subsection*{3. Small and mixed cases}
+
+Set \(x_0=.460\), \(u_0=.856\), \(d=.456\). Call an order small if
+\(x\le x_0\) or \(u\le u_0\). If either order is small, replace (L1) in
+both orders by the coarse bound \(gR\mathbb E(s^2+t^2)\). This follows
+by mean-square bounds on all three column products and the translations,
+with \(\sigma\tau\le st\) and \(2s^2t^2\le s^2+t^2\). The nuclear norm
+of \(N_j\) is at most \(S_*=s+t+st\). With
+\(v=\min(1,\sqrt{2U_{\rm opp}})\) we have
+
+\[
+\langle N_j,P\rangle_F\le vS_*\le d v^2+G_d(S_*),\quad
+G_d(z)=z-d+[2d-z]_+^2/(4d),\qquad v^2\le3U_{\rm opp}-2U_{\rm opp}^2,
+\]
+
+where \([r]_+=\max(0,r)\). Move terms depending only on the opposite
+center to the other order. The resulting center terms are
+\(L_0 U-B_0U(1-U)\), where \(L_0=2b+(d-1)E\) and \(B_0=2(b-dE)\). For
+every row, \(G_d(S_*)\le(1+1/d)(s^2+t^2)/2\), by \(vst\le(s^2+t^2)/2\)
+and square completion in \(v\).
+
+Set
+
+\[
+a_i'=(1-r_i-r_i/d)/2-Rn_i,\quad
+A=pc-\sum_i m_i/(8a_i'),\quad
+A'=pc+M/2-\sum_i m_i/(8a_i'-2x_0^2).
+\]
+
+For \(u\le u_0\) use \(\langle J,M_c\rangle\le u\) and
+\(\|C_i S+D_i T'\|\le R\sqrt{\mathbb E_j(s^2+t^2)}\). Complete squares
+in the row variables to get
+
+\[
+-[A+q(1-U)/2]x^2+qux-[q-L_0+B_0(1-U)]u^2 .
+\]
+
+For \(u>u_0\), \(x\le x_0\) bound the center inner product by one. The
+maximum over \(U\) is at one by convexity and \(L_0+B_0u_0^2>q\). Using
+\(G_x\sqrt{(1-s^2)(1-t^2)}\le(1-x^2/2)(1-(s^2+t^2)/2)\) gives
+\(L_0+q(x-1)-A'x^2\). In both cases the result is bounded above by
+\(-\gamma x^2\), with \(T_0=1-u_0^2\) and
+
+\[
+\gamma=\min\{A+qT_0/2-q^2/[4(q-L_0+B_0T_0)],\
+ A'+[q(1-x_0)-L_0]/x_0^2\}>.033.
+\]
+
+Here \(2(q-L_0)>qx_0\). In the mixed case the other order has \(x>x_0\)
+and \(u>u_0\). Use \(U=1\) there by \(L_0-B_0+2B_0u_0^2>qG_{x_0}\). Its
+remaining test is in Section 8. Minimizing
+\(\gamma x_{\rm small}^2+pR(x_{\rm small}-x)^2\) gives a credit of
+\(\gamma pRx^2/(pR+\gamma)\) before division by two.
+
+\subsection*{4. A common frame and a signed comparison}
+
+Suppose both orders are large. We change the comparison for row one only. Write
+\(r=r_1,C=C_1,D=D_1\). Use common coordinates throughout. Let
+\(M_A,M_B\) denote the two own center matrices after the prescribed changes of coordinates, and write
+\[
+ P=(M_A+M_B)/2,\qquad D_c=(M_A-M_B)/2 .
+\]
+Use overlines and \(\partial\) for the corresponding half-sum and half-difference. Use \(D_p,P_p\) for planar columns and \(D_y,P_y\) for the last column. As in Section 2, a planar pair has the half Frobenius inner product. The common mean is in the convex hull of proper rotations, since conjugation by \(O\) preserves the rotation group. Take a single random rotation \(Q_0\) with mean \(P\). Compare physical columns with \(Q_0\) on side \(A\) and \(OQ_0O\) on side \(B\) before the common coordinate change. The two comparison normals in common coordinates are now the same vector \(v_0=Q_0e_Y\). The planar axes for the individual physical bits in common coordinates are respectively \(Q_0e_j\) and \(Q_0Oe_j\). Write \(z_S,z_T,z_Y\) for the resulting physical inner products averaged over this frame draw. They use the columns of the appropriate mean matrix.
+
+The first row center trace, averaged over orders and bits, becomes the mean of \(z_S+z_T+z_Y\) plus the correction
+\[
+ -\langle\partial S,D_p\rangle-\langle\partial T',D_p\rangle
+ -\langle\partial y,D_y\rangle,\qquad y_i=\mathbb E_j Y_{ij}.
+\]
+It has coefficient \(mr\). This follows by expanding the two opposite matrices \(P\mp D_c\). Keep the exact additional deduction \(2gR\|\partial S\|^2\) in (L1) from expanding the primary product instead of bounding it by mean squares. This pays the first correction at cost \(mr^2\|D_p\|^2/(8nR)\).
+
+Use \((\epsilon_Y,\epsilon_T)=(.053,.042)\) and
+\(\epsilon_0=.00138\). The grid of \(x\) and its columns
+\((s_{0i},t_{0i},H_i)_{i=1}^4\) are stored as integers in units \(10^{-12}\).
+Construct three reference functions \(s_*,\hat t,h\).
+Through \(.838\), let \(s_*=s_{01}\), \(\hat t=t_{01}\), and
+\[
+ \hat s=s_{01}+.31(.6-x)_+/.126,\qquad h=\hat s t_{01}.
+\]
+At the 56 knots strictly between \(.838\) and \(.950\), use the triples in
+\texttt{refs} in order of increasing grid position, in units of \(10^{-10}\).
+Starting at \(.950\) use the constant triple \((1,.91,.964)\).
+Interpolate the columns linearly except for \(h\) through \(.838\), where
+the product formula holds throughout. In particular \(h\) need not equal
+\(s_*\hat t\). Allowing these distinct terminal references accounts for rotations at large flag contrast.
+
+Use the piecewise linear function \(\phi\) given by the ordered pairs in
+\texttt{phi}, both coordinates in units of \(10^{-6}\). Its terminal
+values are \(-.139074\) and \(.214\). These four functions came from a
+sequence of linear programs, with the grid and the active channel
+parameters refined numerically. The proof uses only their stated rational data.
+For this paragraph and the next section set
+\[
+ a(x)=1-\phi(x),\qquad b(x)=
+ \frac{(1+\epsilon_Y)a(x)}{2a(x)-1-\epsilon_Y}.
+\]
+These two letters with arguments denote costs only, distinct from the measurement angles and center mass. They exceed \(1/2\), with \(a>3/4\). The first is nonincreasing and the second nondecreasing. On \(x\ge.838\),
+\(h\) is nondecreasing and \(b(x)(1-h(x))^2\) is nonincreasing.
+The last check is
+\[
+ 2h'a(2a-1-\epsilon_Y)\ \ge\ (1+\epsilon_Y)\phi'(1-h)
+\]
+on each grid cell. Earlier \(a,b\) are constant and \(h\le h(.838)\).
+Indeed below \(.6\) one checks the product of the upper endpoints in
+value of the two factors, and from \(.6\) both are increasing. The
+function \(\hat t\) is nondecreasing throughout.
+
+\textbf{The normal part of the center correction.}
+Write \(v_0=Q_0e_Y\) as above. In the last term of the correction decompose
+\(y_i=\mathbb E_{Q_0,j}(Y_{ij}-h_i v_0)+h_iP_y\).
+The part involving the error has cost at most
+\[
+ m\epsilon_0\mathbb E_{Q_0,i,j}|Y_{ij}-h_i v_0|^2+
+ \frac{mr^2}{4\epsilon_0}|D_y|^2
+\]
+by Jensen and \(|\partial f|^2\le\mathbb E_i|f_i|^2\).
+The second coefficient is below \(2b\), the full deduction on this difference.
+Write \(E'_i=T'_i-\hat t_iP_p\). In the two terms with
+\(\partial\hat t,\partial h\), use
+\(|\partial\hat t|,|\partial h|\le1/2\) and
+\(\langle P_p,D_p\rangle=(\|(M_A)_p\|^2-\|(M_B)_p\|^2)/4\),
+and similarly on the normal. Their combined cost is at most
+\[
+ \frac{mr}{8}\sum_{i=A,B}
+ (2-\|(M_i)_p\|^2-|(M_i)_y|^2)
+ \le\frac{mr}{4}\mathbb E_i[4(1-U_i)+\delta_i].
+\]
+Indeed the summed missing norms on one side are bounded by \(3-\|M_i\|_F^2\).
+To cover this use \(4b>mr\) and
+\(2b(1+u_0^2)-E-qG_{x_0}>mr\).
+The first uses the \(\delta_i\) deductions. The second follows by
+comparing \(2bU^2-EU+q(1-U)G_x\) with its value at one and
+using \(U\ge u_0^2\). Only the term \(-mr\langle\partial E',D_p\rangle\)
+from the center trace remains for Section 6.
+
+\textbf{Payment for changing both references.}
+Use \(\psi(x)=(-G_x+.395x)/\sqrt{1.2209}\).
+Since \(.395^2<.2209R\), \((\Delta\psi)^2\le(\Delta G_x)^2+R(\Delta x)^2\).
+On each grid interval \([l,v]\) check
+\[
+ g\,\frac{1.2209}{(l/G_l+.395)^2}\left[
+ R(1+1/\epsilon_T)\hat t'^2+
+ (1+1/\epsilon_Y)\max|h'|^2\right]<p.
+\]
+The derivative of \(h\) is affine on each interval and the one-sided limits
+are used. Integrating the resulting speed bound with respect to \(\psi\)
+on the entire segment between the two contrasts shows that
+\[
+ \frac g2\{R(1+1/\epsilon_T)(\Delta\hat t)^2+
+ (1+1/\epsilon_Y)(\Delta h)^2\}
+ \le\frac p2\{R(\Delta x)^2+(\Delta G_x)^2\}.
+ \tag{L2}
+\]
+This covers the two scalar payments below.
+
+\subsection*{5. A signed inequality for two orders}
+
+Let \(x\ge y\) be the larger and smaller flag contrasts. For real
+numbers \(u\le1-h(x),v\le1-h(y)\) put
+\(L_x(u)=a(x)u_-^2+b(x)u_+^2\), with \(u_-=\max(0,-u)\).
+The following comparison is the main change in the certificate:
+\begin{equation*}
+ (u-v+h(x)-h(y))^2\ \le\
+ 2L_x(u)+2L_y(v)+(1+1/\epsilon_Y)(h(x)-h(y))^2 .
+ \tag{L3}
+\end{equation*}
+If the costs at the two points agree, either sign of the difference
+is allowed. Indeed \((u-v)^2\le
+2(L_x(u)+L_y(v))/(1+\epsilon_Y)\) by weighted Cauchy and
+\(1/a+1/b=2/(1+\epsilon_Y)\), dropping the smaller magnitude when the signs agree. Use Young's inequality for the remaining sum.
+
+Otherwise \(D=h(x)-h(y)\ge0\). For \(u-v\ge0\), keep just \(u_+\) and
+\(v_-\) in the upper bound. The same proof works since
+\(1/b(x)+1/a(y)\le2/(1+\epsilon_Y)\).
+For \(-D\le u-v<0\) the left side is at most \(D^2\).
+For \(u-v<-D\) increase the left side by using \(U=u_-\) and \(V=v_+\)
+in \((U+V-D)^2\). If \(V\le D\) then \(U^2\) suffices.
+If \(V>D\), maximizing over \(U\) after subtracting \(2a(x)U^2\) gives
+\[
+ \frac{2a(x)}{2a(x)-1}(V-D)^2
+ \le 2 b(y)V^2 .
+\]
+In fact \((V-D)/V\le(1-h(x))/(1-h(y))\) by the given ceiling,
+\(a(x)/(2a(x)-1)\le b(x)\), and
+\(b(x)(1-h(x))^2\le b(y)(1-h(y))^2\).
+The case \(h(y)=1\) cannot occur with \(V>D\).
+This proves (L3). It is important that the positive deviation has a ceiling. A bound on the magnitude of an unrestricted negative deviation was never assumed.
+
+For a common frame draw take \(R_A=Q_0,R_B=Q_0O\). In common coordinates set
+\[
+ e_{ij}=Y_{ij}-h_i v_0,\qquad
+ w_{ij}=e_{ij}\cdot v_0,\qquad u_{ij}=e_{ij}-w_{ij}v_0,\qquad
+ w_i=\mathbb E_j w_{ij}.
+\]
+Apply (L3) to the two means \(w_i\). Each obeys its ceiling by \(|Y_{ij}|\le1\).
+Adding the within-order variances for the two independent bits costs
+at most a half of the mean variance after dividing the squared
+difference by four. This is included by Jensen since
+\(L_x(w)-w^2/2\) is convex. Thus the longitudinal part of
+\(\mathbb E_{jk}|Y_{Aj}-Y_{Bk}|^2/4\), after charging
+\((1+1/\epsilon_Y)(\Delta h)^2/4\), is at most
+\(\mathbb E_{ij}L_{x_i}(w_{ij})\).
+
+For the transverse part, the same divided difference is
+\[
+ \mathbb E_{ij}|u_{ij}|^2-|\mathbb E_{ij}u_{ij}|^2
+                    -\tfrac12\mathbb E_i\operatorname{Var}_j(u_{ij}).
+\]
+Set \(\theta=\max(0,\phi(x_i))\) in the current order,
+\(\lambda(\theta)=\theta(1+1/(1-4\theta))\).
+For two real numbers,
+\(\theta(c_1^2+c_2^2)\le(c_1-c_2)^2/4+\lambda(\theta)c_1^2\),
+by completing a square. On each transverse axis use \(c_1\) for the
+component at the matching bit, obtaining
+\[
+ \theta\mathbb E_j|u_{ij}|^2\le
+ \tfrac12\operatorname{Var}_j(u_{ij})+
+ \lambda(\theta)\mathbb E_j(Y_{ij}\cdot R_i e_j)^2 .
+\]
+The norm of \(N_j\) restricted to the plane \(e_j,e_Y\) is at most
+\(s\). For \(t=\tau\) this follows from \(s=\sigma\). Otherwise the sum
+of squares of the two singular values of this restriction is
+\(s^2+\sigma^2\tau^2\), and the smaller singular value is at least
+\(\sigma\tau\). Therefore
+\[
+ (Y_{ij}\cdot R_i e_j)^2\le s^2-(S_{ij}\cdot R_i e_j)^2
+                           \le2(s-S_{ij}\cdot R_i e_j).
+\]
+
+In each order abbreviate \(x_i\) by \(x\), and set
+\[
+ \rho=2na(x)+\epsilon_0,\qquad
+ \nu=2n(b(x)-a(x)),\qquad \Lambda=2n\lambda(\theta).
+\]
+Here \(\nu\) may have either sign. Averaging over the frames, the
+resulting contribution per unit \(m\) inside the order-and-bit average is
+at most
+\begin{align*}
+ &\rho(|Y|^2+h^2-2h z_Y)+2\Lambda(s-z_S)\\
+ &\quad+\nu(st-h)_+^2+\nu_+(1-h)(L_s+L_t)
+                +2\min(\nu,0)(st-h)_+(z_Y-st). \tag{L4}
+\end{align*}
+Indeed \(1-\theta\le a(x)\). For positive \(\nu\) use
+\(|Y|^2\le (st)^2+L_s+L_t\) and the upper derivative bound \(1-h\)
+on \([0,1]\) for \((\sqrt z-h)_+^2\), capping the argument at one.
+For negative \(\nu\) use the lower tangent to \(v\mapsto(v-h)_+^2\)
+at \(v=st\) before averaging. The last term of (L4) therefore includes
+the cost of a possible rotation at the wrong sign.
+
+
+\subsection*{6. A five-variable matrix for both transfers}
+
+Set \(q_0=.16756\), \(q'=q-q_0>M\), \(\alpha=.578\), \(\ell=.11975238\), \(\mu_s=.078\). For row one use \(t_*=\hat t\). Use the primary reference of Section 4. Write \(P_{p,i}\) for the own planar center in order \(i\). Use
+\[
+ x\langle J,P_{p,i}\rangle
+ =x-\frac x2(\|J-P_{p,i}\|^2+1-\|P_{p,i}\|^2).
+\]
+For \(Z=S,T'\) with corresponding reference \(z_*=s_*,\hat t\), write
+\[
+ \langle J,Z\rangle=\langle P_p,Z\rangle+
+ \langle J-P_p,Z-z_*P_p\rangle+z_*\langle J-P_p,P_p\rangle .
+\]
+The last term is at most \((1-\|P_p\|^2)/2\). Use this transfer for the parts \(mx\alpha,\ mx\ell\) of the flag-row term respectively. Since
+\(1-\|P_p\|^2=\mathbb E_i(1-\|P_{p,i}\|^2)+\|D_p\|^2\)
+and \(q_0x_0>m(\alpha+\ell)\), the missing-norm deductions from \(q_0\) leave a cost at most \(m(\alpha+\ell)\|D_p\|^2/2\).
+Use the inequality
+\[
+ mx\alpha\langle J-P_p,S-s_*P_p\rangle\le
+ mx\mu_s\|S-s_*P_p\|^2+\frac{mx\alpha^2}{4\mu_s}\|J-P_p\|^2. \tag{L5}
+\]
+The cost of the second term is handled jointly with the secondary column. In the first one use \(\|P_p\|\le1\) when expanding the square.
+
+\textbf{Projection for the secondary column.}
+Put \(T_0=2nR\) locally, \(\xi=.18\). We bound the secondary square in
+(L1) per unit \(m\), after charging
+\(nR(1+1/\epsilon_T)(\Delta\hat t)^2/2\) by (L2).
+Let \(Q_p\) be the first two columns of the comparison rotation,
+common to both orders after the coordinate changes. For a fixed draw set
+\[
+ U_i'=T'_i-\hat t_i Q_p,\qquad c_i'=\langle U_i',Q_p\rangle .
+\]
+Then \(\partial T'=\partial U'+(\partial\hat t)Q_p\).
+For \(x\ge y\) let \(u=c_+',v=c_-'\) correspond to the higher and
+lower contrasts and \(d=\hat t(x)-\hat t(y)\ge0\). The excess in
+\(\|\partial T'\|^2\) over \(\|\partial U'\|^2\) after payment
+is at most
+\[
+        \tfrac14[2d(u-v)-d^2/\epsilon_T].
+\]
+If both contrasts are below \(.928\), use the upper bound
+\(\epsilon_T(u-v)^2/4\le\epsilon_T\mathbb E_i\|U_i'\|^2\).
+Otherwise, the displayed expression is at most
+\[
+ \xi(u+v)^2/4+\frac{\epsilon_T\xi}{\xi-\epsilon_T}(u_+)^2 .
+\]
+For \(u\le v\) it is nonpositive. For \(v<u\le0\) use
+\(\epsilon_T(u-v)^2\le\xi(u+v)^2\). For \(u>0\) complete the square
+in \(v\) in \(\epsilon_T(u-v)^2-\xi(u+v)^2\).
+Only the higher contrast can therefore be charged for the positive deviation,
+and \(u\le1-\hat t(x)\).
+
+Call an individual contrast high if it is at least \(.928\).
+Use \(\|\partial U'\|^2=\mathbb E_i\|U_i'\|^2-\|\overline{U'}\|^2\)
+and \((u+v)^2/4\le\|\overline{U'}\|^2\).
+After Jensen on the remaining negative mean square this gives
+\begin{equation*}
+ T_{\rm pair}\mathbb E_{i,Q_0}\|U_i'\|^2-
+ (1-\xi)T_0\|\overline{E'}\|^2+
+ \nu_T\mathbb E_i {\bf 1}_{x_i\ {\rm high}}(1-\hat t_i)^2,\tag{L6}
+\end{equation*}
+where \(T_{\rm pair}=T_0\) if either side is high,
+\(T_{\rm pair}=T_0(1+\epsilon_T)\) otherwise and
+\(\nu_T=2T_0\epsilon_T\xi/(\xi-\epsilon_T)\).
+The ordinary and high coefficients in the final estimate are
+\[
+ \mu_L=T_0(1+.042)+.0021,\qquad \mu_H=T_0+.0008 .
+\]
+
+
+\textbf{One matrix, three rectangles.} Index the higher order by \(+\) with contrast \(x\), and the other by \(-\) with contrast \(y\). All differences change sign together if the orders are exchanged. Write \(x_+=x,x_-=y\). In each coordinate of an orthonormal basis for planar arrays use the five variables
+\[
+ (f,v,a,t,d)=
+ (\bar J-P_p,\partial J,D_p,\overline{E'},\partial E').
+\]
+Here \(t,d,a\) denote scalar coordinates only. Put \(B_r=4b-mr^2/(8nR)-m(\alpha+\ell)/2\). Define the quadratic form
+\begin{align*}
+ \mathcal Q={}&B_r a^2+2pRxyv^2+mrda\\
+ &+m[(1-\xi)T_0t^2+\lambda(t^2+d^2)+\zeta(t-d)^2/2]\\
+ &+\sum_{j=\pm1}x_j\left[\frac{q_0}{4}(f+j(v-a))^2
+ -\frac{m\alpha^2}{8\mu_s}(f+jv)^2
+ -\frac{m\ell}{2}(f+jv)(t+jd)\right].
+\end{align*}
+Check it at the four corners of each row of the following table.
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\(x\)& \(y\)& \(\xi\)& \(\lambda\)& \(\zeta\)\\
+\midrule
+\([x_0,.928]\)&\([x_0,.928]\)&.18&.0021&0\\
+\([.928,1]\)&\([.928,1]\)&.18&.0008&0\\
+\([.928,1]\)&\([x_0,.928]\)&.18&.0008&\(\mu_L-\mu_H\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program constructs the symmetric matrices by polarization and checks positive pivots by Schur complementation. Each entry is separately affine in \(x,y\), so positivity on the entire rectangle follows by bilinear interpolation.
+
+To see the accounting, the planar center deduction leaves \(B_ra^2\) by Section 4 and the missing-norm payment above. The flag difference supplies \(2pRxyv^2\), and \(mrda\) cancels the last trace correction. The three terms in brackets on the final line are the own-center deduction from \(q_0\), the second payment in (L5), and the secondary transfer, all with signs for available reserve. The first term on the second line is the remaining negative mean square in (L6). Thus it suffices to add \(\lambda\mathbb E_i\|E_i'\|^2+\zeta\|E_-'\|^2/2\) per unit \(m\). By Jensen this is covered by increasing the individual coefficients of \(\mathbb E_{Q_0}\|U_i'\|^2\) to \(\mu_L\) at a low contrast and to \(\mu_H\) at a high contrast. Expanding the random squares now gives the claimed coefficients on \(z_T\) and \(|T_j|^2\). The positive term with \(\nu_T\) in (L6) remains only at a high contrast.
+
+
+\subsection*{7. Signed trace and residual
+terms}
+
+Define
+
+\[
+A'=r-2\Lambda+\alpha x-2\mu_s x s_*,\quad
+B'=r+\ell x-2\mu_T\hat t,\quad
+Z_0=r-2\rho h,\quad P_0=\rho+\nu_+(1-h).
+\]
+
+Here \(C'=Z_0+2\min(\nu,0)(st-h)_+\), so it suffices to use both
+ends of the interval \([Z_0-2\nu_-(1-h),Z_0]\).
+On all required intervals we check \(A',B'\ge |C'|\) and
+\(\rho+C'\ge0\). The numbers \(A',B',C'\) are the coefficients of
+\(z_S,z_T,z_Y\) from the center-row term, the transferred flag terms,
+(L4), (L5) and the secondary estimate. Use
+
+\[
+z_S+z_T+z_Y\le s+t+st,\qquad
+z_S+z_T-z_Y\le\sigma+\tau-\sigma\tau
+             \le s+t-st+st(st-\sigma\tau).
+\]
+
+The first estimate is the nuclear norm bound. In the second, the
+comparison rotation has its third column reversed. In oriented singular
+frames an orthogonal matrix of determinant \(-1\) has trace at most one,
+so the loss is at least \(2\sigma\tau\). For the last step the
+difference from \(s+t-st\) equals
+\((st-\sigma\tau)(1-2/(s+t+\sigma+\tau))\). The factor in parentheses is
+at most \(st\), since \(\sigma+\tau\le s+t\le1+st\). A zero denominator
+is immediate. Multiply the appropriate bound by \(|C'|\) and use
+\(z_S\le a_s=|S_j|,\ z_T\le a_t=|T_j|\) on the remainder. For \(C'<0\)
+the extra term is absorbed by \(\rho((st)^2-(\sigma\tau)^2)\). In (L5) we
+have dropped the additional nonpositive term \(-\mu_s x L_s\).
+
+For the remaining flag terms of the first row put
+\(C_0=C-\alpha,\ D_0=D-\ell\). For all other rows leave the original
+\(C_i,D_i\). Allocate \(q'm_i/M\) of the remaining center contrast to
+each row. Let \(y=x|J_j|,\ z=x|J_{\bar j}|\), so \((y^2+z^2)/2=x^2\).
+Subtract the zero-mean term \((C_0s_*-D_0t_*)(y-z)/2\). The Cauchy bound
+is
+
+\begin{gather*}
+\tfrac12(y+z)A_1+\tfrac12(y-z)A_2\le x A_1+\frac{xM}{2q'}A_2^2,\\
+ A_1=q'/M+C_0a_s+D_0a_t,\qquad
+ A_2=C_0(a_s-s_*)-D_0(a_t-t_*).
+\end{gather*}
+
+Indeed \(A_1\ge q'/M>0\). Since \(|A_2|\le C_0+D_0\le1\), replacing
+\(a_s,a_t\) by \(s,t\) increases the right-hand side by at least
+\(x(1-M/q')[C_0(s-a_s)+D_0(t-a_t)]\) by the partial derivatives. This
+increase can pay for lost column lengths. In the first row test
+
+\[
+\begin{aligned}
+ U_s&=x(1-M/q')C_0+A'-|C'|-2(P_0-(1+R)n)\ge0,\\
+ U_t&=x(1-M/q')D_0+B'-|C'|-2(P_0-\mu_T-cn).
+\end{aligned}
+\]
+
+The signs come from the remaining losses in (L1). When a loss coefficient
+is positive use \(L_s\le2(s-a_s)\) and \(L_t\le2(t-a_t)\), and when it
+is negative the corresponding loss contribution can be dropped. For
+\(x<.712\) we also check \(U_t\ge0\). For \(x\ge.712\) add
+\(\omega t^2(1-s^2)\) where \(\omega=[-U_t/2]_+\). Indeed, the part of
+\(U_t\) before the last subtraction is nonnegative, and
+a positive \(L_t\) forces \(t=\tau,\ s=\sigma\), so \(|T_j|\ge\sigma\tau=st\) by the smallest singular value. Consequently \(L_t\le t^2(1-s^2)\). More explicitly, writing \(a\ge0\) for the part of \(U_t\) before the last subtraction, the residual is at most \(-a(t-a_t)+(P_0-\mu_T-cn)L_t\le -U_t L_t/2\). This estimate vanishes at either \(s=1\) or \(t=0\).
+
+\subsection*{8. Scalar comparisons on the closed
+intervals}
+
+After these estimates we require strict negativity for \(x\in[x_0,1]\)
+and independent \(s,t\in[0,1]\) in the four rows. The row indices on
+\(s,t\) are suppressed. The base expression is
+
+\begin{align*}
+2b-pcx^2+q(x-1)&+\sum_i m_i \big[
+ x(C_i s+D_i t)+r_i(s+t+st-1)-1\\
+ &\hspace{18mm}{}-n_i(cs^2+(1+R)t^2)+G_x\sqrt{(1-s^2)(1-t^2)}\big].
+\end{align*}
+
+Add \(xM[C_0(s-s_*)-D_0(t-t_*)]^2/(2q')\) to each row before
+multiplication by \(m_i\). For rows two to four use \(s_{0i},t_{0i}\) and
+the original \(C_i,D_i\).
+
+\textbf{Two large orders.} Add to the first row
+\[
+ \mu_s x(s-s_*)^2+\mu_T(t-\hat t)^2+
+ \rho(st-h)^2+\nu(st-h)_+^2+\omega t^2(1-s^2).
+\]
+Here \(\mu_T=\mu_H\) for a high order and \(\mu_L\) otherwise. In a high
+order also add \(\nu_T(1-\hat t)^2\). The first row uses the true radical
+for \(x\ge.712\). Below \(.712\), use \(\omega=0\) and drop the
+nonpositive term with \(\nu\), since \(b(x)\le a(x)\) there.
+
+
+\textbf{Mixed case.} Use \(q'=q\), the original \(C_i,D_i\) and
+\(s_{0i},t_{0i}\) in every row. Instead of the additional first-row
+squares, add \(r_i[2d-S_*]_+^2/(4d)\) to each row, and add
+\([g(2+2R)-\gamma pR x^2/(pR+\gamma)]_+\) to the full expression. Here
+\(g(2+2R)\) bounds the full cost of replacing the negative part of the
+joint term by the coarse estimate of Section 3.
+
+\textbf{Eliminating the radical.} Use the upper bound
+\([H_i(1-s^2)+K_i(1-t^2)]/2\) for the square root times \(G_x\), where
+\(H_i\) comes from the table and
+\(K_i=\max\{(1-x^2)/H_i,D_i x+2(r_i-(1+R)n_i)\}\). The exception is the
+first row with two large orders and \(x\ge.712\), where we retain the
+exact radical.
+
+The negative Hessian of the quadratic part in \(s,t\) including the
+contrast cost is
+
+\[
+\begin{pmatrix}H_i+2cn_i&-r_i\\-r_i&K_i+2(1+R)n_i\end{pmatrix}
+ -\frac{xM}{q'}\binom{C_0}{-D_0}(C_0,-D_0).
+\]
+
+Expand around \((s_{0i},t_{0i})\). For the mixed case subtract \(r_i/d\)
+from both diagonal entries and add \(r_i[2d-s_{0i}-t_{0i}]_+\) to the
+value. Indeed \(S_*\ge s+t\), and \([2d-z]_+^2\) on \(z\ge0\) has
+Lipschitz constant \(4d\). Increasing \(s+t\) by
+\([2d-s_{0i}-t_{0i}]_+\) bounds the shifted square above by
+\(2((s-s_{0i})^2+(t-t_{0i})^2)\).
+
+With two large orders below \(.712\), set \(K=\rho\) in the first
+row. Below \(.6\) add \(6K(\hat s-s_{01})^2 t_{01}^2\) to the value and
+then multiply \(K\) by \(6/5\) by Young's inequality. Use
+\(|st-s_{01}t_{01}|\le t_{01}|s-s_{01}|+|t-t_{01}|\). Subtract
+\(2\mu_s x+2Kt_{01}^2\) and \(2\mu_T+2K\) from the two diagonal entries,
+respectively. Add \(2Kt_{01}\) to the modulus of the off-diagonal entry.
+For lower bounds \(a,d'\) on the two diagonal entries and an upper bound
+\(v\) on the modulus of the off-diagonal, check \(a,d',ad'-v^2>0\). With
+coordinatewise gradient magnitude bounds \(g_s,g_t\), completing the
+squares gives an increase of at most
+
+\[
+(d'g_s^2+2vg_sg_t+ag_t^2)/(2(ad'-v^2)).
+\]
+
+With two large orders and \(x\ge.712\), first bound the three isolated
+rows by the completed squares above. To enclose the evaluated value use
+\(H=H_i\), \(H_c\) its value at the cell midpoint. The identity
+\[
+  \frac1H=\frac{2H_c-H}{H_c^2}+\frac{(H-H_c)^2}{HH_c^2}
+\]
+gives a polynomial first term and an interval upper remainder.
+Add also the positive part of
+\(H(D_i x+2r_i)-(1-x^2)\), divided by \(H\), using interval arithmetic,
+to obtain an upper bound on \(K_i\) after inserting the factor \(1-x^2\)
+in the inverse formula. The whole \(K_i\) term vanishes when \(t_{0i}=1\).
+
+Divide the resulting test by \(m_1\). For the first row we need
+\(Z>G_x\sqrt{(1-s^2)(1-t^2)}\), where \(Z\) is the negative of the
+non-radical expression, with upper constants on the remainders and on
+\(\omega\). Keep \(\rho\) affine on the cell. The signed
+coefficient \(\nu\) is convex, since \(a\) is affine and
+\(b=(1+\epsilon_Y)a/(2a-1-\epsilon_Y)\) is convex in \(a\) there.
+Interpolate upper bounds on \(\nu\) at the ends. If either is positive,
+clip both bounds from below at zero before forming the chord. The result
+\(N\) always bounds \(\nu\) from above. Write \(v=st\).
+
+For the nonnegative chord use as upper costs either \(N(v-h)^2\)
+or \(N(1-h)^2v^2\), since \((v-h)_+\le(1-h)v\).
+Zero is a third option only if the comparison also certifies \(v<h\)
+on the entire subrectangle and cell, by a positive coefficient test on
+\(\inf_{\rm cell}h-st\) using an interval lower bound for the infimum.
+For a nonpositive chord use zero or either of the tangents multiplied
+by \(N\), namely
+\[
+ N\bigl(2(1-h)v-(1-h^2)\bigr),\qquad
+ N(1-h)\bigl(v-(1+3h)/4\bigr).
+\]
+These are from the supporting lines of \((v-h)_+^2\) at \(1\) and
+\((1+h)/2\). The extra options matter, since using only the two older
+options failed to certify the intervals near \(x=.88130\) and \(x=.83965\).
+Each polynomial \(Z\) has degree at most two separately in \(s,t\).
+For each subrectangle in \(s,t\) the same option must work across
+the entire cell in \(x\). Test positivity before squaring and the
+squared inequality after that. All cutoffs are knots, and either
+limiting valid comparison can be used at a common endpoint.
+
+\subsection*{9. Arithmetic and scope of the conclusion}
+Run in \texttt{code/B} with Python 3.9 or later and assertions enabled:
+\begin{verbatim}
+python3 blocks.py
+python3 check.py
+python3 alternate.py
+python3 obstruction.py
+\end{verbatim}
+The first program computes all four correlators and a trial overlap
+by explicit contraction. The second verifies the unrestricted witness.
+The third repeats the numerical inequalities with altered division,
+multiplication, square roots, precision and subdivisions. The last
+concerns the distinct counterrotation example from v9.1. Only the data,
+\texttt{rigorous.py} and the second program are needed to verify the
+scalar certificate.
+
+\begin{enumerate}
+\item Use integer endpoints at scale \(10^{54}\), rational half-angle
+substitution and outward square roots. Check the scalar costs, grid,
+monotonicity tests, twelve transfer matrices and speed bound. Use
+\(.033\) for \(\gamma\). All divisions have strictly positive denominators.
+\item On each cell write \(x=x_m+h_x u\), \(-1\le u\le1\).
+In the entirely quadratic comparisons clear \(\prod_i H_i\),
+retaining both candidates unless one is dominated throughout the cell
+or the multiplier vanishes in the maximum defining \(K_i\).
+The constant coefficient plus the sum of absolute higher coefficients
+bounds the polynomial from above. Include interval upper costs from
+the completed squares.
+\item For the radical comparison, each coefficient of \(Z\) in the
+nonnegative monomials \(s^it^j\) is bounded below by the constant and
+linear terms in \(u\) less the absolute higher tail. Bound \(G_x\)
+by its midpoint tangent \((1-xx_m)/G_{x_m}\).
+The comparison for fixed \(s,t\) is then affine in \(u\), so use both
+ends before squaring. For each of the three polynomial options there
+are four sign tests, before and after squaring at both ends.
+\item For the bivariate tests substitute \(U/(U+V)\) in each variable
+using separate nonnegative pairs and clear denominators.
+Positive coefficients suffice. Subdivide by the two substitutions
+\((U,V)\mapsto(U,U+2V)\) and \((2U+V,V)\) as needed.
+Stop a box only when one option passes all four tests and any sign condition on its domain.
+The three ranges took 126, 544 and 50 final cells, with maximum cell
+depth 7 and 89,729 homogeneous test nodes. The replay uses
+72 decimal places and splits at five eighths. It took 732 leaves
+and 92,220 nodes. These programs share the analytic reduction.
+\end{enumerate}
+Both small orders are covered by Section 3. In a mixed pair the
+small order and the flag-difference cost pay the credit used above.
+For two large orders the joint comparisons in Sections 4--6 give
+the scalar estimate for each. Thus \(G\le0\) on every list.
+Matched pure preparations give equality. This proves the claimed
+lower witness without assuming it is extremal among all inputs.
+\endgroup

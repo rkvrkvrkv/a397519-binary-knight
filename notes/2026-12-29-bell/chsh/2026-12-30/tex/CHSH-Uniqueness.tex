@@ -1,0 +1,221 @@
+\newcommand{\shortname}{Rigidity of the endpoint covering}
+\newcommand{\longname}{Uniqueness of the endpoint covering\\[2pt] and the structure of the active rows}
+\input{style}
+\fancyhead[R]{\small\color{soft}For review \quad 30 December 2026}
+\begin{abstract}
+We prove uniqueness of the limiting covering in the second-order one-way CHSH game. All asymptotically minimizing coverings with prescribed tails converge vaguely to it. We also obtain uniqueness in every finite window of the problem, including the boundary mass. The proof compares primitives of two coverings. Row contact gives three moment equations. The distributional second derivative of the packing potential turns the resulting interval averages into a nonnegative integral of strict convexity gaps. An additional one-sided comparison removes the asymmetric variable even at a finite cutoff. The infinite dual has no atoms and its center marginal has a locally bounded density. We do not prove uniqueness of that dual.
+\end{abstract}
+
+\section{Setup and conclusions}
+Retain Parts VII, IX and XIII. The scalar and general kernels at a row $(A,p)$ are
+\begin{align*}
+ K(A,p;y)&=[p-(y-A)^2]_+,\\
+ H(A,p;P,D)&=\max_{0\le z\le1}\Big[(p+2AP)z
+     -\tfrac12(A^2+(P+D)^2)z^2-\tfrac12(A^2+(P-D)^2)\Big]_+ .
+\end{align*}
+Here $A,p\ge0$, $0\le D\le P$, $K(A,p;P)=H(A,p;P,0)$, $U=4Ap-8$ and $f(y)=\sqrt{2/3}\,y^{3/2}$ for $y\ge0$. Coverings are positive locally finite measures with $\int H\,d\lambda\ge U$ on every row. At cutoff $L\ge10$ the measure on $P>L$ is prescribed, scalar with density $f$. An atom at $L$ is free. The saving is $w=\int_0^L f-\lambda\{P\le L\}$ and its largest value is $W_L$, with $W_L^s$ for scalar coverings only. The limit is $W$.
+
+An infinite packing is a positive locally finite measure $\mu$ on rows with $Ap\ge2$ and $G(P,D)=\int H\,d\mu\le1$. For scalar packings only $F(y)=\int K\,d\mu\le1$ on $y\ge0$ is imposed. Write
+\[
+  \mathcal D(\mu)=\int_0^\infty (1-F) f+
+      \int E\,d\mu,\qquad E=\int_0^\infty K f-U\ge0.
+\]
+We call two feasible measures complementary if each is supported on equality for the other. We use scalar labels and scalar contact when speaking of a scalar pair.
+
+\begin{thm}\label{main14}
+For every $L\ge10$, $W_L=W_L^s$ and the optimum covering is unique and scalar. As the cutoff grows, any sequence of general coverings with $w\to W$ converges vaguely to one scalar measure $\lambda_\infty$. This measure is complementary to \emph{every} infinite scalar or full packing of minimum defect. It is the only scalar covering complementary to any such packing.
+\end{thm}
+\begin{thm}\label{dual14}
+For every infinite minimizing packing, the rows lie on an ordered graph, in the sense detailed in Section~\ref{rows14}. The center marginal is absolutely continuous, with bounded density on compact sets and density $O(A^{3/2})$ near infinity. The scalar cap is exactly one on $y\ge3.56$. More precisely it remains one after any contact at or beyond $6^{1/3}$.
+\end{thm}
+The results concern the variational problem for the second coefficient. They imply neither uniqueness of a physical instrument nor any uniqueness statement for the problem without communication.
+
+\section{Common contact}
+By Parts IX and XIII there is a minimizing scalar packing of defect $W$ in the tube
+\begin{equation}\label{tube14}
+                2\le Ap\le12,\qquad p^2\le8A.
+\end{equation}
+It is also a full packing, with strict inequality for $D>0$. For any finite-defect packing and any covering of the same type with a prescribed tail, Tonelli on the two compact-label terms gives
+\begin{equation}\label{gap14}
+ \mathcal D(\mu)-w
+ =\int_{P\le L}(1-G)\,d\lambda
+ +\int_L^\infty (1-F)f+\int\left(\int H\,d\lambda-U\right)d\mu .
+\end{equation}
+Indeed, subtracting $E$ in the last integral leaves a difference of two nonnegative compact-label terms with finite integrals by the caps. In particular every scalar packing has defect at least $W$ by the scalar limit of Part XIII.
+
+Take a sequence of scalar coverings approaching $W$. Their cutoffs go to infinity by Part IX. Local compactness follows from the discounted reference packing of Part IX or directly from \eqref{gap14} with that packing. Extract a vague limit $\lambda$. At fixed finite rows the scalar kernel has compact support, so feasibility passes to the limit. For \emph{any} minimizing packing $\mu$, Fatou applied to the last term of \eqref{gap14} gives row contact $\mu$-almost everywhere. The moment argument in Part XIII, Section 2, therefore puts $\mu$ in \eqref{tube14}. Its scalar potential is now continuous by localization, so the first term of \eqref{gap14} gives $F=1$ on the support of $\lambda$. This argument works with every subsequential limit.
+
+For general coverings with $w\to W$, use the full packing with strict slack off the axis. The first term shows that every vague limit is scalar. Local mass bounds and a uniform bound on the mass with $D/P\ge1/2$ follow by the same discounted reference packing from Part IX. On a fixed compact set of rows, active labels at large $P$ necessarily have $D/P\ge1/2$ and $H=O(P^{-1})$ there, by the free-vertex bound of Part XIII. Thus all row integrals pass to the limit. The packing with strict slack gives both contacts, and it will suffice to prove uniqueness for one fixed packing.
+
+We will use the following local flatness fact from Part IX, Section 3, for \emph{any} complementary scalar pair with \eqref{tube14} and minimum defect. With $R(T)=\sqrt{6/T}$,
+\begin{equation}\label{flat14}
+  \frac1{2T}\int \varphi\big((y-T)/R(T)\big)\,d\lambda(y)
+         \longrightarrow\int_\R\varphi(x)\,dx
+         \quad(\varphi\in C_c(\R)).
+\end{equation}
+We emphasize the hypotheses. The proof there bounds local mass of the covering by integrating against the packing, using both contact equations. Its translated limit argument uses the finite defect, the tube and feasibility with contact. It does not use a particular procedure of constructing the pair. In particular no uniqueness assertion from the next sections is being used here. The sharper packing limit in Part XI is unnecessary.
+
+\section{Three moments and an identity for intervals}\label{balance14}
+Fix a packing and two complementary scalar coverings $\lambda_1,\lambda_2$. In the finite case take the optimal scalar dual of Part XIII, with $F\le1$ only on $[0,L]$ and rows satisfying $B_L=U-\int_L^\infty K f>0$. Dual mass with $B_L=0$ may be discarded, since complementary slackness then holds for each optimum with the reduced dual. The finite dual is also in \eqref{tube14}. In both cases extend $F$ to the real line by its kernel formula. At negative arguments $F\le F(0)$.
+
+Write $r=\sqrt p$, $l=A-r$, $u=A+r$ temporarily. Local finiteness of the row contributions follows from the tube. In distributions on the line,
+\begin{equation}\label{fpp14}
+  \tfrac12 F''=\int \big[r(\delta_l+\delta_u)-\mathbf1_{(l,u)}\,dy\big]\,d\mu .
+\end{equation}
+At any interior point where $F=1$ under the cap, its two one-sided derivatives are zero. Indeed their jump is nonnegative by \eqref{fpp14}, while a maximum requires the opposite weak inequality and the corresponding one-sided signs. In particular the packing puts no endpoint mass there. Also $F(0)<1$, since equality would give strictly positive right derivative by the positive open contribution and $A>0$. The locally bounded variation representative of $F'$ is continuous and zero at all these interior contacts.
+
+Except for the possible cutoff point $L$, neither covering has a boundary atom on $\mu$-almost any row. This follows by the preceding observation and countability of their atoms. In the finite case $l=L$ is impossible for a retained row, since the free part of $K$ would vanish and $B_L$ would be nonpositive by $E\ge0$. At $u=L$ keep the fraction of the atom provided by the moment argument, separately for the two coverings. For $\mu$-almost every row we thus have for each covering on its contact interval, with the indicated endpoint convention,
+\begin{equation}\label{mom14}
+  \int 1\,d\lambda_i=4A,\qquad
+  \int (y-A)\,d\lambda_i=2p,\qquad
+  \int(y-A)^2\,d\lambda_i=8.
+\end{equation}
+These equations follow by first variations in $p,A$ and contact, respectively. Even for a finite window the variation is two-sided, since the covering constraints hold for all rows, including those outside the compact reduction.
+
+Define $D_0(y)=(\lambda_1-\lambda_2)((-\infty,y])$, extending both measures by zero to the left of zero. It is right continuous. In the finite case $D_0=0$ on $[L,\infty)$ because both free masses are optimal and the tails coincide. Put $c_I=D_0(l)$ for interval $I=(l,u)$. Subtracting \eqref{mom14} gives
+\begin{align}
+  D_0(u)&=c_I\qquad (u\ne L),\label{ends14}\\
+  \int_l^u (D_0-c_I)\,dy&=0,\qquad
+  \int_l^u y(D_0-c_I)\,dy=0 .\label{aff14}
+\end{align}
+For the latter two identities integrate the signed measure against $u-y$ and $(u^2-y^2)/2$, respectively. Both vanish at $u$ so even different endpoint fractions at $L$ cause no problem.
+
+Take $\Phi(s)=\sqrt{1+s^2}-1$, a nonnegative strictly convex function with $|\Phi'|\le1$. Write $g=\Phi(D_0)$ and
+\[
+       B_I(y)=g(y)-\Phi(c_I)-\Phi'(c_I)(D_0(y)-c_I)\ge0 .
+\]
+Then \eqref{aff14} cancels the last term when integrating against any affine function of $y$ on the interval. We next show
+\begin{equation}\label{rigid14}
+                     \int\int_l^u B_I(y)\,dy\,d\mu=0.
+\end{equation}
+This will prove uniqueness. Indeed it implies $D_0=c_I$ almost everywhere on $\mu$-almost every such interval. The signed derivative measure vanishes on each of those open intervals. The union covers every point where $F=1$ under the cap, because a positive integral of $K$ requires a positive mass of open intervals through that point. A countable subcover of the union suffices. Since both measures are carried there, they coincide, including the possible endpoint atom.
+
+\subsection{Finite cutoff}
+On $(-\infty,L)$ the measure $dg$ is supported on $F=1$, where $F'$ is continuous and zero. Integration by parts for functions of locally bounded variation, starting to the left of zero, gives
+\[
+     \int_{(-\infty,L)} g\,dF'=g(L-)F'(L-)\ge0 .
+\]
+There are no common jumps on the open interval. If $g(L-)>0$, equality of the total masses forces a difference of atoms at $L$, hence $F(L)=1$ and $F'(L-)\ge0$. By \eqref{fpp14} the left side equals
+\[
+ 2\int \left[r g(l)+r\,\mathbf1_{u<L}g(u)-\int_l^u g\,dy\right]\,d\mu .
+\]
+For $u>L$ both $g(u)$ and $g(l)$ vanish by \eqref{ends14}. At $u=L$ the missing right contribution is nonnegative if replaced by $r\Phi(c_I)$. Thus this display is at most $-2\int\int_I B_I\,dy\,d\mu$ by \eqref{aff14}, proving \eqref{rigid14}.
+
+\subsection{Half-line}
+First we need
+\begin{equation}\label{primitive14}
+                        D_0(T)=o(T).
+\end{equation}
+In its definition insert $F=1$ on both measures and use Fubini. A row wholly to the left of $T$ contributes zero by contact. A row wholly to the right contributes zero as well. The remaining rows satisfy $|A-T|=O(R(T))$ by the tube and have total mass $O(T)$, by the scalar cap on a bounded number of points at this scale. Each signed row contribution is $o(1)$ uniformly: in the rescaling \eqref{flat14} the test becomes a bounded multiple of $[v-(x-z)^2]_+\mathbf1_{z\le0}$ with $(x,v)$ in a fixed compact set, since $2TR(T)^2=12$. The limiting two measures coincide and have no atom at zero. Compactness of the test parameters gives uniformity. This proves \eqref{primitive14}.
+
+Let $\chi(y)=\chi_0(y/T)$, where $\chi_0$ is smooth, compactly supported, between zero and one, one on $[-1,1]$ and zero outside $[-2,2]$. Twice integrating by parts, with $dg$ carried by the contacts and $F'=0$ there, gives
+\[
+             \int \chi g\,dF'=\int (F-1)\chi''g\,dy=o(1).
+\]
+Here $g=0$ on the negative half-line, $0\le F\le1$, and $g=o(T)$ in the positive transition. On the other hand \eqref{fpp14} gives half the left side as
+\[
+       \int\left[r(\chi(l)+\chi(u))\Phi(c_I)
+                         -\int_l^u\chi(y)g(y)\,dy\right]d\mu .
+\]
+This is $-\int\int_I \chi B_I\,dy\,d\mu+o(1)$. Indeed for the remainder replace $\chi$ by its affine interpolant on each interval and use \eqref{aff14}. The replacement error is $O(r^2/T^2)$ times an integral of at most $|c_I|+|D_0-c_I|$ on that interval. Only centers in $[T/2,3T]$ contribute for large $T$. There $r^2=O(1/T)$ and the last integrand is uniformly $o(T)$ by \eqref{primitive14}. Finally $\int_{T/2\le A\le3T} 2r\,d\mu=O(T^2)$ by covering with $O(T^{3/2})$ intervals of length comparable to $R(T)$, each of mass $O(T)$. The total error is $o(1)$. Fatou proves \eqref{rigid14}. This completes the uniqueness argument on the half-line and proves the convergence assertion, since every convergent subsequence has the same limit and local compactness was proved earlier.
+
+
+\section{The row graph and a saturated ray}\label{rows14}
+Work now in the infinite problem. Restrict first to the full-measure family of rows in \eqref{mom14} that see no boundary atom of $\lambda_\infty$. At a fixed center $A$ two different radii are impossible. The intervals would be nested, their restricted measures identical by equality of masses, and their radii identical by the first moment. Given $A_2>A_1$, the right endpoints must satisfy $u_2>u_1$, again by mass. The left endpoints also satisfy $l_2>l_1$. Otherwise the second interval contains the first. The additional mass would have mean
+\[
+  A_2+A_1+\frac{r_2^2-r_1^2}{2(A_2-A_1)}
+             \ge A_2+A_1+(r_2+r_1)/2.
+\]
+It cannot exceed $A_2+r_2$. This gives $r_2\ge 2A_1+r_1\ge 2A_1+\sqrt{2/A_1}\ge3$, whereas $r_2^6\le96$ by \eqref{tube14}. Thus $|r_2-r_1|<A_2-A_1$. Taking the closure gives a single $1$-Lipschitz radius on the projected support, with nondecreasing endpoints. This is the ordered graph in Theorem~\ref{dual14}.
+
+Every contact row has its right endpoint in the closed support of $\lambda_\infty$. Indeed the kernel in endpoint coordinates is $[(y-l)(u-y)]_+$ and
+\[
+   U=(l+u)(u-l)^2/2-8,\quad U_{uu}=3u-l,\quad U_{ll}=3l-u .
+\]
+If there were a gap around $u$, the integrated kernel would be affine there in $u$ at fixed $l$, contradicting a local minimum of the slack since $3u-l>0$. Likewise $l$ belongs to the support whenever $3l>u$. The latter condition holds if $l>6^{1/3}$, since otherwise $r\ge l$, $A\ge2l$ and $Ap\ge2l^3>12$ for such an $l$.
+
+Write $S=\{y:F(y)=1\}$ and $m(y)=\mu\{l<y<u\}$. As a signed measure, $F''$ restricted to $S$ vanishes. For a direct proof use the continuous zero values of $F'$ there. Between any two contacts the derivative measure has total mass zero, and so does its restriction to each intervening open complementary interval. Countable additivity on compact intervals and absence of jumps at contacts give the claim, first between contacts and then on every subinterval by taking the extreme contacts in it. Thus \eqref{fpp14} implies
+\[
+      (u_\#(r\mu)+l_\#(r\mu))|_S
+                =\mathbf1_S m(y)\,dy ,
+\]
+where the two symbols on the left denote pushforwards under the endpoint maps. In particular $u_\#(r\mu)\le m(y)\,dy$. The function $m$ is locally bounded by the tube and local finiteness. At infinity $m(y)=O(y)$ by the local cap bound in Section~\ref{balance14}. Since $u$ is $2$-Lipschitz in $A$, a center interval of length $h$ has image in an interval of length at most $2h$. Dividing by the lower bound for $r$ proves the claimed density estimates. There are no atoms of the packing.
+
+On $(6^{1/3},\infty)$ both endpoint contributions are carried by $S$. Therefore $F$ is concave there, with second derivative $-2\mathbf1_{\R\setminus S}m(y)\,dy$. Being nonnegative on a ray, it is nondecreasing there. It must remain equal to one after any contact there, also by continuity at the initial endpoint. The row with $A=2.69$, $r=.863$ has $Ar^2>2$ and $6^{1/3}<A-r<A+r<3.56$. Positive covered payoff supplies such a contact before $3.56$. This proves Theorem~\ref{dual14}. In particular the far tail of the cap defect in Part IX vanishes identically.
+
+\section{Keeping all comparison tests in a finite window}
+Here we complete the finite part of Theorem~\ref{main14}. We prove the following local form of Part XIII.
+
+\begin{lem}
+Suppose $\mu$ is a scalar packing on the tube \eqref{tube14} whose cap is imposed only on $[0,L]$, $L\ge10$. Then $G(P,D)<1$ whenever $0<D\le P\le L$.
+\end{lem}
+As usual negative scalar locations can be replaced by zero. No constraint is imposed to the right of $L$. This asymmetry makes it unsafe simply to invoke the infinite result.
+
+\subsection{Small imbalance and large label}
+Use the dimensionless variables of Part XIII, resetting $r$ for this section:
+\[
+ d=D/P,\quad t=\sqrt{1-d^2},\quad B=1+d,\quad
+ r=\sqrt{2/P^3},\quad a=A/P,\quad Q=p/P^2,\quad v=Q/r^2 .
+\]
+Assume at the target that $r,d\le.08$. Put $c=2.2$. Follow the path from $D=0$ to the target, with
+\[
+             \dot D=P,\qquad \dot P=dP(1-cr).
+\]
+It exists by integration backwards. Indeed until $cr=1$ the quantity $P^2-D^2$ is nonincreasing in forward time and $P$ is nondecreasing. Hence $P$ remains between its terminal value times the terminal $t$ and its terminal value. This gives $r\le.08/(1-.08^2)^{3/4}<.081$ throughout, so $cr<1$ persists. Also $\dot d=1-d^2(1-cr)>0$.
+
+On every active row put $J=a^2+B^2$ and $x=(a-t)/r$. Part XIII gives
+\[
+ .72<a<1.21,\quad .82<v<8.35,\quad x^2<1.03v,\quad |x|<3 .
+\]
+For clarity, $|a^2-t^2|<r\sqrt{24+4a}$ implies the bounds on $a$, and $1\le av\le6$ those on $v$. Finally $x^2/v<(4a+r^2v)/(a+t)^2$. When the maximizing kernel parameter is free, write $z=(Q+2a)/J$ and $z_0=t/B$. The identities
+\[
+   z-z_0=\frac{r^2(v-z_0x^2)+2drx}{J},\qquad
+   H_P/P=2rxz-B(z-z_0)^2
+\]
+follow by expansion and differentiation at fixed $D$. Thus $z>.89$, since $v-z_0x^2\ge-.03v$ and $z_0>.996/1.08$. Moreover
+\[
+ |z-z_0|\le \frac{r\sqrt v\,(2.9r+2.03d)}J,\qquad
+              cB(z-z_0)^2\le .02rv .
+\]
+Differentiating along the new path subtracts $crdP H_P$ from the fixed-$Pt$ derivative of Part XIII. Since $2B^2/J>.8$ and $2a/J\le1$, we obtain
+\[
+ \dot H\le - .8H+dP^2r^2
+       \begin{cases}
+           1.02v-4.4x& x<0,\\
+           1.02v-3.9x& x\ge0 .
+       \end{cases}
+\]
+At a clipped vertex $z=1$ the derivative is $2dP^2[-1+(1-cr)(a-1)]\le-9dH$ by $H/P^2\le Q$. At a tie either derivative agrees.
+
+On the displayed range of $x,v$, the piecewise expression above is bounded by
+\begin{equation}\label{leftprobes14}
+    2[v-x^2]_+ +7[v-(x+1)^2]_+ .
+\end{equation}
+Here is a short rational verification, implemented in \texttt{boundary.py}. On each interval $[i/1000,(i+1)/1000]$, $-3000\le i<3000$, let $b_0,b_1$ be the maxima of $x^2,(x+1)^2$ at its ends. Use those upper bounds on the right and the left endpoint of the cell in the linear term on the left. Minimize the difference on
+$[\max(.82,.97\min x^2),8.35]$, ignoring empty intervals. It suffices to test the ends and the clipped breakpoints $b_0,b_1$. The minimum is at least $7351/20000$.
+
+The two probes in \eqref{leftprobes14} are $Pt$ and $P(t-r)$, both admissible. Using $.8>9d$ alone would give a non-strict integrated comparison at height one. Retaining the excess gives strictness. Indeed $\dot G\le9d(1-G)-(.8-9d)\int_{\rm free} H\,d\mu$ almost everywhere, and the clipped estimate is also strict with a uniform excess, since $2(2-1.21)>10(.081)^2\,8.35$. Equivalently both estimates give
+\[
+                   \dot G\le9d-10dG ,
+\]
+using $.8\ge10d$. The argument uses local Lipschitz continuity, compact localization on the path, and the zero derivative almost everywhere where the kernel is zero. Integration from $G\le1$ at the start gives $G<1$ at the target.
+
+\subsection{All other labels}
+For $r\ge.56$, the comparison in Part XIII uses $P$ itself. For $.08\le r\le.56$ and $0<d\le r$ it uses $P$ and $P-D$. It remains to check $r\le.56$, $d\ge\max(.08,r)$.
+
+In the unbounded corner $u_0=\sqrt{t^2+5r}\le.05$, Part XIII integrates probes $P(t+rz')$ with $z'\le \sqrt{5.7/r}+1/\sqrt{u_0}$. These do not exceed $P$, since $t\le u_0$ and $r\le u_0^2/5$. Elsewhere we replace ten boxes of the finite comparison table. The new file \texttt{code/rigidity14/laws.json} has 259 boxes, 223 with laws. The same two verifiers of Part XIII apply to the entire new table. The first visits 250,130 cells in $x$ and makes 1,508,225 comparisons. The largest total mass is $.992550738<1$.
+
+It remains to check the location limit, separately from the height comparisons. For a law on $[R,S]\times[T,U_0]$ in $r,t$, take $u_*=\min(U_0,.9968)$ since $d\ge.08$, and take $b$ the largest listed offset. If $b\le0$ or $u_*+Sb\le1$ every positive probe is at most $P$. Otherwise on the interval $[\max(R,(1-u_*)/b),S]$ check
+\[
+                 2(u_*+rb)^3\le 1000 r^2 .
+\]
+This holds by 180 rational endpoint checks in \texttt{boundary.py}. Indeed $(u_*+rb)^3/r^2$ has no interior maximum. Thus all remaining probes are at most ten, as required. This completes the lemma. \hfill$\square$
+
+Use the optimal scalar finite dual. The lemma gives a valid general dual for the same prescribed tail. The scalar covering already attains its cost, so $W_L=W_L^s$. Strictness excludes every off-axis label from any optimizer by complementary slackness. The earlier finite uniqueness proof now applies. This proves Theorem~\ref{main14}. \hfill$\square$
+
+\section{Scope and reproducibility}
+The uniqueness mechanism uses a scalar nearest-mass cost, moments in two independent row variables, and a cap with a quadratic interior kernel. No differentiability of the unknown density is assumed, and the covering need not have a density. The numerical arrays used to suggest the shape of the solution do not give a closed formula for it. In particular we leave open the locations and masses of possible atoms of $\lambda_\infty$, uniqueness of the packing, and an effective stability modulus.
+
+Run \texttt{boundary.py}, \texttt{verify.py}, and \texttt{alternate.py} from \texttt{code/rigidity14} with assertions enabled. These are standard-library checks. As everywhere in this series, they concern the finite inequalities only. This paper is an internal research draft prepared with ChatGPT under the direction of Kirill Romashov. Independent verification is pending.
+\end{document}
+

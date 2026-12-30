@@ -1,0 +1,31 @@
+\section{Two checks on the asymptotic argument}
+\paragraph{A false finite strengthening.}
+The $o(1)$ in the original window lemma of CHSH-Sharp cannot simply be dropped for its specified effect. Take $a=c$, $s=1/2$ and $\sin(2b)=h^2$. Test on the central top Bell line. For $u=\theta-c$ set $z=h^2\cos(2u)$ and $w(z)=\sqrt{1+z}-1/2$. The expectation of $H_s$ is
+\[
+ \frac{w(z)}2\left(1+\cos u\sqrt{\frac{1+h^2}{1+z}}\right)
+   +\frac{1-w(z)-w(-z)}4.
+\]
+Indeed the projection onto the positive direction of $W$ in the plus sector has the indicated half-angle overlap and both positive terms are present. Substituting $u=h v$ and expanding uniformly for $|v|\le1$ gives, after subtracting $w(h^2)$,
+\[
+ -h^2v^2/8+h^4(1/16-7v^2/8+v^4/96)+O(h^6).
+\]
+The mean is $-h^2/24-109h^4/480+O(h^6)$. All expansions follow from analytic functions on a common neighborhood of this compact parameter set. This counterexample to an exact error constant leaves the leading coefficient unchanged.
+
+\paragraph{Normalization.}
+With $u=\sin(\pi/8)$, substitute $\sin((a-c)/2)=uv$. Expanding $(1-u^2v^2)^{-1/2}$ and integrating $(1-v^2)^{3/2}$ against even powers gives
+\[
+ J=\frac{3\pi}4u\Delta^{3/2}\sum_{j\ge0}b_j,\qquad
+ b_0=1,\quad \frac{b_{j+1}}{b_j}=u^2\frac{(2j+1)^2}{4(j+1)(j+3)} .
+\]
+The ratio is below $1/6$. Rational interval evaluation gives
+$1.93646045250568309039<C_*<1.93646045250568309040$.
+In a real basis put the two positive inputs at angles $\pm a/2$ around the first axis, take $K=\mathrm{diag}(x,y)$ with $x^2+y^2=2$, target both positive rays at that axis and both negative rays at their exact images. Then $\theta=0$ and $r_K^2\sin^2(a-\theta)/(E^2/8)=16x^2\cos^2(a/2)\to32$ as $a,y\downarrow0$. Thus the local factor eight cannot be global.
+
+\section{Comparison and limitations}
+Bardyn et al.\ \cite{B} and Bhavsar et al.\ \cite{BW} give the unlimited-communication benchmark. A successful filter with a fallback is already familiar for two-qubit teleportation \cite{VV}. A finite protocol beating the baseline has a positive excess summand, so a qualitative one-bit statement on that realization follows by retaining it and pooling the rest. The quantitative infimum over dimensions requires control of those summands. Many-round memoryless protocols \cite{G} and limited forward bits in a yield problem \cite{pol} have different performance criteria. The no-communication obstruction \cite{V} concerns another class of maps.
+
+The proposed contributions are the all-instrument coefficient, its crossover, the normalized deficit, the moving-cap estimates and finite tables. The scale of a window and the elementary quadratic allocation principle alone are not claims of priority. The joint limit $d\sqrt\delta\to\ell\in(0,\infty)$, an exact finite-score optimum and a second coefficient for one bit remain unresolved here. The proofs apply to spatial tensor products and realization-dependent extraction, with no claim about commuting-operator generalizations, postselected fidelities or one apparatus chosen blindly for every realization.
+
+\paragraph{Contributions and status.}
+Kirill Romashov initiated and directed the project. OpenAI ChatGPT developed these extensions and their proofs, designed and ran the computations and drafted the manuscript. This is a working paper for independent review. There is no claim of external refereeing, proof-assistant verification or established priority.
+

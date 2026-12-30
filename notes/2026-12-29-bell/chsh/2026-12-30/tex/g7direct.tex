@@ -1,0 +1,46 @@
+\section{Direct realization}
+For $t>0$ small put $h=t^{2/3}$. The physical angle is $a=hA$ at the left endpoint. At the other end use distance from $\pi/2$, changing Alice's second observable and interchanging Bob's two observables, which preserves CHSH. A unit of label law in \eqref{primal} has physical unscaled mass $th=h^{5/2}$.
+
+For fixed $A\le2L$ the meaning of \eqref{primal} is availability of actions with
+\begin{equation}\label{pract}
+ \int b w\ge4A,\qquad \int b\,d_\tau\le8,\qquad 0\le b\le(1+|\tau|)^{-1}.
+\end{equation}
+Integration includes the label law and conditional mixing of actions, including rejection. Truncate the supplied scalar law at a fixed $Z>2L$ large enough for these requirements. Indeed scalar labels of total mass $>8L+1$ in a fixed bounded interval above $L$ suffice alone for all sufficiently large $p$. For the remaining compact range retain the full kernel support. The attainable pairs (coverage, cost) are compact convex by taking measures on the compact actions with prescribed label marginal. The supporting inequalities with price $p\ge0$ give precisely \eqref{primal}, by pointwise maximization. Arbitrarily large prices include the pure coverage test. Separation proves \eqref{pract}. On scalar labels one can require $\tau=0$ since that choice realizes the support function.
+
+For fixed $L$ pay an arbitrarily small extra mass for strict slack. First extend the old selections through $3L$ by the scalar law, and take $Z>4L$ sufficiently large. Multiply trial masses on $[0,Z]$ by $1+\epsilon$ and compress all labels and row coordinates by $s<1$ near one. At row $A$ use the old selection at $A/s$ thinned by $s/(1+\epsilon)$ in the enlarged law. Coverage is at least $4A$, while cost is at most $8s^3$. Above the compressed triangle the new scalar density is $(1+\epsilon)s^{-5/2}f$, which dominates the nominal density. Restore $f$ for $z>sZ$. The extra mass tends to zero as $s\uparrow1,\epsilon\downarrow0$ for fixed $L,Z$. Retain a little coverage slack for $A$ bounded below by a positive constant by using slightly less thinning. By continuity this gives a finite cover of any such compact row interval by neighborhoods with common mixed actions, followed by scalar thinning to the exact required coverage on each row. This avoids any regularity assumption on an optimizing plan.
+
+\paragraph{A contraction and a receiver channel.}
+In local real bases write
+\[
+ W_{\rm op}=2(\cos a\, Z\otimes Z+\sin a\, X\otimes(c Z+v X)),\qquad c^2+v^2=1,\quad v\ge0,
+\]
+with Pauli matrices $Z,X$. Here $v=\sin2b_{\rm rec}$ for Bob's angle. Alice uses the contraction $\sqrt b\,\operatorname{diag}(x,y)$ with $x=\sqrt{1+\tau}$, $y=\sqrt{1-\tau}$. In half the trials interchange $x,y$ and change $D$ to $-D$ and $\tau$ to $-\tau$. This is a label coin known to both parties. Given success, with probability $v$ Bob uses the identity in these bases. Otherwise he measures in the $Z$ basis and locally prepares an output. For outcome zero this is the rotation of $\ket0$ through $\operatorname{sign}(c)h(P+D)/2$ and for outcome one the rotation of $\ket1$ through $\operatorname{sign}(c)h(P-D)/2$, by the same real rotation convention. Use either sign at $c=0$. The target is $(\ket{00}+\ket{11})/\sqrt2$. On failure use the matched fallback. The receiver never learns $\tau$.
+
+Let $T$ denote the success pullback of the target minus half the success effect, including $b$. We show after integration that
+\begin{equation}\label{opendpoint}
+ \int T \succeq (W_{\rm op}-2I-t^2 I)/h .
+\end{equation}
+Thin to total $\int bw=2\sin(2a)/h\le4A$. Consider the two upper eigenlines of $W_{\rm op}$ in its $YY$ sectors, using their smooth continuation from $(\ket{00}+e\ket{11})/\sqrt2$, $e=\pm1$ (sector names chosen by this sign). Their eigenvalues are $2\sqrt{1+e v\sin2a}$. Each line is a smooth rotation into one lower line, with rotation of order $a$ uniformly. In the basis of these two upper lines the compressed $T$, averaged over the two swaps, is
+\begin{equation}\label{expcomp}
+ \operatorname{diag}_{e=\pm1}(e b w v/2)
+  - b h^2 d_\tau I/8 + O_L(b h^2 v+b h^3).
+\end{equation}
+Here constants for fixed $L$ can also depend on the chosen finite truncation. At zero tilt the success gain on the even subspace has only off-diagonal entries $b w v/2$ in the product basis and there is no coupling to the odd subspace. First derivatives in tilt or angle only couple opposite parities. The second-order matrix coefficient is bounded and differs from its value at $v=0$ with the chosen sign of $c$ by $O_L(bv)$, by smoothness near zero and boundedness elsewhere. At $v=0$ the two upper product inputs have Alice directions
+$\cos(a/2)\ket0+\operatorname{sign}(c)\sin(a/2)\ket1$ and $\cos(a/2)\ket1-\operatorname{sign}(c)\sin(a/2)\ket0$. Bob measures the corresponding bit. The two diagonal losses before the swap average are $b h^2(Ay-x(P+D))^2/8$ and $b h^2(Ax-y(P-D))^2/8$ to second order. Their mean yields \eqref{expcomp}. The same calculation bounds the upper to lower off-diagonal block by $O_L(bh)$.
+
+On the top lines the desired right side of \eqref{opendpoint} is at most
+\[
+ e v\sin(2a)/h-c_1 h A^2 v^2-h^2
+\]
+for an absolute $c_1>0$. The lower two lines have a gap of order $1/h$, so the Schur cost is $O_L(h^3)$. For $A$ bounded below by a positive constant, $O_L(h^2 v)$ is absorbed by the quadratic margin and $O_L(h^3)$, while the strict cost slack absorbs the latter. For arbitrarily small $A$, choose a fixed bounded scalar interval of positive mass, take $\tau=0$ and use a fraction giving the exact coverage. This makes all costs in \eqref{expcomp} beyond the signal $O_L(Ah^2)$ and suffices below a fixed small cutoff. This proves \eqref{opendpoint} also at $A=0$.
+
+\paragraph{Returning to the physical law.}
+Outside $A\le2L$ use Part VI with the nominal scalar density $f$ in the scaled end zone instead of its thinned density there. For $A\ge2L$ the nominal nearest windows have radius at most $\sqrt{6/A}$ and use only labels beyond $L$. Use the same small inflation $1+K\sqrt t$ as in that proof and the same transition to the interior. On the bounded overlap the scalar response of Part VI must also serve the new actions. At $D=0$, the receiver prescription above need not literally equal that response. Use the new prescription on scalar labels through $Z'$ for a fixed sufficiently large $Z'>Z+2$, then the Part VI prescription. For rows between $2L$ and $Z'+2$ the nearest scalar selections have strict cost slack by strict convexity as in Part VI, uniformly on this compact interval. Both responses satisfy \eqref{expcomp} for scalar unitary actions there. Indeed the Part VI upper-line weights are $(1+e v)/2$ and the angle error enters quadratically, giving the same second-order loss at $v=0$, with off-block $O_L(h)$. Thus the same proof applies to mixed windows. The strict slack for each nearest selection also follows by integrating the tangent bound with strict inequality and evaluating at its positive optimal radius. Continuity on the compact interval gives uniform slack.
+
+For the compact law use a single consecutive interval of quantiles for its labels including the swap coin and any bounded scalar overlap. Its total unscaled mass is $O_L(th)$. All rows there can examine the entire interval, keeping or rejecting the unique sampled point according to their disintegrated actions. Purely scalar windows farther out retain the Part VI interval construction. One can order the scalar tail by increasing $z$ after the modified compact portion. The small overlap has total probability less than $1/q$ for small $t$. As in Part VI, scaling by $S/(qt)$ and using $q$ equally spaced samples with random common offset implements the protocol, and a fixed realization reaches the mean for any state. The accepted symbol specifies the label and swap, and all unused mass goes to the spare symbol. Thus for each fixed $L$ and arbitrarily small $\xi>0$
+\begin{equation}\label{direct7}
+ \GG(\delta)\ge S(\delta-t^2),\qquad
+ S\le\frac{k}{1-t^2/\Delta},\qquad
+ S\big(B_0-2(W_L-\xi)t^{5/3}+o_L(t^{5/3})\big)\le qt .
+\end{equation}
+In particular the argument of Part VI, Section 4, with fixed $q=1$ and the finite upper bound in Part II bounds $W_L$ uniformly from above. This establishes existence of $W$ and the direct sides of Theorem~\ref{main7}.

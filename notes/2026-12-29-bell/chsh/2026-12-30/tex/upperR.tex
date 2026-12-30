@@ -1,0 +1,103 @@
+\paragraph{Channels.}
+Fold each angle to $a\in[0,\pi/4]$ with a label bit $j$
+indicating reflection. Write $M=10^6$ and number the 25 patches
+from zero. Use $0\le u\le 1$ on patch $i$,
+\[
+ p=P_{i+1}+(P_i-P_{i+1})u,\qquad
+ \tan(a/2)=(\sqrt2-1)p/M.
+\]
+Use either one-sided formula on a seam. Each row is a polynomial
+in ascending powers of $u$, divided by $B$. Index ten response
+fields by $m=0,\ldots,9$. For $m=0,1,5,6$ in this order read
+two quaternions of four rows each, one for each $j$. For $q=(w,v)$
+use the unital linear part
+\[
+ (w^2-|v|^2)I+2vv^{\mathsf T}+2w[v]_\times
+\]
+in the order (main, secondary, $Y$), which is $(X,Z,Y)$
+when $j=0$ and $(Z,X,Y)$ when $j=1$. This is a rotation times
+$|q|^2$ if $q\ne0$, hence a channel for $|q|^2\le1$.
+For $m=2,3,4,7,8,9$ read the remaining six groups
+$(s,v,y,h)$ of four rows each. Use linear part
+$\operatorname{diag}(s,v,y)$ in the same order and translation $h e_Y$.
+The Choi matrix has two two-dimensional blocks with eigenvalues
+$(1\pm y\pm'\sqrt{(s\pm v)^2+h^2})/4$ in normalized convention
+(the outer $\pm'$ is independent).
+The test checks $1\pm y$ and $(1\pm y)^2-(s\pm v)^2-h^2$.
+All 800 univariate tests, including $1-|q|^2$ for the rotations,
+are strictly positive except possibly at the exact center, where
+all maps equal the identity. There are 856 Bernstein leaves.
+In particular, every one of these maps has full Choi rank off the center.
+
+\paragraph{Sector coefficients.}
+Use fields $m$ and $(m+5)\bmod 10$ with weight
+$W_{m\bmod 5}/(2\sum_{j=0}^4 W_j)$, independent of both input labels.
+Here $W_j$ denotes the integer weights in the new weight list above. Average also
+over the projection described next. To recall its signs, write $O=H\oplus1$
+with $H=2^{-1/2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+The label flips act on the two parties by the pairs (swap $X,Z$
+and negate $Y$, half turn about $X$), and its exchange.
+Their products preserve $O$ and conjugate the CHSH blocks accordingly.
+Also average simultaneous half turns about $Y$ and simultaneous
+transpositions. The latter conjugate the Kraus operators when
+applied at input and output. All these pairs are legal.
+For a response $(d_j,L_j)$ put
+\[
+ d=(d_0+d_1)/2,\quad y=(L_0+L_1)e_Y/2,\quad
+ S=(L_0e_X,L_1e_Z),\quad D=(L_1e_X,L_0e_Z).
+\]
+The two last symmetries kill the one-body and single-$Y$ terms.
+The four main-main pair signs are $(+,+,+,-)$ in lexicographic
+flip order. For secondary-secondary they are $(+,-,-,-)$
+before reordering the two columns at both sites. The mixed signs
+give the same main-main table after reordering the secondary columns.
+Thus with primes for Bob and
+$G(F,F')=\tr(F^{\mathsf T}O F'H)/(2\sqrt2)$,
+the coefficients of $4\mathbb E K$ on
+$(I,YY,XX,ZZ,ZX,XZ)$ are
+\[
+ \mathbb E\big(1+d^{\mathsf T}O d',\ y^{\mathsf T}O y',\
+ G(S,S'),\ -G(D,D'),\ G(D,S'),\ G(S,D')\big).
+\]
+In sector $YY=eI$ set $ZZ=-eXX$ and $XZ=eZX$.
+For $4(\mathbb E K-I+k(tI-W))$ obtain three coefficients
+$(h,z,x)$ on $I,XX,ZX$ by adding to the corresponding projected
+triple of $4\mathbb E K$ the vector
+\[
+ (-4+8\sqrt2 k,\ -8k\cos(a-eb),\ -8k\sin(a+eb)).
+\]
+Positivity is $h\ge0,\ h^2-z^2-x^2\ge0$ by anticommutation.
+
+\paragraph{Checking the continuum.}
+The two positive denominators are $M^2+(3-2\sqrt2)p^2$.
+After clearing, the bidegree is at most $(32,32)$. The program
+\texttt{upper/check.py} multiplies the channel polynomials in the
+power basis, then clears the angular denominators, retaining both
+components of $\mathbb Z[\sqrt2]$. It converts each power $u^j$
+to unnormalized Bernstein controls
+$\binom{32-j}{i-j}$ for $i\ge j$ in basis $u^i(1-u)^{32-i}$.
+The cone is convex, hence membership of every control triple
+suffices. For bisection the map from control $j$ to left control
+$i\ge j$ has multiplier $2^{32-i}\binom{32-j}{i-j}$ after a
+common scaling by $2^{32}$, by substituting $u/2$. Reversing
+both indices gives the right child. Alternate the two coordinates.
+All signs are decided by integer squaring after a sign split.
+Exchange preserves both sector cones. All $25\cdot26=650$
+ordered-by-index sector tests, including both central sectors,
+pass on 10605 leaves at maximum depth 19. The accelerated run uses the identical transforms
+and cone test with GMP integers (\texttt{upper/fast\_exact.cpp}).
+No fixed-precision margin or corner exception enters this test.
+Integrate the verified pointwise inequality via the block
+reduction. Some deterministic draw attains the mean or better.
+Squaring the rational endpoints after adding $1/(2k_U)$ locates
+the crossing strictly between the last two grid points of step
+$10^{-14}$ ending at the displayed upper bound.
+
+\paragraph{Faster proof with bounded integers.}
+A second implementation is useful in the search loop. Work with the ordinary normalized Bernstein basis in each variable and divide each cleared angular denominator by $M^2$. The scalar term and the three trigonometric factors separate. Each channel entry times its side's denominator is also univariate. Put the weights and mixing matrix on Alice's side. Thus the scalar and two traceless coordinates of each bivariate control are sums of at most $41,122,122$ signed products, respectively. In detail the scalar uses one constant, ten translation and thirty $Y$ products. Each other component uses two angular and twice sixty column products, since each field has two planar inputs and three outputs. In $G$, one first takes sum and difference on the two inputs and applies $O$ on the outputs, dividing by four for the two input combinations. The integer arrays in \texttt{screen.py} implement these maps before rounding.
+
+For $S=2^{56}$ round each of 268950 univariate factors down to an integer multiple of $1/S$. The two defining inequalities of every rounding are checked in $\mathbb Z[\sqrt2]$. Rounded magnitudes are at most six. A product costs at most $13/S$ in error, and division of a sum back to scale $S$ toward zero costs less than $1/S$. Hence $1600/S$ suffices in every coordinate. Before division, the integer accumulators are bounded by $122\cdot36 S^2<2^{125}$. Use signed 128-bit accumulators and reject each divided integer of magnitude larger than $2^{61}-1$. At subdivision, de Casteljau averaging with truncation costs at most $32/S$ more per level. Up to level 34, with coordinates now in integer units and $E=1600+32\,\mathrm{level}$, require
+\[
+ h\ge E,\qquad (h-E)^2\ge(|z|+E)^2+(|x|+E)^2.
+\]
+The additions for the averages fit signed 64 bits and the squared test fits signed 128 bits. Convexity of the cone applies to the exact controls by these margins. Any inconclusive sector returns to the preceding exact test on its original data. The short test closed 649 sectors on 10604 leaves to depth 19. The remaining sector $(24,24,+1)$ has an exact corner contact and is checked in one full-integer leaf. The proof of the bound is also reproducible using the full test everywhere.

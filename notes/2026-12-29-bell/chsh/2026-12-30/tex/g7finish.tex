@@ -1,0 +1,34 @@
+
+\section{Matching the score and the two regimes}
+Fix the packing and $T$ in the preceding construction. We can choose the continuous parameter $t$ to meet score excess $\delta$ to within $o(\delta^{11/6})$ from above after finite discretization. In fact before discretization the functions of $t$ in \eqref{norm7} are continuous. In end coordinates the compact measure is fixed and in tail coordinates the density factor $\ell(A)$ is fixed and bounded, with a moving upper endpoint and locally integrable remaining factors. Take a target $\delta+\delta^3$ for these integrals and use \eqref{norm7} and the intermediate value theorem to get
+\[
+ t=t_0(1+O_{\gamma,T}(t_0^{5/3})),\qquad t_0=\sqrt{\delta/3}.
+\]
+The mesh error is smaller than the surplus and $qu\le x_*+o(1)$ for $\delta\le\delta_q$. The area bound gives
+\[
+ \GG(\delta)\le
+ \frac{q\,t(\delta-t^2+O(\delta^3))(1+o(t^{5/3}))}
+ {B_0-2t^{5/3}\big(\int_0^T f-\int_{A\le T} U\,d\gamma+O_\gamma(T^{-1/2})+o_{\gamma,T}(1)\big)} .
+\]
+Since $t(\delta-t^2)$ is maximized at $t_0$, take the upper limit first with fixed packing and $T$, then let $T\to\infty$ and finally $\eta\downarrow0$. This gives the claimed upper coefficient. The direct bound \eqref{direct7} uses $S=qt_0/B_0$ and $t=t_0(1-\zeta t_0^{5/3})$ for each $\zeta<2W/B_0$ sufficiently near it, choosing $L$ large and $\xi$ small first. This proves equality throughout the first regime.
+
+For $\delta\ge\delta_q$ write $t_0=kB_0/q=\sqrt{\delta_q/3}$. Mix the witness at $\delta_q$ with an ideal pair giving the old component weight $(\Delta-\delta)/(\Delta-\delta_q)$. The gain is bounded above even if the component identity is revealed. The normalized deficit at $\delta_q$ is
+\[
+ k\delta_q-\GG(\delta_q)
+ = k t_0^2\big(1-4W t_0^{5/3}/B_0+o(t_0^{5/3})\big).
+\]
+The same bound for the mixture follows by taking witnesses arbitrarily close to the infimum, or directly from the constructed upper estimate. As $k t_0^2=D_*/q^2$ and $\delta_q=O(q^{-2})$, this yields the claimed lower bound for the deficit. Conversely in \eqref{direct7} use $t=t_0(1-\zeta t_0^{5/3})$ and $S=k/(1-t^2/\Delta)$. The exact identity
+$k\delta-S(\delta-t^2)=kt^2(\Delta-\delta)/(\Delta-t^2)$
+gives the opposite bound on taking $\zeta\uparrow 2W/B_0$. Keeping $\Delta-\delta$ factored out proves uniformity even arbitrarily close to the ideal score. This completes the proof.
+
+\paragraph{Scope and outstanding checks.}
+The variational characterization involves only nonnegative measures and the elementary payoff \eqref{hk}. It leaves open whether the restriction $D=0$ changes the value, how quickly the finite-window minima converge with explicit constants, and whether an optimizer admits a simpler description. No estimate here identifies the next term for a simultaneous dimension cutoff. The two most delicate parts of this working proof are the transport estimate and the passage from general instruments to the orthogonal limiting pair. The manuscript is intended for independent mathematical verification. The numerical diagnostics accompanying it are not used in those steps.
+
+Kirill Romashov initiated and directed this research. OpenAI ChatGPT developed these mathematical arguments and computations and prepared the manuscript. This is a working draft.
+
+\begin{thebibliography}{3}
+\bibitem{first} K. Romashov, \emph{The communication crossover in single-copy singlet extraction from CHSH}, Part I.
+\bibitem{second} K. Romashov, \emph{No quadratic term in one-bit singlet extraction from CHSH}, Part II.
+\bibitem{sixth} K. Romashov, \emph{The positive first remainder in one-way CHSH extraction}, Part VI.
+\end{thebibliography}
+\end{document}

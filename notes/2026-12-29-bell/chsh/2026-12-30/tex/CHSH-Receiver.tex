@@ -1,0 +1,308 @@
+\newcommand{\shortname}{The receiver dimension threshold}
+\newcommand{\longname}{Six receiver dimensions are necessary and sufficient\\[2pt] for the one-bit CHSH power law}
+\input{style}
+\fancyhead[R]{\small\color{soft}For review \quad 30 December 2026}
+\begin{abstract}
+We study deterministic extraction from one copy before the CHSH measurements. The sender may be arbitrarily large. With at most five dimensions at the receiver a single forward bit guarantees excess singlet overlap at least $21\delta/(160\pi)$ at score $2+\delta$. This uses a positive operator estimate with a filter that exactly preserves three classical tests, followed by averaging on a logarithmic coordinate. At six dimensions the worst-case excess is of order $\delta^{3/2}$ by the main paper. We also obtain a change in the dependence on the number of messages. In dimensions four and five the shortfall from the unrestricted line is exponentially small in the alphabet size, with a matching exponential obstruction up to the constants in the exponent. In dimension three a finite alphabet already gives the line exactly.
+ A companion note, \emph{One forward bit suffices for optimal CHSH extraction with a qutrit receiver}, improves the sufficient count of 41 to the optimal two symbols.\end{abstract}
+
+\section{Statements}
+Fix a maximally entangled two-qubit projector $T$. For $2\le d_B\le\infty$ and a positive integer $M$, let $G_M^{[d_B]}(\delta)$ be the infimum of optimal excess $\tr(T\rho_{\rm out})-1/2$ over tensor product density operators and binary observables with CHSH score at least $2+\delta$, subject to $\dim\HH_B\le d_B$. Alice has no dimension cap. The optimization on each realization uses an instrument with $M$ messages from Alice to Bob and a channel on Bob for each message. Both output qubits. All outcomes count and there is no auxiliary entanglement. Set
+\[
+  \Delta=2\sqrt2-2,\qquad k=1/(2\Delta),\qquad 0<\delta\le\Delta .
+\]
+Throughout the paper logarithms are natural.
+\begin{thm}\label{regimes16}
+For $d_B\le5$ and $M\ge2$,
+\[
+ \boxed{\quad \frac{\delta}{24}<\frac{21\delta}{160\pi}
+          \le G_M^{[d_B]}(\delta)\le k\delta .\quad}
+\]
+The ratio $G_M^{[d_B]}(\delta)/\delta$ is nondecreasing. In particular it has a positive limit as $\delta\downarrow0$. At $d_B=2$ the upper line holds with equality even for $M=1$. At $d_B=3$ it holds with equality for $M\ge41$.
+\end{thm}
+\begin{thm}\label{expo16}
+For $d_B=4,5$ there exist positive absolute constants $c,C$ such that, for every $M\ge2$,
+\[
+   c\delta(\Delta-\delta)e^{-CM}
+   \ \le\ k\delta-G_M^{[d_B]}(\delta)
+   \ \le\ C\delta e^{-cM}.
+\]
+In particular the deficit of the limiting slope from $k$ is $\exp(-\Theta(M))$. Every fixed nonmaximal violation gives the same order in the exponent. No optimal exponent or exact finite-alphabet slope is asserted.
+\end{thm}
+For $d_B\ge6$ the witnesses of Parts I and II fit the cap and their direct bounds apply without any receiver restriction. Hence for fixed $M\ge2$ the excess is asymptotic to $(M-1)C_*\delta^{3/2}$ and at fixed $0<\delta<\Delta$ the large-alphabet deficit is asymptotic to $D(1-\delta/\Delta)/(M-1)^2$ in their notation. The new proofs for $d_B\le5$ are independent of all second-order endpoint arguments. The threshold six concerns the order of the excess, not the least dimension for a positive threshold without communication.
+
+\paragraph{The upper line and dilution.}
+The ideal pair with a separate product component of score two gives $G_M^{[d_B]}(\delta)\le k\delta$. Use a common Bob qubit and append one deterministic Alice block on which both outputs are $+1$. The product on that block takes Bob's first observable at its top eigenvalue. More generally first replace observables by reflections by successive sign choices as in Part I. A violation requires that Bob's first observable have a positive eigenspace. The same product dilution with weight $1-\delta_1/\delta_2$ gives the ratio assertion for $0<\delta_1<\delta_2$, since every product component has overlap at most $1/2$ and every restricted protocol is admissible on the original input. The comparison uses the lower bound on the score, so possible increases in the sign choices cause no issue.
+
+\section{One primary qubit and at most three remaining dimensions}
+Use the two-reflection decomposition of Part I on each side. In Alice's qubit basis choose
+\[
+ A_0=\zz,\qquad A_1(a)=\cos(2a)\zz+\sin(2a)\xx,\qquad a\in[0,\pi/2].
+\]
+Write $W(a,b)=2(\cos b\,\zz\otimes\zz+\sin b\, A_1(a)\otimes\xx)$ on a Bob qubit with observables $\cos b\,\zz\pm\sin b\,\xx$, $0<b<\pi/2$. Split commuting blocks into scalar labels. Each scalar label contributes $\pm2 A_0$ or $\pm2 A_1$. Put
+\[
+        \alpha_a=\sin 2a,\qquad B=\max_b\sin 2b>0 .
+\]
+Call a qubit realizing this maximum primary. If there is a second qubit, we may assume its angle at most $\pi/4$. Swap the two Alice settings and negate the second Bob setting if necessary. There is then at most one scalar label. If instead all remaining labels are scalar, there are at most three, so one of the two axes occurs with at most one sign. By the same swap choose it to be $A_1$. By negating $A_1$ and interchanging Bob's settings if necessary, the only allowed scalar types now are
+\[
+                      +2\zz,\quad -2\zz,\quad -2 A_1 .
+\]
+The last change leaves Bob's angles unchanged and one returns to the indicated Pauli bases locally. These are simultaneous symmetries of CHSH. There is no change based on information held only at the opposite end during extraction.
+
+For $d_B=2$ one can exchange the roles in the ordinary Choi construction of Part I. Bob uses the identity in a qubit basis, and Alice uses a channel depending on her block and the single known Bob angle. The construction below at slope $k$ is feasible since the largest eigenvalue of any CHSH block is at most $2\sqrt2$. It gives the upper line. This also handles scalar Alice inputs by embedding or restriction.
+
+\paragraph{Trial pullbacks.}
+At a trial angle $\theta$, for each Bob qubit use
+\[
+ Q_s=\I/2+s(W(\theta,b)-2\I),\qquad
+ H_s=(Q_s)_++(1-\tr(Q_s)_+)\I/4.
+\]
+We will always check $\tr(Q_s)_+\le1$. Then $H_s$ is the pullback of $T$ by a channel on Bob alone, since each marginal is $\I/2$ by the maximally entangled eigenbasis. On scalar labels choose the pure preparation giving pullback $\Pi_+/2$, where $\Pi_+$ projects onto the positive eigenspace of the respective signed Alice observable at $\theta$. All these actions form a single channel by measuring the Bob block first.
+
+Write $P_-$ for the nonpositive spectral projection of $W(\theta,b)$ and $P_+=\I-P_-$. Let
+\[
+ J_0=\ket0\!\langle 0|\otimes(\I-\cos b\,\zz+\sin b\,\xx)/2,\qquad
+ J_1=\ket1\!\langle 1|\otimes(\I+\cos b\,\zz+\sin b\,\xx)/2 .
+\]
+Each is a rank-one projection. We use $J_i$ separately.
+\begin{lem}\label{bonus16}
+For $0<\theta<\pi/2$ use $s=3/(8B\alpha_\theta)$. The trial pullbacks are feasible, and on every qubit
+\[
+               H_s-Q_s\succeq \frac2{17}s\alpha_\theta^2 B^2 J_i
+                           \qquad(i=0,1).
+\]
+\end{lem}
+\begin{proof}
+Put $v=\sin2b$, $z=\alpha_\theta v$. The spectrum of $W$ is $\pm2\sqrt{1\pm z}$. Only the two positive levels can contribute. When both do, $1-\tr(Q_s)_+\ge sz^2/2$ by the even power series. When only one does, the same holds since $s z\le3/8$ and
+\[
+      2/(1+\sqrt{1+z})+z/2\le 2/(\sqrt2+1)+1/2 <4/3 .
+\]
+The left side is nondecreasing by differentiation. Since $s\ge3/8$, the negative-part gain on $P_-$ is at least $2s/3$. Thus
+\begin{equation}\label{bonusbase16}
+           H_s-Q_s\succeq s\left(z^2\I/8+(2/3)P_-\right).
+\end{equation}
+This suffices on the primary block.
+
+For a second qubit let $w$ be a unit vector spanning $J_i$, $p=\|P_+ w\|^2$. We record
+\[
+    p\le\begin{cases}(3/4)v^2&0<b\le\pi/6,\\ v^2&\pi/6\le b\le\pi/4 .\end{cases}
+\]
+Indeed $\cos b\,\zz\otimes\zz-\sin b\,\I\otimes\xx$ has eigenvalue $-1$ on $w$ and differs from $W/2$ by norm at most $2\sin b$. Consequently $p\le 4\sin^2 b/(1+\sqrt{1-v})^2$. Through $\pi/6$ the ratio to $v^2$ is at most $1/[(3/4)(1+(\sqrt3-1)/2)^2]<3/4$. For larger $b$, $\langle w,W w/2\rangle\le-\cos 2b$ by the product formula. It is at least $-\sqrt2(1-p)$, so $p\le1-\cos(2b)/\sqrt2\le v^2$.
+
+For a positive definite $L$, $L\succeq ww^*/\langle w,L^{-1}w\rangle$. For the matrix in parentheses in \eqref{bonusbase16}, multiply the inverse quadratic form by $\alpha_\theta^2 B^2$. The result is at most
+\[
+                  8p/v^2+\tfrac32(1-p)\le 17/2 .
+\]
+For the upper range use monotonicity in $p$ and $v^2\ge3/4$. This proves the lemma.
+\end{proof}
+
+\section{A diagonal filter and the logarithmic window}
+Set $t=\sin^2 a$, $z=\sin^2\theta$, now using $z$ for the trial coordinate. For $0<t,z<1$ put
+\[
+ K(t,z)=\operatorname{diag}(x,y),\qquad
+          x^2=\frac{1-t}{1-z},\qquad y^2=\frac{t}{z},\qquad x,y>0 .
+\]
+This matrix will be scaled before use. Omit the identity on Bob from the notation for congruences. The key identities are
+\begin{align}
+ K(W(\theta,b)-2\I)K
+  &=W(a,b)-2\I-4(x^2-1)J_0-4(y^2-1)J_1 ,\label{cong16}\\
+ K(-2 A_1(\theta)-2\I)K&=-2 A_1(a)-2\I .\label{flag16}
+\end{align}
+In fact $xy\sin2\theta=\sin2a$ and $K A_1(\theta)K-A_1(a)=\I-K^2$. The other two scalar labels give $-4 x^2\ket0\langle0|$ or $-4 y^2\ket1\langle1|$ after congruence and subtraction of the baseline. Their trial gain over $Q_s$ before congruence is $4s-1/2$ on the indicated line. Formula \eqref{flag16} is the reason for choosing the negative sign of the third scalar label.
+
+\paragraph{A common averaging criterion.}
+For a probability distribution of trial coordinates let $E$ denote its average. Assume $t\le1/2$, $E y^2=1$ and $E x^2=1+D$. If
+\begin{equation}\label{crit16}
+  (H_s-Q_s)/s\succeq c\,\alpha_\theta^2 B^2 J_0
+       \quad\text{at each trial},\qquad
+  4D\le c\,\alpha_a^2 B^2 ,
+\end{equation}
+then
+\begin{equation}\label{means16}
+             E\, K(H_s-\I/2)K/s\succeq W(a,b)-2\I .
+\end{equation}
+Indeed $E x^2\alpha_\theta^2=4(1-t)E z\ge4t(1-t)$ since $E(1/z)=1/t$. Thus the bonus pays for the excess in \eqref{cong16}. The scalar inequalities follow whenever $s\ge3/8$ and $D\le 1/2$, by \eqref{flag16} and $(4-1/(2s))(1+D)\ge4D$. For $t\ge1/2$ reflect $t,z$ to $1-t,1-z$ in the averaging rule, interchanging $x,y$ and using $J_1$. The physical signs stay unchanged.
+
+\paragraph{Continuum of trials.}
+Use coordinates $u=\log(t/(1-t))$, $v=\log(z/(1-z))$. At a given realization choose a trial $v$ on the whole line with probability density
+\[
+                   \frac{\alpha_\theta}{2\pi}
+                       =\frac{\operatorname{sech}(v/2)}{2\pi}.
+\]
+It is independent of Alice's actual label. At $t\le1/2$ accept trials for which $v-u=\pm h$, $0\le h\le h_0=-\log(1-r)$, $r=7B/20$. Use the success Kraus matrix $\sqrt{m_\pm(h)} K$, with
+\[
+              m_+(h)=\frac{2}{1+e^h},\qquad
+              m_-(h)=e^{-h}m_+(h).
+\]
+Outside this interval the success map is zero. At $t\ge1/2$ use the reflected rule, breaking the midpoint tie once. These are contractions. For positive displacement $x^2=1-t+t e^h\le (1+e^h)/2$ and $y^2=t+(1-t)e^{-h}\le1$. For negative displacement the larger squared factor is at most $e^h$. At the endpoints $t=0,1$ use no success, as $W\preceq2\I$ there. On failure both sides prepare a matched pair of pure constants and send the reserved symbol, implementing the trace complement. Only Alice needs to decide whether to accept.
+
+The density times $s$ of Lemma~\ref{bonus16} is constant, $3/(16\pi B)$. Take $E$ in \eqref{means16} with weights $m_\pm(h)\,dh$ normalized by their total $2r$. Then $E y^2=1$ by pairing the two signs at each $h$, and
+\[
+ E x^2-1=\frac{t}{r}\int_0^r\frac{a'^2}{1-a'}\,da'
+    =t\left(\frac{-\log(1-r)}{r}-1-\frac r2\right).
+\]
+Here $a'=1-e^{-h}$, and the paired excess divided by $t$ at fixed $h$ is $e^h+e^{-h}-2$. The expression in parentheses divided by $r^2$ is increasing by its series. At $r=.35$ the expression is less than $1/17$, by summing $\sum_{j=2}^{12} r^j/(j+1)$ and bounding the remainder by $r^{13}/(14(1-r))$. Hence $D\le tB^2/17\le \alpha_a^2 B^2/34$. This proves \eqref{crit16} with $c=2/17$.
+
+After taking the mean the score multiplier is $2r\cdot3/(16\pi B)=21/(160\pi)$. All branch maps are measurable. The blockwise operator inequalities integrate by the sign reduction and the direct integral construction of Part I. Equivalently one can first restrict to separable reducing subspaces generated from the state and lift the decomposable adjoints of the finite-output instruments. A fixed trial achieves at least the mean on any given realization. Thus no shared randomness or real-valued message is required. This proves the one-bit assertion.
+
+\paragraph{Several symbols.}
+Use $q=M-1$ trial quantiles spaced by $1/q$ with a common uniform offset modulo one. If the accepting interval has probability mass at most $1/q$, at most one trial is accepted except on null boundaries. The gain bound is multiplied by $q$. More generally take
+\[
+ r=\min(7B/20,1-e^{-\pi/q}).
+\]
+The same proof applies and the interval probability is at most $h_0/\pi$. Thus
+\begin{equation}\label{many16}
+          G_M^{[d_B]}(\delta)
+          \ge \frac{3q}{8\pi}\min(7/20,1-e^{-\pi/q})\,\delta
+              \quad (d_B\le5).
+\end{equation}
+The next sections improve this for large $q$.
+
+\section{An exponentially accurate finite alphabet}
+\paragraph{A fixed budget on the ends.}
+With 15 trial symbols and a failure symbol we obtain the full multiplier $k$ whenever $B\le1/2$, and on Alice's subset $\alpha_a\le1/3$ for all $B$. Indeed return to $r=7B/20$. If $B\le1/2$, $h_0\le-\log(.825)<\pi/15$. Otherwise on the indicated subset every eligible trial has $\alpha_\theta\le e^{h_0/2}/3$ by the logarithmic derivative, so the interval probability is at most $h_0e^{h_0/2}/(3\pi)<1/15$, using $h_0\le-\log(.65)<.431$. In either case $15\cdot21/(160\pi)>k$. Thin the success maps by a common probability to give exactly the desired multiplier on every label. This last normalization is needed for labels of score below two.
+
+\paragraph{Two neighboring trials in the interior.}
+It remains to treat $B\ge1/2$, $\alpha_a\ge1/3$. Fix $0<\eta\le1$. Work on each half of $|\log(t/(1-t))|\le U=2\operatorname{arcosh}3<4$, in the coordinate $w=|u|$. Divide $[0,\eta]$ into 60 equal cells. Beyond $\eta$ increase the coordinate by a factor $61/60$ at each step, clipping at $U$. On a cell let $m$ be the larger of $\eta$ and the smaller endpoint coordinate. The cell width in $u$ is at most $m/60$. Use a separate pair of symbols for the two endpoints of every cell. Their common slope is
+\[
+ s=\begin{cases}
+       k(1-\eta^2/200)&\text{on the first 60 cells},\\
+       k(1+m^2/200)&\text{elsewhere}.
+    \end{cases}
+\]
+We claim for each endpoint and each Bob qubit
+\begin{equation}\label{int16}
+         H_s-Q_s\succeq (s m^2/4800) J_i,\qquad i=0,1 .
+\end{equation}
+For an endpoint with coordinate $w$ one has $|z-1/2|=\tfrac12\tanh(w/2)\ge w/9$ by concavity on $[0,4]$. The maximal score excess there is at most $\Delta-\sqrt2|z-1/2|^2$, by $\alpha_\theta=\sqrt{1-4(z-1/2)^2}$. Consequently when only one eigenvalue contributes to the positive part, its trace slack divided by $s$ is at least $m^2/250$. For the inner cells use $\Delta\eta^2/200$, and for outer cells use $(\sqrt2/81-\Delta/200)m^2$. Thus the bonus divided by $s$ dominates
+\[
+      \min(\alpha_\theta^2\sin^2(2b)/8,m^2/1000)\I+(2/3)P_- .
+\]
+On the primary block the scalar part is at least $m^2/4608$ since $m\le4$. On the secondary block use $p\le \sin^2(2b)$ as in Lemma~\ref{bonus16}. The inverse quadratic form multiplied by $m^2$ is at most $\max(16\cdot72,1000)+24<4800$. This proves \eqref{int16}.
+
+Take $t\le1/2$. For the two trial values $l\le t\le h$ in the sine-squared coordinate, use the probability law with $E(1/z)=1/t$. Direct substitution gives
+\[
+ D=\frac{(t-l)(h-t)}{t(1-l)(1-h)},\quad
+ \frac{D}{\alpha_a^2}
+  =\frac{(1+T')(T'-L')(H'-T')}{4(T')^2}
+  \le \frac12\sinh^2\big((\log H'-\log L')/2\big),
+\]
+where $L',T',H'$ are the odds of $l,t,h$. For the inequality use $T'\le1$ and maximize $(T'-L')(H'-T')/(T')^2$ at the harmonic mean. Hence $D\le .13(m/60)^2$ by $\sinh x\le1.01x$ on $[0,1/30]$. Moreover $E x^2=1+D$. Averaging \eqref{int16} after the filter therefore pays $4D$, since $4\cdot .13/3600<1/4800$. The scalar tests again hold. Use the reflected rule on the other half.
+
+Let $S=k(1-\eta^2/100)$. Implement the two success Kraus operations with the corresponding probability weights multiplied by $S/s$. Their summed squared operator is at most $(S/s)(1+D)\I\preceq\I$ by the preceding bounds, both on the inner and outer cells. Complete by the reserved failure outcome. Use the same multiplier $S$ on the end intervals. One obtains
+\begin{equation}\label{alphabet16}
+ G_M^{[d_B]}(\delta)\ge k(1-\eta^2/100)\delta
+ \quad\text{if}\quad
+ M\ge 16+4\big(60+\lceil\log(4/\eta)/\log(61/60)\rceil\big).
+\end{equation}
+This proves the upper bound on the deficit in Theorem~\ref{expo16} after enlarging the constant for small alphabets. The construction imposes no discretization on Alice's input state.
+
+\section{Saturation with a single additional scalar}
+Assume $d_B\le3$. If present, arrange the sole scalar to test $A_0$, using a global symmetry. The end construction works with this choice since it has no secondary qubit. Now $B\ge1/2$ and $\alpha_a\ge1/3$. For $\alpha_a B\ge2/3$, a single message suffices throughout this set. Use the identity on the sender qubit, the ideal pullback $P_*=\ket{\Phi^+}\langle\Phi^+|$ on the primary pair in the chosen bases, and the matched preparation for the scalar. We check $P_*\succeq Q_k(a,b)$ on that pair.
+
+On the Bell plane containing $\Phi^+$ the normalized operator $W/2$ has diagonal entries $z,-z$ and off-diagonal entry of modulus $|v|$, with
+\[
+  z=\cos b+\alpha_a\sin b,\qquad v=\sin b\cos(2a).
+\]
+Its other plane has upper eigenvalue $\sqrt{1-\alpha_a B}\le1/\sqrt3<2-\sqrt2$, as needed. On the first plane both diagonal entries of the difference are nonnegative. Its determinant divided by $4k^2$ is
+\[
+     (\sqrt2-z)(2-\sqrt2+z)-v^2
+       = 2\sqrt2-3+(2\sqrt2-2)z-\alpha_a B .
+\]
+This is affine in $\alpha_a$. At one it is nonnegative by $v=0$, and at zero it is positive since $\cos b\ge B/2\ge1/3$.
+
+The residual closed set $1/3\le\alpha_a$, $\alpha_a B\le 2/3$ is a union of at most two intervals of total length at most $\pi/2-\arcsin(1/3)<1.231$. Use endpoints and equally spaced subdivisions of mesh at most $1/17$ in each component, including isolated points once. At most 24 symbols suffice since $17\cdot1.231+4<25$. At every node $\theta$ the standard channel $H_k(\theta,b)$ dominates $Q_k(\theta,b)+k\I/288$ on the primary pair. Indeed $\alpha_\theta B\ge1/6$ in the two-level slack estimate, and if only one level contributes use $(\Delta-2(\sqrt{5/3}-1))/4>1/288$. Use the identity on Alice and send one of the two neighboring indices with barycentric probabilities in $a$. The operator interpolation error in $W$ is at most the squared mesh, by $\|W''\|\le8$. It is smaller than $1/288$. At the scalar label the test is fixed because $A_0$ is fixed. With the 16 earlier symbols and one ideal symbol this proves the remaining claim of Theorem~\ref{regimes16}.
+
+\section{An exponential obstruction with just two scalar labels}
+The upper examples here use receiver dimension four, with the primary qubit at $b=\pi/4$ and two scalar labels testing $+A_0,+A_1$. For a row with $g=\cos a$ let $\psi_0,\psi_1$ be the corresponding unit eigenvectors on Alice's side, chosen with inner product $g$. They are paired with the respective scalar flags with probabilities $(1-p)/2$ each. The remaining probability $p$ carries the top Bell eigenstate of $W(a,\pi/4)$, of excess score
+\[
+     G(a)=2(\cos a+\sin a-1).
+\]
+Different rows use separate Alice flags. Each Bob response on the two scalar inputs can be taken pure by optimizing the sum at each such input separately. Write $v_m\in[0,1]$ for the absolute inner product of the two matched output targets for message $m$. These numbers are shared by all rows.
+
+For a fixed row take its Alice Kraus matrices $K_j$, with $m=m(j)$ and $\sum K_j^*K_j=\I$. Write $L^2$ for the sum of squared residuals of the two vectors $K_j\psi_i$ from their respective target lines, summed over $j,i$. Denote by $c_j$ the product of the two projected norms. With $f(x)=\sqrt{1-x^2}$ and $R=\sum_j|\det K_j|$, the following elementary estimates suffice:
+\begin{equation}\label{soft16}
+ \sum c_j\le1,\quad \sum c_j v_{m(j)}\ge g-\sqrt2 L,\quad
+      f(g)R\le\sum c_j f(v_{m(j)})+\sqrt2 L.
+\end{equation}
+Indeed use Cauchy and trace preservation. For the last two estimates expand the inner product and determinant, respectively, replacing one column at a time by its projection. The summed error is at most the sum of the two root-sum-squared residuals. The row gain is bounded by
+\begin{equation}\label{gain16}
+                    pR/2-(1-p)L^2/4 .
+\end{equation}
+On the Bell component use the unnormalized negativity bound. The filtered state has negativity $|\det K_j|/2$ before Bob's channel, and trace norm of the partial transpose cannot increase under his channel. Testing against the partial transpose of the target bounds the excess by this negativity. Each product term loses half the squared residual.
+
+Set $N=2M$ and take $h_i=10^{-3}128^{1-i}$, $g_i=1/\sqrt2+h_i$, $1\le i\le N$. An index is missed if no $v_m$ is in
+\[
+                (g_i-h_i/2,\ g_i+50h_i).
+\]
+The intervals are disjoint, so at least $N/2$ are missed. At a missed index the affine line through the two endpoint values of $f$ dominates $f$ at all $v_m$ and at zero by concavity. Its value at $g_i$ falls short of $f(g_i)$ by at least $25h_i^2/2$, using $f''\le-1$. At other indices use the tangent at $g_i$. These lines are nonincreasing with absolute slope at most two. Add any missing weight in \eqref{soft16} at zero when using the upper affine bound. Since $f(g_i)>.7$,
+\[
+ R\le 1-12h_i^2\mathbf1_{\rm missed}+7L .
+\]
+Also $G(a_i)/\Delta\ge1-5h_i^2$ by Taylor's theorem at $1/\sqrt2$ and $|f''|<3$ on the intervening segment. The row weights $w_i$ are proportional to $h_i^{-2}$. Put $Z=\sum w_i h_i^2$ and $\bar G=\sum w_i G(a_i)$. Completing the square in \eqref{gain16} for $p\le1/2$ and adding the rows gives
+\[
+    k p\bar G-\text{optimal gain}\ \ge\
+                 pZ/2-25p^2\ge pZ/4\qquad (p\le Z/100).
+\]
+The point of the weights is that each missed row pays the same amount.
+
+Take $p=\min(\delta/\bar G,Z/100)$. If necessary mix in an ideal Bell component on a new Alice flag with the very same primary Bob qubit so that the score is exactly $2+\delta$. The fraction retained is at least $(\Delta-\delta)/\Delta$ and $p\ge\delta Z/(100\Delta)$. Separate upper bounds on the gain of each part are valid even if the responses on Bob must agree. Hence
+\[
+        k\delta-G_M^{[4]}(\delta)
+        \ge\frac{\delta(\Delta-\delta)}{400\Delta^2}Z^2,
+           \qquad Z\ge h_N^2 .
+\]
+This proves the remaining half of Theorem~\ref{expo16}. In particular the strict inequality at each nonmaximal score is a finite-dimensional statement. No passage to an idealized zero-loss protocol at fixed violation is involved.
+
+\section{Quantitative tests for one bit}
+For $d_B=4,5$ write $\kappa_M(d_B)$ for the limiting ratio in Theorem~\ref{regimes16}. We obtain the following finite certificates:
+\[
+ \kappa_2(4)<.596924,\qquad
+ \kappa_2(5)<.556839,\qquad
+                k=.6035533905\ldots .
+\]
+These estimates supplement the universal lower slope $21/(160\pi)$. No closeness to the exact slopes is claimed.
+
+Use finitely many distinct angles $a_i\in(0,\pi/2)$ and positive row weights $w_i$. Normalize the weights for the state. Use the same Bell inputs as above with common probability $p$. In dimension four keep the two flags of Section 6. In dimension five use three equally weighted flags of types $+A_0,-A_0,-A_1$. Each carries the matched positive input ray on Alice's side so its score is two. Along $p\downarrow0$, pass to limits of optimizing instruments and receiver channels, with pure outputs on the flags. This is possible on these finite examples with at most four Kraus operators per outcome on each row. Each flag loss must vanish separately since all weights are fixed positive and the total Bell gain is at most $p/2$. Consequently
+\begin{equation}\label{table16}
+        \kappa_M(d_B)\le
+           \frac{\sum_i w_i R_i}{2\sum_i w_i G(a_i)}
+\end{equation}
+for the corresponding limiting determinant sums. We dropped the nonpositive flag contributions before division by $p$. This direction avoids any assumption on their rate of convergence to zero.
+
+In each case introduce a positive row coordinate $t$ and at most $M$ ordered knots shared by the rows. If $l,h$ are the consecutive knots bracketing the position $t$, the following bound holds:
+\begin{equation}\label{chord16}
+               R_i\le \frac{t^2+lh}{t(l+h)} .
+\end{equation}
+Include two fixed boundary knots as specified below. At an actual knot the right side is one. When $h=\infty$ the formula means $l/t$.
+
+\paragraph{Dimension four.}
+Take $t=\tan(a_i/2)$, boundaries $0,1$, and knots $\tan((\arccos v_m)/2)$. In \eqref{soft16} we now have $L=0$. The decreasing concave polygon interpolating $\sqrt{1-v^2}$ at the $v_m$ and the endpoints $0,1$ bounds the numerator $f(g)R_i$ by its value at $g$. Indeed any missing weight can be added at zero, and the mean abscissa is at least $g$. Substituting $g=(1-t^2)/(1+t^2)$ into the interpolant and dividing by $2t/(1+t^2)$ gives \eqref{chord16}.
+
+\paragraph{Dimension five.}
+Take $t=\tan a_i$ and boundaries $0,\infty$. Write $u,v$ temporarily for the norms of the two columns of a nonzero branch matrix. If it is invertible, its image rays on $\ket0,\ket1,-\sin a_i\ket0+\cos a_i\ket1$ must match the three fixed target lines. Those lines are distinct. With their unit representatives denoted by $w_0,w_1,w_2$, taking the determinant against $w_2$ shows
+\[
+  \frac vu=\frac t{\tau_m},\qquad
+     \tau_m=\frac{|\det(w_2,w_1)|}{|\det(w_2,w_0)|}.
+\]
+Thus each message contributing any invertible branch supplies just one knot $\tau_m$, independent of the row and even of the hidden outcome. Give the branch weight $(u^2+v^2)/2$ and abscissa $(u^2-v^2)/(u^2+v^2)$. The abscissa is $(\tau_m^2-t^2)/(\tau_m^2+t^2)$. The determinant divided by the weight is at most the semicircle height at that abscissa. For singular branches the height to be bounded is zero, so their weights can be placed at the two boundary abscissae $\pm1$ preserving the mean. Trace preservation makes the total weight one and the mean zero. Evaluate the inscribed polygon of the semicircle at zero between the two neighboring abscissae to obtain exactly \eqref{chord16}. Only the column norms were used from trace preservation, so the possible extra orthogonality constraint cannot weaken the upper bound.
+
+\paragraph{Eliminating the continuum of knot choices.}
+To maximize the weighted sum of the right sides of \eqref{chord16}, one can put every movable knot at an input coordinate. To see this, vary a single knot $y$ with fixed neighbors $l,h$ over a gap in the input coordinates. The terms on its left and right give a sum of the form
+\[
+                A+\frac{B}{l+y}-\frac{C}{h+y},
+                    \qquad B,C\ge0 .
+\]
+For $h=\infty$ replace the last term by $C'y$, $C'\ge0$. This follows by division in \eqref{chord16}. The derivative multiplied by $(l+y)^2$ is nondecreasing. Thus an endpoint is at least as good. At a collision delete a duplicate. At infinity use the limiting formula. Iteration terminates, and one may add unused knots at further data points since refinement increases the inscribed polygon in each row. This is a finite reduction for the determinant upper bound. It does not assert attainability by a quantum protocol.
+
+\paragraph{Data and arithmetic.}
+In \texttt{code/receiver16/rows4.json} and \texttt{rows5.json} the entries are $10^6 t_i$ and unnormalized integer weights. The respective score excesses are
+\[
+       \frac{4t(1-t)}{1+t^2},\qquad
+       2\left(\frac{1+t}{\sqrt{1+t^2}}-1\right).
+\]
+For the latter round the denominator square root upward at step $10^{-30}$ before summing. The 37 and 72 rows require just 666 and 2,556 two-knot tests. The program \texttt{check.py} performs them with integers and rational arithmetic. The optimization that suggested the data has no logical role. The auxiliary \texttt{operators.py} checks the algebra and stresses the operator construction numerically. These tests are separate from the analytic inequalities above.
+
+\paragraph{Limitations and attribution.}
+The alphabet bounds are sufficient, not minimal. The exponential comparison leaves a wide interval of possible exponents. The one-bit slopes in dimensions four and five remain open. Part XVII settles dimension three with two symbols, improving the sufficient count here. The finite upper tests optimize a relaxation that may discard further unavoidable losses. The use of a blockwise channel from the positive part is shared with Part I. The new ingredient for the receiver cap is simultaneous control of three signed scalar tests by a diagonal congruence, including one additional qubit by a directional estimate. Prepared with ChatGPT under the research direction of Kirill Romashov for independent review.
+\end{document}

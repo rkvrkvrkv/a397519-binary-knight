@@ -1,0 +1,129 @@
+\section{Phase tests and spectral bounds}
+Consider any threshold optimizer of the labelled measure game, with the ideal pair included. Let $\pi$ denote its trace law on edges. Work in the same common coordinates as before. Let $\mathcal C g(a)=\mathbb E[C_{ab}g(b)\mid a]$ on the two marginal $L^2$ spaces with three real coordinates per vertex. Write $\mathcal C_Y$ for the scalar operator with the normal-normal entry, the conditional expectation of the $YY$ sector sign $\ell=\pm1$ in physical coordinates. The sector index is used for analysis only.
+\begin{thm}\label{transportX}
+For every pair of local sign fields $\sigma,\tau$,
+\[
+ \Pr\{\ell\ne \sigma(a)\tau(b)\}>.34130,\qquad
+ \|\mathcal C_Y\|\le .85871,\qquad
+ \|\mathcal C\|\le1-.00007794 .
+\]
+Every occupied $YY$ sector has score at least $t/3$ almost surely. Even without the support estimate the normal norm is at most $.86245$.
+\end{thm}
+The earlier bounds were respectively $.30352$, $.9708$, $1-.0000443$ and $t/4$. We use the angular variation of v6 and the cut method of v9, with a different treatment of the transverse CHSH terms. Spin averaging preserves all two-body correlations. Complex conjugation averaging also preserves the score and $YY$ but could change the mixed terms, so we use it only in the sector arguments.
+
+\subsection{The occupied score}
+Take a symmetric all-angle supporting law as in Theorem~\ref{penaltyX}. It can be averaged with its exchange and simultaneous conjugate, with both operations taken in the physical coordinates. Contact on a fixed optimizer follows as in Corollary~\ref{holder}. In particular the residual is real and commutes with $YY$. We improve the two-arbitrary-label estimate by the following pointwise inequality for translations $d,d'$:
+\[
+ 2I-4K\ \preceq\ (4-2|d+d'|)I
+       \ \preceq\ 2(2-e_0\cdot d-e_0\cdot d')I
+             \qquad(|e_0|\le1).
+\]
+For the first inequality test a transformed Bell correlation and start with extreme channels. Write their proper singular values $(a,b,h)$, $(a',b',h')$, $h=ab$, $h'=a'b'$. The negative of the linear-part pairing is at most $aa'+bb'-hh'$. Indeed split each singular diagonal into its least entry times identity and a positive remainder. For the two scalar parts the trace of an improper orthogonal matrix is at most one. For each of the other three terms use the ordinary sorted singular-value inequality. By $|d|^2=1-a^2-b^2+h^2$, the deficit is thus at most
+\[
+ 2-\tfrac12|d+d'|^2-\tfrac12[(a-a')^2+(b-b')^2-(h-h')^2]
+ \le4-2|d+d'|,
+\]
+since $|h-h'|\le2-|d|-|d'|$. Affinity and concavity give the result for all channels.
+
+Use the three-test notation above, now with $\lambda=z$. On weight $1-w$ bound the deficit by two. On $w$ take $e_0=(e+e')/2$. When replacing the two opposite endpoint means by their average, the extra term in the estimate is $w(e'-e)\cdot(d-d')$. Since $\int w|d-e'|^2,\int w|d'-e|^2\le2V$, we have
+\begin{align*}
+ \int\lambda_{\max}(2I-4K)
+ &\le2(N_0+3s)+4V+\sqrt B(2\sqrt{2V}+\sqrt B)\\
+ &\le 2N_0+4(.3656)+2(.3656)/43<4.503<4(z-t/3).
+\end{align*}
+Use $V\le .3656-11B-6s$ and complete the square. The residual dominates $(t/3)I-W$. It annihilates each occupied sector compression, so the score bound follows. Since the CHSH block in a sector is traceless and two dimensional, the kernel there is at most one dimensional. A real line in a $YY$ sector is maximally entangled, by writing its real coefficient matrix, whose rows have equal length and are orthogonal. Neither this argument nor the score bound removes coherences between occupied sectors.
+
+\subsection{A factorization on two circles}
+Set $\gamma=1.147$. For real $a,b$ the kernel
+\[
+ Z(a,b)=\frac{\cos(a-b)+i\sin(a+b)}{\sqrt2}
+       =\sum_j p_j f_j(a)g_j(b),\qquad
+ |f_j|,|g_j|\le1,\quad p_j\ge0,\quad\sum p_j\le\gamma
+\]
+admits a finite factorization. This is a special complex rank-two kernel. General complex Grothendieck rounding in dimension two, as discussed in \cite{bene}, does not by itself give this smaller cost on the two circles. We do not use that paper's result or assert optimal cost.
+
+Here are the exact data and verification method. Set $n=128$, $a_i=(i+1/2)\pi/n$, $0\le i<n$. In \texttt{code/plane/phase.json} divide all entries by $10^{12}$. Rows $F,G$ are complex pairs and $P$ are the 20 weights. Each complex entry is in the closed disk. Form $M_{ij}=\sum_k P_k F_{ki}G_{kj}$. Replace the matrix successively by its average with each of the following images, applying each operation to the latest matrix.
+\begin{enumerate}
+\item In the second variable use $b\mapsto\pi/2-b$ and multiply the conjugate by $i=\sqrt{-1}$, with antiperiodic extension of period shift $\pi$.
+\item Do the same in the first variable.
+\item Reflect both arguments to $\pi-a,\pi-b$ and conjugate.
+\item Transpose.
+\end{enumerate}
+Each operation fixes $Z$ and preserves the factorization cost bound. The resulting matrix $\widehat M$ satisfies
+\[
+ \sum_k P_k=1.14668,\quad
+ \sum_j\max_i|Z(a_i,a_j)-\widehat M_{ij}|<.000050436 .
+\]
+The latter sum pays for the exact residual by one rank-one term per column with the second vector supported on that column. The verifier \texttt{proof.py} uses only integers, integer square roots and outward rounding. It forms the matrix with denominator $16\cdot10^{36}$, and starts the cosine recurrence at $\cos(\pi/2)=0$, halving seven times at scale $10^{40}$. Powers of the enclosed phase at $\pi/n$ suffice for the target grid. The file verifies the displayed residual bound and the cost with the actual outward endpoints.
+
+Extend each row by the sine interpolant. Between consecutive knots at offset $0\le x\le h=\pi/n$ the two weights are $\sin(h-x)/\sin h$ and $\sin x/\sin h$. They are nonnegative, summing to at most $\sec(h/2)$. The target interpolates exactly in each variable and has the required antiperiodicity. Divide each interpolated factor by $\sec(h/2)$ and multiply the grid cost by $\sec^2(h/2)$. The resulting cost is below $1.146904$. This proves the claimed all-angle factorization.
+
+\subsection{Rotation tests and the normal signs}
+Choose oriented orthonormal frames with first directions $u_a,v_b$ and identify each oriented perpendicular plane with $\mathbb C$. Split the perpendicular two-by-two compression of each correlation into $z\mapsto\omega z+\omega' \bar z$. For a rotation,
+\[
+ |\omega|=(1+c_0)/2,\quad |\omega'|=(1-c_0)/2,\qquad c_0=u_a^{\mathsf T} C v_b.
+\]
+Indeed the compression has singular values $1,|c_0|$ and determinant $c_0$. The equalities become upper bounds for mixtures. The transverse trace in independently rotated frames is $2\Re(\omega f(a)g(b))$ for arbitrarily chosen unit complex factors, using opposite angle conventions on the two sides. After averaging, factors in the closed disk are also possible. A point of the disk is an average of two antipodal phases with Borel probabilities, and independent uniform seeds on the two sides suffice.
+
+For a subset of the disjoint union of vertices write $m$ for internal mass, $b_\partial$ for crossing mass, and $D_S=\int_{S,S}(1-c_0)\,d\pi$. Use the two rotations into the common frame on the subset and matched pure preparations outside. The gain in units $4K-2$ is $2\Re(\omega f g)-(1-c_0)$ inside, $-1$ across and zero elsewhere. Since the total gain cannot be positive, allowing a constant phase gives
+\[
+      \left|\int_{S,S}\omega f g\,d\pi\right|
+                           \le(D_S+b_\partial)/2 .
+\]
+The conformal contribution to the integrated perpendicular CHSH score is therefore at most $t\gamma(D_S+b_\partial)/2$. Indeed each projected measurement direction in the disk can first be averaged from unit directions. Up to local common phases the Alice pair is $e^{-ia},e^{ia}$ and the Bob pair $e^{ib},e^{-ib}$ for some local real angles. In the scalar product $\Re(\bar A\omega B)$ their signed CHSH sum is $t\Re(\omega Z(a,b))$ up to the absorbed phases. Use the factorization just proved. The anticonformal term costs at most $t D_S/2$ pointwise after integration, since reflecting the Bob phases still gives the bound $t$ before multiplying by $|\omega'|$.
+
+For $u=\sigma e_Y$, $v=\tau e_Y$, real spin-averaged lines are matching if $\ell=\sigma\tau$. On matching lines only the conformal term remains, and on the others only the anticonformal term. This uses the common-coordinate reflection fixing $Y$. On the whole space $D_S=2\Pr(\text{mismatch})$. Hence $z\le t(1+\gamma)\Pr(\text{mismatch})$, giving the first bound of Theorem~\ref{transportX}.
+
+\subsection{Smooth attenuation and the normal spectral gap}
+Write the two signed unit-$L^2$ functions as $\sigma f,\tau g$ with $f,g\ge0$. Continue to use the normal frames and the law on sector lines. Let $h$ denote line score divided by $t$, and $d=(f^2+g^2)/2$. The joint measurement variation of v6 gives
+\[
+ R_0=\int \sigma\tau\ell f g \ \le\ \int h d .
+\]
+For clarity, varying any measurable Pauli directions cannot increase the total score at the optimum. The new pairs can be rotated into canonical form by normalizing their sums and differences, completing any vanishing axis measurably, then forgetting the old labels. All product tests pull back. Let $m_i,n_j$ be the two Alice and Bob marginal measures of the separate row and column contributions to the CHSH score. They are nonnegative by reversing an individual direction on any subset. For fixed $i$ vary only Alice direction $i$ towards $Y$ with velocity $\sigma f$, and Bob directions $j$ towards $Y$ with velocities $(-1)^{ij}\tau g/\sqrt2$. First use bounded functions. Parametrize each by old direction times $\sqrt{1-s^2 v^2}$ plus $s v e_Y$. The quadratic coefficient at a maximum is nonpositive under independent real rescalings on the two sides. Its discriminant gives
+\[
+  2R_0^2\le \left(\int f^2\,dm_i\right)
+                    \left(\tfrac12\sum_j\int g^2\,dn_j\right).
+\]
+Sum in $i$, take square roots and use the arithmetic mean. This gives the displayed inequality, extending by truncation. For the variant without a support bound use the real spin average and any decomposition into real sector lines.
+
+For local numbers $a,b\in[0,1]$ use the channel with singular diagonal $(a^2,a,a)$ in first-axis order and translation $(1-a^2,0,0)$ after the frame rotation, and its counterpart with $b$. These are amplitude damping channels with an optional phase. The gain on a line becomes
+\[
+  2ab\Re(\omega f_1 g_1)+2a^2b^2\mathbf1_{\rm match}-a^2-b^2 .
+\]
+Use the factorization, padding to mass $\gamma$ with zero disk factors. Since the conformal part on matching lines gives the entire normalized score, we obtain
+\[
+       \int_{\rm match}(h\,ab+\gamma a^2 b^2)
+                      \le\gamma\int(a^2+b^2)/2 .
+\]
+In this test $a,b$ can be arbitrary local fields. Take $p=7/3$ and
+$a=\min(1,(f^2/s)^{p/2})$, $b=\min(1,(g^2/s)^{p/2})$. Integrate $s>0$ with weight $(p-1)/p$. The right side is $\gamma$. On the left write $v=\max(f,g)$, $x=\min(f,g)/v$ (zero at $v=0$). Integrating over the three intervals cut by $x^2v^2,v^2$ gives the respective replacements
+\[
+ ab\longmapsto v^2K(x),\quad a^2b^2\longmapsto v^2J(x),\quad
+ K=4x^2-3x^{7/3},\quad J=x^2-\tfrac3{11}x^{14/3}.
+\]
+All exchanges are absolutely integrable by $2ab\le a^2+b^2$. The advantage over a sharp cut is that the two resulting kernels can differ.
+
+For $A=.2679$, $B=.32902$, $U=.85871$ and $h\in[1/3,1]$ the following inequality holds on $0\le x\le1$:
+\[
+ ((1+A)U-B\gamma-Ah)(1+x^2)-2x+2B(hK+\gamma J)>0.
+\]
+It suffices to check both endpoints in $h$. Set $x=y^3$ and expand in degree 14. For power coefficients $a_j$ the Bernstein coefficients are $\sum_{j\le i} a_j\binom ij/\binom{14}j$. Midpoint subdivision until all coefficients are positive gives seven leaves at each endpoint. With $A=.29565,B=.31465,U=.86245$ the endpoints $-1,1$ take one and eight leaves. The script \texttt{constants.py} performs these rational tests. On mismatching lines the corresponding inequality with $+2x$ and no final term follows directly from positivity of the first factor. Multiply by $v^2/2$ and integrate. Using both previous estimates and $\int d=1$ gives $(1+A)R_0\le(1+A)U$. This proves the normal estimates.
+
+\subsection{The full transport operator}
+For arbitrary frames the remaining CHSH contribution after deleting the entire perpendicular compression is at most $2+2(1-c_0)$ pointwise. For a rotation the remaining matrix has squared Frobenius norm $2-c_0^2$ and the CHSH coefficient matrix has Frobenius norm two, by orthogonality of the sum and difference on Bob. Use $\sqrt{2-c_0^2}\le1+(1-c_0)$ and convexity. Thus on internal edges
+\[
+ W_S\le2m+[2+t(1+\gamma)/2]D_S+t\gamma b_\partial/2 .
+\]
+On the other hand $W_S\ge zm-1.25 b_\partial$. Indeed in each supporting draw replace responses in the subset by matched pure preparations of the random vector from \eqref{rootX}. They have internal overlap $1/2$. On a crossing edge with exterior translation $v$ they have overlap $(1+n\cdot v)/4$. By contact the integrated old gain is the conditional score minus $z$, so the integrated crossing loss is at most $t-z+1.955/4<1.25$. Optimality of the original draws proves the lower estimate.
+
+Finally take unit $L^2$ vector fields $f u,g v$ with nonnegative lengths $f,g$. Set
+\[
+ \epsilon=1-\langle f u,\mathcal C (g v)\rangle
+       =H+\int fg(1-c_0),\qquad H=\tfrac12\int(f-g)^2 .
+\]
+Apply both bounds at common superlevels of $f^2,g^2$. Integrating gives crossing mass $B=\int|f^2-g^2|\le\sqrt{8H}$, internal mass $1-B/2$ and integrated $D_S\le\epsilon-H$. For $l=.07262673<z-2$,
+\[
+ l\le(1.25+t\gamma/2+l/2)\sqrt{8H}+[2+t(1+\gamma)/2](\epsilon-H).
+\]
+If $\epsilon\le .00007794$, the right side increases up to $H=\epsilon$ and there is strictly less than $l$, a contradiction. This proves Theorem~\ref{transportX}. \hfill$\square$
+
