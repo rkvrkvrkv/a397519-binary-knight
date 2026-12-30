@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-30",
+  "sequence": "A397519",
+  "status": "unrefereed",
+  "previous": "../2026-12-26/",
+  "papers": [
+    {
+      "file": "papers/Uniform.pdf",
+      "source": "papers/Uniform.md",
+      "pages": 3,
+      "status": "written argument using the earlier one-parity theorem"
+    },
+    {
+      "file": "papers/Power.pdf",
+      "source": "papers/Power.md",
+      "pages": 4,
+      "status": "proposal, logarithmic density conditional on (65)"
+    },
+    {
+      "file": "papers/Technical.pdf",
+      "source": "papers/Technical.md",
+      "pages": 75,
+      "status": "selected technical arguments, original numbering, see Dependencies.md"
+    },
+    {
+      "file": "papers/Neighbour.pdf",
+      "source": "papers/Neighbour.md",
+      "pages": 3,
+      "status": "written argument, sharpness only in the static model"
+    }
+  ],
+  "open": [
+    "permutation",
+    "positive natural density",
+    "bounded recurrent obstruction",
+    "recurrence of all alternating chains"
+  ],
+  "kernel": {
+    "release": "4.33.1",
+    "research_modules": 24,
+    "research_fresh": 24,
+    "public_original_modules": 19,
+    "additional_audit_modules": 1,
+    "files": [
+      "formal/Amplify.lean",
+      "formal/AuditProjection.lean",
+      "formal/Closure21.lean",
+      "formal/Components.lean",
+      "formal/Cross.lean",
+      "formal/Diagonal.lean",
+      "formal/Endpoint.lean",
+      "formal/Fork.lean",
+      "formal/Gap.lean",
+      "formal/Gap23.lean",
+      "formal/Joint22.lean",
+      "formal/Landmarks.lean",
+      "formal/Pools.lean",
+      "formal/Prefix.lean",
+      "formal/Proposal.lean",
+      "formal/Records.lean",
+      "formal/SingleZero.lean",
+      "formal/Sparse.lean",
+      "formal/Switch.lean",
+      "formal/Transport.lean"
+    ],
+    "proves_65": false
+  },
+  "references": "References.md",
+  "verification": "Verification.md",
+  "changes": "Dependencies.md"
+}

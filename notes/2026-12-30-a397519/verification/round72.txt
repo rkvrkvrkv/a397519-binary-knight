@@ -1,0 +1,6 @@
+nonempty hereditary fibres 167 threshold tests 5344
+insertion kappa=2^-3630, widths 1..3610 PASS
+mixed coverings 2366380 redundant representative cases 1133400 first (8, 1, -16, 1, [1])
+thinnings 300772 long gaps checked 3758
+subfamily with one vector, 16 bits: excess probability 1 vs 1/65536
+PASS

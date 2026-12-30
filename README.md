@@ -16,6 +16,12 @@ These AI-assisted working papers give bounds on singlet extraction without commu
 
 A single exchange can change which multiplicities admit a cyclic interval schedule. We give three neighbouring deals with identical support and explicit solutions to the original exchange problem. The collection includes a doubling criterion for 7 × 3 matrices and further certified cases for 13 owners. The general ball-swap conjecture remains open here.
 
+## Binary knight · Uniform bounds and a proposed power gain · 30 December 2026
+
+[Research collection](notes/2026-12-30-a397519/) · [Uniform bounds](notes/2026-12-30-a397519/papers/Uniform.pdf) · [Power gain, for review](notes/2026-12-30-a397519/papers/Power.pdf) · [По-русски](notes/2026-12-30-a397519/README-RU.md) · [Verification](notes/2026-12-30-a397519/Verification.md)
+
+The one-parity family gives $D(X)\ge\sqrt{363/20}\sqrt X-O(\log X)$ for all large cutoffs. The proposed Theorem 20 would give a fixed positive exponent gain over $\sqrt X$ for arbitrarily large cutoffs. Two proof obligations are highlighted for review. These AI-assisted papers leave the permutation conjecture open.
+
 ## Beyond the square-root scale · 26 December 2026
 
 [Four-page proof guide (EN)](notes/2026-12-26/greedy/Beyond-Square-Root.pdf) · [Full manuscripts and checks](notes/2026-12-26/) · [По-русски](notes/2026-12-26/README-RU.md) · [BibTeX](notes/2026-12-26/papers.bib)

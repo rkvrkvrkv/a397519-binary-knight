@@ -1,0 +1,24 @@
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006660}
+\definecolor{muted}{HTML}{456074}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\sffamily\small\color{sea} A397519\hspace{1em}/\hspace{1em} R3}
+\fancyhead[R]{\sffamily\small\color{muted}Binary knight\hspace{1em}·\hspace{1em}29–30.12.2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Working paper  /  unrefereed}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{sea}}{\thesubsection}{.6em}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{ink}}{\thesubsubsection}{.5em}{}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\AtBeginDocument{\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink}}
+\setcounter{tocdepth}{2}
+
+

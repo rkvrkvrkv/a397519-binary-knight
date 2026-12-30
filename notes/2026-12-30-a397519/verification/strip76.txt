@@ -1,0 +1,3 @@
+admissible strips 54285 PASS
+counterexample for distance eight: X positions 0,2,6,10,12 and Y position 6
+twice theta 0.3057580863693826 PASS
